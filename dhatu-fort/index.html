@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dhātu Fort · Krīḍālokaḥ · Sanskrit Manthan</title>
+<meta name="description" content="Defend the fort with verb forms: imps carry Sanskrit verb forms up the hill, and each tower catches only its own lakāra, puruṣa, vacana or pada. 40 levels, every form from the Pāṇinian engine.">
+<link rel="preload" href="art/map.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="../shared/music.js"></script>
+<script defer src="levels.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<main id="app">
+  <header class="bar">
+    <a class="brand" href="/"><i aria-hidden="true"></i> KRĪḌĀLOKAḤ <span>/</span> DHĀTU FORT</a>
+    <div class="actions">
+      <button id="sound" aria-pressed="true">Sound on</button>
+      <button id="home" hidden>Levels</button>
+    </div>
+  </header>
+
+  <section id="intro" class="screen">
+    <div class="intro-copy">
+      <p class="kicker">GUARD THE FORT OF VERBS · <b lang="sa">धातुदुर्गम्</b></p>
+      <h1>Dhātu Fort</h1>
+      <p class="lead">Cloud-imps climb the hill to the fort, each holding up a verb form: <b lang="sa">गमिष्यति</b>, <b lang="sa">अपठत्</b>, <b lang="sa">लिखतु</b>. Every tower catches only its own kind: one takes लृट्, one लङ्, one लोट्. Tap the right tower before the imp reaches the gate.</p>
+      <div class="cta">
+        <button id="play" class="primary">Play</button>
+        <button id="test" class="ghost">Test yourself · 3 min</button>
+        <button id="book-intro" class="ghost">Verb book</button>
+        <button id="how" class="ghost">How to play</button>
+      </div>
+      <p id="progress" class="muted"></p>
+    </div>
+    <div id="map" class="map" aria-label="Levels"></div>
+    <footer class="credit">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with Claude (Anthropic) · Every form from the vidyut-prakriyā engine (MIT) · Font: Noto Sans Devanagari (SIL OFL)</footer>
+  </section>
+
+  <section id="help" class="screen" hidden>
+    <div class="card">
+      <h2>How to play</h2>
+      <ol>
+        <li>Imps climb the path to the fort gate. Each carries a <b>verb form</b> on its scroll.</li>
+        <li>Each <b>tower</b> below the hill catches one kind of form: a lakāra, a puruṣa, a vacana or a pada. Its name is written under it.</li>
+        <li>The imp nearest the gate glows. <b>Tap the tower</b> its form belongs to, and the net catches it. To aim at another imp, tap that imp first.</li>
+        <li>A wrong tower makes the imp run faster, and the message says what the form really is.</li>
+        <li>An imp that reaches the gate <b>cracks the wall</b>. Three cracks and the fort falls.</li>
+        <li>Every form you catch goes into the <b>Verb book</b>, with its dhātu and meaning.</li>
+      </ol>
+      <button id="help-close" class="primary">Back</button>
+    </div>
+  </section>
+
+  <section id="play-screen" class="screen" hidden>
+    <div class="hud">
+      <div><small id="h-level"></small><b id="h-stage" lang="sa"></b></div>
+      <div><small>CAUGHT</small><b id="h-caught"></b></div>
+      <div><small>WALL</small><b id="h-wall"></b></div>
+    </div>
+    <div class="arena">
+      <div class="towers" id="towers-l"></div>
+      <div id="field" class="field" aria-label="The hill"><div id="imps"></div></div>
+      <div class="towers" id="towers-r"></div>
+    </div>
+    <p id="toast" class="toast" aria-live="polite"></p>
+    <div class="btmbar"><button id="book" class="ghost">Verb book</button><button id="pause" class="ghost">Pause</button></div>
+    <div id="praise" class="praise" lang="sa"></div>
+  </section>
+
+  <div id="bookview" class="overlay" hidden>
+    <div class="bookframe">
+      <h2><span lang="sa">धातुपुस्तकम्</span> · Verb book</h2>
+      <p class="muted" id="book-sum"></p>
+      <div id="book-list" class="book-list" lang="sa"></div>
+      <button id="book-close" class="primary">Close</button>
+    </div>
+  </div>
+
+  <div id="tut" class="tut" hidden>
+    <div class="tut-card"><p id="tut-text"></p><button id="tut-ok" class="primary">Got it</button></div>
+  </div>
+
+  <div id="end" class="overlay" hidden>
+    <div class="card end-card">
+      <p id="end-tag" class="kicker"></p>
+      <h2 id="end-title"></h2>
+      <p id="end-stars" class="stars"></p>
+      <p id="end-copy"></p>
+      <ul id="end-list" class="mistakes" lang="sa"></ul>
+      <div class="cta"><button id="end-next" class="primary"></button><button id="end-retry" class="ghost">Play again</button><button id="end-map" class="ghost">Levels</button></div>
+    </div>
+  </div>
+</main>
+</body>
+</html>
