@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kāliya · Krīḍālokaḥ · Sanskrit Manthan</title>
+<meta name="description" content="Gather lotuses on the Yamunā before Kāliya catches the boat: pick the lotus that carries the taddhita form the call asks for, दशरथ + इञ् → दाशरथिः. 40 levels: descent, relation, possession, -ness, more and most, with the sūtra for every form.">
+<link rel="preload" href="art/yamuna.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="../shared/music.js"></script>
+<script defer src="levels.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<main id="app">
+  <header class="bar">
+    <a class="brand" href="/"><i aria-hidden="true"></i> KRĪḌĀLOKAḤ <span>/</span> KĀLIYA</a>
+    <div class="actions">
+      <button id="sound" aria-pressed="true">Sound on</button>
+      <button id="home" hidden>Levels</button>
+    </div>
+  </header>
+
+  <section id="intro" class="screen">
+    <div class="intro-copy">
+      <p class="kicker">THE YAMUNĀ AT VṚNDĀVANA · <b lang="sa">कालियः</b></p>
+      <h1>Kāliya</h1>
+      <p class="lead">Lotuses float down the Yamunā, each carrying a word. The call asks for one taddhita form, <b lang="sa">दशरथ + इञ्</b>: tap the lotus with <b lang="sa">दाशरथिः</b> and it comes to the boat. Every wrong lotus, or a right one let slip past, lets the serpent Kāliya swim one length closer; every right one drives him back.</p>
+      <div class="cta">
+        <button id="play" class="primary">Play</button>
+        <button id="test" class="ghost">Test yourself · 3 min</button>
+        <button id="how" class="ghost">How to play</button>
+      </div>
+      <p id="progress" class="muted"></p>
+    </div>
+    <div id="map" class="map" aria-label="Levels"></div>
+    <footer class="credit">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with Claude (Anthropic) · Forms derived with Vidyut Prakriyā (Ambuda) · Font: Noto Sans Devanagari (SIL OFL)</footer>
+  </section>
+
+  <section id="help" class="screen" hidden>
+    <div class="card">
+      <h2>How to play</h2>
+      <ol>
+        <li>The <b>call</b> names a base and a taddhita suffix: <b lang="sa">पृथा + अण्</b>, with its meaning.</li>
+        <li>A wave of <b>lotuses</b> floats down the river. Tap the one whose word is the called form, <b lang="sa">पार्थः</b>.</li>
+        <li>A wrong lotus closes and sinks, and <b>Kāliya</b> grows one length nearer. Letting the right lotus float past does the same.</li>
+        <li>Every right lotus drives Kāliya back one length. If he reaches the boat, the level is lost.</li>
+        <li>Gather the number of lotuses shown at the top to finish the level. On a keyboard, keys 1–4 pick the lotuses from the left.</li>
+      </ol>
+      <button id="help-close" class="primary">Back</button>
+    </div>
+  </section>
+
+    <section id="play-screen" class="screen" hidden>
+    <div class="hud">
+      <div><small id="h-level"></small><b id="h-stage" lang="sa"></b></div>
+      <div><small>LOTUSES</small><b id="h-got"></b></div>
+      <div><small>KĀLIYA</small><b id="h-snake"></b></div>
+      <button id="pause" class="ghost">Pause</button>
+    </div>
+    <div id="river" class="river">
+      <p id="call" class="call" lang="sa"></p>
+      <div id="lotuses" lang="sa"></div>
+      <div id="serpent" class="serpent" aria-hidden="true"></div>
+      <img id="boat" class="boat" src="art/boat.webp" alt="">
+      <p id="toast" class="toast" aria-live="polite"></p>
+    </div>
+    <div id="praise" class="praise" lang="sa"></div>
+  </section>
+
+  <div id="tut" class="tut" hidden>
+    <div class="tut-card"><p id="tut-text"></p><button id="tut-ok" class="primary">Got it</button></div>
+  </div>
+
+  <div id="end" class="overlay" hidden>
+    <div class="card end-card">
+      <p id="end-tag" class="kicker"></p>
+      <h2 id="end-title"></h2>
+      <p id="end-stars" class="stars"></p>
+      <p id="end-copy"></p>
+      <ul id="end-list" class="mistakes" lang="sa"></ul>
+      <div class="cta"><button id="end-next" class="primary"></button><button id="end-retry" class="ghost">Play again</button><button id="end-map" class="ghost">Levels</button></div>
+    </div>
+  </div>
+</main>
+</body>
+</html>
