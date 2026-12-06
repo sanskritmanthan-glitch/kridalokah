@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Saṅkhyā Bazaar · Krīḍālokaḥ · Sanskrit Manthan</title>
+<meta name="description" content="Keep a stall in a village market: customers ask in Sanskrit, मह्यं त्रीणि आम्राणि देहि, and you give the right goods in the right number, then learn to say it right, त्रयः नारिकेलाः, तिस्रः द्राक्षाः, before their patience runs out. 40 levels, numbers one to ten.">
+<link rel="preload" href="art/stall.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="../shared/music.js"></script>
+<script defer src="levels.js"></script>
+<script defer src="game.js"></script>
+<script defer src="/shared/notice.js"></script>
+</head>
+<body>
+<main id="app">
+  <header class="bar">
+    <a class="brand" href="/"><i aria-hidden="true"></i> KRĪḌĀLOKAḤ <span>/</span> SAṄKHYĀ BAZAAR</a>
+    <div class="actions">
+      <button id="sound" aria-pressed="true">Sound on</button>
+      <button id="home" hidden>Levels</button>
+    </div>
+  </header>
+
+  <section id="intro" class="screen">
+    <div class="intro-copy">
+      <p class="kicker">THE VILLAGE MARKET · <b lang="sa">सङ्ख्याहट्टः</b></p>
+      <h1>Saṅkhyā Bazaar</h1>
+      <p class="lead">You keep a stall in a busy village market. Customers ask in Sanskrit, <b lang="sa">मह्यं त्रीणि आम्राणि देहि</b>: give the right goods in the right number before their patience runs out. Later they ask you to say the order back, and the numeral must agree with the noun: <b lang="sa">त्रयः नारिकेलाः, तिस्रः द्राक्षाः, त्रीणि आम्राणि</b>.</p>
+      <div class="cta">
+        <button id="play" class="primary">Play</button>
+        <button id="test" class="ghost">Test yourself · 3 min</button>
+        <button id="how" class="ghost">How to play</button>
+      </div>
+      <p id="progress" class="muted"></p>
+    </div>
+    <div id="map" class="map" aria-label="Levels"></div>
+    <footer class="credit">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI) · Forms derived with Vidyut Prakriyā (Ambuda) · Font: Noto Sans Devanagari (SIL OFL)</footer>
+  </section>
+
+  <section id="help" class="screen" hidden>
+    <div class="card">
+      <h2>How to play</h2>
+      <ol>
+        <li><b>Serving:</b> read the customer's request. Tap the goods to put them in the tray, one tap for each piece; tap a piece in the tray to take it back. Then press <b>Give</b>.</li>
+        <li><b>Saying:</b> the tray is already packed. Tap the Sanskrit phrase that says it rightly: the numeral must agree with the noun in gender, and the noun must be in the right number.</li>
+        <li>The <b>face</b> in the corner shows the customer's patience. If it runs out, the customer leaves. Three customers lost and the stall closes for the day.</li>
+        <li>Serve the number of customers shown at the top to finish the level.</li>
+      </ol>
+      <button id="help-close" class="primary">Back</button>
+    </div>
+  </section>
+
+    <section id="play-screen" class="screen" hidden>
+    <div class="hud">
+      <div><small id="h-level"></small><b id="h-stage" lang="sa"></b></div>
+      <div><small>SERVED</small><b id="h-got"></b></div>
+      <div><small>LEFT UNSERVED</small><b id="h-lost"></b></div>
+      <button id="pause" class="ghost">Pause</button>
+    </div>
+    <div id="stall" class="stall">
+      <div class="front"><img id="cust" class="cust" src="art/customer-boy.webp" alt=""><div class="bubble"><p id="req" lang="sa"></p><small id="req-en"></small></div><div class="pat"><img id="face" src="art/patience-calm.webp" alt=""><span class="pbar"><i id="pbar"></i></span></div></div>
+      <div id="shelf" class="shelf" lang="sa"></div>
+      <div class="tray"><div id="tray" class="items"></div><div class="tbtns"><button id="clear" class="ghost">Clear</button><button id="give" class="primary">Give</button></div></div>
+      <div id="phrases" class="phrases" lang="sa" hidden></div>
+      <p id="toast" class="toast" aria-live="polite"></p>
+    </div>
+    <div id="praise" class="praise" lang="sa"></div>
+  </section>
+
+  <div id="tut" class="tut" hidden>
+    <div class="tut-card"><p id="tut-text"></p><button id="tut-ok" class="primary">Got it</button></div>
+  </div>
+
+  <div id="end" class="overlay" hidden>
+    <div class="card end-card">
+      <p id="end-tag" class="kicker"></p>
+      <h2 id="end-title"></h2>
+      <p id="end-stars" class="stars"></p>
+      <p id="end-copy"></p>
+      <ul id="end-list" class="mistakes" lang="sa"></ul>
+      <div class="cta"><button id="end-next" class="primary"></button><button id="end-retry" class="ghost">Play again</button><button id="end-map" class="ghost">Levels</button></div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

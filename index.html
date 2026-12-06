@@ -217,7 +217,10 @@ const FLAGSHIP=[
   hero:"Kartari, karmaṇi and bhāve: a thousand mirrors, one true reflection. Watch the doer's case, the object's case and the verb's agreement, before the oil runs out."},
  {href:"/mokshapata/",art:"/mokshapata/art/title.webp",thumb:"/mokshapata/art/thumb.webp",sa:"मोक्षपटम्",en:"Mokṣapaṭa",cat:["words"],levels:"40 levels · 85 compounds",genre:"Snakes and ladders",
   desc:"The old Indian game where snakes and ladders began: name the samāsa to climb a ladder, or to slip past a snake, and reach mokṣa on square 100.",
-  hero:"Every ladder and every snake asks a compound: पीताम्बरः, राजपुरुषः, पञ्चवटी, यथाशक्ति. Name its kind, its exact kind or its vigraha, and climb toward mokṣa."}
+  hero:"Every ladder and every snake asks a compound: पीताम्बरः, राजपुरुषः, पञ्चवटी, यथाशक्ति. Name its kind, its exact kind or its vigraha, and climb toward mokṣa."},
+ {href:"/sankhya-bazaar/",art:"/sankhya-bazaar/art/title.webp",thumb:"/sankhya-bazaar/art/thumb.webp",sa:"सङ्ख्याहट्टः",en:"Saṅkhyā Bazaar",cat:["nouns","words"],levels:"40 levels · numbers 1–10",genre:"Market stall",
+  desc:"Keep a village stall: customers ask मह्यं त्रीणि आम्राणि देहि; give the right goods in the right number, then say the order back with the numeral agreeing.",
+  hero:"Numbers that agree: त्रयः नारिकेलाः, तिस्रः द्राक्षाः, त्रीणि आम्राणि. Serve the right goods and say them rightly before the customers lose patience."}
 ];
 const SOON=[
  {sa:"वर्णसागरः",en:"Varṇa Saga",cat:["words"],glyph:"कखग",bg:"linear-gradient(135deg,#ff6f91,#ffc75f)",genre:"Match-3 saga",desc:"Match sweets carrying letters of one varga along a winding map: sthāna and prayatna, level by level."},
@@ -259,6 +262,7 @@ function progress(){
   const dyd=+ls("dy-unlocked")||0;if(dyd||ls("dy-stars-0"))out.push([FLAGSHIP[17],dyd/40,`Level ${dyd+1} of 40`]);
   const mpd=+ls("mp-unlocked")||0;if(mpd||ls("mp-stars-0"))out.push([FLAGSHIP[18],mpd/40,`Level ${mpd+1} of 40`]);
   const mkd=+ls("mk-unlocked")||0;if(mkd||ls("mk-stars-0"))out.push([FLAGSHIP[19],mkd/40,`Level ${mkd+1} of 40`]);
+  const sbd=+ls("sb-unlocked")||0;if(sbd||ls("sb-stars-0"))out.push([FLAGSHIP[20],sbd/40,`Level ${sbd+1} of 40`]);
   const pr=+ls("pr-unlocked")||0;if(pr||ls("pr-stars-0"))out.push([FLAGSHIP[11],pr/40,`Level ${pr+1} of 40`]);
   const ke=+ls("ke-unlocked")||0;if(ke||ls("ke-stars-0"))out.push([FLAGSHIP[10],ke/40,`Room ${ke+1} of 40`]);
   const df=+ls("df-unlocked")||0;if(df||ls("df-stars-0"))out.push([FLAGSHIP[9],df/40,`Level ${df+1} of 40`]);
