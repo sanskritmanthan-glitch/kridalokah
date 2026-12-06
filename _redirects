@@ -12,3 +12,5 @@
 /nauka-forms.html /seaport-forms.html 301
 /lakshya-vedha/* /lakshya-bheda/:splat 301
 /lakshya-vedha /lakshya-bheda/ 301
+/varnamela.html /varna-saga/ 301
+/varnamela /varna-saga/ 301
