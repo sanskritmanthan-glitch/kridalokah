@@ -994,7 +994,7 @@ function openIntro(){if(SPECIAL){introSpecial();return}const lv=LV[L];modal(`<di
 function openPause(){modal(`<h2>विरामः · Paused</h2><div class="btns"><button class="btn pri" data-x="resume">▶ Resume</button></div>`)}
 function openHelp(){pause();modal(`<button class="cl" data-x="${G&&!G.over&&G.started?'resume':'intro'}">×</button><h2>कथं क्रीडनीयम्? · ${T('how')}</h2>
  ${HELP[LANG]||HELP.en}
- <div class="btns"><button class="btn pri" data-x="${G&&!G.over&&G.started?'resume':'intro'}">ठीकम् · OK</button></div><div style="text-align:center;font-size:12px;margin-top:8px"><a href="airport-forms.html" target="_blank" style="color:#9fd0ff">📋 All forms in this game (teachers' review list)</a> · <a href="conveyor-belt.html" style="color:#9fd0ff">🧳 Arrivals: baggage belt</a></div>`);sv.seenHelp=1;save()}
+ <div class="btns"><button class="btn pri" data-x="${G&&!G.over&&G.started?'resume':'intro'}">ठीकम् · OK</button></div><div style="text-align:center;font-size:12px;margin-top:8px"><a href="airport-forms.html" target="_blank" style="color:#9fd0ff">📋 All forms in this game (teachers' review list)</a> · <a href="dhatu-carousel.html" style="color:#9fd0ff">🧳 Dhātu Carousel: baggage belt</a></div>`);sv.seenHelp=1;save()}
 function endGame(){save();G.running=false;document.body.classList.remove('playing');G.over=true;cancelAnimationFrame(raf);raf=0;const lv=G.lv;
  if(SPECIAL){endSpecial();return}
  const ok=G.okc||0,acc=ok+G.wrong?ok/(ok+G.wrong):0;let n=G.score>=lv.tg[2]?3:G.score>=lv.tg[1]?2:G.score>=lv.tg[0]?1:0;
@@ -1010,7 +1010,7 @@ function endGame(){save();G.running=false;document.body.classList.remove('playin
  <div style="text-align:center;font-size:12px;color:var(--mut)">Accuracy: <b style="color:#fff">${Math.round(acc*100)}%</b> (★★ needs 75%, ★★★ needs 90%) · Full planes: ${G.full} · best streak: ${G.best} · lost passengers: ${G.lost} · ★ ${lv.tg[0]} / ${lv.tg[1]} / ${lv.tg[2]}</div>
  ${mistakeReport()}${weakSummary()}
  ${fl?`<h3>प्रस्थानपञ्जी · Departures log</h3><table class="mtab">${fl}</table>`:''}
- ${G.full?`<div style="text-align:center;margin:6px 0"><a class="btn" style="display:inline-block;text-decoration:none" href="conveyor-belt.html?journey">🧳 Your ${G.full} flight${G.full>1?'s have':' has'} landed — collect the bags ›</a></div>`:''}<div class="btns"><button class="btn" data-x="share">📤 ${T('share')}</button><button class="btn" data-x="again">↻ पुनः · Again</button>${nx?'<button class="btn pri" data-x="next">अग्रिमः स्तरः · Next ›</button>':''}</div>`)}
+ ${G.full?`<div style="text-align:center;margin:6px 0"><a class="btn" style="display:inline-block;text-decoration:none" href="dhatu-carousel.html?journey">🧳 Your ${G.full} flight${G.full>1?'s have':' has'} landed — collect the bags ›</a></div>`:''}<div class="btns"><button class="btn" data-x="share">📤 ${T('share')}</button><button class="btn" data-x="again">↻ पुनः · Again</button>${nx?'<button class="btn pri" data-x="next">अग्रिमः स्तरः · Next ›</button>':''}</div>`)}
 // ---------- practice / daily challenge / class link ----------
 const P_LAK=['lat','lan','lrt','lot','vlin','lit','lut','lun','alin','lrn'];
 function todayKey(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}

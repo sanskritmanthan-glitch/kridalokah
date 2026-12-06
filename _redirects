@@ -16,3 +16,5 @@
 /varnamela /varna-saga/ 301
 /train-junction/* /sutra-express/:splat 301
 /train-junction /sutra-express/ 301
+/conveyor-belt.html /dhatu-carousel.html 301
+/conveyor-belt /dhatu-carousel.html 301
