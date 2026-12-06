@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vibhakti Blocks · Krīḍālokaḥ · Sanskrit Manthan</title>
+<meta name="description" content="A block puzzle in an ancient stepwell: place Sanskrit noun forms in the rows of their vibhaktis, clear rows, hold back the rising water. 60 levels, from राम to pronouns.">
+<link rel="preload" href="art/scene-wide.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="../shared/music.js"></script>
+<script defer src="data.js"></script>
+<script defer src="logic.js"></script>
+<script defer src="levels.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<main id="app">
+  <header class="bar">
+    <div class="brand"><i aria-hidden="true"></i> KRĪḌĀLOKAḤ <span>/</span> VIBHAKTI BLOCKS</div>
+    <div class="actions">
+      <button id="sound" aria-pressed="true">Sound on</button>
+      <button id="home" hidden>Levels</button>
+    </div>
+  </header>
+
+  <section id="intro" class="screen">
+    <div class="intro-copy">
+      <p class="kicker">THE STEPWELL OF CASES · <b lang="sa">विभक्तिवापी</b></p>
+      <h1>Vibhakti Blocks</h1>
+      <p class="lead">Every block carries a Sanskrit noun form. Drop it into the row of its vibhakti — प्रथमा to सम्बोधनम् — fill a row to wash it away, and keep the stepwell's water from rising.</p>
+      <div class="cta">
+        <button id="play" class="primary">Play</button>
+        <button id="test" class="ghost">Test yourself · 2 min</button>
+        <button id="how" class="ghost">How to play</button>
+      </div>
+      <p id="progress" class="muted"></p>
+    </div>
+    <div id="map" class="map" aria-label="Levels"></div>
+    <footer class="credit">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with Claude (Anthropic) · Forms from the Pāṇinian derivation engine used in Pāṇinilokaḥ (vidyut-prakriyā) · Font: Noto Sans Devanagari (SIL OFL)</footer>
+  </section>
+
+  <section id="help" class="screen" hidden>
+    <div class="card">
+      <h2>How to play</h2>
+      <ol>
+        <li><b>Drag</b> a block from the tray below into the board. The board's 8 rows are the 8 vibhaktis, named at the left.</li>
+        <li>A block fits only in the row of its own vibhakti: रामेण goes in तृतीया. Some forms are the same in several cases (रामौ is प्रथमा, द्वितीया and सम्बोधनम्) and fit any of those rows.</li>
+        <li><b>Tall pieces</b> carry one word down its cases; <b>wide pieces</b> gather several words in one case.</li>
+        <li>A full row of 8 washes away. Clear the number of rows shown at the top to finish the level.</li>
+        <li>From the middle of each stage, the <b>water rises</b>. Rows under water cannot be used. Every cleared row pushes the water back; if it climbs four rows, the level is lost.</li>
+        <li>If no piece fits, use <b>New pieces</b>. You get one per level, and one more for every row you clear.</li>
+        <li><b>Test yourself</b> mixes every stem you have reached for two minutes, without hints, and ends with a list of your mistakes and the right cases.</li>
+      </ol>
+      <button id="help-close" class="primary">Back</button>
+    </div>
+  </section>
+
+  <section id="play-screen" class="screen" hidden>
+    <div class="hud">
+      <div><small id="lv-stage"></small><b id="lv-name"></b></div>
+      <div><small>ROWS</small><b id="goal"></b></div>
+      <div><small>SCORE</small><b id="score">0</b></div>
+      <div id="timer-box" hidden><small>TIME</small><b id="timer"></b></div>
+      <div id="water-box" hidden><small>WATER</small><span class="meter"><i id="water-meter"></i></span></div>
+    </div>
+    <div class="arena">
+      <div class="board-wrap">
+        <ol id="labels" class="labels" aria-hidden="true"></ol>
+        <div id="board" class="board" aria-label="Board of eight vibhakti rows">
+          <div id="cells"></div>
+          <div id="water" class="water"></div>
+          <img id="splash" src="art/splash.webp" alt="" class="splash">
+        </div>
+      </div>
+      <div class="side">
+        <div id="tray" class="tray" aria-label="Pieces to place"></div>
+        <div class="tray-actions">
+          <button id="shuffle" class="ghost">New pieces <span id="shuffles"></span></button>
+          <button id="pause" class="ghost">Pause</button>
+        </div>
+        <p id="toast" class="toast" aria-live="polite"></p>
+      </div>
+    </div>
+    <div id="praise" class="praise" lang="sa"></div>
+  </section>
+
+  <div id="tut" class="tut" hidden>
+    <div class="tut-card"><p id="tut-text"></p><button id="tut-ok" class="primary">Got it</button></div>
+    <div id="hand" class="hand" aria-hidden="true">👆</div>
+  </div>
+
+  <div id="end" class="overlay" hidden>
+    <div class="card end-card">
+      <p id="end-tag" class="kicker"></p>
+      <h2 id="end-title"></h2>
+      <p id="end-stars" class="stars"></p>
+      <p id="end-copy"></p>
+      <ul id="end-list" class="mistakes"></ul>
+      <div class="cta"><button id="end-next" class="primary"></button><button id="end-retry" class="ghost">Play again</button><button id="end-map" class="ghost">Levels</button></div>
+    </div>
+  </div>
+</main>
+</body>
+</html>
