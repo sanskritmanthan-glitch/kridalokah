@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kāraka Escape · Krīḍālokaḥ · Sanskrit Manthan</title>
+<meta name="description" content="An escape game of kārakas: every door is locked by a Sanskrit sentence, and opens only when each noun is set to its kāraka role. 40 rooms, from कर्ता and कर्म to रुच्, भी and double-object verbs, with the sūtra for every role.">
+<link rel="preload" href="art/room-kitchen.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="../shared/music.js"></script>
+<script defer src="levels.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<main id="app">
+  <header class="bar">
+    <a class="brand" href="/"><i aria-hidden="true"></i> KRĪḌĀLOKAḤ <span>/</span> KĀRAKA ESCAPE</a>
+    <div class="actions">
+      <button id="sound" aria-pressed="true">Sound on</button>
+      <button id="home" hidden>Levels</button>
+    </div>
+  </header>
+
+  <section id="intro" class="screen">
+    <div class="intro-copy">
+      <p class="kicker">THE PALACE OF LOCKED DOORS · <b lang="sa">कारकमोक्षः</b></p>
+      <h1>Kāraka Escape</h1>
+      <p class="lead">Every door of the palace is locked by a sentence: <b lang="sa">छात्रः लेखन्या पत्रम् लिखति</b>. Set each noun to its kāraka on the golden lock, <b lang="sa">कर्ता · करणम् · कर्म</b>, and turn the key. The door opens only when every word stands in its role.</p>
+      <div class="cta">
+        <button id="play" class="primary">Play</button>
+        <button id="test" class="ghost">Test yourself · 3 min</button>
+        <button id="rules-intro" class="ghost">The kāraka rules</button>
+        <button id="how" class="ghost">How to play</button>
+      </div>
+      <p id="progress" class="muted"></p>
+    </div>
+    <div id="map" class="map" aria-label="Levels"></div>
+    <footer class="credit">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with Claude (Anthropic) · Kāraka sūtras from the Aṣṭādhyāyī (1.4.23–55, 2.3) · Font: Noto Sans Devanagari (SIL OFL)</footer>
+  </section>
+
+  <section id="help" class="screen" hidden>
+    <div class="card">
+      <h2>How to play</h2>
+      <ol>
+        <li>Each door has a <b>lock</b> with one slot for every noun of its sentence.</li>
+        <li><b>Tap a slot</b>, then tap a <b>kāraka key</b> below the lock: कर्ता, कर्म, करणम्, सम्प्रदानम्, अपादानम्, अधिकरणम्, and later सम्बन्धः (the genitive of relation) and सम्बोधनम् (the person called).</li>
+        <li>When every slot is set, <b>turn the key</b> (the keyhole). Right slots turn gold; wrong ones glow red and show the sūtra.</li>
+        <li>Think of the <b>role</b>, not the ending: in <b lang="sa">रामेण रावणः हतः</b>, रामेण is still the कर्ता.</li>
+        <li>Three wrong turns of the key lock you in. From stage 2 a lamp burns down in every room.</li>
+        <li>Each room has two locks. Open both and the door swings open.</li>
+      </ol>
+      <button id="help-close" class="primary">Back</button>
+    </div>
+  </section>
+
+  <section id="play-screen" class="screen" hidden>
+    <div class="hud">
+      <div><small id="h-level"></small><b id="h-stage" lang="sa"></b></div>
+      <div><small>LOCK</small><b id="h-lock"></b></div>
+      <div><small>TRIES</small><b id="h-tries"></b></div>
+      <div id="lampbox" hidden><small>LAMP</small><span class="lamp"><i id="lamp"></i></span></div>
+    </div>
+    <div class="room">
+      <div class="sentence"><p id="sent" lang="sa"></p><small id="gloss"></small></div>
+      <div class="lockwrap"><div id="lock" class="lock" aria-label="Lock"></div></div>
+      <div id="keys" class="keys" lang="sa" aria-label="Kāraka keys"></div>
+      <p id="toast" class="toast" aria-live="polite"></p>
+      <div class="btmbar"><button id="rules" class="ghost">Rules</button><button id="pause" class="ghost">Pause</button></div>
+    </div>
+    <div id="door" class="door" hidden></div>
+    <div id="praise" class="praise" lang="sa"></div>
+  </section>
+
+  <div id="bookview" class="overlay" hidden>
+    <div class="bookframe">
+      <h2><span lang="sa">कारकसूत्राणि</span> · The kāraka rules</h2>
+      <div id="book-list" class="book-list" lang="sa"></div>
+      <button id="book-close" class="primary">Close</button>
+    </div>
+  </div>
+
+  <div id="tut" class="tut" hidden>
+    <div class="tut-card"><p id="tut-text"></p><button id="tut-ok" class="primary">Got it</button></div>
+  </div>
+
+  <div id="end" class="overlay" hidden>
+    <div class="card end-card">
+      <p id="end-tag" class="kicker"></p>
+      <h2 id="end-title"></h2>
+      <p id="end-stars" class="stars"></p>
+      <p id="end-copy"></p>
+      <ul id="end-list" class="mistakes" lang="sa"></ul>
+      <div class="cta"><button id="end-next" class="primary"></button><button id="end-retry" class="ghost">Play again</button><button id="end-map" class="ghost">Levels</button></div>
+    </div>
+  </div>
+</main>
+</body>
+</html>
