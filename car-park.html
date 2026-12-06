@@ -10,6 +10,34 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@600;800&family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
 <!-- Concept and game design (c) Dr. Mantha Srinivasu, sanskritmanthan.in -->
 <link rel="stylesheet" href="yana2.css?v=1">
+<style>
+/* ===== painted art kit (ChatGPT artwork) ===== */
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:url(carpark-art/wide.webp) center/cover;opacity:.16;pointer-events:none}
+@media (orientation:portrait){body:before{background-image:url(carpark-art/tall.webp);opacity:.14}}
+.board{position:relative;margin-top:16px;border:13px solid transparent;border-image:url(carpark-art/frame.webp) 95 95 95 95 fill / 26px 26px 26px 26px stretch;border-radius:0;background:none;box-shadow:0 6px 16px #0008;padding:6px 10px 4px}
+.board:before{content:"";position:absolute;left:50%;top:-30px;width:76px;height:22px;transform:translateX(-50%);background:url(carpark-art/crest.webp) center bottom/contain no-repeat;pointer-events:none}
+.scene.car{background:#e9dcc3}
+.scene.car:before{content:"";position:absolute;left:var(--hall);right:0;top:0;bottom:0;background:url(carpark-art/lot.webp) center 35%/cover no-repeat}
+.scene.car .floor{background:radial-gradient(circle at 30% 40%,#f3ead6,#ddcfb2 70%);border-right:3px solid #d08a2e}
+.scene.car .lane,.scene.car .yard{opacity:.45}
+.sl{position:relative;z-index:2;background:linear-gradient(#0b1030d9,#0b103099)!important}
+.clerk{display:none}
+.desk{width:46px;height:30px;margin-left:-23px;margin-top:-26px;background:url(carpark-art/entry.webp) center bottom/contain no-repeat;box-shadow:none;color:transparent;font-size:0;border-radius:0}
+.chk{width:16px;height:52px;margin-left:-8px;background:url(carpark-art/camera.webp) center top/contain no-repeat;border:0;font-size:0;justify-content:flex-end;padding-bottom:3px;box-sizing:border-box}
+.chk i{width:8px;height:8px;font-size:0;border-width:1px}
+.veh.car{border:0;border-radius:3px;background:url(carpark-art/zone.webp) center/100% 100% no-repeat;box-shadow:0 3px 6px #0005}
+.veh.car .zs{background:#1f3a7acc;top:3px;left:4px;right:4px;border-radius:3px}
+.veh.car .bays{top:20px;left:5px;right:5px;bottom:5px}
+.veh.car .bays i{border-left:1px dashed #b0884f66;border-right:1px dashed #b0884f66}
+.veh.car .bays i:nth-child(n){border-bottom:1px dashed #b0884f44}
+.veh.car .bays i.f{background:#38c17222}
+.veh.car.sel{filter:drop-shadow(0 0 5px #7be08f)}
+.fig.car{width:12px;height:22px;margin-left:-6px}
+.fig img{position:absolute;left:50%;bottom:0;height:22px;width:auto;transform:translateX(-50%);filter:drop-shadow(0 1px 1px #0007)}
+.fig.red img,.fig.no img{filter:drop-shadow(0 0 2px #ff2b3c) drop-shadow(0 0 3px #ff2b3c)}
+.fig.ok img{filter:drop-shadow(0 0 2px #2ecc71) drop-shadow(0 0 3px #2ecc71)}
+.hero{margin:-14px -16px 10px;height:118px;border-radius:14px 14px 0 0;background:url(carpark-art/title.webp) center 60%/cover;box-shadow:inset 0 -30px 30px -10px var(--card)}
+</style>
 <script defer src="/shared/notice.js"></script>
 </head>
 <body>
@@ -26,13 +54,13 @@
   <div class="keys" id="keys"></div>
   <div class="acts"><button class="hintb" id="hint">💡 संकेतः</button><button class="nfb" id="nf">🅿✕ क्षेत्रं नास्ति</button></div>
  </div></div>
- <div class="foot">© संस्कृतमन्थनम् · Concept: Dr. Mantha Srinivasu · <a href="airport.html">✈ Airport</a> · <a href="seaport.html">⛴ Cargo port</a> · <a href="bus-stand.html">🚌 Bus stand</a> · <a href="car-park.html">🅿 Car park</a></div>
+ <div class="foot">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI) · <a href="airport.html">✈ Airport</a> · <a href="seaport.html">⛴ Cargo port</a> · <a href="bus-stand.html">🚌 Bus stand</a> · <a href="car-park.html">🅿 Car park</a></div>
 </div>
 <div class="toast" id="toast"></div>
 <div class="modal" id="modal"><div class="card"></div></div>
 <script src="yana-data.js?v=1"></script>
 <script>
-window.YANA_CFG={key:'car.v1',data:'samasa',kind:'car',cap:6,bonus:3,hall:30,
+window.YANA_CFG={key:'car.v1',data:'samasa',kind:'car',art:{hero:1,figs:['carpark-art/car0.webp','carpark-art/car1.webp','carpark-art/car2.webp','carpark-art/car3.webp','carpark-art/car4.webp']},cap:6,bonus:3,hall:30,
 words:{hall:'ENTRY',bay:'क्षेत्रम्',desk:'P',chk:'ANPR',ticket:'Plate · वाहनपत्रम्',tno:'DL',joinAsk:'which samāsa is this?',splitAsk:'this vigraha makes which samāsa?',
  gone:'This zone is emptying',full:'Zone full — wait a moment',nfok:'सत्यम् — no zone for this samāsa today',nfhint:'No zone for this samāsa is open',nfShort:'no zone',
  lost:'the car drives away',last:'अन्तिमस्थानम्',lastSay:'अन्तिमस्थानम्',vehSa:'क्षेत्रम्',goneSa:'पूर्णम्, रिक्तीक्रियते',goneEn:'full — the cars drive out',arrEn:'opens as zone',vehEn:'zone',figEn:'car',chkEn:'number-plate camera',
