@@ -195,7 +195,10 @@ const FLAGSHIP=[
   hero:"The flood of the Matsya story is rising: hop Manu's boat from raft to raft by choosing the right noun form, from राम to युष्मद्, before the water reaches it."},
  {href:"/lakshya-vedha/",art:"/lakshya-vedha/art/title.webp",thumb:"/lakshya-vedha/art/thumb.webp",sa:"लक्ष्यवेधः",en:"Lakṣya-vedha",cat:["verbs"],levels:"40 levels · 8-form wheel",genre:"Archery",
   desc:"A target wheel of verb forms turns faster and faster; loose the arrow when the form in the called lakāra, puruṣa, vacana or pada faces you.",
-  hero:"An archery contest in the royal arena: the herald calls a lakāra, a puruṣa or one exact form, and you loose the arrow when it swings round to face you."}
+  hero:"An archery contest in the royal arena: the herald calls a lakāra, a puruṣa or one exact form, and you loose the arrow when it swings round to face you."},
+ {href:"/sandhi-pool/",art:"/sandhi-pool/art/title.webp",thumb:"/sandhi-pool/art/thumb.webp",sa:"सन्धिकन्दुकम्",en:"Sandhi Pool",cat:["sandhi"],levels:"40 levels · 125 joins",genre:"Billiards",
+  desc:"Two balls carry two words; strike them into the pocket of their sandhi, दीर्घः, गुणः, जश्त्वम्, उत्वम्…, before the sand-glass runs out.",
+  hero:"The palace games table: every pocket is a sandhi. Strike the two word-balls into the pocket of their true join and they roll in as one word, with the sūtra."}
 ];
 const SOON=[
  {sa:"वर्णसागरः",en:"Varṇa Saga",cat:["words"],glyph:"कखग",bg:"linear-gradient(135deg,#ff6f91,#ffc75f)",genre:"Match-3 saga",desc:"Match sweets carrying letters of one varga along a winding map: sthāna and prayatna, level by level."},
@@ -230,6 +233,7 @@ function progress(){
   const pc=+ls("pc-unlocked")||0;if(pc||ls("pc-stars-0"))out.push([FLAGSHIP[5],pc/40,`Level ${pc+1} of 40`]);
   const am=+ls("am-unlocked")||0;if(am||ls("am-stars-0"))out.push([FLAGSHIP[6],am/40,`Level ${am+1} of 40`]);
   const lvd=+ls("lv-unlocked")||0;if(lvd||ls("lv-stars-0"))out.push([FLAGSHIP[12],lvd/40,`Level ${lvd+1} of 40`]);
+  const spd=+ls("sp-unlocked")||0;if(spd||ls("sp-stars-0"))out.push([FLAGSHIP[13],spd/40,`Level ${spd+1} of 40`]);
   const pr=+ls("pr-unlocked")||0;if(pr||ls("pr-stars-0"))out.push([FLAGSHIP[11],pr/40,`Level ${pr+1} of 40`]);
   const ke=+ls("ke-unlocked")||0;if(ke||ls("ke-stars-0"))out.push([FLAGSHIP[10],ke/40,`Room ${ke+1} of 40`]);
   const df=+ls("df-unlocked")||0;if(df||ls("df-stars-0"))out.push([FLAGSHIP[9],df/40,`Level ${df+1} of 40`]);
