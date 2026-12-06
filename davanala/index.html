@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dāvānala · Krīḍālokaḥ · Sanskrit Manthan</title>
+<meta name="description" content="A fire spreads through the forest: call rain onto the burning tree that carries the kṛt form asked for, कृ + तुमुन् → कर्तुम्, and lead the animals to the āśrama. 40 levels, 12 kṛt suffixes, 53 dhātus, with the sūtra for every form.">
+<link rel="preload" href="art/tile-green.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="../shared/music.js"></script>
+<script defer src="levels.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<main id="app">
+  <header class="bar">
+    <a class="brand" href="/"><i aria-hidden="true"></i> KRĪḌĀLOKAḤ <span>/</span> DĀVĀNALA</a>
+    <div class="actions">
+      <button id="sound" aria-pressed="true">Sound on</button>
+      <button id="home" hidden>Levels</button>
+    </div>
+  </header>
+
+  <section id="intro" class="screen">
+    <div class="intro-copy">
+      <p class="kicker">THE FOREST FIRE · <b lang="sa">दावानलः</b></p>
+      <h1>Dāvānala</h1>
+      <p class="lead">Fire is spreading through the forest, tree by tree. Every burning tree carries a word. The call asks for one kṛt form, <b lang="sa">कृ + तुमुन्</b>: tap the tree that carries <b lang="sa">कर्तुम्</b> and rain falls on it. Save enough trees and the deer, the elephant, the peacock, the monkey and the rabbit reach the āśrama.</p>
+      <div class="cta">
+        <button id="play" class="primary">Play</button>
+        <button id="test" class="ghost">Test yourself · 3 min</button>
+        <button id="how" class="ghost">How to play</button>
+      </div>
+      <p id="progress" class="muted"></p>
+    </div>
+    <div id="map" class="map" aria-label="Levels"></div>
+    <footer class="credit">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with Claude (Anthropic) · Forms derived with Vidyut Prakriyā (Ambuda) · Font: Noto Sans Devanagari (SIL OFL)</footer>
+  </section>
+
+  <section id="help" class="screen" hidden>
+    <div class="card">
+      <h2>How to play</h2>
+      <ol>
+        <li>The <b>call</b> above the forest names a dhātu and a kṛt suffix: <b lang="sa">गम् + क्त्वा</b>.</li>
+        <li>Every <b>burning tree</b> carries a word. Tap the one that is the called form, <b lang="sa">गत्वा</b>, and rain puts it out.</li>
+        <li>A wrong tree flares up and the fire jumps to a neighbour. The message says what that word really is.</li>
+        <li>A tree left burning too long turns to ash. Too much ash and the level is lost; the animals wait safely at the āśrama.</li>
+        <li>Save the number of trees shown at the top and the whole fire is rained out.</li>
+      </ol>
+      <button id="help-close" class="primary">Back</button>
+    </div>
+  </section>
+
+    <section id="play-screen" class="screen" hidden>
+    <div class="hud">
+      <div><small id="h-level"></small><b id="h-stage" lang="sa"></b></div>
+      <div><small>SAVED</small><b id="h-saved"></b></div>
+      <div><small>ASH</small><b id="h-ash"></b></div>
+      <button id="pause" class="ghost">Pause</button>
+    </div>
+    <p id="call" class="call" lang="sa"></p>
+    <div id="forest" class="forest"><div id="tiles" lang="sa"></div><img id="cloud" class="cloud" src="art/rain-cloud.webp" alt="" hidden></div>
+    <p id="toast" class="toast" aria-live="polite"></p>
+    <div class="trail" aria-hidden="true"><div id="herd" class="herd"><img src="art/rabbit.webp" alt=""><img src="art/deer.webp" alt=""><img src="art/peacock.webp" alt=""><img src="art/monkey.webp" alt=""><img src="art/elephant.webp" alt=""></div><img class="ashrama" src="art/ashrama.webp" alt=""></div>
+    <div id="praise" class="praise" lang="sa"></div>
+  </section>
+
+  <div id="tut" class="tut" hidden>
+    <div class="tut-card"><p id="tut-text"></p><button id="tut-ok" class="primary">Got it</button></div>
+  </div>
+
+  <div id="end" class="overlay" hidden>
+    <div class="card end-card">
+      <p id="end-tag" class="kicker"></p>
+      <h2 id="end-title"></h2>
+      <p id="end-stars" class="stars"></p>
+      <p id="end-copy"></p>
+      <ul id="end-list" class="mistakes" lang="sa"></ul>
+      <div class="cta"><button id="end-next" class="primary"></button><button id="end-retry" class="ghost">Play again</button><button id="end-map" class="ghost">Levels</button></div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

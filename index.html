@@ -198,7 +198,10 @@ const FLAGSHIP=[
   hero:"An archery contest in the royal arena: the herald calls a lakāra, a puruṣa or one exact form, and you loose the arrow when it swings round to face you."},
  {href:"/sandhi-pool/",art:"/sandhi-pool/art/title.webp",thumb:"/sandhi-pool/art/thumb.webp",sa:"सन्धिकन्दुकम्",en:"Sandhi Pool",cat:["sandhi"],levels:"40 levels · 125 joins",genre:"Billiards",
   desc:"Two balls carry two words; strike them into the pocket of their sandhi, दीर्घः, गुणः, जश्त्वम्, उत्वम्…, before the sand-glass runs out.",
-  hero:"The palace games table: every pocket is a sandhi. Strike the two word-balls into the pocket of their true join and they roll in as one word, with the sūtra."}
+  hero:"The palace games table: every pocket is a sandhi. Strike the two word-balls into the pocket of their true join and they roll in as one word, with the sūtra."},
+ {href:"/davanala/",art:"/davanala/art/title.webp",thumb:"/davanala/art/thumb.webp",sa:"दावानलः",en:"Dāvānala",cat:["prakriya"],levels:"40 levels · 12 kṛt suffixes",genre:"Forest fire",
+  desc:"Fire spreads through the forest; call rain onto the burning tree that carries the kṛt form asked for, कृ + तुमुन् → कर्तुम्, and lead the animals to the āśrama.",
+  hero:"A forest fire spreads tree by tree: rain falls only on the tree whose word is the called kṛt form, from भूतः and गत्वा to कर्तव्यम् and वन्दमानः, each with its sūtra."}
 ];
 const SOON=[
  {sa:"वर्णसागरः",en:"Varṇa Saga",cat:["words"],glyph:"कखग",bg:"linear-gradient(135deg,#ff6f91,#ffc75f)",genre:"Match-3 saga",desc:"Match sweets carrying letters of one varga along a winding map: sthāna and prayatna, level by level."},
@@ -234,6 +237,7 @@ function progress(){
   const am=+ls("am-unlocked")||0;if(am||ls("am-stars-0"))out.push([FLAGSHIP[6],am/40,`Level ${am+1} of 40`]);
   const lvd=+ls("lv-unlocked")||0;if(lvd||ls("lv-stars-0"))out.push([FLAGSHIP[12],lvd/40,`Level ${lvd+1} of 40`]);
   const spd=+ls("sp-unlocked")||0;if(spd||ls("sp-stars-0"))out.push([FLAGSHIP[13],spd/40,`Level ${spd+1} of 40`]);
+  const dvd=+ls("dv-unlocked")||0;if(dvd||ls("dv-stars-0"))out.push([FLAGSHIP[14],dvd/40,`Level ${dvd+1} of 40`]);
   const pr=+ls("pr-unlocked")||0;if(pr||ls("pr-stars-0"))out.push([FLAGSHIP[11],pr/40,`Level ${pr+1} of 40`]);
   const ke=+ls("ke-unlocked")||0;if(ke||ls("ke-stars-0"))out.push([FLAGSHIP[10],ke/40,`Room ${ke+1} of 40`]);
   const df=+ls("df-unlocked")||0;if(df||ls("df-stars-0"))out.push([FLAGSHIP[9],df/40,`Level ${df+1} of 40`]);
