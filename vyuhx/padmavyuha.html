@@ -57,6 +57,16 @@ select{background:#1c0b13;color:var(--ink);border:1px solid #6b3550;border-radiu
 @keyframes pu{50%{opacity:.35}}
 .tile{cursor:pointer}
 .chan{transition:transform .25s ease}
+
+/* painted art kit (ChatGPT artwork) */
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:url(/vyuhx/art/padma/wide.webp) center/cover;opacity:.22;pointer-events:none}
+@media (orientation:portrait){body:before{background-image:url(/vyuhx/art/padma/tall.webp)}}
+#B{filter:drop-shadow(0 8px 22px #000a)}
+.setHero{margin:-4px 0 10px;height:120px;border-radius:12px;background:url(/vyuhx/art/padma/title.webp) center 60%/cover;box-shadow:inset 0 -24px 24px -8px #0008}
+.vxfoot{max-width:1100px;margin:14px auto 22px;padding:0 14px;color:var(--muted);font-size:12px;text-align:center;opacity:.85}
+.winRide{position:fixed;left:-40vw;bottom:8vh;width:min(38vw,360px);z-index:60;pointer-events:none;animation:ride 3.2s ease-in forwards}
+@keyframes ride{to{left:110vw}}
+@media (prefers-reduced-motion:reduce){.winRide{display:none}}
 </style>
 <link rel="manifest" href="/vyuhx/manifest.webmanifest">
 <link rel="icon" href="/vyuhx/icon-192.png">
@@ -81,8 +91,10 @@ select{background:#1c0b13;color:var(--ink);border:1px solid #6b3550;border-radiu
     <div class="card"><div id="log"></div></div>
   </div>
 </main>
+<div class="vxfoot">VyuhX · Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI)</div>
 
 <div class="modal" id="setup" hidden><div class="box">
+  <div class="setHero"></div>
   <h2>New battle</h2>
   <p style="margin:0 0 6px;color:var(--muted)">Two to four armies, three warriors each, at the four gates of the lotus. Choose one of ten lotuses.</p>
   <div id="seatRows"></div>
@@ -154,6 +166,8 @@ function setLotus(li){LI=li;const L=LOTUS[li];RINGS=L.r;SECT=L.s;AS=360/SECT;con
   const spread=list=>{const S=new Set();(list||[]).forEach(([k,o])=>[0,1,2,3].forEach(si=>S.add(tid(k,SEATS[si].gate+o))));return S};
   STONE=spread(L.stone);THORN=spread(L.thorn);NECTAR=spread(L.nectar);WHIRL=(L.whirl||[]).slice();}
 const SEATS=[{c:'#e53935',n:'Red',gate:0},{c:'#1e78d8',n:'Blue',gate:2},{c:'#2e9d48',n:'Green',gate:4},{c:'#d49a00',n:'Gold',gate:6}];
+const PC=['red','blue','green','gold'];
+function rideChariot(){try{const i=new Image();i.src='/vyuhx/art/chakra/chariot.webp';i.className='winRide';i.alt='';document.body.append(i);setTimeout(()=>i.remove(),3400)}catch(e){}}
 const TYPES=[0b0101,0b1010,0b0011,0b0110,0b1100,0b1001,0b0111,0b1011,0b1101,0b1110]; // straights, corners, tees
 const tid=(k,s)=>k*SECT+((s%SECT)+SECT)%SECT;
 const rot=m=>((m<<1)|(m>>3))&15; // in->cw->out->ccw
@@ -232,13 +246,12 @@ function drawBoard(){
    <radialGradient id="gP1" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#ffe1ea"/><stop offset="1" stop-color="#f08aaf"/></radialGradient>
    <radialGradient id="gP2" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#fff0f4"/><stop offset="1" stop-color="#f6a8c4"/></radialGradient><radialGradient id="gP3" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#fff7fa"/><stop offset="1" stop-color="#f9c3d6"/></radialGradient>
    <radialGradient id="gC" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#fff6b0"/><stop offset="1" stop-color="#d4900c"/></radialGradient>
-   <filter id="sh"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity=".45"/></filter></defs>
-   <rect width="700" height="700" rx="26" fill="#123b3a"/><circle cx="${C}" cy="${C}" r="335" fill="#0e5a50" opacity=".6"/>`;
-  for(let i=0;i<6;i++){const[a,b]=P(330,i*60+15);s+=`<ellipse cx="${a}" cy="${b}" rx="26" ry="14" fill="#1f7a4a" opacity=".55" transform="rotate(${i*60+15} ${a} ${b})"/>`}
-  s+=`<g id="tiles"></g><circle cx="${C}" cy="${C}" r="${CORE}" fill="url(#gC)" stroke="#7a4b06" stroke-width="3" filter="url(#sh)"/>`;
-  for(let i=0;i<12;i++){const[a,b]=P(i%2?20:42,i*30);s+=`<circle cx="${a}" cy="${b}" r="6" fill="#9a6206" opacity=".55"/>`}
-  s+=`<text x="${C}" y="${C+6}" text-anchor="middle" font-size="16" font-weight="800" fill="#5a3200" opacity=".7">कर्णिका</text>`;
-  SEATS.forEach((p,si)=>{const on=G&&G.seats[si].type!=='off';const[a,b]=P(330,p.gate*AS);s+=`<g opacity="${on?1:.25}"><circle cx="${a}" cy="${b}" r="17" fill="#0b2a26" stroke="${p.c}" stroke-width="4"/><text x="${a}" y="${b+6}" text-anchor="middle" font-size="16" fill="${p.c}">★</text></g>`});
+   <filter id="sh"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity=".45"/></filter>
+   <pattern id="pP" patternUnits="userSpaceOnUse" width="170" height="170"><image href="/vyuhx/art/padma/petal.webp" width="170" height="170"/></pattern>
+   <clipPath id="rr"><rect width="700" height="700" rx="26"/></clipPath></defs>
+   <rect width="700" height="700" rx="26" fill="#123b3a"/><image href="/vyuhx/art/padma/pond.webp" width="700" height="700" clip-path="url(#rr)" preserveAspectRatio="xMidYMid slice"/>`;
+  s+=`<g id="tiles"></g><circle cx="${C}" cy="${C}" r="${CORE}" fill="#5a3200" opacity=".35" filter="url(#sh)"/><image href="/vyuhx/art/padma/karnika.webp" x="${C-CORE*1.2}" y="${C-CORE*1.2}" width="${CORE*2.4}" height="${CORE*2.4}"/>`;
+  SEATS.forEach((p,si)=>{const on=G&&G.seats[si].type!=='off';const[a,b]=P(330,p.gate*AS);s+=`<g opacity="${on?1:.3}"><image href="/vyuhx/art/padma/gate-${PC[si]}.webp" x="${a-20}" y="${b-27}" width="40" height="55" filter="url(#sh)"/></g>`});
   s+=`<g id="hl"></g><g id="pcs"></g>`;
   $('B').innerHTML=s;
   $('B').onclick=e=>{const pt=$('B').createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform($('B').getScreenCTM().inverse());tapAt(q.x,q.y)};
@@ -246,11 +259,11 @@ function drawBoard(){
 function drawTiles(){
   let h='';
   for(let t=0;t<RINGS*SECT;t++){const k=Math.floor(t/SECT),m=G.tiles[t],[cx,cy]=tileCenter(t);
-    h+=`<path d="${petalPath(t)}" fill="${STONE.has(t)?'#9a948c':`url(#gP${Math.min(k,3)})`}" stroke="${t===G.rotated?'#f2c14e':STONE.has(t)?'#4a4540':'#8c2f55'}" stroke-width="${t===G.rotated?4:STONE.has(t)?3:1.5}"/>`;
+    if(!STONE.has(t))h+=`<path d="${petalPath(t)}" fill="url(#pP)"/>`;h+=`<path d="${petalPath(t)}" fill="${STONE.has(t)?'#9a948c':`url(#gP${Math.min(k,3)})`}" fill-opacity="${STONE.has(t)?1:.55}" stroke="${t===G.rotated?'#f2c14e':STONE.has(t)?'#4a4540':'#8c2f55'}" stroke-width="${t===G.rotated?4:STONE.has(t)?3:1.5}"/>`;
     for(let sd=0;sd<4;sd++)if(has(m,sd)){const[x,y]=sideMid(t,sd);h+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#fffaf0" stroke-width="13" stroke-linecap="round"/><line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#b8406f" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round" opacity=".6"/>`}
     h+=`<circle cx="${cx}" cy="${cy}" r="8" fill="#fffaf0"/>`;
     if(t===G.lock)h+=`<text x="${cx+16}" y="${cy-12}" font-size="14">🔒</text>`;
-    if(THORN.has(t))h+=`<text x="${cx-22}" y="${cy-8}" font-size="15">🌵</text>`;if(NECTAR.has(t))h+=`<text x="${cx-22}" y="${cy-8}" font-size="15">🍯</text>`;if(STONE.has(t))h+=`<text x="${cx+12}" y="${cy+18}" font-size="13">🪨</text>`;
+    if(THORN.has(t))h+=`<text x="${cx-22}" y="${cy-8}" font-size="15">🌵</text>`;if(NECTAR.has(t))h+=`<image href="/vyuhx/art/padma/honey.webp" x="${cx-31}" y="${cy-26}" width="20" height="21"/>`;if(STONE.has(t))h+=`<text x="${cx+12}" y="${cy+18}" font-size="13">🪨</text>`;
   }
   WHIRL.forEach(([k,d])=>{const r=(RAD[k][0]+RAD[k][1])/2;h+=`<circle cx="${C}" cy="${C}" r="${RAD[k][1]+1}" fill="none" stroke="#2ad1ff" stroke-width="3" stroke-dasharray="10 7" opacity=".9"/>`;[AS/2,180+AS/2].forEach(an=>{const[x,y]=P(r,an);h+=`<circle cx="${x}" cy="${y}" r="13" fill="#0b6b8a" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">${d>0?'↻':'↺'}</text>`})});
   {
@@ -270,7 +283,7 @@ function drawPieces(){
     if(p>=0&&p!==CORE_ID&&at.get(p)>1){const j=seen.get(p)||0;seen.set(p,j+1);x+=j?10:-10}
     const col=SEATS[si].c,can=si===G.turn&&myTurn()&&phase==='move'&&MOV.some(m=>m.wi===wi);
     h+=`<g>${can?`<circle class="tgt" cx="${x}" cy="${y}" r="21" fill="none" stroke="#fff" stroke-width="3"/>`:''}${sel===wi&&si===G.turn?`<circle cx="${x}" cy="${y}" r="21" fill="none" stroke="#f2c14e" stroke-width="5"/>`:''}
-     <circle cx="${x}" cy="${y+3}" r="14" fill="#0007"/><circle cx="${x}" cy="${y}" r="14" fill="${col}" stroke="#fff" stroke-width="3"/><circle cx="${x-4}" cy="${y-5}" r="4" fill="#fff" opacity=".5"/></g>`}));
+     <circle cx="${x}" cy="${y+3}" r="14" fill="#0007"/><image href="/vyuhx/art/padma/w-${PC[si]}.webp" x="${x-16}" y="${y-16}" width="32" height="32"/></g>`}));
   $('pcs').innerHTML=h;
   let hl='';
   if(sel>=0&&phase==='move')MOV.filter(m=>m.wi===sel).forEach(m=>{const[x,y]=m.to===CORE_ID?[C,C+40]:tileCenter(m.to);hl+=`<circle class="tgt" cx="${x}" cy="${y}" r="13" fill="${m.cap?'#ff4d40':m.to===CORE_ID?'#ffd23f':THORN.has(m.to)?'#8a5a2b':NECTAR.has(m.to)?'#ffb300':'#7dff9a'}" stroke="#fff" stroke-width="2"/>`});
@@ -352,7 +365,7 @@ async function doMove(m){
   if(m.cap){SND.cap();msg+=` Captures ${nm(m.cap[0])}'s warrior!`;toast('⚔️ Capture!')}
   if(m.to===CORE_ID){SND.core();toast('🌸 Into the Karṇikā!')}
   log(msg);updateSide();
-  if(w.every(p=>p===CORE_ID)){G.over=true;SND.win();toast(`🏆 ${SEATS[seat].n} wins!`);log(`🏆 ${nm(seat)} brings all three warriors into the lotus heart and wins!`);$('who').innerHTML=`🏆 ${nm(seat)} wins!`;$('rollBtn').disabled=true;$('hint').innerHTML='<button class="big" onclick="openSetup()">Play again</button>';window.__result={winner:seat,round:G.round};busy=false;return}
+  if(w.every(p=>p===CORE_ID)){G.over=true;SND.win();rideChariot();toast(`🏆 ${SEATS[seat].n} wins!`);log(`🏆 ${nm(seat)} brings all three warriors into the lotus heart and wins!`);$('who').innerHTML=`🏆 ${nm(seat)} wins!`;$('rollBtn').disabled=true;$('hint').innerHTML='<button class="big" onclick="openSetup()">Play again</button>';window.__result={winner:seat,round:G.round};busy=false;return}
   if(THORN.has(m.to)){SND.cap();toast('🌵 Thorns! Back to camp.');log(`🌵 ${nm(seat)}'s warrior lands on thorns and goes back to camp.`)}
   if(NECTAR.has(m.to)&&!G.bonus&&!w.every(p=>p===CORE_ID)){toast('🍯 Nectar! Roll again.');log(`🍯 ${nm(seat)} drinks nectar and rolls again.`);await wait(300);busy=false;bonusRoll();return}
   await wait(220);busy=false;nextTurn();
