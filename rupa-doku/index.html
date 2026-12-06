@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rūpa-doku · Krīḍālokaḥ · Sanskrit Manthan</title>
+<meta name="description" content="A Sudoku of Sanskrit forms on a starlit observatory: fill verb and noun grids so every row and column agrees. 40 levels, from भवति to the ātmanepada.">
+<link rel="preload" href="art/scene-wide.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="../shared/music.js"></script>
+<script defer src="levels.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<main id="app">
+  <header class="bar">
+    <a class="brand" href="/"><i aria-hidden="true"></i> KRĪḌĀLOKAḤ <span>/</span> RŪPA-DOKU</a>
+    <div class="actions">
+      <button id="sound" aria-pressed="true">Sound on</button>
+      <button id="home" hidden>Levels</button>
+    </div>
+  </header>
+
+  <section id="intro" class="screen">
+    <div class="intro-copy">
+      <p class="kicker">THE OBSERVATORY OF FORMS · <b lang="sa">रूपयन्त्रालयः</b></p>
+      <h1>Rūpa-doku</h1>
+      <p class="lead">A Sudoku of Sanskrit forms under the stars. Each grid is a paradigm: rows are <b>puruṣa</b> (or case), columns are <b>vacana</b>. Fill every cell with its true form, and from the second stage place three dhātus so that each stands once in every row and every column.</p>
+      <div class="cta">
+        <button id="play" class="primary">Play</button>
+        <button id="test" class="ghost">Test yourself · 3 min</button>
+        <button id="how" class="ghost">How to play</button>
+      </div>
+      <p id="progress" class="muted"></p>
+    </div>
+    <div id="map" class="map" aria-label="Levels"></div>
+    <footer class="credit">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with Claude (Anthropic) · Every form from the vidyut-prakriyā engine (MIT) and the dhātupāṭha, as used in Pāṇinilokaḥ · Font: Noto Sans Devanagari (SIL OFL)</footer>
+  </section>
+
+  <section id="help" class="screen" hidden>
+    <div class="card">
+      <h2>How to play</h2>
+      <ol>
+        <li>The grid is a paradigm. The labels at the left give the <b>puruṣa</b> (प्रथम, मध्यम, उत्तम) or, in noun grids, the <b>case</b>; the labels on top give the <b>vacana</b>.</li>
+        <li>Stone tiles are given. <b>Tap an empty cell</b>, then choose its form from the choices below the grid.</li>
+        <li><b>Stage 1:</b> one dhātu. Choose the form that matches the cell's person and number.</li>
+        <li><b>From stage 2:</b> three dhātus share the grid, and each stands <b>once in every row and once in every column</b>, as in Sudoku. Work out which dhātu a cell must hold, then choose its form.</li>
+        <li>Later stages add <b>other lakāras</b> (a choice may be in the wrong tense), <b>noun grids</b> (three stems, three cases) and the <b>ātmanepada</b>.</li>
+        <li>You have <b>three hearts</b>. Every wrong choice explains itself. From the middle of stage 2 the <b>dawn is coming</b>: finish before the stars fade; each right cell holds back the light.</li>
+        <li><b>Test yourself</b> gives three minutes of mixed grids without hints.</li>
+      </ol>
+      <button id="help-close" class="primary">Back</button>
+    </div>
+  </section>
+
+  <section id="play-screen" class="screen" hidden>
+    <div class="hud">
+      <div><small id="h-level"></small><b id="h-title" lang="sa"></b></div>
+      <div class="legend" id="legend" lang="sa"></div>
+      <div><small>HEARTS</small><b id="h-hearts"></b></div>
+      <div id="dawn-box" hidden><small>DAWN</small><span class="meter"><i id="dawn-meter"></i></span></div>
+    </div>
+    <div class="arena">
+      <div class="board-wrap">
+        <div id="grid" class="grid" aria-label="Paradigm grid"></div>
+      </div>
+      <aside class="side">
+        <p class="pick-title" id="pick-title">Tap an empty cell.</p>
+        <div id="choices" class="choices" lang="sa"></div>
+        <p id="toast" class="toast" aria-live="polite"></p>
+        <div class="tray-actions">
+          <button id="hint" class="ghost">Hint</button>
+          <button id="pause" class="ghost">Pause</button>
+        </div>
+      </aside>
+    </div>
+    <div id="praise" class="praise" lang="sa"></div>
+  </section>
+
+  <div id="tut" class="tut" hidden>
+    <div class="tut-card"><p id="tut-text"></p><button id="tut-ok" class="primary">Got it</button></div>
+  </div>
+
+  <div id="end" class="overlay" hidden>
+    <div class="card end-card">
+      <p id="end-tag" class="kicker"></p>
+      <h2 id="end-title"></h2>
+      <p id="end-stars" class="stars"></p>
+      <p id="end-copy"></p>
+      <div id="end-grid" class="end-grid" lang="sa"></div>
+      <ul id="end-list" class="mistakes"></ul>
+      <div class="cta"><button id="end-next" class="primary"></button><button id="end-retry" class="ghost">Play again</button><button id="end-map" class="ghost">Levels</button></div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

@@ -165,11 +165,13 @@ const FLAGSHIP=[
   hero:"A block puzzle in an ancient stepwell: every block is a noun form, every row a vibhakti. From राम to the pronouns."},
  {href:"/sutra-arrows/",art:"/sutra-arrows/art/title.webp",thumb:"/sutra-arrows/art/thumb.webp",sa:"सूत्रबाणाः",en:"Sūtra Arrows",cat:["prakriya","nouns","verbs"],levels:"46 levels · 5 stages",genre:"Arrow puzzle",
   desc:"Every arrow is one step of a real derivation. Loose them in the order the sūtras apply, from राम to रामेण, from भू to अभवत्.",
-  hero:"Every arrow carries one step of a Pāṇinian derivation. Loose them in order and the word builds itself, sūtra by sūtra."}
+  hero:"Every arrow carries one step of a Pāṇinian derivation. Loose them in order and the word builds itself, sūtra by sūtra."},
+ {href:"/rupa-doku/",art:"/rupa-doku/art/title.webp",thumb:"/rupa-doku/art/thumb.webp",sa:"रूप-डोकु",en:"Rūpa-doku",cat:["verbs","nouns"],levels:"40 grids · 5 stages",genre:"Logic grid",
+  desc:"A Sudoku of forms on a starlit observatory: fill verb and noun paradigms so that every row and column agrees, three dhātus at a time.",
+  hero:"A Sudoku of Sanskrit forms under the stars: rows are puruṣa, columns vacana, and three dhātus must each stand once in every row and column."}
 ];
 const SOON=[
  {sa:"वर्णसागरः",en:"Varṇa Saga",cat:["words"],glyph:"कखग",bg:"linear-gradient(135deg,#ff6f91,#ffc75f)",genre:"Match-3 saga",desc:"Match sweets carrying letters of one varga along a winding map: sthāna and prayatna, level by level."},
- {sa:"रूप-डोकु",en:"Rūpa-doku",cat:["verbs","nouns"],glyph:"९×९",bg:"linear-gradient(135deg,#4facfe,#7f5af0)",genre:"Logic grid",desc:"Fill a puruṣa × vacana grid so that every row and column agrees: paradigms as Sudoku."},
  {sa:"तीर्थयात्रा",en:"Tīrtha Yātrā",cat:["sandhi","nouns","verbs","words"],glyph:"⚀⚄",bg:"linear-gradient(135deg,#f6d365,#fda085)",genre:"Dice journey",desc:"Roll the dice round a painted map of India's tīrthas by cart, train, ship and plane; every square is a grammar challenge."},
  {sa:"प्रत्ययशिल्पम्",en:"Pratyaya Craft",cat:["prakriya","words"],glyph:"+त्वा",bg:"linear-gradient(135deg,#43e97b,#38f9d7)",genre:"Merge",desc:"Merge dhātus and pratyayas into new words (kṛt and taddhita) to fill a collection book."},
  {sa:"अमरयुग्मम्",en:"Amara Mahjong",cat:["words"],glyph:"अमर",bg:"linear-gradient(135deg,#a18cd1,#fbc2eb)",genre:"Tile pairs",desc:"Pair tiles that name the same thing, layer by layer, from the Amarakośa."},
@@ -202,6 +204,7 @@ function progress(){
   if(ls("sandhi-run-last")!==null||sr)out.push([FLAGSHIP[0],Math.min(1,sr/63),`${sr} of 63 levels`]);
   const vb=+ls("vb-unlocked")||0;if(vb||ls("vb-stars-0"))out.push([FLAGSHIP[1],vb/60,`Level ${vb+1} of 60`]);
   const sa=+ls("sa-unlocked")||0;if(sa||ls("sa-stars-0"))out.push([FLAGSHIP[2],sa/46,`Level ${sa+1} of 46`]);
+  const rd=+ls("rd-unlocked")||0;if(rd||ls("rd-stars-0"))out.push([FLAGSHIP[3],rd/40,`Grid ${rd+1} of 40`]);
   if(!out.length)return;
   $("continue-sec").classList.remove("hide");
   $("continue").innerHTML=out.map(([g,f,t])=>`<a class="ci" href="${g.href}"><img src="${g.thumb}" alt=""><div style="flex:1"><b>${g.en} <span class="dv" style="color:#ffe3a3;font-weight:600">${g.sa}</span></b><div class="bar"><i style="width:${Math.round(f*100)}%"></i></div><small>${t}</small></div></a>`).join("");
