@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>VyuhX · Krauñcavyūha · क्रौञ्चव्यूहः — the heron formation</title>
+<style>
+:root{--ink:#f2f4fb;--gold:#f2c14e;--muted:#b7c0dc;--panel:#1a2140}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(circle at 50% 0,#2b3a6e,#0b0f22 72%);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;gap:8px}
+h1{font-size:18px;margin:0}
+h1 small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.brand{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.5px;color:#1b1026;background:linear-gradient(90deg,#f7d36b,#ffb347);border-radius:6px;padding:2px 7px;margin-bottom:3px}.brand i{font-style:normal;font-weight:600;color:#3b2000}
+.hb{background:#26305a;color:var(--ink);border:1px solid #3a4a85;border-radius:10px;padding:7px 10px;font-size:13px;cursor:pointer}
+main{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:0 8px 16px}
+#boardWrap{width:min(100%,560px)}
+svg#B{width:100%;height:auto;display:block;touch-action:manipulation}
+#side{width:min(100%,360px);display:flex;flex-direction:column;gap:8px}
+.card{background:var(--panel);border:1px solid #33407a;border-radius:14px;padding:10px}
+#who{font-size:16px}
+#who small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+#stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:13px;margin-top:8px}
+#stats div{background:#111735;border-radius:8px;padding:6px}
+#log{font-size:13px;line-height:1.45;max-height:150px;overflow:auto}
+#log div{border-bottom:1px dashed #33407a;padding:2px 0}
+.modal{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;z-index:20;padding:12px}
+.modal[hidden]{display:none}
+.box{background:#1a2140;border:1px solid #3a4a85;border-radius:16px;max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:16px}
+.box h2{margin:0 0 8px;font-size:20px}
+.box h3{margin:14px 0 4px;font-size:15px;color:var(--gold)}
+.box p,.box li{font-size:14px;line-height:1.5}
+.box ul{padding-left:18px;margin:4px 0}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:8px;font-size:14px}
+.opts label{display:flex;justify-content:space-between;align-items:center;gap:8px}
+select{background:#0f1430;color:var(--ink);border:1px solid #3a4a85;border-radius:8px;padding:6px;font-size:14px}
+.big{width:100%;margin-top:12px;font-size:17px;font-weight:700;padding:12px;border-radius:12px;border:0;background:linear-gradient(180deg,#f7d36b,#e0a526);color:#3b2000;cursor:pointer}
+.sec{background:#26305a;color:var(--ink);border:1px solid #3a4a85}
+#toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#f2c14e;color:#2b1600;font-weight:700;padding:8px 14px;border-radius:20px;z-index:30;opacity:0;transition:opacity .3s;pointer-events:none;font-size:14px;text-align:center;max-width:92vw}
+#toast.on{opacity:1}
+.pt{cursor:pointer}
+.tgt{animation:pu 1s infinite}
+@keyframes pu{50%{opacity:.35}}
+.pc{transition:transform .25s ease}
+</style>
+<link rel="manifest" href="/vyuhx/manifest.webmanifest">
+<link rel="icon" href="/vyuhx/icon-192.png">
+<link rel="apple-touch-icon" href="/vyuhx/icon-192.png">
+<script src="/vyuhx/app.js" defer></script>
+</head>
+<body>
+<header>
+  <h1><span class="brand">VyuhX <i>· Break the ancient formations · व्यूहभेदी भव</i></span><br>क्रौञ्चव्यूहः · Krauñcavyūha<small>the heron formation · no dice, pure strategy</small></h1>
+  <div style="display:flex;gap:6px"><a class="hb" href="/vyuhx/" target="_blank" rel="noopener" style="text-decoration:none">VyuhX ☰</a><button class="hb" id="rulesBtn">Rules</button><button class="hb" id="newBtn">New game</button></div>
+</header>
+<main>
+  <div id="boardWrap"><svg id="B" viewBox="0 0 640 980"></svg></div>
+  <div id="side">
+    <div class="card"><div id="who">—</div><div id="stats"></div>
+      <button class="big sec" id="undoBtn" style="font-size:14px;padding:8px">↶ Undo my last move</button></div>
+    <div class="card"><div id="log"></div></div>
+  </div>
+</main>
+
+<div class="modal" id="setup" hidden><div class="box">
+  <h2>New battle</h2>
+  <p style="margin:0;color:var(--muted)">One side is the <b>Krauñca</b>, the heron formation (3 pieces). The other is the <b>Senā</b>, the attacking army (15 soldiers).</p>
+  <div class="opts">
+    <label>You play <select id="optSide"><option value="S">Senā (soldiers)</option><option value="H">Krauñca (heron)</option><option value="both">Both sides (pass the phone)</option></select></label>
+    <label>Computer <select id="optAI"><option value="easy">Easy</option><option value="hard" selected>Hard</option></select></label>
+  </div>
+  <button class="big" id="startBtn">Start</button>
+  <button class="big sec" id="rulesBtn2">Read the rules</button>
+</div></div>
+
+<div class="modal" id="rules" hidden><div class="box">
+  <h2>How Krauñcavyūha is played</h2>
+  <p>The Kaurava army is drawn up as a heron in flight: beak, head, neck, two spread wings, body and tail. One player commands the heron, the other the attacking army. This is a hunt game in the family of puli-meka (āḍu-puli), with no dice.</p>
+  <h3>Pieces</h3>
+  <ul>
+   <li><b>Krauñca side:</b> the <b>Tuṇḍa</b> (beak, gold) starts on the head; the two <b>Pakṣa</b> (wings, white) start at the wing tips.</li>
+   <li><b>Senā side:</b> 15 <b>soldiers</b>, all off the board at first.</li>
+  </ul>
+  <h3>Turns</h3>
+  <ul>
+   <li>The Senā moves first. While soldiers remain off the board, the Senā's turn is to <b>place</b> one on any empty point. Only when all 15 are placed may soldiers <b>move</b>.</li>
+   <li>Every piece moves one step along a line to the next empty point.</li>
+   <li>The heron pieces <b>capture by jumping</b>: over a soldier next to them, along a straight line, onto the empty point just beyond. The soldier is removed. Soldiers never capture.</li>
+   <li>The <b>Tuṇḍa</b> may jump a second time in the same turn if another capture is open from where it lands (the beak strike). The Pakṣas capture only one at a time.</li>
+   <li>Capturing is never compulsory.</li>
+   <li><b>Soldiers capture by trapping:</b> when a soldier is placed or moved so that a heron piece sits between it and another soldier on one straight line, that piece is taken. A <b>Pakṣa</b> falls to one such trap. The <b>Tuṇḍa</b> falls only when it is trapped on <b>two lines at once</b>. A heron piece that moves into a gap between two soldiers is safe; the trap must be closed by the soldiers.</li>
+  </ul>
+  <h3>Winning</h3>
+  <ul>
+   <li><b>Krauñca wins</b> by capturing <b>5 soldiers</b>.</li>
+   <li><b>Senā wins</b> by <b>taking the Tuṇḍa</b> (the two-line trap above).</li>
+   <li>The Senā also wins by <b>silencing the beak</b>: once all 15 soldiers are placed, if the Tuṇḍa has no step and no jump on the heron's turn. (During placement a boxed-in beak just waits; the Senā also wins if no heron piece can move at all.)</li>
+   <li><b>Time limit:</b> once all soldiers are placed, the Senā has <b>50 moves</b> to take or silence the beak. If it fails, the formation has held and the <b>Krauñca wins</b>. So the army must attack, and attacking opens chances for the heron to capture.</li>
+  </ul>
+  <h3>🖨️ On paper</h3>
+  <p>Print the board and play with 15 pebbles, 2 white shells and 1 gold coin. No dice and nothing on the board moves by itself, so the rules above are all you need.</p>
+  <button class="big" onclick="document.getElementById('rules').hidden=true">Got it</button>
+</div></div>
+<div id="toast"></div>
+
+<script>
+'use strict';
+/* ---------- board ---------- */
+const ROWS={0:[3],1:[2,3,4],2:[2,3,4],3:[0,1,2,3,4,5,6],4:[0,1,2,3,4,5,6],5:[1,2,3,4,5],6:[2,3,4],7:[2,3,4],8:[3]};
+const P=[];const IDX={};
+Object.entries(ROWS).forEach(([r,cs])=>cs.forEach(c=>{IDX[c+','+r]=P.length;P.push([c,+r])}));
+const N=P.length; // 31
+const XY=i=>[50+P[i][0]*90,62+P[i][1]*104];
+const DIRS=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]];
+const at=(c,r)=>IDX[c+','+r];
+// link a->dir exists?
+function step(i,d){const[c,r]=P[i];if(d[0]&&d[1]&&(c+r)%2)return undefined;const j=at(c+d[0],r+d[1]);return j}
+const ADJ=P.map((_,i)=>DIRS.map(d=>step(i,d)).filter(j=>j!==undefined));
+const JMP=P.map((_,i)=>DIRS.map(d=>{const m=step(i,d);if(m===undefined)return null;const t=step(m,d);return t===undefined?null:[m,t]}).filter(Boolean));
+const EMPTY=0,SOL=1,TUN=2,PAK=3;let TARGET=5,LIMIT=50,SOLN=15,PIN_ON_PLACE=true,TUN_LINES=2;window.setPin=(v,t)=>{PIN_ON_PLACE=v;TUN_LINES=t||2};window.setLimit=(v,s,t)=>{LIMIT=v;SOLN=s;TARGET=t};
+const START_T=at(3,1),START_P=[at(0,3),at(6,3)];
+
+/* ---------- state ---------- */
+const $=id=>document.getElementById(id);
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let G=null,sel=-1,busy=false,hist=[];
+function newState(){const b=Array(N).fill(EMPTY);b[START_T]=TUN;START_P.forEach(i=>b[i]=PAK);return{b,toPlace:SOLN,cap:0,side:'S',left:LIMIT,over:'',moves:0}}
+const cloneS=s=>({b:s.b.slice(),toPlace:s.toPlace,cap:s.cap,side:s.side,left:s.left,over:s.over,moves:s.moves,pak:s.pak||0});
+
+/* ---------- rules ---------- */
+function tunJumps(s,from,first){ // chains of up to 2 jumps
+  const out=[];
+  JMP[from].forEach(([m,t])=>{if(s.b[m]===SOL&&s.b[t]===EMPTY){
+    out.push({from,to:t,caps:[m],path:[t]});
+    if(first){const s2=cloneS(s);s2.b[from]=EMPTY;s2.b[m]=EMPTY;s2.b[t]=TUN;
+      JMP[t].forEach(([m2,t2])=>{if(s2.b[m2]===SOL&&s2.b[t2]===EMPTY)out.push({from,to:t2,caps:[m,m2],path:[t,t2]})})}
+  }});
+  return out;
+}
+function movesFor(s){
+  const out=[];
+  if(s.side==='S'){
+    if(s.toPlace>0){for(let i=0;i<N;i++)if(s.b[i]===EMPTY)out.push({place:true,to:i,caps:[]});return out}
+    for(let i=0;i<N;i++)if(s.b[i]===SOL)ADJ[i].forEach(j=>{if(s.b[j]===EMPTY)out.push({from:i,to:j,caps:[]})});
+    return out;
+  }
+  for(let i=0;i<N;i++){const p=s.b[i];if(p!==TUN&&p!==PAK)continue;
+    ADJ[i].forEach(j=>{if(s.b[j]===EMPTY)out.push({from:i,to:j,caps:[],path:[j]})});
+    if(p===TUN)out.push(...tunJumps(s,i,true));
+    else JMP[i].forEach(([m,t])=>{if(s.b[m]===SOL&&s.b[t]===EMPTY)out.push({from:i,to:t,caps:[m],path:[t]})});
+  }
+  return out;
+}
+function beakFree(s){const t=s.b.indexOf(TUN);return ADJ[t].some(j=>s.b[j]===EMPTY)||JMP[t].some(([m,x])=>s.b[m]===SOL&&s.b[x]===EMPTY)}
+function play(s,m){
+  const n=cloneS(s);
+  if(m.place){n.b[m.to]=SOL;n.toPlace--}
+  else{const p=n.b[m.from];n.b[m.from]=EMPTY;m.caps.forEach(c=>n.b[c]=EMPTY);n.b[m.to]=p}
+  n.lastPin=null;
+  if(s.side==='S'&&(!m.place||PIN_ON_PLACE)){ // custodian capture: soldier traps a heron piece between itself and another soldier
+    const x=m.to;const[c0,r0]=P[x];
+    for(const d of DIRS){const y=step(x,d);if(y===undefined)continue;const pc=n.b[y];if(pc!==TUN&&pc!==PAK)continue;const z=step(y,d);if(z===undefined||n.b[z]!==SOL)continue;
+      if(pc===TUN){ // the beak falls only when caught on two lines at once
+        let lines=0;for(const e of [[1,0],[0,1],[1,1],[1,-1]]){const a1=step(y,e),a2=step(y,[-e[0],-e[1]]);if(a1!==undefined&&a2!==undefined&&n.b[a1]===SOL&&n.b[a2]===SOL)lines++}
+        if(lines>=TUN_LINES){n.b[y]=EMPTY;n.lastPin=(n.lastPin||[]).concat([y]);n.over='S';n.tunPinned=true}
+      }else{n.b[y]=EMPTY;n.lastPin=(n.lastPin||[]).concat([y]);n.pak=(n.pak||0)+1}}
+  }
+  n.moves++;if(n.over==='S'){n.side=s.side==='S'?'H':'S';return n}
+  if(s.side==='H')n.cap+=m.caps.length;
+  if(s.side==='S'&&!m.place)n.left--;
+  n.side=s.side==='S'?'H':'S';
+  if(n.cap>=TARGET)n.over='H';
+  else if(n.side==='H'&&n.toPlace===0&&!beakFree(n))n.over='S';
+  else if(n.side==='H'&&movesFor(n).length===0)n.over='S';
+  else if(n.left<=0&&n.side==='H')n.over='H';
+  else if(n.side==='S'&&movesFor(n).length===0)n.over='H'; // army frozen
+  return n;
+}
+
+/* ---------- AI (alpha-beta) ---------- */
+function evalS(s){ // positive = good for heron
+  if(s.over==='H')return 1e5;if(s.over==='S')return -1e5;if(s.over==='D')return 0;
+  let v=s.cap*400+(LIMIT-s.left)*10-(s.pak||0)*500;
+  const t=s.b.indexOf(TUN);
+  let beakSteps=0,beakJ=0;ADJ[t].forEach(j=>{if(s.b[j]===EMPTY)beakSteps++});JMP[t].forEach(([m,x])=>{if(s.b[m]===SOL&&s.b[x]===EMPTY)beakJ++});
+  v+=beakSteps*30+beakJ*90;
+  if(beakSteps+beakJ===1)v-=120;
+  for(let i=0;i<N;i++)if(s.b[i]===PAK){ADJ[i].forEach(j=>{if(s.b[j]===EMPTY)v+=8});JMP[i].forEach(([m,x])=>{if(s.b[m]===SOL&&s.b[x]===EMPTY)v+=60})}
+  // soldiers near the beak (pressure) is good for Senā
+  ADJ[t].forEach(j=>{if(s.b[j]===SOL){const safe=JMP[t].every(([m,x])=>m!==j||s.b[x]!==EMPTY);if(safe)v-=25}});
+  return v;
+}
+function order(s,ms){return ms.map(m=>({m,k:(m.caps?m.caps.length*100:0)+Math.random()})).sort((a,b)=>b.k-a.k).map(o=>o.m)}
+function ab(s,d,a,b){
+  if(s.over||d===0)return evalS(s);
+  let ms=movesFor(s);if(!ms.length)return evalS(s);
+  ms=order(s,ms);
+  if(s.side==='S'&&s.toPlace>0&&ms.length>14){ // prune placements to promising points near heron pieces
+    const near=new Set();s.b.forEach((p,i)=>{if(p===TUN||p===PAK){ADJ[i].forEach(j=>{near.add(j);ADJ[j].forEach(k=>near.add(k))})}});
+    const f=ms.filter(m=>near.has(m.to));if(f.length)ms=f.slice(0,14);
+  }
+  if(s.side==='H'){let v=-1e9;for(const m of ms){v=Math.max(v,ab(play(s,m),d-1,a,b));a=Math.max(a,v);if(a>=b)break}return v}
+  let v=1e9;for(const m of ms){v=Math.min(v,ab(play(s,m),d-1,a,b));b=Math.min(b,v);if(a>=b)break}return v;
+}
+function aiMove(s){
+  const ms=movesFor(s);
+  if(G.cfg.ai==='easy'&&Math.random()<.35)return ms[Math.floor(Math.random()*ms.length)];
+  const depth=G.cfg.ai==='easy'?1:(s.toPlace>0?3:4);
+  let best=null,bv=s.side==='H'?-1e9:1e9;
+  for(const m of order(s,ms)){const v=ab(play(s,m),depth-1,-1e9,1e9)+(Math.random()-.5)*6;
+    if(s.side==='H'?v>bv:v<bv){bv=v;best=m}}
+  return best;
+}
+
+/* ---------- drawing ---------- */
+function drawBoard(){
+  let s=`<defs><radialGradient id="gT" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff6c8"/><stop offset="1" stop-color="#d49a12"/></radialGradient>
+   <radialGradient id="gP" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#9fb2d8"/></radialGradient>
+   <radialGradient id="gS" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffb4a8"/><stop offset="1" stop-color="#b3261e"/></radialGradient>
+   <filter id="sh"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity=".5"/></filter></defs>
+   <rect width="640" height="980" rx="28" fill="#141b3a"/>`;
+  // heron silhouette
+  const X=c=>50+c*90,Y=r=>62+r*104;
+  s+=`<g opacity=".9">
+   <path d="M${X(0)-34} ${Y(3)-10} Q ${X(1.5)} ${Y(2)-30} ${X(3)} ${Y(3)-40} Q ${X(4.5)} ${Y(2)-30} ${X(6)+34} ${Y(3)-10} L ${X(6)+30} ${Y(4)+26} Q ${X(5)} ${Y(5)} ${X(4)} ${Y(5)+20} L ${X(2)} ${Y(5)+20} Q ${X(1)} ${Y(5)} ${X(0)-30} ${Y(4)+26} Z" fill="#26346e"/>
+   <path d="M${X(2)-30} ${Y(5)} L ${X(4)+30} ${Y(5)} L ${X(4)+26} ${Y(7)+20} L ${X(3)} ${Y(8)+34} L ${X(2)-26} ${Y(7)+20} Z" fill="#22306a"/>
+   <rect x="${X(3)-26}" y="${Y(1)}" width="52" height="${Y(3)-Y(1)}" rx="20" fill="#26346e"/>
+   <ellipse cx="${X(3)}" cy="${Y(1)}" rx="${X(4)-X(3)+30}" ry="40" fill="#2b3b7a"/>
+   <path d="M${X(3)-18} ${Y(0)+30} L ${X(3)} ${Y(0)-40} L ${X(3)+18} ${Y(0)+30} Z" fill="#e8b53a" opacity=".55"/>
+   ${[0,1,2,3,4,5,6].map(c=>`<path d="M${X(c)} ${Y(4)+10} q 10 26 -6 40" stroke="#3a4c92" stroke-width="3" fill="none"/>`).join('')}
+   <circle cx="${X(3)-22}" cy="${Y(1)-12}" r="6" fill="#f2c14e"/><circle cx="${X(3)+22}" cy="${Y(1)-12}" r="6" fill="#f2c14e"/>
+  </g>`;
+  // lines
+  const seen=new Set();
+  for(let i=0;i<N;i++)ADJ[i].forEach(j=>{const k=i<j?i+'-'+j:j+'-'+i;if(seen.has(k))return;seen.add(k);const[a,b]=XY(i),[c,d]=XY(j);s+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#7f93d6" stroke-width="3" stroke-linecap="round" opacity=".75"/>`});
+  for(let i=0;i<N;i++){const[x,y]=XY(i);s+=`<circle cx="${x}" cy="${y}" r="9" fill="#cdd6f6"/>`}
+  // labels
+  s+=`<text x="${X(3)}" y="${Y(0)-34}" text-anchor="middle" font-size="14" fill="#f2c14e" font-weight="700">तुण्डम्</text>
+   <text x="${X(0)}" y="${Y(3)-34}" text-anchor="middle" font-size="13" fill="#cdd6f6">पक्षः</text><text x="${X(6)}" y="${Y(3)-34}" text-anchor="middle" font-size="13" fill="#cdd6f6">पक्षः</text>
+   <text x="${X(3)}" y="${Y(8)+56}" text-anchor="middle" font-size="13" fill="#cdd6f6">पुच्छम्</text>`;
+  s+=`<g id="hl"></g><g id="pcs"></g><g id="hit"></g>`;
+  $('B').innerHTML=s;
+  // tap targets
+  $('hit').innerHTML=P.map((_,i)=>{const[x,y]=XY(i);return`<circle class="pt" data-i="${i}" cx="${x}" cy="${y}" r="40" fill="transparent"/>`}).join('');
+  $('hit').onclick=e=>{const c=e.target.closest('.pt');if(c)tap(+c.dataset.i)};
+}
+function drawPieces(){
+  const s=G.s;let h='';
+  for(let i=0;i<N;i++){const p=s.b[i];if(!p)continue;const[x,y]=XY(i);
+    if(p===SOL)h+=`<g class="pc"><circle cx="${x}" cy="${y+3}" r="22" fill="#0007"/><circle cx="${x}" cy="${y}" r="22" fill="url(#gS)" stroke="#fff" stroke-width="2.5"/><path d="M${x-8} ${y+8} L${x} ${y-10} L${x+8} ${y+8}" stroke="#fff" stroke-width="3" fill="none"/></g>`;
+    if(p===TUN)h+=`<g class="pc"><circle cx="${x}" cy="${y+3}" r="27" fill="#0007"/><circle cx="${x}" cy="${y}" r="27" fill="url(#gT)" stroke="#fff" stroke-width="3"/><path d="M${x-12} ${y+10} L${x} ${y-16} L${x+12} ${y+10} Z" fill="#7a4b06"/></g>`;
+    if(p===PAK)h+=`<g class="pc"><circle cx="${x}" cy="${y+3}" r="25" fill="#0007"/><circle cx="${x}" cy="${y}" r="25" fill="url(#gP)" stroke="#fff" stroke-width="3"/><path d="M${x-12} ${y+8} Q ${x} ${y-22} ${x+12} ${y+8} Q ${x} ${y-4} ${x-12} ${y+8}Z" fill="#46609e"/></g>`;
+  }
+  $('pcs').innerHTML=h;
+  // highlights
+  let hl='';
+  if(sel>=0){const[x,y]=XY(sel);hl+=`<circle cx="${x}" cy="${y}" r="34" fill="none" stroke="#f2c14e" stroke-width="4"/>`;
+    movesFor(s).filter(m=>m.from===sel).forEach(m=>{const[a,b]=XY(m.to);hl+=`<circle class="tgt" cx="${a}" cy="${b}" r="16" fill="${m.caps.length?'#ff5a4f':'#7dd87d'}"/>`;
+      if(m.caps.length)m.caps.forEach(c=>{const[cx,cy]=XY(c);hl+=`<circle cx="${cx}" cy="${cy}" r="30" fill="none" stroke="#ff5a4f" stroke-width="3" stroke-dasharray="6 4"/>`})});
+  } else if(myTurn()&&s.side==='S'&&s.toPlace>0){
+    for(let i=0;i<N;i++)if(s.b[i]===EMPTY){const[a,b]=XY(i);hl+=`<circle cx="${a}" cy="${b}" r="13" fill="#7dd87d" opacity=".55"/>`}
+  }
+  $('hl').innerHTML=hl;
+}
+
+/* ---------- UI ---------- */
+function toast(t){const e=$('toast');e.innerHTML=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
+function log(t){G.log.unshift(t);G.log=G.log.slice(0,40);$('log').innerHTML=G.log.map(x=>`<div>${x}</div>`).join('')}
+const sideName=x=>x==='S'?'<b style="color:#ff8a80">Senā</b>':'<b style="color:#f2c14e">Krauñca</b>';
+const myTurn=()=>G&&!G.s.over&&(G.cfg.side==='both'||G.cfg.side===G.s.side);
+let AC=null;function ac(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();return AC}catch(e){return null}}
+function tone(f,d=.12,v=.08,type='sine',at=0){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,c.currentTime+at);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+at+d);o.connect(g).connect(c.destination);o.start(c.currentTime+at);o.stop(c.currentTime+at+d+.02)}
+const SND={step:()=>tone(560,.06,.05,'triangle'),place:()=>tone(330,.08,.06,'triangle'),cap:()=>{tone(180,.25,.12,'sawtooth');tone(120,.3,.08,'square',.06)},win:()=>[523,659,784,1046].forEach((f,i)=>tone(f,.25,.08,'triangle',i*.12))};
+function updateSide(){
+  const s=G.s;
+  let w;
+  if(s.over)w=s.over==='H'?(s.cap>=TARGET?'🪶 Krauñca wins: five soldiers taken':'🪶 Krauñca wins: the formation held'):'⚔️ Senā wins: the beak is silenced';
+  else w=`${sideName(s.side)} to move${myTurn()?'':' <small>computer thinking…</small>'}<small>${s.side==='S'?(s.toPlace>0?'Tap an empty point to place a soldier':'Tap a soldier, then where it should go'):'Tap a heron piece, then where it should go. Red = capture.'}</small>`;
+  $('who').innerHTML=w;
+  const onBoard=s.b.filter(p=>p===SOL).length;
+  $('stats').innerHTML=`<div>⚔️ Soldiers to place: <b>${s.toPlace}</b><br>on board: ${onBoard}</div><div>🪶 Captured: <b>${s.cap}/${TARGET}</b><br>Senā moves left: <b>${s.left}</b></div>`;
+  $('undoBtn').hidden=G.cfg.side==='both'?hist.length===0:hist.length===0;
+}
+function tap(i){
+  if(busy||!myTurn())return;
+  const s=G.s,ms=movesFor(s);
+  if(s.side==='S'&&s.toPlace>0){const m=ms.find(x=>x.to===i);if(m)commit(m);return}
+  const mine=s.side==='S'?[SOL]:[TUN,PAK];
+  if(sel>=0){const opts=ms.filter(m=>m.from===sel&&m.to===i);if(opts.length){commit(opts.sort((a,b)=>b.caps.length-a.caps.length)[0]);return}}
+  if(mine.includes(s.b[i])&&ms.some(m=>m.from===i)){sel=i;SND.step()}else sel=-1;
+  drawPieces();
+}
+async function commit(m){
+  busy=true;sel=-1;hist.push(G.s);
+  const who=G.s.side,piece=m.place?'soldier':G.s.b[m.from]===TUN?'Tuṇḍa':G.s.b[m.from]===PAK?'Pakṣa':'soldier';
+  // animate jumps step by step
+  if(!m.place&&m.path&&m.path.length>1){let cur=G.s;let from=m.from;
+    for(let k=0;k<m.path.length;k++){const part={from,to:m.path[k],caps:[m.caps[k]]};const t=cloneS(cur);const p=t.b[from];t.b[from]=EMPTY;t.b[part.caps[0]]=EMPTY;t.b[part.to]=p;cur=t;G.s=Object.assign(cloneS(G.s),{b:t.b});drawPieces();SND.cap();await new Promise(r=>setTimeout(r,320));from=m.path[k]}}
+  G.s=play(hist[hist.length-1],m);
+  if(m.place)SND.place();else if(m.caps.length)SND.cap();else SND.step();
+  log(`${sideName(who)}: ${m.place?'places a soldier':piece+' moves'}${m.caps.length?` and captures ${m.caps.length===2?'two soldiers (beak strike!)':'a soldier'}`:''}.`);
+  if(m.caps.length)toast(m.caps.length===2?'🪶 Beak strike! Two captured':'🪶 Captured!');
+  if(G.s.lastPin){SND.cap();G.s.lastPin.forEach(()=>{});const tun=G.s.tunPinned;log(tun?'⚔️ The Tuṇḍa is caught on two lines at once and falls!':'⚔️ A Pakṣa is trapped between two soldiers and taken!');toast(tun?'⚔️ The beak is taken!':'⚔️ A wing is taken!')}
+  drawPieces();updateSide();store.set('kr_game',G);
+  busy=false;
+  if(G.s.over){SND.win();toast($('who').textContent);log($('who').innerHTML);window.__result={winner:G.s.over,moves:G.s.moves,cap:G.s.cap};return}
+  if(!myTurn())setTimeout(cpu,350);
+}
+function cpu(){
+  if(G.s.over||myTurn())return;busy=true;updateSide();
+  setTimeout(()=>{const m=aiMove(G.s);busy=false;if(m)commit(m)},60);
+}
+$('undoBtn').onclick=()=>{
+  if(busy||!hist.length)return;
+  if(G.cfg.side==='both'){G.s=hist.pop()}
+  else{ // undo back to my turn
+    do{G.s=hist.pop()}while(hist.length&&G.s.side!==G.cfg.side);
+    if(G.s.side!==G.cfg.side){updateSide();drawPieces();return}
+  }
+  sel=-1;window.__result=null;log('↶ Move taken back.');drawPieces();updateSide();
+};
+
+/* ---------- setup ---------- */
+function openSetup(){const c=store.get('kr_cfg')||{side:'S',ai:'hard'};$('optSide').value=c.side;$('optAI').value=c.ai;$('setup').hidden=false}
+function start(cfg){store.set('kr_cfg',cfg);G={cfg,s:newState(),log:[]};hist=[];sel=-1;$('setup').hidden=true;$('log').innerHTML='';drawBoard();drawPieces();updateSide();
+  log('The heron formation is drawn up. The Senā places first.');if(!myTurn())setTimeout(cpu,500)}
+$('startBtn').onclick=()=>{ac();start({side:$('optSide').value,ai:$('optAI').value})};
+$('newBtn').onclick=openSetup;
+$('rulesBtn').onclick=$('rulesBtn2').onclick=()=>{$('rules').hidden=false};
+window.__start=start;window.__G=()=>G;window.__ai=aiMove;window.__play=play;window.__moves=movesFor;
+G={cfg:{side:'S',ai:'hard'},s:newState(),log:[]};drawBoard();drawPieces();updateSide();
+openSetup();
+</script>
+</body>
+</html>

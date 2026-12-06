@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>VyuhX · Sarvatobhadra · सर्वतोभद्रव्यूहः — hold the sanctum</title>
+<style>
+:root{--ink:#fbf3e4;--gold:#f2c14e;--muted:#d8c4a6;--panel:#2b1d14}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(circle at 50% 0,#4a2f1d,#120b07 72%);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;gap:8px}
+h1{font-size:18px;margin:0}
+h1 small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.brand{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.5px;color:#1b1026;background:linear-gradient(90deg,#f7d36b,#ffb347);border-radius:6px;padding:2px 7px;margin-bottom:3px}.brand i{font-style:normal;font-weight:600;color:#3b2000}
+.hb{background:#3a271a;color:var(--ink);border:1px solid #6a4a30;border-radius:10px;padding:7px 10px;font-size:13px;cursor:pointer}
+main{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:0 8px 16px}
+#boardWrap{width:min(100%,640px)}
+svg#B{width:100%;height:auto;display:block;touch-action:manipulation}
+#side{width:min(100%,360px);display:flex;flex-direction:column;gap:8px}
+.card{background:var(--panel);border:1px solid #5a3d27;border-radius:14px;padding:10px}
+#turnRow{display:flex;align-items:center;gap:12px}
+#who{flex:1;font-size:15px}
+#who small{display:block;color:var(--muted);font-size:12px}
+#die{width:58px;height:58px;border-radius:13px;background:linear-gradient(145deg,#fff,#e8dccb);box-shadow:0 5px 0 #a78f73,0 8px 16px #0008;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:8px}
+#die i{width:11px;height:11px;border-radius:50%;background:#2b1636;margin:auto;opacity:0}
+#die.roll{animation:rl .5s ease-out}
+@keyframes rl{40%{transform:rotate(220deg) scale(1.15) translateY(-8px)}100%{transform:rotate(360deg)}}
+#rollBtn{width:100%;margin-top:8px;font-size:18px;font-weight:700;padding:12px;border-radius:12px;border:0;background:linear-gradient(180deg,#f7d36b,#e0a526);color:#3b2000;cursor:pointer;box-shadow:0 4px 0 #9c6b10}
+#rollBtn:disabled{filter:grayscale(.8) brightness(.7)}
+#hint{font-size:13px;color:var(--muted);margin-top:6px}
+#score{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:13px}
+#score .p{border-radius:8px;padding:6px;background:#1c130d;border-left:5px solid}
+#score .p.act{outline:2px solid var(--gold)}
+.bar{height:6px;background:#3a271a;border-radius:3px;margin-top:4px;overflow:hidden}.bar i{display:block;height:100%}
+#log{font-size:13px;line-height:1.45;max-height:150px;overflow:auto}
+#log div{border-bottom:1px dashed #5a3d27;padding:2px 0}
+.modal{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;z-index:20;padding:12px}
+.modal[hidden]{display:none}
+.box{background:#2b1d14;border:1px solid #6a4a30;border-radius:16px;max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:16px}
+.box h2{margin:0 0 8px;font-size:20px}
+.box h3{margin:14px 0 4px;font-size:15px;color:var(--gold)}
+.box p,.box li{font-size:14px;line-height:1.5}
+.box ul{padding-left:18px;margin:4px 0}
+.seatRow{display:flex;align-items:center;gap:8px;margin:6px 0}
+.sw{width:22px;height:22px;border-radius:50%;border:2px solid #fff}
+.seatRow span{flex:1;font-size:14px}
+select{background:#1c130d;color:var(--ink);border:1px solid #6a4a30;border-radius:8px;padding:6px;font-size:14px}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:14px}
+.big{width:100%;margin-top:12px;font-size:17px;font-weight:700;padding:12px;border-radius:12px;border:0;background:linear-gradient(180deg,#f7d36b,#e0a526);color:#3b2000;cursor:pointer}
+.sec{background:#3a271a;color:var(--ink);border:1px solid #6a4a30}
+#toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#f2c14e;color:#2b1600;font-weight:700;padding:8px 14px;border-radius:20px;z-index:30;opacity:0;transition:opacity .3s;pointer-events:none;font-size:14px;text-align:center;max-width:92vw}
+#toast.on{opacity:1}
+.tgt{animation:pu 1s infinite}
+@keyframes pu{50%{opacity:.35}}
+</style>
+<link rel="manifest" href="/vyuhx/manifest.webmanifest">
+<link rel="icon" href="/vyuhx/icon-192.png">
+<link rel="apple-touch-icon" href="/vyuhx/icon-192.png">
+<script src="/vyuhx/app.js" defer></script>
+</head>
+<body>
+<header>
+  <h1><span class="brand">VyuhX <i>· Break the ancient formations · व्यूहभेदी भव</i></span><br>सर्वतोभद्रव्यूहः · Sarvatobhadra<small>the fortress open on every side · hold the sanctum</small></h1>
+  <div style="display:flex;gap:6px"><a class="hb" href="/vyuhx/" target="_blank" rel="noopener" style="text-decoration:none">VyuhX ☰</a><button class="hb" id="rulesBtn">Rules</button><button class="hb" id="newBtn">New game</button></div>
+</header>
+<main>
+  <div id="boardWrap"><svg id="B" viewBox="0 0 800 800"></svg></div>
+  <div id="side">
+    <div class="card">
+      <div id="turnRow"><div id="who">—</div><div id="die"></div></div>
+      <button id="rollBtn">Roll</button>
+      <div id="hint"></div>
+    </div>
+    <div class="card"><div id="score"></div><div id="roundInfo" style="font-size:12px;color:var(--muted);margin-top:6px"></div></div>
+    <div class="card"><div id="log"></div></div>
+  </div>
+</main>
+
+<div class="modal" id="setup" hidden><div class="box">
+  <h2>New battle</h2>
+  <p style="margin:0 0 6px;color:var(--muted)">Two to four armies, one at each side of the fortress.</p>
+  <div id="seatRows"></div>
+  <div class="opts">
+    <label>Computer <select id="optAI"><option value="easy">Easy</option><option value="hard" selected>Hard</option></select></label>
+    <label>Speed <select id="optSpd"><option value="1">Normal</option><option value="0.5">Fast</option><option value="0.15">Very fast</option></select></label>
+  </div>
+  <button class="big" id="startBtn">Start</button>
+  <button class="big sec" id="rulesBtn2">Read the rules</button>
+</div></div>
+
+<div class="modal" id="rules" hidden><div class="box">
+  <h2>How Sarvatobhadra is played</h2>
+  <p><i>Sarvato-bhadra</i>: auspicious on every side. A square fortress with gates facing all four directions and a sanctum at its heart. Four armies attack from four sides, and the sanctum belongs to whoever can hold it.</p>
+  <h3>The fortress</h3>
+  <ul>
+   <li>An 11 × 11 grid. The <b>outer wall</b> has one gate in the middle of each side. The <b>inner wall</b> has four gates set off-centre like a turning wheel, so no army has a straight road in.</li>
+   <li>Inside the inner wall is the <b>sanctum</b> (the 3 × 3 golden square). Its centre is the <b>Bhadra-pīṭha</b>.</li>
+   <li>The 8 boxes just inside each gate (🛡) are safe: nobody can be captured there.</li>
+  </ul>
+  <h3>Your turn</h3>
+  <ul>
+   <li>Each army has <b>4 warriors</b>. Roll one die and move <b>one</b> warrior <b>exactly</b> that many steps, up, down, left or right, turning as you like.</li>
+   <li>You may not step through walls (only through gates), through any other warrior, or on the same box twice in one move.</li>
+   <li>A warrior in camp enters on your side's entry box (★); entering counts as the first step.</li>
+   <li>Ending your move on an enemy warrior (not on a 🛡 box) <b>captures</b> it: it goes back to its camp.</li>
+   <li>Warriors block. Standing in a gateway can hold it shut against everyone.</li>
+  </ul>
+  <h3>Scoring (end of every round)</h3>
+  <ul>
+   <li>When every army has had its turn, each warrior inside the sanctum scores: <b>2 points</b> on the Bhadra-pīṭha, <b>1 point</b> on any other sanctum box.</li>
+   <li>The first army to reach <b>15 points</b> wins. If two reach it in the same round, the higher score wins; if tied, play another round.</li>
+  </ul>
+  <h3>🖨️ On paper</h3>
+  <p>Print the board, use one die, 4 pawns per army and a score track (1–15) along the edge. Nothing moves by itself.</p>
+  <button class="big" onclick="document.getElementById('rules').hidden=true">Got it</button>
+</div></div>
+<div id="toast"></div>
+
+<script>
+'use strict';
+const S=11,C=5,CELL=60,OFF=70,NW=4,TARGET=15;
+const SEATS=[
+ {c:'#e53935',n:'Red',side:'north',entry:[0,5]},
+ {c:'#1e78d8',n:'Blue',side:'east',entry:[5,10]},
+ {c:'#2e9d48',n:'Green',side:'south',entry:[10,5]},
+ {c:'#d49a00',n:'Gold',side:'west',entry:[5,0]}];
+const id=(r,c)=>r*S+c, rc=i=>[Math.floor(i/S),i%S];
+const ring=i=>{const[r,c]=rc(i);return Math.max(Math.abs(r-C),Math.abs(c-C))};
+const OUTER_G=[[[0,5],[1,5]],[[5,10],[5,9]],[[10,5],[9,5]],[[5,0],[5,1]]];
+const INNER_G=[[[2,7],[3,7]],[[7,8],[7,7]],[[8,3],[7,3]],[[3,2],[3,3]]];
+const key=(a,b)=>a<b?a+'-'+b:b+'-'+a;
+const GATES=new Set([...OUTER_G,...INNER_G].map(([a,b])=>key(id(...a),id(...b))));
+const SAFE=new Set([...OUTER_G,...INNER_G].map(([a,b])=>id(...b)));
+const inSanctum=i=>ring(i)<=1, CENTER=id(5,5);
+function passable(a,b){const ra=ring(a),rb=ring(b);
+  if((ra===5&&rb===4)||(ra===4&&rb===5)||(ra===3&&rb===2)||(ra===2&&rb===3))return GATES.has(key(a,b));return true}
+const NB=[...Array(S*S)].map((_,i)=>{const[r,c]=rc(i);return[[r-1,c],[r+1,c],[r,c-1],[r,c+1]].filter(([y,x])=>y>=0&&y<S&&x>=0&&x<S).map(([y,x])=>id(y,x)).filter(j=>passable(i,j))});
+// all-pairs shortest distances (walls only)
+const DIST=[...Array(S*S)].map((_,s)=>{const d=Array(S*S).fill(99);d[s]=0;const q=[s];while(q.length){const u=q.shift();NB[u].forEach(v=>{if(d[v]>d[u]+1){d[v]=d[u]+1;q.push(v)}})}return d});
+
+/* ---------- state ---------- */
+const $=x=>document.getElementById(x);
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let G=null,busy=false,sel=-1,MOV=[];
+function newGame(cfg){return{cfg,seats:cfg.seats.map(t=>({type:t,w:t==='off'?[]:Array(NW).fill(-1),score:0})),turn:-1,round:1,die:0,over:false,log:[],winner:-1}}
+const active=g=>g.seats.map((s,i)=>i).filter(i=>g.seats[i].type!=='off');
+function occ(g){const o=new Map();g.seats.forEach((s,si)=>s.w.forEach((p,wi)=>{if(p>=0)o.set(p,[si,wi])}));return o}
+
+/* ---------- moves: every end cell reachable in exactly n steps without revisits ---------- */
+function movesFor(g,seat,n){
+  const o=occ(g),out=[];const seenCamp=new Set();
+  g.seats[seat].w.forEach((p,wi)=>{
+    let start=p,steps=n,pre=[];
+    if(p<0){ if(seenCamp.has('c'))return; seenCamp.add('c');
+      const e=id(...SEATS[seat].entry);
+      const oc=o.get(e);
+      if(n===1){if(!oc)out.push({wi,to:e,path:[e]});else if(oc[0]!==seat&&!SAFE.has(e))out.push({wi,to:e,path:[e],cap:oc});return}
+      if(oc)return; start=e;steps=n-1;pre=[e];
+    }
+    const ends=new Map();const vis=new Set([start]);
+    (function dfs(u,left,path){
+      if(left===0){if(!ends.has(u))ends.set(u,path.slice());return}
+      for(const v of NB[u]){if(vis.has(v))continue;const oc=o.get(v);
+        if(oc){if(left===1&&oc[0]!==seat&&!SAFE.has(v)&&!ends.has(v))ends.set(v,path.concat([v]));continue}
+        vis.add(v);path.push(v);dfs(v,left-1,path);path.pop();vis.delete(v)}
+    })(start,steps,pre.slice());
+    ends.forEach((path,to)=>{if(to===p)return;const oc=o.get(to);out.push({wi,to,path,cap:oc&&oc[0]!==seat?oc:null})});
+  });
+  return out;
+}
+
+/* ---------- AI ---------- */
+const posVal=p=>p<0?0:p===CENTER?60:inSanctum(p)?42:ring(p)<=2?18:ring(p)<=4?8:3;
+function threatAt(g,seat,cell){
+  if(cell<0||SAFE.has(cell))return 0;let t=0;
+  g.seats.forEach((s,si)=>{if(si===seat||s.type==='off')return;s.w.forEach(p=>{
+    const d=p<0?(1+DIST[id(...SEATS[si].entry)][cell]):DIST[p][cell];
+    if(d>=1&&d<=6){let k=0;for(let n=d;n<=6;n+=2)k++;t+=k/6}})});
+  return Math.min(1,t);
+}
+function evalMove(g,seat,m){
+  const g2={...g,seats:g.seats.map(s=>({...s,w:s.w.slice()}))};
+  const from=g2.seats[seat].w[m.wi];g2.seats[seat].w[m.wi]=m.to;
+  let v=posVal(m.to)-posVal(from)+(m.to>=0?(-DIST[m.to][CENTER]+DIST[from<0?id(...SEATS[seat].entry):from][CENTER])*2:0);
+  if(m.cap){const vp=g.seats[m.cap[0]].w[m.cap[1]];v+=30+posVal(vp);g2.seats[m.cap[0]].w[m.cap[1]]=-1;
+    const lead=Math.max(...active(g).map(i=>g.seats[i].score));if(g.seats[m.cap[0]].score===lead)v+=15}
+  v-=threatAt(g2,seat,m.to)*(posVal(m.to)+20)*.9;
+  if(from>=0)v+=threatAt(g,seat,from)*(posVal(from)+20)*.6;
+  // holding a gate that leads to the sanctum is useful
+  if(INNER_G.some(([a,b])=>id(...b)===m.to))v+=6;
+  return v+Math.random()*2;
+}
+function aiPick(g,seat,ms){if(g.cfg.ai==='easy'&&Math.random()<.4)return ms[Math.floor(Math.random()*ms.length)];let b=ms[0],bv=-1e9;ms.forEach(m=>{const v=evalMove(g,seat,m);if(v>bv){bv=v;b=m}});return b}
+
+/* ---------- drawing ---------- */
+const X=c=>OFF+c*CELL+CELL/2,Y=r=>OFF+r*CELL+CELL/2;
+function campXY(si,wi){const s=SEATS[si].side,k=(wi-1.5)*40;
+  if(s==='north')return[X(5)+k+ (k>=0?60:-60),30];if(s==='south')return[X(5)+k+(k>=0?60:-60),770];
+  if(s==='east')return[770,Y(5)+k+(k>=0?60:-60)];return[30,Y(5)+k+(k>=0?60:-60)]}
+function drawBoard(){
+  let s=`<defs><radialGradient id="gS" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#fff2b0"/><stop offset="1" stop-color="#e0a526"/></radialGradient>
+   <filter id="sh"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity=".5"/></filter></defs>
+   <rect width="800" height="800" rx="26" fill="#3a2516"/>`;
+  // cells
+  for(let i=0;i<S*S;i++){const[r,c]=rc(i),R=ring(i);
+    let f=R===5?'#7a5536':R>=3?'#a8794c':R===2?'#c99a5e':'#f0c86a';
+    if(i===CENTER)f='url(#gS)';
+    s+=`<rect x="${OFF+c*CELL+2}" y="${OFF+r*CELL+2}" width="${CELL-4}" height="${CELL-4}" rx="7" fill="${f}" opacity="${R===5?.85:1}"/>`;
+    if(SAFE.has(i))s+=`<path d="M${X(c)} ${Y(r)-12} l10 4 v7 c0 7 -5 11 -10 13 c-5 -2 -10 -6 -10 -13 v-7z" fill="#e7eef7" opacity=".85" stroke="#5b7491" stroke-width="1.5"/>`;
+  }
+  // sanctum pattern
+  s+=`<rect x="${OFF+4*CELL}" y="${OFF+4*CELL}" width="${3*CELL}" height="${3*CELL}" fill="none" stroke="#fff3b0" stroke-width="3" rx="8"/>
+   <g transform="translate(${X(5)} ${Y(5)})"><path d="M0 -22 L6 -6 L22 0 L6 6 L0 22 L-6 6 L-22 0 L-6 -6Z" fill="#b8790f" opacity=".7"/><circle r="7" fill="#fff6c8"/></g>`;
+  // walls: draw a thick segment on every blocked edge between rings 5/4 and 3/2
+  for(let i=0;i<S*S;i++){const[r,c]=rc(i);[[0,1],[1,0]].forEach(([dr,dc])=>{const r2=r+dr,c2=c+dc;if(r2>=S||c2>=S)return;const j=id(r2,c2),a=ring(i),b=ring(j);
+    const wall=((a===5&&b===4)||(a===4&&b===5)||(a===3&&b===2)||(a===2&&b===3));
+    if(!wall)return;const gate=GATES.has(key(i,j));
+    if(dr===1){const y=OFF+r2*CELL,x1=OFF+c*CELL,x2=x1+CELL;s+=gate?`<line x1="${x1+8}" y1="${y}" x2="${x2-8}" y2="${y}" stroke="#ffcf3f" stroke-width="5" stroke-dasharray="3 5"/>`:`<line x1="${x1-1}" y1="${y}" x2="${x2+1}" y2="${y}" stroke="#f3e2bd" stroke-width="10" stroke-linecap="square"/>`}
+    else{const x=OFF+c2*CELL,y1=OFF+r*CELL,y2=y1+CELL;s+=gate?`<line x1="${x}" y1="${y1+8}" x2="${x}" y2="${y2-8}" stroke="#ffcf3f" stroke-width="5" stroke-dasharray="3 5"/>`:`<line x1="${x}" y1="${y1-1}" x2="${x}" y2="${y2+1}" stroke="#f3e2bd" stroke-width="10" stroke-linecap="square"/>`}
+  })}
+  // entry stars + camps
+  SEATS.forEach((p,si)=>{const on=G&&G.seats[si].type!=='off';const[r,c]=p.entry;
+    s+=`<g opacity="${on?1:.25}"><circle cx="${X(c)}" cy="${Y(r)}" r="22" fill="none" stroke="${p.c}" stroke-width="4"/><text x="${X(c)}" y="${Y(r)+7}" text-anchor="middle" font-size="20" fill="${p.c}">★</text>
+      ${[0,1,2,3].map(wi=>{const[x,y]=campXY(si,wi);return`<circle cx="${x}" cy="${y}" r="16" fill="#1c130d" stroke="${p.c}" stroke-width="2" stroke-dasharray="3 2"/>`}).join('')}</g>`});
+  s+=`<g id="hl"></g><g id="pcs"></g><rect id="hit" width="800" height="800" fill="transparent"/>`;
+  $('B').innerHTML=s;
+  $('hit').onclick=e=>{const pt=$('B').createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform($('B').getScreenCTM().inverse());tapAt(q.x,q.y)};
+}
+function wXY(si,wi,p){return p<0?campXY(si,wi):[X(rc(p)[1]),Y(rc(p)[0])]}
+function drawPieces(){
+  let h='';
+  G.seats.forEach((s,si)=>s.w.forEach((p,wi)=>{const[x,y]=wXY(si,wi,p),c=SEATS[si].c,can=MOV.some(m=>m.wi===wi)&&si===G.turn&&myTurn();
+    h+=`<g>${can?`<circle cx="${x}" cy="${y}" r="27" fill="none" stroke="#fff" stroke-width="3" class="tgt"/>`:''}${sel===wi&&si===G.turn?`<circle cx="${x}" cy="${y}" r="27" fill="none" stroke="#f2c14e" stroke-width="5"/>`:''}
+     <circle cx="${x}" cy="${y+3}" r="19" fill="#0007"/><circle cx="${x}" cy="${y}" r="19" fill="${c}" stroke="#fff" stroke-width="3"/><circle cx="${x-6}" cy="${y-7}" r="6" fill="#fff" opacity=".5"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">${wi+1}</text></g>`}));
+  $('pcs').innerHTML=h;
+  let hl='';
+  if(sel>=0)MOV.filter(m=>m.wi===sel).forEach(m=>{const[r,c]=rc(m.to);hl+=`<circle class="tgt" cx="${X(c)}" cy="${Y(r)}" r="15" fill="${m.cap?'#ff4d40':'#7dd87d'}"/>`});
+  $('hl').innerHTML=hl;
+}
+
+/* ---------- UI ---------- */
+const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+function showDie(v){$('die').innerHTML=[...Array(9)].map((_,i)=>`<i style="opacity:${v&&PIPS[v].includes(i)?1:0}"></i>`).join('')}
+function toast(t){const e=$('toast');e.innerHTML=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1700*spd())}
+function log(t){G.log.unshift(t);G.log=G.log.slice(0,40);$('log').innerHTML=G.log.map(x=>`<div>${x}</div>`).join('')}
+const nm=si=>`<b style="color:${SEATS[si].c}">${SEATS[si].n}</b>`;
+const spd=()=>G?+G.cfg.spd:1;
+const wait=ms=>new Promise(r=>setTimeout(r,ms*spd()));
+const myTurn=()=>G&&!G.over&&G.turn>=0&&G.seats[G.turn].type==='human';
+let AC=null;function ac(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();return AC}catch(e){return null}}
+function tone(f,d=.12,v=.08,type='sine',at=0){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,c.currentTime+at);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+at+d);o.connect(g).connect(c.destination);o.start(c.currentTime+at);o.stop(c.currentTime+at+d+.02)}
+const SND={step:()=>tone(600,.05,.04,'triangle'),roll:()=>{for(let i=0;i<5;i++)tone(200+Math.random()*300,.04,.05,'square',i*.06)},cap:()=>tone(150,.25,.12,'sawtooth'),bell:()=>[784,988,1175].forEach((f,i)=>tone(f,.35,.06,'sine',i*.08)),win:()=>[523,659,784,1046,784,1046].forEach((f,i)=>tone(f,.3,.09,'triangle',i*.14))};
+function updateSide(){
+  $('score').innerHTML=G.seats.map((s,si)=>s.type==='off'?'':`<div class="p${si===G.turn?' act':''}" style="border-color:${SEATS[si].c}"><b>${SEATS[si].n}</b> ${s.type==='cpu'?'🤖':'🙂'} · <b>${s.score}</b>/${TARGET}<br><span style="font-size:11px;color:var(--muted)">in sanctum: ${s.w.filter(p=>p>=0&&inSanctum(p)).length}</span><div class="bar"><i style="width:${Math.min(100,s.score/TARGET*100)}%;background:${SEATS[si].c}"></i></div></div>`).join('');
+  $('roundInfo').textContent=`Round ${G.round}. Sanctum scores at the end of every round: centre 2, other sanctum boxes 1.`;
+  if(G.over){$('who').innerHTML=`🏆 ${nm(G.winner)} holds the sanctum and wins!`;return}
+  if(G.turn>=0)$('who').innerHTML=`${nm(G.turn)}<small>${myTurn()?'your turn':'computer'}</small>`;
+}
+function nextTurn(){
+  const order=active(G);let idx=order.indexOf(G.turn);
+  if(G.turn>=0&&idx===order.length-1){if(scoreRound())return;G.round++}
+  idx=(idx+1)%order.length;G.turn=order[idx];G.die=0;MOV=[];sel=-1;showDie(0);
+  const human=myTurn();$('rollBtn').disabled=!human;$('rollBtn').textContent=human?`Roll (${SEATS[G.turn].n})`:'Computer is playing…';
+  $('hint').textContent=human?'Roll, then tap a warrior and a glowing box.':'';
+  updateSide();drawPieces();store.set('sb_game',G);
+  if(!human)setTimeout(doRoll,450*spd());
+}
+function scoreRound(){
+  const gains=active(G).map(si=>{let g=0;G.seats[si].w.forEach(p=>{if(p===CENTER)g+=2;else if(p>=0&&inSanctum(p))g+=1});G.seats[si].score+=g;return[si,g]});
+  const got=gains.filter(x=>x[1]>0);
+  if(got.length){SND.bell();log(`🔔 Round ${G.round} scoring: ${got.map(([si,g])=>`${nm(si)} +${g}`).join(', ')}.`)}
+  const top=active(G).filter(si=>G.seats[si].score>=TARGET).sort((a,b)=>G.seats[b].score-G.seats[a].score);
+  if(top.length&&(top.length===1||G.seats[top[0]].score>G.seats[top[1]].score)){
+    G.over=true;G.winner=top[0];SND.win();toast(`🏆 ${SEATS[G.winner].n} wins!`);log(`🏆 ${nm(G.winner)} reaches ${G.seats[G.winner].score} points and wins.`);
+    updateSide();$('rollBtn').disabled=true;$('rollBtn').textContent='Battle over';$('hint').innerHTML='<button class="big" onclick="openSetup()">Play again</button>';
+    window.__result={winner:G.winner,rounds:G.round};drawPieces();return true}
+  updateSide();return false;
+}
+async function doRoll(){
+  if(busy||G.over)return;busy=true;$('rollBtn').disabled=true;
+  SND.roll();const d=$('die');d.classList.remove('roll');void d.offsetWidth;d.classList.add('roll');
+  for(let i=0;i<5;i++){showDie(1+Math.floor(Math.random()*6));await wait(65)}
+  G.die=1+Math.floor(Math.random()*6);showDie(G.die);await wait(180);
+  MOV=movesFor(G,G.turn,G.die);busy=false;
+  if(!MOV.length){log(`${nm(G.turn)} rolled ${G.die}: no move.`);await wait(500);nextTurn();return}
+  if(!myTurn()){const m=aiPick(G,G.turn,MOV);await wait(200);await doMove(m);return}
+  drawPieces();$('hint').textContent=`You rolled ${G.die}. Tap a glowing warrior.`;
+}
+function tapAt(x,y){
+  if(!myTurn()||busy||!MOV.length)return;
+  // a warrior?
+  let hitW=-1;G.seats[G.turn].w.forEach((p,wi)=>{const[a,b]=wXY(G.turn,wi,p);if(Math.hypot(a-x,b-y)<28&&MOV.some(m=>m.wi===wi))hitW=wi});
+  if(sel>=0){const c=Math.floor((x-OFF)/CELL),r=Math.floor((y-OFF)/CELL);if(r>=0&&r<S&&c>=0&&c<S){const m=MOV.find(m=>m.wi===sel&&m.to===id(r,c));if(m&&hitW<0){doMove(m);return}if(m&&hitW>=0&&G.seats[G.turn].w[hitW]!==id(r,c)){doMove(m);return}}}
+  if(hitW>=0){sel=hitW;SND.step();$('hint').textContent='Now tap a glowing box (red = capture).';drawPieces()}
+}
+async function doMove(m){
+  busy=true;const seat=G.turn,w=G.seats[seat].w;sel=-1;const from=w[m.wi];MOV=[];
+  for(const p of m.path){w[m.wi]=p;drawPieces();SND.step();await wait(110)}
+  let msg=`${nm(seat)} rolled ${G.die}: warrior ${m.wi+1} ${from<0?'enters the fortress':'moves'}${inSanctum(m.to)?' into the sanctum':''}.`;
+  if(m.cap){const[si,wi]=m.cap;G.seats[si].w[wi]=-1;SND.cap();msg+=` Captures ${nm(si)}'s warrior ${wi+1}!`;toast('⚔️ Capture!')}
+  log(msg);drawPieces();updateSide();await wait(250);busy=false;nextTurn();
+}
+
+/* ---------- setup ---------- */
+function openSetup(){let c=store.get('sb_cfg');if(!c||!c.seats||c.seats.length!==4)c={seats:['human','cpu','cpu','cpu'],ai:'hard',spd:'1'};
+  $('seatRows').innerHTML=SEATS.map((p,i)=>`<div class="seatRow"><div class="sw" style="background:${p.c}"></div><span>${p.n} · ${p.side}</span><select data-i="${i}"><option value="human">Human</option><option value="cpu">Computer</option><option value="off">Empty</option></select></div>`).join('');
+  $('seatRows').querySelectorAll('select').forEach(s=>s.value=c.seats[+s.dataset.i]);$('optAI').value=c.ai;$('optSpd').value=c.spd;$('setup').hidden=false}
+function start(cfg){store.set('sb_cfg',cfg);G=newGame(cfg);$('setup').hidden=true;$('log').innerHTML='';$('hint').textContent='';drawBoard();log('The fortress stands open on every side. Seize the sanctum!');nextTurn()}
+$('startBtn').onclick=()=>{const seats=[...$('seatRows').querySelectorAll('select')].map(s=>s.value);if(seats.filter(s=>s!=='off').length<2){toast('Seat at least two armies.');return}ac();start({seats,ai:$('optAI').value,spd:$('optSpd').value})};
+$('rollBtn').onclick=()=>{ac();doRoll()};
+$('newBtn').onclick=openSetup;$('rulesBtn').onclick=$('rulesBtn2').onclick=()=>{$('rules').hidden=false};
+window.__start=start;window.__G=()=>G;window.__mov=()=>MOV;window.__wxy=wXY;window.__cell=i=>[X(rc(i)[1]),Y(rc(i)[0])];
+G=newGame({seats:['human','cpu','cpu','cpu'],ai:'hard',spd:'1'});drawBoard();drawPieces();updateSide();showDie(0);openSetup();
+</script>
+</body>
+</html>

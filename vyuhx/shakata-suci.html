@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>VyuhX · Śakaṭa–Sūcī · शकटसूचीव्यूहः — Arjuna's fourteenth day</title>
+<style>
+:root{--ink:#fff6ea;--gold:#f2c14e;--muted:#dcc7a8;--panel:#2a1d12}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(circle at 50% 0,#6b3f1c,#120a04 72%);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;gap:8px}
+h1{font-size:18px;margin:0}
+h1 small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.brand{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.5px;color:#1b1026;background:linear-gradient(90deg,#f7d36b,#ffb347);border-radius:6px;padding:2px 7px;margin-bottom:3px}.brand i{font-style:normal;font-weight:600;color:#3b2000}
+.hb{background:#3b2a1a;color:var(--ink);border:1px solid #6a4a2c;border-radius:10px;padding:7px 10px;font-size:13px;cursor:pointer}
+main{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:0 8px 16px}
+#boardWrap{width:min(100%,520px)}
+svg#B{width:100%;height:auto;display:block;touch-action:manipulation}
+#side{width:min(100%,360px);display:flex;flex-direction:column;gap:8px}
+.card{background:var(--panel);border:1px solid #5a3e24;border-radius:14px;padding:10px}
+#status{font-size:15px}
+#status small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.btns button{padding:10px;border-radius:10px;border:1px solid #6a4a2c;background:#3b2a1a;color:var(--ink);font-size:14px;cursor:pointer}
+.btns button.gold{background:linear-gradient(180deg,#f7d36b,#e0a526);color:#3b2000;border:0;font-weight:800}
+.btns button:disabled{opacity:.4}
+#levels{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#levels button{padding:8px 4px;border-radius:10px;border:1px solid #6a4a2c;background:#1c130b;color:var(--ink);font-size:13px;cursor:pointer}
+#levels button.cur{outline:2px solid var(--gold)}
+#log{font-size:13px;line-height:1.45;max-height:130px;overflow:auto}
+#log div{border-bottom:1px dashed #5a3e24;padding:2px 0}
+.modal{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;z-index:20;padding:12px}
+.modal[hidden]{display:none}
+.box{background:#2a1d12;border:1px solid #6a4a2c;border-radius:16px;max-width:520px;width:100%;max-height:calc(100dvh - 24px);max-height:min(92vh,calc(100dvh - 24px));overflow:auto;padding:16px}
+.box h2{margin:0 0 8px;font-size:20px}
+.box h3{margin:14px 0 4px;font-size:15px;color:var(--gold)}
+.box p,.box li{font-size:14px;line-height:1.5}
+.box ul{padding-left:18px;margin:4px 0}
+.big{width:100%;margin-top:12px;font-size:17px;font-weight:700;padding:12px;border-radius:12px;border:0;background:linear-gradient(180deg,#f7d36b,#e0a526);color:#3b2000;cursor:pointer}
+#toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#f2c14e;color:#2b1600;font-weight:700;padding:8px 14px;border-radius:20px;z-index:30;opacity:0;transition:opacity .3s;pointer-events:none;font-size:14px;text-align:center;max-width:92vw}
+#toast.on{opacity:1}
+.tgt{animation:pu 1s infinite}
+@keyframes pu{50%{opacity:.35}}
+</style>
+<link rel="manifest" href="/vyuhx/manifest.webmanifest">
+<link rel="icon" href="/vyuhx/icon-192.png">
+<link rel="apple-touch-icon" href="/vyuhx/icon-192.png">
+<script src="/vyuhx/app.js" defer></script>
+</head>
+<body>
+<header>
+  <h1><span class="brand">VyuhX <i>· Break the ancient formations · व्यूहभेदी भव</i></span><br>शकटसूचीव्यूहः · Śakaṭa–Sūcī<small>Arjuna's fourteenth day · reach Jayadratha before sunset</small></h1>
+  <div style="display:flex;gap:6px"><a class="hb" href="/vyuhx/" target="_blank" rel="noopener" style="text-decoration:none">VyuhX ☰</a><button class="hb" id="rulesBtn">Rules</button></div>
+</header>
+<main>
+  <div id="boardWrap"><svg id="B" viewBox="0 0 540 720"></svg></div>
+  <div id="side">
+    <div class="card"><div id="status">—</div>
+      <div class="btns"><button class="gold" id="eclBtn">☀️→🌑 Sudarśana</button><button id="waitBtn">⏸ Hold position</button><button id="undoBtn">↶ Undo</button><button id="hintBtn">💡 Hint</button><button id="restartBtn" style="grid-column:span 2">⟲ Restart level</button></div>
+    </div>
+    <div class="card"><div style="font-size:13px;margin-bottom:6px;color:var(--muted)">Levels (stars = turns left at victory)</div><div id="levels"></div></div>
+    <div class="card"><div id="log"></div></div>
+  </div>
+</main>
+
+<div class="modal" id="rules" style="align-items:flex-start"><div class="box">
+  <button class="big" style="margin:0 0 12px" onclick="document.getElementById('rules').hidden=true">▶ Begin · आरम्भ</button>
+  <h2>The fourteenth day</h2>
+  <p>Arjuna has sworn to slay Jayadratha before the sun sets, or enter the fire himself. Droṇa hides Jayadratha deep inside a <b>Śakaṭa</b> (cart) formation, at the tip of a <b>Sūcī</b> (needle), walled in on three sides. This is a solo puzzle campaign: every guard moves by fixed rules, so each level can be solved by thinking ahead.</p>
+  <h3>Your turn (one action)</h3>
+  <ul>
+   <li><b>Drive</b> the chariot 1 or 2 boxes, up/down/left/right (tap a green box).</li>
+   <li><b>Shoot</b> an enemy in a straight line up to 4 boxes away with nothing in between (tap it). Jayadratha is ringed by shields: you must be within <b>2 boxes</b> of him. Arrows are limited (🏹). An elephant needs two arrows.</li>
+   <li><b>How to shoot:</b> there is no shoot button. An enemy you can hit gets <b>red target rings</b> 🎯; just tap that enemy.</li>
+   <li><b>Hold</b> position.</li>
+   <li><b>Sudarśana</b> (once per level): Kṛṣṇa hides the sun with his discus. For <b>2 turns</b> every guard believes the day is over: no guard moves or strikes, and <b>Jayadratha steps out</b> of his hiding place. Shoot him while he is out. The sun still runs on behind the discus.</li>
+  </ul>
+  <h3>Danger</h3>
+  <ul>
+   <li>Red boxes are where guards strike. Ending your turn on red means capture.</li>
+   <li><b>प Foot-soldiers</b> march back and forth along their routes; they strike the box in front of them, and catch you if they march into you.</li>
+   <li><b>ध Archers</b> stand still, turn a quarter clockwise each turn, and strike up to 3 boxes in the direction they face.</li>
+   <li><b>ग Elephants</b> just block the way.</li>
+   <li><b>म Mahārathī</b> (Karṇa, Kṛpa and Aśvatthāmā guarded Jayadratha): he <b>hunts you</b>, driving one box towards you every turn, and strikes <b>all four boxes around him</b>. Out-drive him (you move 2, he moves 1) or bring him down with one arrow.</li>
+  </ul>
+  <h3>Winning</h3>
+  <p>Shoot Jayadratha before the sun reaches the western horizon. Stars: ★★★ with plenty of daylight left, ★★, ★ just in time. 💡 Hint shows a winning next move.</p>
+  <button class="big" onclick="document.getElementById('rules').hidden=true">Begin</button>
+</div></div>
+<div id="toast"></div>
+
+<script>
+'use strict';
+/* ---------- levels ---------- */
+// # wall, . floor, A Arjuna, J Jayadratha's hide, o where he steps out, E elephant, R archer (facing given in rf)
+const LEVELS=[
+ {n:'Dawn on Kurukṣetra',arrows:2,map:[
+  '#########',
+  '####J####',
+  '#C..o...#',
+  '#.......#',
+  '#.#...#.#',
+  '#.......#',
+  '#.#...#.#',
+  '#.......#',
+  '#.......#',
+  '#...A...#',
+  '#########'],
+  pat:[[[5,1],[5,7]],[[3,7],[3,1]]],rf:[]},
+ {n:'The cart-pole',arrows:1,map:[
+  '#########',
+  '####J####',
+  '###.o.###',
+  '####R####',
+  '####.####',
+  '#......C#',
+  '####.####',
+  '####.####',
+  '#.......#',
+  '#...A...#',
+  '#########'],
+  pat:[[[5,1],[5,7]],[[8,7],[8,1]]],rf:[2]},
+ {n:'The elephant gate',arrows:2,map:[
+  '#########',
+  '####J####',
+  '##..o..##',
+  '##.###.##',
+  '#C..E...#',
+  '#.#####.#',
+  '#.......#',
+  '###.#.###',
+  '#.......#',
+  '#R..A...#',
+  '#########'],
+  pat:[[[6,1],[6,7]],[[2,2],[2,3]],[[2,6],[2,5]]],rf:[1]},
+ {n:'The needle\'s eye',arrows:1,map:[
+  '#########',
+  '####J####',
+  '#R.Co..R#',
+  '###.#.###',
+  '#.......#',
+  '#.#.#.#.#',
+  '#.......#',
+  '#.#.#.#.#',
+  '#.......#',
+  '#...A...#',
+  '#########'],
+  pat:[[[4,1],[4,7]],[[6,7],[6,1]],[[8,1],[8,7]]],rf:[1,3]},
+ {n:'Droṇa\'s last wall',arrows:2,map:[
+  '#########',
+  '####J####',
+  '##RCo.R##',
+  '####.####',
+  '#.......#',
+  '#.##E##.#',
+  '#.......#',
+  '#.#R#.#.#',
+  '#.......#',
+  '#...A...#',
+  '#########'],
+  pat:[[[4,1],[4,7]],[[6,7],[6,1]],[[8,1],[8,7]]],rf:[1,3,0]},
+ {n:'Karṇa gives chase',arrows:2,map:[
+  '#########',
+  '####J####',
+  '#C..o..C#',
+  '#.#####.#',
+  '#.......#',
+  '#.##.##.#',
+  '#.......#',
+  '#.#...#.#',
+  '#.......#',
+  '#...A...#',
+  '#########'],
+  pat:[[[4,1],[4,7]]],rf:[]},
+ {n:'The archers\' gallery',arrows:2,map:[
+  '#########',
+  '####J####',
+  '#R..o..R#',
+  '#.#####.#',
+  '#R.....R#',
+  '#.#.#.#.#',
+  '#.......#',
+  '#.#.E.#.#',
+  '#.......#',
+  '#C..A...#',
+  '#########'],
+  pat:[[[6,1],[6,7]],[[8,7],[8,1]]],rf:[1,3,1,3]},
+ {n:'The double cart',arrows:3,map:[
+  '#########',
+  '####J####',
+  '###.o.###',
+  '#C#.E.#C#',
+  '#.......#',
+  '#.#R.R#.#',
+  '#.......#',
+  '###.#.###',
+  '#.......#',
+  '#...A...#',
+  '#########'],
+  pat:[[[4,1],[4,7]],[[6,7],[6,1]],[[8,1],[8,7]]],rf:[2,2]},
+ {n:'Aśvatthāmā\'s ring',arrows:3,map:[
+  '#########',
+  '####J####',
+  '#..RoR..#',
+  '#.#####.#',
+  '#C.....C#',
+  '#.#.#.#.#',
+  '#.......#',
+  '#.#.#.#.#',
+  '#...E...#',
+  '#...A...#',
+  '#########'],
+  pat:[[[6,1],[6,7]]],rf:[3,1]},
+ {n:'Sunset at the needle',arrows:3,map:[
+  '#########',
+  '####J####',
+  '##RCoCR##',
+  '####.####',
+  '#.......#',
+  '#.#E#E#.#',
+  '#.......#',
+  '#R#...#R#',
+  '#.......#',
+  '#...A...#',
+  '#########'],
+  pat:[[[4,1],[4,7]],[[6,7],[6,1]],[[8,1],[8,7]]],rf:[2,2,1,3]}
+];
+// shortest win for each level, found by the solver (saves solving again when a level opens)
+[6,6,10,8,8,9,10,10,10,8].forEach((b,i)=>{if(LEVELS[i])LEVELS[i].b=b});
+const DIRS=[[-1,0],[0,1],[1,0],[0,-1]]; // up right down left (clockwise)
+const RANGE=4,ARCH=3,ECL=2,J_RANGE=2;
+function expandRoute(pts){const out=[pts[0].slice()];for(let i=1;i<pts.length;i++){let[r,c]=out[out.length-1];const[R,C]=pts[i];while(r!==R||c!==C){r+=Math.sign(R-r);c+=Math.sign(C-c);out.push([r,c])}}return out}
+function parse(L){
+  const g=L.map.map(s=>s.split(''));const H=g.length,W=g[0].length;
+  let A,J,O;const en=[];let ri=0;
+  for(let r=0;r<H;r++)for(let c=0;c<W;c++){const ch=g[r][c];
+    if(ch==='A'){A=[r,c];g[r][c]='.'}if(ch==='J')J=[r,c];if(ch==='o'){O=[r,c];g[r][c]='.'}
+    if(ch==='E'){en.push({t:'E',pos:[r,c],hp:2});g[r][c]='.'}
+    if(ch==='R'){en.push({t:'R',pos:[r,c],face:L.rf[ri++]||0,hp:1});g[r][c]='.'}
+    if(ch==='C'){en.push({t:'C',pos:[r,c],hp:1,ci:en.filter(x=>x.t==='C').length});g[r][c]='.'}}
+  L.pat.forEach(p=>en.push({t:'P',route:expandRoute(p),hp:1}));
+  return{g,H,W,A,J,O,en,arrows:L.arrows,name:L.n};
+}
+let LV=null,LI=0;
+/* ---------- rules ---------- */
+const wall=(r,c)=>r<0||c<0||r>=LV.H||c>=LV.W||LV.g[r][c]==='#'||LV.g[r][c]==='J';
+const blockMove=(r,c)=>wall(r,c)||(LV.O[0]===r&&LV.O[1]===c);
+function pp(k,n){if(n===1)return 0;const p=2*(n-1),m=k%p;return m<n?m:p-m}
+function enemyPos(e,k){if(e.t!=='P')return e.pos;return e.route[pp(k,e.route.length)]}
+function enemyFace(e,k){if(e.t==='R')return(e.face+k)%4;if(e.t==='P'){const a=enemyPos(e,k),b=enemyPos(e,k+1);if(a[0]===b[0]&&a[1]===b[1])return 0;return DIRS.findIndex(d=>d[0]===b[0]-a[0]&&d[1]===b[1]-a[1])}return 0}
+function epos(s,i){const e=LV.en[i];return e.t==='C'?s.cp[e.ci]:enemyPos(e,s.k)}
+function occupied(s,r,c,except){ // enemy index or 'J'
+  for(let i=0;i<LV.en.length;i++){if(i===except||s.hp[i]<=0)continue;const p=epos(s,i);if(p[0]===r&&p[1]===c)return i}
+  if(s.ecl>0&&LV.O[0]===r&&LV.O[1]===c)return'J';
+  return -1;
+}
+function danger(s){ // set of "r,c" struck at end of this turn (given current guard phase)
+  const d=new Set();if(s.ecl>0)return d;
+  LV.en.forEach((e,i)=>{if(s.hp[i]<=0)return;const p=epos(s,i);
+    if(e.t==='C'){for(const[dr,dc]of DIRS){const r=p[0]+dr,c=p[1]+dc;if(!wall(r,c))d.add(r+','+c)}}
+    if(e.t==='P'){const f=DIRS[enemyFace(e,s.k)],r=p[0]+f[0],c=p[1]+f[1];if(!wall(r,c))d.add(r+','+c)}
+    if(e.t==='R'){const f=DIRS[enemyFace(e,s.k)];for(let j=1;j<=ARCH;j++){const r=p[0]+f[0]*j,c=p[1]+f[1]*j;if(wall(r,c)||occupied(s,r,c,i)!==-1)break;d.add(r+','+c)}}
+  });
+  return d;
+}
+function actions(s){
+  const out=[];
+  // moves 1-2 steps
+  const seen=new Set();const q=[[s.a[0],s.a[1],0]];seen.add(s.a+'');
+  while(q.length){const[r,c,d]=q.shift();if(d===2)continue;for(const[dr,dc]of DIRS){const R=r+dr,C=c+dc;if(blockMove(R,C)||occupied(s,R,C)!==-1||seen.has(R+','+C))continue;seen.add(R+','+C);out.push({k:'move',to:[R,C]});q.push([R,C,d+1])}}
+  out.push({k:'hold'});
+  // shots
+  for(const[dr,dc]of DIRS){for(let j=1;j<=RANGE;j++){const r=s.a[0]+dr*j,c=s.a[1]+dc*j;if(wall(r,c))break;const o=occupied(s,r,c);if(o===-1)continue;if(o==='J'){if(j<=J_RANGE)out.push({k:'shootJ',at:[r,c]})}else if(s.arrows>0)out.push({k:'shoot',i:o,at:[r,c]});break}}
+  if(!s.eclUsed)out.push({k:'ecl'});
+  return out;
+}
+function step(s,act){ // returns new state with .result: 'win' | 'caught' | 'sunset' | null
+  const n={a:s.a.slice(),hp:s.hp.slice(),cp:s.cp.map(x=>x.slice()),arrows:s.arrows,k:s.k,t:s.t,ecl:s.ecl,eclUsed:s.eclUsed,result:null,why:''};
+  if(act.k==='move')n.a=act.to.slice();
+  if(act.k==='shoot'){n.hp[act.i]--;n.arrows--}
+  if(act.k==='shootJ'){n.result='win';return n}
+  if(act.k==='ecl'){n.ecl=ECL;n.eclUsed=true}
+  // end of turn: strikes
+  if(danger(n).has(n.a+'')){n.result='caught';n.why='struck by a guard';return n}
+  // enemy phase
+  if(n.ecl>0){n.ecl--}
+  else{n.k++;chase(n);for(let i=0;i<LV.en.length;i++){if(n.hp[i]<=0||LV.en[i].t==='C')continue;const p=enemyPos(LV.en[i],n.k);if(p[0]===n.a[0]&&p[1]===n.a[1]){n.result='caught';n.why='a foot-soldier marched into the chariot';return n}}}
+  n.t++;
+  if(n.t>=LV.sun&&n.result!=='win'){n.result='sunset';n.why='the sun has set'}
+  return n;
+}
+// Mahārathī: each enemy phase he drives one box along the shortest road towards the chariot (never onto it)
+function chase(n){
+  if(!LV.en.some((e,i)=>e.t==='C'&&n.hp[i]>0))return;
+  const dist=new Map([[n.a+'',0]]),q=[n.a];
+  while(q.length){const[r,c]=q.shift(),d=dist.get(r+','+c);for(const[dr,dc]of DIRS){const R=r+dr,C=c+dc,k=R+','+C;if(blockMove(R,C)||dist.has(k))continue;dist.set(k,d+1);q.push([R,C])}}
+  LV.en.forEach((e,i)=>{if(e.t!=='C'||n.hp[i]<=0)return;const p=n.cp[e.ci],cur=dist.has(p+'')?dist.get(p+''):99;let best=null,bd=cur;
+    for(const[dr,dc]of DIRS){const R=p[0]+dr,C=p[1]+dc,k=R+','+C;if(!dist.has(k))continue;const d=dist.get(k);if(d<bd&&d>0&&occupied(n,R,C,i)===-1){bd=d;best=[R,C]}}
+    if(best)n.cp[e.ci]=best});
+}
+const skey=s=>s.a+'|'+s.hp.join('')+'|'+s.cp.join(';')+'|'+s.arrows+'|'+s.k+'|'+s.ecl+'|'+(s.eclUsed?1:0);
+function lb(s){ // fewest turns that could still win from s (never too many)
+  if(s.eclUsed&&s.ecl===0)return 99;const md=Math.abs(s.a[0]-LV.O[0])+Math.abs(s.a[1]-LV.O[1]),drive=Math.ceil(Math.max(0,md-J_RANGE)/2);
+  return drive+(s.ecl>0?1:2);
+}
+function solve(s0,limit){ // BFS: shortest winning action sequence
+  const q=[[s0,null]];const seen=new Map([[skey(s0),null]]);let head=0;
+  while(head<q.length){const[s]=q[head++];if(s.t>=limit||s.t+lb(s)>limit)continue;if(s.ecl>0&&lb(s)>s.ecl)continue;
+    for(const a of actions(s)){const n=step(s,a);if(n.result==='win'){const path=[a];let k=skey(s);while(seen.get(k)){const[pk,pa]=seen.get(k);path.unshift(pa);k=pk}return path}
+      if(n.result)continue;const kk=skey(n);if(seen.has(kk))continue;seen.set(kk,[skey(s),a]);q.push([n])}}
+  return null;
+}
+
+/* ---------- game state ---------- */
+const $=x=>document.getElementById(x);
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let S=null,HIST=[],OVER=false,LOGS=[];
+function loadLevel(i){
+  LI=i;LV=parse(LEVELS[i]);
+  const s0={a:LV.A.slice(),hp:LV.en.map(e=>e.hp),cp:LV.en.filter(e=>e.t==='C').map(e=>e.pos.slice()),arrows:LV.arrows,k:0,t:0,ecl:0,eclUsed:false};
+  LV.sun=99;const sol=LEVELS[i].b?null:solve(s0,40);LV.best=LEVELS[i].b||(sol?sol.length:30);LV.sun=LV.best+(i===0?4:i<3?3:2);
+  S=s0;HIST=[];OVER=false;LOGS=[];log(`<b>Level ${i+1}: ${LV.name}.</b> The sun gives you ${LV.sun} turns.`);
+  renderLevels();draw();
+}
+function log(t){LOGS.unshift(t);LOGS=LOGS.slice(0,30);$('log').innerHTML=LOGS.map(x=>`<div>${x}</div>`).join('')}
+function toast(t){const e=$('toast');e.innerHTML=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1900)}
+let AC=null;function ac(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();return AC}catch(e){return null}}
+function tone(f,d=.12,v=.08,type='sine',at=0){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,c.currentTime+at);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+at+d);o.connect(g).connect(c.destination);o.start(c.currentTime+at);o.stop(c.currentTime+at+d+.02)}
+const SND={move:()=>tone(330,.08,.06,'triangle'),shoot:()=>{tone(1400,.08,.06,'sawtooth');tone(300,.12,.05,'square',.06)},ecl:()=>[392,330,262].forEach((f,i)=>tone(f,.4,.07,'sine',i*.15)),lose:()=>[300,220,160].forEach((f,i)=>tone(f,.3,.09,'sawtooth',i*.15)),win:()=>[523,659,784,1046,1318].forEach((f,i)=>tone(f,.3,.09,'triangle',i*.13))};
+function act(a){
+  if(OVER)return;HIST.push(S);
+  const n=step(S,a);
+  if(a.k==='move'){SND.move()}
+  if(a.k==='shoot'){SND.shoot();const e=LV.en[a.i];log(n.hp[a.i]<=0?`🏹 Arrow strikes down ${e.t==='E'?'a war-elephant':e.t==='R'?'an archer':e.t==='C'?'the mahārathī':'a foot-soldier'}.`:'🏹 The elephant staggers: one more arrow!')}
+  if(a.k==='ecl'){SND.ecl();toast('🌑 Sudarśana hides the sun! Jayadratha steps out…');log('🌑 Kṛṣṇa raises the Sudarśana and the sun vanishes. The guards lower their weapons; Jayadratha steps out to gloat.')}
+  if(!n.result){LV.en.forEach((e,i)=>{if(e.t!=='C'||n.hp[i]<=0)return;const p=n.cp[e.ci],o=S.cp[e.ci],adj=Math.abs(p[0]-n.a[0])+Math.abs(p[1]-n.a[1])===1;
+    if(adj){toast('⚔️ The mahārathī is beside you! Move away or shoot him.');log('⚔️ <b>The mahārathī draws up beside your chariot.</b> He strikes all four boxes around him next turn: drive away or shoot him.')}
+    else if(p[0]!==o[0]||p[1]!==o[1])log('म The mahārathī turns his chariot towards you.')})}
+  S=n;
+  if(n.result==='win'){OVER=true;SND.win();const left=LV.sun-n.t;const stars=left>=Math.ceil((LV.sun-LV.best)*0.6)+1?3:left>=2?2:1;
+    const st=store.get('ss_stars')||{};st[LI]=Math.max(st[LI]||0,stars);store.set('ss_stars',st);
+    toast(`🏹 Jayadratha falls! ${'★'.repeat(stars)}`);log(`🏹 <b>The Gāṇḍīva sings. Jayadratha falls</b> with ${left} turn${left===1?'':'s'} of daylight left: ${'★'.repeat(stars)}${'☆'.repeat(3-stars)}.`);window.__won=(window.__won||0)+1;
+    const nx=LI+1;if(nx<LEVELS.length){const was=LI;setTimeout(()=>{if(OVER&&LI===was&&S.result==='win'){loadLevel(nx);try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){}toast(`▶ Level ${nx+1}: ${LEVELS[nx].n}`)}},2800)}
+    else setTimeout(()=>toast(`🏆 All ${LEVELS.length} levels cleared! Replay any level for more stars.`),2200)}
+  else if(n.result){OVER=true;SND.lose();toast(n.result==='sunset'?'🌇 The sun has set…':'⚔️ Captured!');log(`❌ ${n.result==='sunset'?'🌇 The sun sets before Jayadratha is reached.':'⚔️ The chariot is caught: '+n.why+'.'} Undo or restart.`)}
+  renderLevels();draw();
+}
+/* ---------- drawing ---------- */
+const CS=56,OX=18,OY=96;
+const X=c=>OX+c*CS+CS/2,Y=r=>OY+r*CS+CS/2;
+let ACTS=[];
+function draw(){
+  ACTS=OVER?[]:actions(S);
+  const dz=danger(S);
+  let s=`<defs><radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6c0"/><stop offset="1" stop-color="#ff9a1f"/></radialGradient><filter id="sh"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity=".5"/></filter></defs>
+   <rect width="540" height="720" rx="22" fill="#2b1c10"/>`;
+  // sky & sun track
+  const frac=Math.min(1,S.t/LV.sun),sx=40+frac*460,sy=70-Math.sin(frac*Math.PI)*48;
+  s+=`<path d="M40 74 Q 270 -26 500 74" fill="none" stroke="#f2c14e" stroke-width="2" stroke-dasharray="4 6" opacity=".5"/><text x="34" y="90" font-size="11" fill="#dcc7a8">east</text><text x="476" y="90" font-size="11" fill="#dcc7a8">west</text>`;
+  s+=S.ecl>0?`<circle cx="${sx}" cy="${sy}" r="17" fill="#222"/><circle cx="${sx}" cy="${sy}" r="19" fill="none" stroke="#9ad0ff" stroke-width="3" stroke-dasharray="3 3"/>`:`<circle cx="${sx}" cy="${sy}" r="16" fill="url(#sun)" filter="url(#sh)"/>`;
+  s+=`<text x="270" y="40" text-anchor="middle" font-size="14" fill="#fff6ea" font-weight="700">☀️ ${Math.max(0,LV.sun-S.t)} turn${LV.sun-S.t===1?'':'s'} of daylight · 🏹 ${S.arrows}${S.eclUsed?'':' · Sudarśana ready'}</text>`;
+  for(let r=0;r<LV.H;r++)for(let c=0;c<LV.W;c++){const w=LV.g[r][c]==='#',x=OX+c*CS,y=OY+r*CS;
+    if(w){s+=`<rect x="${x+1}" y="${y+1}" width="${CS-2}" height="${CS-2}" rx="6" fill="#6b4a2a" stroke="#3b2612" stroke-width="2"/><path d="M${x+6} ${y+CS/2} H${x+CS-6} M${x+CS/2} ${y+6} V${y+CS/2}" stroke="#3b2612" stroke-width="2" opacity=".5"/>`}
+    else{const dzh=dz.has(r+','+c);s+=`<rect x="${x+2}" y="${y+2}" width="${CS-4}" height="${CS-4}" rx="8" fill="${dzh?'#9b2d22':'#c9a46a'}" opacity="${dzh?.95:.85}"/>`}
+  }
+  // Jayadratha
+  const jOut=S.ecl>0,[jr,jc]=jOut?LV.O:LV.J;
+  s+=`<g filter="url(#sh)"><circle cx="${X(jc)}" cy="${Y(jr)}" r="22" fill="#5b2d82" stroke="#f2c14e" stroke-width="3"/><text x="${X(jc)}" y="${Y(jr)+7}" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">ज</text></g>`;
+  if(!jOut)s+=`<text x="${X(LV.O[1])}" y="${Y(LV.O[0])+5}" text-anchor="middle" font-size="11" fill="#5a3a12">needle</text>`;
+  // enemies
+  LV.en.forEach((e,i)=>{if(S.hp[i]<=0)return;const[r,c]=epos(S,i),x=X(c),y=Y(r);
+    if(e.t==='C'){s+=`<g filter="url(#sh)"><rect x="${x-22}" y="${y-20}" width="44" height="38" rx="10" fill="#3d1f5c" stroke="#ff6b6b" stroke-width="3"/><text x="${x}" y="${y+8}" text-anchor="middle" font-size="20" font-weight="800" fill="#ffd6d6">म</text><text x="${x+17}" y="${y-14}" font-size="12">⚔️</text></g>`;return}
+    const f=DIRS[enemyFace(e,S.k)];
+    if(e.t==='E')s+=`<g filter="url(#sh)"><ellipse cx="${x}" cy="${y}" rx="25" ry="21" fill="#7d7f86" stroke="#2c2d31" stroke-width="3"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">ग</text>${S.hp[i]<2?'<text x="'+(x+16)+'" y="'+(y-14)+'" font-size="13">💢</text>':''}</g>`;
+    else s+=`<g filter="url(#sh)"><circle cx="${x}" cy="${y}" r="19" fill="${e.t==='R'?'#b3261e':'#d9480f'}" stroke="#fff" stroke-width="2.5"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">${e.t==='R'?'ध':'प'}</text><path d="M${x+f[1]*20} ${y+f[0]*20} l${f[1]*8-f[0]*6} ${f[0]*8+f[1]*6} M${x+f[1]*20} ${y+f[0]*20} l${f[1]*8+f[0]*6} ${f[0]*8-f[1]*6}" stroke="#fff" stroke-width="3"/></g>`;
+  });
+  // options (shooting targets are drawn last, on top of the pieces)
+  let TG='';
+  ACTS.forEach((a,k)=>{if(a.k==='move'){const[r,c]=a.to;s+=`<circle class="tgt opt" data-k="${k}" cx="${X(c)}" cy="${Y(r)}" r="10" fill="#7dff9a" stroke="#1d5a2a" stroke-width="2"/>`}
+    if(a.k==='shoot'||a.k==='shootJ'){const[r,c]=a.at;TG+=`<g class="tgs"><circle cx="${X(c)}" cy="${Y(r)}" r="28" fill="none" stroke="#fff" stroke-width="9"/><circle cx="${X(c)}" cy="${Y(r)}" r="28" fill="none" stroke="#e8231a" stroke-width="5"><animate attributeName="r" values="26;31;26" dur="1s" repeatCount="indefinite"/></circle><path d="M${X(c)-36} ${Y(r)} h14 M${X(c)+22} ${Y(r)} h14 M${X(c)} ${Y(r)-36} v14 M${X(c)} ${Y(r)+22} v14" stroke="#e8231a" stroke-width="5" stroke-linecap="round"/><circle cx="${X(c)+24}" cy="${Y(r)-24}" r="13" fill="#e8231a" stroke="#fff" stroke-width="2"/><text x="${X(c)+24}" y="${Y(r)-19}" font-size="14" text-anchor="middle">🎯</text></g>`}});
+  // Arjuna
+  const[ar,acn]=S.a;s+=`<g filter="url(#sh)"><rect x="${X(acn)-22}" y="${Y(ar)-18}" width="44" height="34" rx="9" fill="#e0a526" stroke="#fff" stroke-width="3"/><circle cx="${X(acn)-13}" cy="${Y(ar)+17}" r="7" fill="#5a3200" stroke="#fff" stroke-width="2"/><circle cx="${X(acn)+13}" cy="${Y(ar)+17}" r="7" fill="#5a3200" stroke="#fff" stroke-width="2"/><text x="${X(acn)}" y="${Y(ar)+6}" text-anchor="middle" font-size="18" font-weight="800" fill="#3b2000">अ</text><path d="M${X(acn)+10} ${Y(ar)-28} l0 12 M${X(acn)+4} ${Y(ar)-30} q6 6 12 0" stroke="#f2c14e" stroke-width="2.5" fill="none"/></g>`;
+  s+=TG;
+  s+=`<rect id="hit" width="540" height="720" fill="transparent"/>`;
+  $('B').innerHTML=s;
+  $('hit').onclick=e=>{const pt=$('B').createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform($('B').getScreenCTM().inverse());tap(q.x,q.y)};
+  // status
+  $('status').innerHTML=OVER?(S.result==='win'?`🏹 <b>Victory!</b> Jayadratha has fallen.<small>${LI+1<LEVELS.length?'Level '+(LI+2)+' starts in a moment…':'All '+LEVELS.length+' levels cleared!'}</small>`:`❌ <b>${S.result==='sunset'?'Sunset':'Captured'}</b><small>Undo a move or restart the level.</small>`):
+   `<b>Level ${LI+1}: ${LV.name}</b><small>${(()=>{const J=ACTS.some(a=>a.k==='shootJ'),E=ACTS.some(a=>a.k==='shoot');
+     if(J)return '🎯 <b>Jayadratha is in range!</b> Tap him (red target rings) to shoot and win.';
+     if(S.ecl>0)return '🌑 The sun is hidden: guards are frozen and Jayadratha is out. Drive within <b>2 boxes</b> of him, then tap him to shoot.';
+     if(E)return '🎯 <b>An enemy is in range.</b> To shoot, tap the enemy inside the red target rings. Or tap a green box to drive. 🏹 '+S.arrows+' arrow'+(S.arrows===1?'':'s')+' left.';
+     return 'Tap a <b>green box</b> to drive. To <b>shoot</b>: there is no shoot button. When an enemy stands in a straight line up to 4 boxes away with nothing in between, red target rings appear on it; tap the enemy. 🏹 '+S.arrows+' arrow'+(S.arrows===1?'':'s')+' left. Avoid red boxes.';})()}</small>`;
+  $('eclBtn').disabled=OVER||S.eclUsed;$('waitBtn').disabled=OVER;$('undoBtn').disabled=!HIST.length;$('hintBtn').disabled=OVER;
+}
+function tap(x,y){
+  if(OVER)return;const c=Math.floor((x-OX)/CS),r=Math.floor((y-OY)/CS);
+  const a=ACTS.find(a=>(a.k==='move'&&a.to[0]===r&&a.to[1]===c)||((a.k==='shoot'||a.k==='shootJ')&&a.at[0]===r&&a.at[1]===c));
+  if(a){ac();act(a)}
+}
+function renderLevels(){const st=store.get('ss_stars')||{};let maxOpen=0;LEVELS.forEach((_,i)=>{if(st[i])maxOpen=Math.max(maxOpen,i+1)});
+  $('levels').innerHTML=LEVELS.map((L,i)=>`<button class="${i===LI?'cur':''}" ${i>maxOpen&&!(function(){try{return /(?:^|;\s*)smrev=1/.test(document.cookie)}catch(e){return false}})()?'disabled style="opacity:.4"':''} data-i="${i}">${i+1}<br>${st[i]?'★'.repeat(st[i])+'☆'.repeat(3-st[i]):'☆☆☆'}</button>`).join('');
+  $('levels').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(!b.disabled)loadLevel(+b.dataset.i)})}
+$('eclBtn').onclick=()=>{ac();if(!OVER&&!S.eclUsed)act({k:'ecl'})};
+$('waitBtn').onclick=()=>{ac();if(!OVER)act({k:'hold'})};
+$('undoBtn').onclick=()=>{if(!HIST.length)return;S=HIST.pop();OVER=false;log('↶ Move taken back.');draw()};
+$('restartBtn').onclick=()=>loadLevel(LI);
+$('hintBtn').onclick=()=>{if(OVER)return;toast('💭 Kṛṣṇa is thinking…');setTimeout(hintNow,60)};
+function hintNow(){const sol=solve(S,LV.sun);if(!sol){toast('No way to win from here: undo or restart.');return}const a=sol[0];
+  const txt=a.k==='move'?`drive to the box at row ${a.to[0]}, column ${a.to[1]}`:a.k==='shoot'?'shoot the marked enemy':a.k==='shootJ'?'shoot Jayadratha now!':a.k==='ecl'?'raise the Sudarśana now':'hold position';
+  toast(`💡 ${txt}`);log(`💡 Hint: ${txt} (a win is ${sol.length} turn${sol.length>1?'s':''} away).`)};
+$('rulesBtn').onclick=()=>{$('rules').hidden=false};
+window.__levels=LEVELS;window.__load=loadLevel;window.__solve=()=>solve(S,LV.sun);window.__act=act;window.__S=()=>S;window.__LV=()=>LV;window.__acts=()=>ACTS;
+// continue where the player stopped: the first level not yet won (or the last level)
+(function(){const st=store.get('ss_stars')||{};let i=0;while(i<LEVELS.length-1&&st[i])i++;loadLevel(i)})();
+</script>
+</body>
+</html>

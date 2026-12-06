@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>VyuhX · Chakravyūha · चक्रव्यूहः — wheel ludo with the Saptarathī</title>
+<style>
+:root{--bg:#1b1026;--panel:#2a1a3a;--ink:#fbefd9;--gold:#f2c14e;--muted:#c9b6d9}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(circle at 50% 0,#3b2152,#140b1d 70%);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;gap:8px}
+h1{font-size:18px;margin:0;letter-spacing:.3px}
+h1 small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.hb{background:#3a2550;color:var(--ink);border:1px solid #5b3d78;border-radius:10px;padding:7px 10px;font-size:13px;cursor:pointer}
+main{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:0 8px 16px}
+#boardWrap{width:min(100%,680px);aspect-ratio:1;position:relative}
+svg#B{width:100%;height:100%;display:block;touch-action:manipulation}
+#side{width:min(100%,360px);display:flex;flex-direction:column;gap:8px}
+.card{background:var(--panel);border:1px solid #4a3163;border-radius:14px;padding:10px}
+#turnRow{display:flex;align-items:center;gap:12px}
+#who{flex:1;font-size:15px}
+#who b{font-size:17px}
+#die{width:64px;height:64px;border-radius:14px;background:linear-gradient(145deg,#fff,#e8dccb);box-shadow:0 6px 0 #a78f73,0 10px 18px #0008,inset 0 -3px 6px #0002;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:8px;transition:transform .1s}
+#die i{width:12px;height:12px;border-radius:50%;background:#2b1636;margin:auto;opacity:0}
+#die.roll{animation:rl .5s ease-out}
+@keyframes rl{0%{transform:rotate(0) scale(1)}30%{transform:rotate(200deg) scale(1.15) translateY(-10px)}60%{transform:rotate(320deg) scale(.95)}100%{transform:rotate(360deg) scale(1)}}
+#rollBtn{width:100%;margin-top:8px;font-size:18px;font-weight:700;padding:12px;border-radius:12px;border:0;background:linear-gradient(180deg,#f7d36b,#e0a526);color:#3b2000;cursor:pointer;box-shadow:0 4px 0 #9c6b10}
+#rollBtn:disabled{filter:grayscale(.8) brightness(.7);cursor:default}
+#moves{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+#moves button{text-align:left;padding:9px 10px;border-radius:10px;border:2px solid #6b4b8a;background:#3a2550;color:var(--ink);font-size:14px;cursor:pointer}
+#moves button:active{transform:scale(.98)}
+#log{font-size:13px;line-height:1.45;max-height:150px;overflow:auto;color:#e9dcf3}
+#log div{border-bottom:1px dashed #4a3163;padding:2px 0}
+#score{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:12px}
+#score .p{border-radius:8px;padding:5px 6px;background:#24162f;border-left:5px solid}
+#score .p.off{opacity:.3}
+#score .p.act{outline:2px solid var(--gold)}
+#chakraInfo{font-size:12px;color:var(--muted)}
+.modal{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;z-index:20;padding:12px}
+.modal[hidden]{display:none}
+.box{background:#2a1a3a;border:1px solid #6b4b8a;border-radius:16px;max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:16px}
+.box h2{margin:0 0 8px;font-size:20px}
+.box h3{margin:14px 0 4px;font-size:15px;color:var(--gold)}
+.box p,.box li{font-size:14px;line-height:1.5}
+.box ul{padding-left:18px;margin:4px 0}
+.seatRow{display:flex;align-items:center;gap:8px;margin:6px 0}
+.sw{width:22px;height:22px;border-radius:50%;border:2px solid #fff}
+.seatRow span{flex:1;font-size:14px}
+select{background:#1d1229;color:var(--ink);border:1px solid #6b4b8a;border-radius:8px;padding:6px;font-size:14px}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:14px;align-items:center}
+.big{width:100%;margin-top:14px;font-size:17px;font-weight:700;padding:12px;border-radius:12px;border:0;background:linear-gradient(180deg,#f7d36b,#e0a526);color:#3b2000;cursor:pointer}
+.sec{background:#3a2550;color:var(--ink);box-shadow:none;border:1px solid #6b4b8a}
+#toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#f2c14e;color:#2b1600;font-weight:700;padding:8px 14px;border-radius:20px;z-index:30;opacity:0;transition:opacity .3s;pointer-events:none;font-size:14px;text-align:center}
+#toast.on{opacity:1}
+.tok{cursor:pointer}.halo,.rathi{pointer-events:none}
+.tok.can circle.halo{animation:pu 1s infinite}
+@keyframes pu{0%,100%{stroke-opacity:1}50%{stroke-opacity:.25}}
+.spinCW{animation:scw 1.2s ease-in-out}
+.spinCCW{animation:sccw 1.2s ease-in-out}
+@keyframes scw{to{transform:rotate(60deg)}}
+@keyframes sccw{to{transform:rotate(-60deg)}}
+.gateOpen{animation:gl 1.6s infinite}
+.modeSw{display:flex;gap:6px;margin:4px 0 10px}.modeSw button{flex:1;padding:9px;border-radius:12px;border:1px solid #6a4a2c;background:#2b1d12;color:#e9dcc6;font:inherit;font-weight:700;cursor:pointer}.modeSw button.on{background:linear-gradient(180deg,#f7d36b,#e0a526);color:#2b1600;border:0}
+#lvList{display:grid;gap:6px;max-height:46vh;overflow:auto}.lvb{display:flex;align-items:center;gap:8px;text-align:left;padding:8px 10px;border-radius:10px;border:1px solid #6a4a2c;background:#2b1d12;color:#f3e7d3;font:inherit;cursor:pointer}.lvb b{color:#f2c14e;width:22px}.lvb i{margin-left:auto;font-style:normal;color:#f2c14e;letter-spacing:1px}.lvb.cur{outline:2px solid #f2c14e}.lvb:disabled{opacity:.45}
+@keyframes gl{0%,100%{opacity:1}50%{opacity:.55}}
+.brand{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.5px;color:#1b1026;background:linear-gradient(90deg,#f7d36b,#ffb347);border-radius:6px;padding:2px 7px;margin-bottom:3px}.brand i{font-style:normal;font-weight:600;color:#3b2000}
+</style>
+<link rel="manifest" href="/vyuhx/manifest.webmanifest">
+<link rel="icon" href="/vyuhx/icon-192.png">
+<link rel="apple-touch-icon" href="/vyuhx/icon-192.png">
+<script src="/vyuhx/app.js" defer></script>
+</head>
+<body>
+<header>
+  <h1><span class="brand">VyuhX <i>· Break the ancient formations · व्यूहभेदी भव</i></span><br>चक्रव्यूहः · Chakravyūha<small>three armies of five · seven guardians · one core</small></h1>
+  <div style="display:flex;gap:6px"><a class="hb" href="/vyuhx/" target="_blank" rel="noopener" style="text-decoration:none">VyuhX ☰</a><button class="hb" id="rulesBtn">Rules</button><button class="hb" id="newBtn">New game</button></div>
+</header>
+<main>
+  <div id="boardWrap"><svg id="B" viewBox="-12 -12 1024 1024" aria-label="Chakravyuha board"></svg></div>
+  <div id="side">
+    <div class="card">
+      <div id="turnRow"><div id="who">—</div><div id="die"></div></div>
+      <button id="rollBtn">Roll</button>
+      <div id="moves"></div>
+    </div>
+    <div class="card"><div id="score"></div><div id="chakraInfo" style="margin-top:6px"></div></div>
+    <div class="card"><div id="log"></div></div>
+  </div>
+</main>
+
+<div class="modal" id="setup" hidden><div class="box">
+  <h2>Chakravyūha</h2>
+  <div class="modeSw"><button id="mB" class="on">⚔️ Battle</button><button id="mT">🧘 Abhimanyu's trial</button></div>
+  <div id="modeTrial" hidden>
+   <p style="margin:0 0 6px;color:var(--muted)">Alone against the wheel and its guardians, like Abhimanyu. Ten levels; each level's dice always fall the same way, so a level is a puzzle. Win within the rounds; fewer rounds earn more stars.</p>
+   <div id="lvList"></div>
+  </div>
+  <div id="modeBattle">
+  <p style="margin:0 0 6px;color:var(--muted)">Three armies of five: Rāja, Mantrī, Senādhyakṣa and two Yoddhās. Choose who commands each (at least two).</p>
+  <div id="seatRows"></div>
+  <div class="opts">
+    <label>Guardians <select id="optGuard"><option value="7">All 7</option><option value="5">5</option><option value="3">3</option><option value="0">None</option></select></label>
+    <label>Wheel <select id="optSpin"><option value="1">Turns every round</option><option value="2">Turns every 2nd round</option></select></label>
+    <label>Computer <select id="optAI"><option value="easy">Easy</option><option value="hard" selected>Hard</option></select></label>
+    <label>Speed <select id="optSpd"><option value="1">Normal</option><option value="0.5">Fast</option><option value="0.15">Very fast</option></select></label>
+  </div>
+  <button class="big" id="startBtn">Start</button>
+  </div>
+  <button class="big sec" id="resumeBtn" hidden>Resume saved game</button>
+  <button class="big sec" id="rulesBtn2">Read the rules</button>
+</div></div>
+
+<div class="modal" id="rules" hidden><div class="box">
+  <h2>How Chakravyūha is played</h2>
+  <p>Droṇa's wheel formation: rings within rings, doors that keep moving, seven guardians and a core. Three armies race to break it.</p>
+  <h3>Goal</h3>
+  <p>Bring <b>two of your warriors</b> into the <b>Garbha</b> (the core) and then your <b>Rāja</b>. The army whose Rāja enters first wins. The Rāja cannot enter before his two escorts are inside.</p>
+  <h3>Your army of five</h3>
+  <ul>
+   <li><b>रा Rāja</b> (gold crown ring): the king. Your warriors on his box or right beside him cannot be captured. If <i>he</i> is captured, your army sits out its next turn.</li>
+   <li><b>म Mantrī</b> (dotted ring): knows the secret of the doors. A door he stands on stays open for your army even after the wheel turns, so others can follow him in.</li>
+   <li><b>से Senādhyakṣa</b> (dashed dark ring): the only one who can fight the guardians. Land exactly on a guardian with a <b>5 or 6</b> to defeat him.</li>
+   <li><b>यो Yoddhā ×2</b>: when both stand on one box they form a <b>wall</b> (square outline): no enemy can pass or land there, and guardians cannot stop on it.</li>
+  </ul>
+  <p>In camp the Rāja sits in the middle, the two Yoddhās in front, the Mantrī and Senādhyakṣa behind.</p>
+  <h3>The board</h3>
+  <ul>
+   <li>Each army owns a 120° part of the wheel. Five rings: between two spokes there are <b>9 boxes</b> on the outer ring, then <b>7, 5, 3, 1</b>.</li>
+   <li>The <b>middle box</b> between two spokes (🛡 Kavaca) is shielded: no capture there. Every ★ start box and the border box between two armies are shielded too.</li>
+   <li>Rings run in alternate directions: outer clockwise, the next anticlockwise, and so on.</li>
+  </ul>
+  <h3>Doors</h3>
+  <ul>
+   <li>Gold shielded boxes are <b>open doors</b>: 3 on the outer two rings, 2 on the next two, 1 on the innermost.</li>
+   <li>After every round <b>the wheel turns</b> and the doors move one sector towards the warriors coming round.</li>
+   <li>Land on or pass an open door and you step into the next ring (1 pip) and keep moving. A lucky roll can break two rings at once.</li>
+   <li>The innermost door leads to the core only on an <b>exact</b> roll. Nobody ever comes back out.</li>
+  </ul>
+  <h3>The Saptarathī</h3>
+  <ul>
+   <li>Seven guardian chariots stand on the inner rings (2 + 2 + 2 + 1, the last before the core). The outer ring is open: getting in is easy, getting through is not.</li>
+   <li>They <b>block</b>: nobody passes or stops on them, except the Senādhyakṣa's 5-or-6 challenge.</li>
+   <li>They <b>strike</b>: each time the wheel turns, every guardian charges 1–3 boxes towards the warriors coming round and sends a warrior on that box back to camp (unless the Rāja guards him).</li>
+  </ul>
+  <h3>🌀 When the wheel turns (end of every round)</h3>
+  <p>A round ends when all three armies have had their turn. Then, before Red plays again, two things happen in this order:</p>
+  <ol>
+   <li><b>Doors move.</b> On every ring, each open door moves to the next 🛡 box <b>against that ring's arrows</b> (towards the warriors coming round). Outer ring and ring 3 and the inner ring: doors step anticlockwise. Ring 2 and ring 4: doors step clockwise. The boxes themselves never move, and warriors stay where they are.</li>
+   <li><b>Guardians charge.</b> Each standing guardian moves 1, 2 or 3 boxes (die: 1–2 → 1, 3–4 → 2, 5–6 → 3), also <b>against his ring's arrows</b>. He never stops on a 🛡 box, a Yoddhā wall or another guardian: if he would, he goes on to the next free box. A warrior on the box where he stops goes back to camp, unless his Rāja is on that box or right beside it. A Rāja sent back costs his army its next turn.</li>
+  </ol>
+  <p>A door held by a Mantrī stays open <b>for his army only</b>, wherever the turning doors go.</p>
+  <h3>🧘 Abhimanyu's trial (solo, 10 levels)</h3>
+  <p>Choose <b>Abhimanyu's trial</b> in the start screen to play alone against the wheel and its mahārathīs. Each level's dice always fall in the same order, so a level is a puzzle you can learn. Bring the escorts asked for and then your Rāja into the Garbha within the rounds allowed; finishing at or under par earns ★★★. The levels grow: from a Rāja alone with every door open, to all seven guardians, narrow doors, doors that slam shut for a round after you pass, and finally Abhimanyu's day, where only a 6 brings a warrior out. The next level opens by itself when you win.</p>
+  <h3>⚔️ Battle settings</h3>
+  <p>In a battle between armies you can choose how many mahārathīs guard the wheel (all 7, 5, 3 or none) and whether the wheel turns every round or every second round.</p>
+  <h3>🖨️ Playing on a printed board</h3>
+  <ul>
+   <li>Print the board as it is: the rings don't turn, only markers move.</li>
+   <li>You need <b>11 door markers</b> (gold coins: 3 on the outer ring, 3 on ring 2, 2 on ring 3, 2 on ring 4, 1 on the inner ring), <b>7 guardian pawns</b>, and 5 pieces per army (Rāja, Mantrī, Senādhyakṣa, two Yoddhās).</li>
+   <li><b>Start:</b> on each ring, put the doors on 🛡 boxes spread evenly round the ring (3 doors: every other 🛡; 2 doors: opposite each other). Put the guardians on their printed chariot marks.</li>
+   <li>Red is the <b>Chakra-dhara</b> (wheel-keeper): at the start of each of Red's turns after the first, Red carries out the two steps above. Do the doors first, then the guardians from the outer ring inward.</li>
+  </ul>
+  <h3>Dice</h3>
+  <ul>
+   <li>Roll a <b>1 or 6</b> to bring a warrior out (you choose which). With everyone in camp you get 3 tries.</li>
+   <li>Roll again after a 6, a capture, defeating a guardian, or reaching the core. Three 6s in a row loses the turn.</li>
+   <li>Landing on an enemy on an unshielded box sends it back to camp.</li>
+  </ul>
+  <button class="big" onclick="document.getElementById('rules').hidden=true">Got it</button>
+</div></div>
+<div id="toast"></div>
+
+<script>
+'use strict';
+/* ---------- geometry ---------- */
+const L=[10,8,6,4,2], N=L.map(x=>x*6), R=[400,332,266,202,142], CR=78, DIR=[1,-1,1,-1,1];
+let GATES=[3,3,2,2,1];
+const CELL=[18,18,19,21,24], C=500;
+const SEATS=[
+ {c:'#e53935',l:'#ffcdd2',n:'Red',s:'रक्तः',line:0},
+ {c:'#2e9d48',l:'#c8f0d0',n:'Green',s:'हरितः',line:2},
+ {c:'#1e78d8',l:'#cfe3fb',n:'Blue',s:'नीलः',line:4}];
+/* five warriors per army */
+const ROLE={
+ raja:{n:'Rāja',s:'राजा',a:'रा',r:17,w:1.7},
+ mantri:{n:'Mantrī',s:'मन्त्री',a:'म',r:15,w:1.1},
+ sena:{n:'Senādhyakṣa',s:'सेनाध्यक्षः',a:'से',r:15,w:1.2},
+ yoddha:{n:'Yoddhā',s:'योद्धा',a:'यो',r:13,w:1}};
+const ORDER=['raja','mantri','sena','yoddha','yoddha'];
+const KN={entry:[1,6],need:2};window.KN=KN;
+/* ---------- Abhimanyu's trial: ten solo levels; the dice of each level follow a fixed sequence, so a level is a fair puzzle ---------- */
+const TRIAL=[
+ {n:'First steps',army:['raja'],hi:'प्रथम पद',entry:[1,2,3,4,5,6],need:0,gates:[6,6,6,6,6],rathi:0,spin:2,step:2,limit:14,par:5},
+ {n:'The guardians wake',army:['raja','yoddha'],hi:'रक्षकों का जागरण',entry:[1,2,3,4,5,6],need:1,gates:[6,6,4,4,3],rathi:2,spin:2,step:2,limit:24,par:10},
+ {n:'Escort the king',army:['raja','yoddha','yoddha'],hi:'राजरक्षा',entry:[1,6],need:1,gates:[6,4,4,3,3],rathi:3,spin:2,step:2,limit:32,par:14},
+ {n:'The wheel speeds up',army:['raja','mantri','yoddha','yoddha'],hi:'त्वरित चक्र',entry:[1,6],need:2,gates:[4,4,3,3,3],rathi:4,spin:1,step:3,limit:45,par:22},
+ {n:'Narrow doors',army:['raja','mantri','sena','yoddha','yoddha'],hi:'संकीर्ण द्वार',entry:[1,6],need:2,gates:[4,3,3,2,2],rathi:4,spin:1,step:3,limit:42,par:20},
+ {n:'Five mahārathīs',hi:'पञ्च महारथी',entry:[1,6],need:2,gates:[3,3,2,2,2],rathi:5,spin:1,step:3,limit:55,par:28},
+ {n:'Doors that slam',hi:'बन्द होते द्वार',entry:[1,6],need:2,gates:[3,3,3,2,2],rathi:5,spin:1,step:3,limit:50,par:24,slam:true},
+ {n:'The seven guardians',hi:'सप्तरथी',entry:[1,6],need:2,gates:[3,3,3,2,2],rathi:7,spin:1,step:3,limit:90,par:40,slam:true},
+ {n:'Droṇa\'s fury',hi:'द्रोण का क्रोध',entry:[1,6],need:2,gates:[3,2,2,2,1],rathi:7,spin:1,step:4,limit:110,par:50,slam:true},
+ {n:'Abhimanyu\'s day',hi:'अभिमन्यु का दिवस',entry:[6],need:2,gates:[2,2,2,2,1],rathi:7,spin:1,step:4,limit:120,par:60,slam:true}
+];
+let LV=null; // current trial level (null in a battle)
+function seeded(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+let RNG=Math.random;const rnd=()=>RNG();
+// apply a game's settings to the shared rules (also when a saved game is resumed)
+function applyCfg(cfg){
+  if(cfg.mode==='trial'){LV=TRIAL[cfg.level];KN.entry=LV.entry.slice();KN.need=LV.need;GATES=LV.gates.slice()}
+  else{LV=null;KN.entry=[1,6];KN.need=2;GATES=[3,3,2,2,1]}
+}
+/* the seven mahārathīs (Saptarathī) guard the inner rings; the outer ring is open */
+const RATHI=[[1,2],[1,26],[2,10],[2,28],[3,5],[3,17],[4,6]].map(([k,i])=>({k,i}));
+const lineAng=si=>-90+SEATS[si].line*60;
+const RING_NAMES=['Outer ring','Ring 2','Ring 3','Ring 4','Inner ring'];
+const rad=d=>d*Math.PI/180;
+const ang=(k,i)=>-90+i*360/N[k];
+const xy=(r,a)=>[C+r*Math.cos(rad(a)),C+r*Math.sin(rad(a))];
+const cellXY=(k,i)=>xy(R[k],ang(k,i));
+const midIdx=(k,s)=>s*L[k]+L[k]/2;
+const sectorOfMid=(k,i)=>(i%L[k]===L[k]/2)?Math.floor(i/L[k]):-1;
+const isSafe=(k,i)=>(i%L[k]===L[k]/2)||(k===0&&i%L[0]===0);
+const rname=t=>ROLE[t.role].n;
+
+/* ---------- state ---------- */
+let G=null, busy=false;
+const $=id=>document.getElementById(id);
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+
+function doorSec(g,k,j){return Math.round(((g.off[k]+j*6/GATES[k])%6+6)%6)%6}
+function openSet(g,k){const s=new Set();for(let j=0;j<GATES[k];j++){if(g.shut&&g.shut[k+'_'+j]>=g.round)continue;s.add(doorSec(g,k,j))}return s}
+function slamDoor(g,k,sec){if(!LV||!LV.slam)return;for(let j=0;j<GATES[k];j++)if(doorSec(g,k,j)===sec){g.shut=g.shut||{};g.shut[k+'_'+j]=g.round+1}}
+function heldDoor(g,seat,k,s){ // a Mantrī standing on a door keeps it open for his army
+  if(seat<0)return false;const m=g.seats[seat].tokens.find(t=>t.role==='mantri');
+  return !!m&&m.w==='ring'&&m.k===k&&m.i===midIdx(k,s);
+}
+function isOpen(g,k,s,seat){return openSet(g,k).has(s)||heldDoor(g,seat,k,s)}
+
+function newGame(cfg){
+  const g={cfg,seats:cfg.seats.map(t=>({type:t,tokens:(cfg.army||ORDER).map(r=>({w:'base',role:r})),place:0,kills:0,skip:false})),
+    rathis:RATHI.slice(0,cfg.rathi==null?7:cfg.rathi).map(r=>({...r,alive:true})),turn:-1,round:1,off:[0,0,0,0,0].map(()=>Math.floor(rnd()*6)),six:0,tries:3,places:0,over:false,log:[],shut:{},spin:cfg.spin||1,step:cfg.step||3};
+  g.seats.forEach(s=>{if(s.type==='off')s.tokens=[]});
+  return g;
+}
+const active=g=>g.seats.map((s,i)=>i).filter(i=>g.seats[i].type!=='off');
+const live=g=>active(g).filter(i=>!g.seats[i].place);
+const coreCount=(g,seat)=>g.seats[seat].tokens.filter(t=>t.w==='core'&&t.role!=='raja').length;
+
+/* ---------- board facts ---------- */
+function rathiAt(g,k,i){return (g.rathis||[]).find(r=>r.alive&&r.k===k&&r.i===i)}
+function wallAt(g,k,i){ // both Yoddhās of one army on one box form a wall
+  for(let si=0;si<g.seats.length;si++){const y=g.seats[si].tokens.filter(t=>t.role==='yoddha'&&t.w==='ring'&&t.k===k&&t.i===i);if(y.length>=2)return si}
+  return -1;
+}
+function guarded(g,si,t){ // the Rāja's bodyguard: his own warriors on his box or beside him
+  if(t.role==='raja'||t.w!=='ring')return false;
+  const r=g.seats[si].tokens.find(x=>x.role==='raja');
+  if(!r||r.w!=='ring'||r.k!==t.k)return false;
+  const d=Math.abs(r.i-t.i);return d===0||d===1||d===N[t.k]-1;
+}
+function victimsAt(g,seat,pos){
+  if(pos.w!=='ring'||isSafe(pos.k,pos.i))return[];
+  const v=[];g.seats.forEach((s,si)=>{if(si===seat)return;s.tokens.forEach((t,ti)=>{if(t.w==='ring'&&t.k===pos.k&&t.i===pos.i&&!guarded(g,si,t))v.push([si,ti])})});return v;
+}
+
+/* ---------- move simulation ---------- */
+function simulate(g,seat,t,p){
+  let pos={w:t.w,k:t.k,i:t.i};const path=[];const role=t.role||'yoddha';
+  if(pos.w==='core')return null;
+  if(pos.w==='base'){if(!KN.entry.includes(p))return null;pos={w:'ring',k:0,i:SEATS[seat].line*L[0]};path.push({...pos});return{path,final:pos,dives:0}}
+  let dives=0;
+  for(let st=0;st<p;st++){
+    const rem=p-st,{k,i}=pos,s=sectorOfMid(k,i);
+    if(s>=0&&isOpen(g,k,s,seat)){
+      if(k<4){pos={w:'ring',k:k+1,i:midIdx(k+1,s)};path.push({...pos});dives++;continue}
+      const mayEnter=role!=='raja'||(seat>=0&&coreCount(g,seat)>=KN.need);
+      if(rem===1&&mayEnter){pos={w:'core'};path.push(pos);dives++;break}
+    }
+    pos={w:'ring',k,i:(i+DIR[k]+N[k])%N[k]};path.push({...pos});
+    const wl=seat>=0?wallAt(g,pos.k,pos.i):-1;
+    if(wl>=0&&wl!==seat)return null;
+    const rt=rathiAt(g,pos.k,pos.i);
+    if(rt){if(role==='sena'&&rem===1&&p>=5)return{path,final:pos,dives,defeat:rt};return null}
+  }
+  return{path,final:pos,dives};
+}
+function legalMoves(g,seat,p){
+  const out=[],seen=new Set();
+  g.seats[seat].tokens.forEach((t,ti)=>{
+    if(t.w==='base'){if(seen.has(t.role))return;seen.add(t.role)}
+    const r=simulate(g,seat,t,p);if(!r)return;
+    out.push({ti,...r,victims:victimsAt(g,seat,r.final)});
+  });
+  return out;
+}
+
+/* ---------- AI ---------- */
+function threat(g,seat,pos,role){
+  if(pos.w!=='ring'||isSafe(pos.k,pos.i))return 0;
+  if(role&&role!=='raja'&&guarded(g,seat,{...pos,role}))return 0;
+  let n=0;const{k,i}=pos;
+  g.seats.forEach((s,si)=>{if(si===seat||s.type==='off')return;s.tokens.forEach(t=>{
+    if(t.w!=='ring')return;
+    if(t.k===k){const d=((i-t.i)*DIR[k]+N[k])%N[k];if(d>=1&&d<=6)n++}
+    else if(t.k===k-1){for(let p=1;p<=6;p++){const r=simulate(g,si,t,p);if(r&&r.final.w==='ring'&&r.final.k===k&&r.final.i===i){n+=.7;break}}}
+  })});
+  if(k===0)g.seats.forEach((s,si)=>{if(si!==seat&&s.type!=='off'&&s.tokens.some(t=>t.w==='base')&&SEATS[si].line*L[0]===i)n+=.5});
+  (g.rathis||[]).forEach(r=>{if(!r.alive||r.k!==k)return;const d=((i-r.i)*(-DIR[k])+N[k])%N[k];if(d>=1&&d<=4)n+=.45});
+  return n;
+}
+const depth=p=>p.w==='core'?6:p.w==='base'?-1:p.k;
+function nearDoor(g,seat,pos){if(pos.w!=='ring')return 0;let c=0;for(let p=1;p<=6;p++){const r=simulate(g,seat,{...pos,role:'yoddha'},p);if(r&&r.dives)c++}return c/6}
+function score(g,seat,m){
+  const t=g.seats[seat].tokens[m.ti],f=m.final,W=ROLE[t.role].w;
+  let s=0;
+  if(f.w==='core'&&t.role==='raja')return 1e6;
+  s+=(depth(f)-depth(t))*120*W;
+  if(f.w==='core')s+=200;
+  if(t.w==='base')s+=t.role==='raja'?40:t.role==='sena'?95:90;
+  m.victims.forEach(([si,ti])=>{const vt=g.seats[si].tokens[ti];s+=150+depth(vt)*70+(vt.role==='raja'?260:0)});
+  if(m.defeat)s+=180+m.defeat.k*40;
+  if(t.role==='raja'&&f.w==='ring'&&coreCount(g,seat)<KN.need&&f.k>=3)s-=90;
+  s-=threat(g,seat,f,t.role)*(60+depth(f)*45)*W;
+  if(t.w==='ring')s+=threat(g,seat,t,t.role)*(50+depth(t)*40)*W;
+  if(f.w==='ring'&&isSafe(f.k,f.i))s+=25;
+  if(t.role==='yoddha'&&f.w==='ring'&&g.seats[seat].tokens.some((o,oi)=>oi!==m.ti&&o.role==='yoddha'&&o.w==='ring'&&o.k===f.k&&o.i===f.i))s+=45;
+  if(t.role==='mantri'&&f.w==='ring'&&sectorOfMid(f.k,f.i)>=0&&f.k<4)s+=35;
+  s+=nearDoor(g,seat,f)*55;
+  return s;
+}
+function aiPick(g,seat,moves){
+  if(g.cfg.ai==='easy'&&Math.random()<.5)return moves[Math.floor(Math.random()*moves.length)];
+  let best=moves[0],bs=-1e9;moves.forEach(m=>{const s=score(g,seat,m)+Math.random()*4;if(s>bs){bs=s;best=m}});return best;
+}
+
+/* ---------- board drawing ---------- */
+const NS='http://www.w3.org/2000/svg';
+function drawBoard(){
+  let s=`<defs>
+   <radialGradient id="gBg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6df"/><stop offset=".75" stop-color="#f3dcb2"/><stop offset="1" stop-color="#d9b47e"/></radialGradient>
+   <radialGradient id="gCore" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#fff7c2"/><stop offset=".6" stop-color="#f2c14e"/><stop offset="1" stop-color="#b8790f"/></radialGradient>
+   <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity=".35"/></filter>
+  </defs>`;
+  s+=`<circle cx="${C}" cy="${C}" r="505" fill="url(#gBg)" stroke="#7a4b1c" stroke-width="6"/>`;
+  // venue wedges: each seat owns 60° centred on its start line
+  SEATS.forEach((c,si)=>{
+    const a1=lineAng(si)-60,a2=a1+120,on=G&&G.seats[si].type!=='off';
+    const [x1,y1]=xy(500,a1),[x2,y2]=xy(500,a2),[x3,y3]=xy(R[4]-30,a2),[x4,y4]=xy(R[4]-30,a1);
+    s+=`<path d="M${x1},${y1} A500,500 0 0 1 ${x2},${y2} L${x3},${y3} A${R[4]-30},${R[4]-30} 0 0 0 ${x4},${y4}Z" fill="${c.c}" opacity="${on?.13:.04}"/>`;
+    const[b1,b2]=xy(500,a1),[b3,b4]=xy(R[4]-30,a1);s+=`<line x1="${b1}" y1="${b2}" x2="${b3}" y2="${b4}" stroke="#7a4b1c" stroke-width="2" opacity=".35"/>`;
+  });
+  // ring tracks (rotating decoration)
+  R.forEach((r,k)=>{s+=`<g id="deco${k}" style="transform-origin:${C}px ${C}px"><circle cx="${C}" cy="${C}" r="${r}" fill="none" stroke="#8a5a2b" stroke-width="${CELL[k]*2+8}" stroke-opacity=".12"/><circle cx="${C}" cy="${C}" r="${r+CELL[k]+5}" fill="none" stroke="#8a5a2b" stroke-width="2" stroke-dasharray="6 9" opacity=".55"/></g>`;
+    // direction arrows
+    for(let s6=0;s6<6;s6++){const a=-90+s6*60+(DIR[k]>0?15:45),[x,y]=xy(r-CELL[k]-11,a),rot=a+(DIR[k]>0?90:-90);
+      s+=`<path d="M-6,-4 L6,0 L-6,4Z" fill="#8a5a2b" opacity=".45" transform="translate(${x},${y}) rotate(${rot})"/>`}
+  });
+  // spokes (seat lines)
+  SEATS.forEach((c,si)=>{const[a,b]=xy(R[4]-30,lineAng(si)),[c2,d]=xy(R[0]+30,lineAng(si));s+=`<line x1="${a}" y1="${b}" x2="${c2}" y2="${d}" stroke="${c.c}" stroke-width="3" opacity=".35" stroke-dasharray="4 6"/>`});
+  // cells
+  R.forEach((r,k)=>{for(let i=0;i<N[k];i++){
+    const[x,y]=cellXY(k,i),cr=CELL[k],mid=i%L[k]===L[k]/2,line=i%L[k]===0,si=Math.floor(i/L[k]);
+    const own=SEATS.findIndex(q=>q.line===si);
+    if(k===0&&line&&own>=0){const c=SEATS[own];
+      s+=`<circle cx="${x}" cy="${y}" r="${cr+2}" fill="${c.c}" stroke="#fff" stroke-width="3" filter="url(#sh)"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="17" fill="#fff">★</text>`;
+    }else if(k===0&&line){
+      s+=`<circle cx="${x}" cy="${y}" r="${cr}" fill="#e7eef7" stroke="#6f8aa8" stroke-width="2.5"/><path d="M${x},${y-10} l8,3 v5 c0,6 -4,9 -8,11 c-4,-2 -8,-5 -8,-11 v-5z" fill="#9db3cc" stroke="#5b7491" stroke-width="1.5"/>`;
+    }else if(mid){
+      s+=`<g id="m${k}_${si}"></g>`;
+    }else{
+      const ow=SEATS.find(q=>q.line===Math.round(i/L[k])%6);
+      s+=`<circle cx="${x}" cy="${y}" r="${cr}" fill="#fffaf0" stroke="${line?(ow?ow.c:'#8a5a2b'):'#c79a63'}" stroke-width="${line?3:1.6}"/>`;
+    }
+  }});
+  // core
+  s+=`<circle cx="${C}" cy="${C}" r="${CR}" fill="url(#gCore)" stroke="#7a4b1c" stroke-width="4" filter="url(#sh)"/>`;
+  for(let p=0;p<8;p++){const a=p*45;s+=`<ellipse cx="${C}" cy="${C-44}" rx="13" ry="30" fill="#fff" opacity=".18" transform="rotate(${a} ${C} ${C})"/>`}
+  s+=`<text x="${C}" y="${C+8}" text-anchor="middle" font-size="22" font-weight="700" fill="#5a2d00" opacity=".55">गर्भः</text>`;
+  // camps
+  SEATS.forEach((c,si)=>{const on=G&&G.seats[si].type!=='off';const[x,y]=xy(464,lineAng(si));
+    s+=`<g opacity="${on?1:.25}"><circle cx="${x}" cy="${y}" r="${on?46:36}" fill="${c.l}" stroke="${c.c}" stroke-width="4" filter="url(#sh)"/>${campSlots(si)}</g>`});
+  s+=`<g id="gates"></g><g id="toks"></g>`;
+  $('B').innerHTML=s;
+  drawGates();
+}
+function campSlots(si){let s='';ORDER.forEach((r,ti)=>{const[x,y]=campXY(si,ti);s+=`<circle cx="${x}" cy="${y}" r="${ROLE[r].r+2}" fill="#fff" stroke="${SEATS[si].c}" stroke-width="1.5" stroke-dasharray="3 2" opacity=".8"/>`});return s}
+function campXY(si,ti){ // Rāja in the middle, two Yoddhās in front, Mantrī and Senādhyakṣa behind
+  const a=lineAng(si),[cx,cy]=xy(464,a),ux=-Math.cos(rad(a)),uy=-Math.sin(rad(a)),tx=-uy,ty=ux;
+  const P=[[0,0],[-21,-18],[-21,18],[21,-17],[21,17]][ti];
+  return[cx+P[0]*ux+P[1]*tx,cy+P[0]*uy+P[1]*ty];
+}
+function drawGates(){
+  for(let k=0;k<5;k++){const op=openSet(G,k);for(let si=0;si<6;si++){
+    const el=$(`m${k}_${si}`);if(!el)continue;const[x,y]=cellXY(k,midIdx(k,si)),cr=CELL[k]+1;
+    if(op.has(si)){const a=ang(k,midIdx(k,si))+180;
+      el.innerHTML=`<g class="gateOpen"><circle cx="${x}" cy="${y}" r="${cr+5}" fill="#f2c14e" opacity=".45"/><circle cx="${x}" cy="${y}" r="${cr}" fill="#ffe27a" stroke="#b8790f" stroke-width="3"/>
+        <path d="M0,-8 L9,0 L0,8 M-8,-8 L1,0 L-8,8" fill="none" stroke="#7a4b1c" stroke-width="3" stroke-linecap="round" transform="translate(${x},${y}) rotate(${a})"/></g>`;
+    }else{
+      el.innerHTML=`<circle cx="${x}" cy="${y}" r="${cr}" fill="#e7eef7" stroke="#6f8aa8" stroke-width="2.5"/><path d="M${x},${y-10} l8,3 v5 c0,6 -4,9 -8,11 c-4,-2 -8,-5 -8,-11 v-5z" fill="#9db3cc" stroke="#5b7491" stroke-width="1.5"/>`;
+    }
+  }}
+}
+function tokXY(seat,ti,t){
+  if(t.w==='base')return campXY(seat,ti);
+  if(t.w==='core'){const a=lineAng(seat)+(ti-2)*11;return xy(t.role==='raja'?24:50,t.role==='raja'?lineAng(seat):a)}
+  return cellXY(t.k,t.i);
+}
+function pieceSVG(si,t,x,y,r,can){
+  const hit=t.w==='ring'?28:r+5;
+  const c=SEATS[si],ro=ROLE[t.role];
+  let ring='';
+  if(t.role==='raja')ring=`<circle cx="${x}" cy="${y}" r="${r+3.5}" fill="none" stroke="#f2c14e" stroke-width="3"/>`;
+  if(t.role==='sena')ring=`<circle cx="${x}" cy="${y}" r="${r+3}" fill="none" stroke="#3b1d0a" stroke-width="2.5" stroke-dasharray="4 3"/>`;
+  if(t.role==='mantri')ring=`<circle cx="${x}" cy="${y}" r="${r+3}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="1.5 3"/>`;
+  const crown=t.role==='raja'?`<path d="M${x-r*.6},${y-r*.45} l${r*.3},${-r*.55} l${r*.3},${r*.35} l${r*.3},${-r*.35} l${r*.3},${r*.55}z" fill="#ffe27a" stroke="#7a4b1c" stroke-width="1"/>`:'';
+  return`<g class="tok${can?' can':''}" data-k="${si}_${t._ti}">${can?`<circle class="halo" cx="${x}" cy="${y}" r="${r+6}" fill="none" stroke="#fff" stroke-width="4"/>`:''}
+   <circle cx="${x}" cy="${y+3}" r="${r}" fill="#0005"/>${ring}<circle cx="${x}" cy="${y}" r="${r}" fill="${c.c}" stroke="#fff" stroke-width="2.5"/>${crown}
+   <text x="${x}" y="${y+(t.role==='raja'?r*.62:r*.38)}" text-anchor="middle" font-size="${r*(t.role==='raja'?.8:.95)}" font-weight="700" fill="#fff">${ro.a}</text>
+   ${can?`<circle cx="${x}" cy="${y}" r="${hit}" fill="transparent"/>`:''}</g>`;
+}
+function drawTokens(hl){
+  hl=hl||new Map();
+  const groups=new Map(),list=[];
+  G.seats.forEach((s,si)=>s.tokens.forEach((t,ti)=>{if(t.w!=='ring')return;const key=t.k+'_'+t.i;if(!groups.has(key))groups.set(key,[]);groups.get(key).push([si,ti])}));
+  let h='';
+  (G.rathis||[]).forEach(r=>{if(!r.alive)return;const[x,y]=cellXY(r.k,r.i),cr=CELL[r.k]+3;
+    h+=`<g class="rathi"><circle cx="${x}" cy="${y+3}" r="${cr}" fill="#0006"/><circle cx="${x}" cy="${y}" r="${cr}" fill="#2b1636" stroke="#f2c14e" stroke-width="3"/>
+    <circle cx="${x}" cy="${y}" r="${cr*.62}" fill="none" stroke="#f2c14e" stroke-width="1.5"/>${[0,60,120].map(a=>`<line x1="${x-cr*.62*Math.cos(rad(a))}" y1="${y-cr*.62*Math.sin(rad(a))}" x2="${x+cr*.62*Math.cos(rad(a))}" y2="${y+cr*.62*Math.sin(rad(a))}" stroke="#f2c14e" stroke-width="1.5"/>`).join('')}
+    <circle cx="${x}" cy="${y}" r="3" fill="#f2c14e"/></g>`});
+  G.seats.forEach((s,si)=>s.tokens.forEach((t,ti)=>{
+    t._ti=ti;let[x,y]=tokXY(si,ti,t),r=ROLE[t.role].r;
+    if(t.w==='core')r=Math.max(9,r-4);
+    if(t.w==='ring'){const g=groups.get(t.k+'_'+t.i);if(g.length>1){const j=g.findIndex(e=>e[0]===si&&e[1]===ti);const a=j*2*Math.PI/g.length;x+=9*Math.cos(a);y+=9*Math.sin(a);r-=3}}
+    const can=hl.has(si+'_'+ti);
+    list.push({can,h:pieceSVG(si,t,x,y,r,can)});
+  }));
+  list.sort((a,b)=>a.can-b.can).forEach(o=>h+=o.h);
+  G.seats.forEach((s,si)=>{const y=s.tokens.filter(t=>t.role==='yoddha'&&t.w==='ring');if(y.length===2&&y[0].k===y[1].k&&y[0].i===y[1].i){const[x,yy]=cellXY(y[0].k,y[0].i);h+=`<rect x="${x-20}" y="${yy-20}" width="40" height="40" rx="8" fill="none" stroke="${SEATS[si].c}" stroke-width="4"/>`}});
+  $('toks').innerHTML=h;
+}
+
+/* ---------- UI helpers ---------- */
+const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+function showDie(v){$('die').innerHTML=[...Array(9)].map((_,i)=>`<i style="opacity:${v&&PIPS[v].includes(i)?1:0}"></i>`).join('')}
+function toast(t){const e=$('toast');e.innerHTML=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1600*spd())}
+function log(t){G.log.unshift(t);G.log=G.log.slice(0,40);$('log').innerHTML=G.log.map(x=>`<div>${x}</div>`).join('')}
+const nm=si=>`<b style="color:${SEATS[si].c}">${SEATS[si].n}</b>`;
+const spd=()=>G?+G.cfg.spd:1;
+const wait=ms=>new Promise(r=>setTimeout(r,ms*spd()));
+function where(t){return t.w==='base'?'camp':t.w==='core'?'Garbha':RING_NAMES[t.k]}
+function updateSide(){
+  const ap=active(G);
+  $('score').innerHTML=G.seats.map((s,si)=>{
+    if(s.type==='off')return`<div class="p off" style="border-color:${SEATS[si].c}">${SEATS[si].n}<br>—</div>`;
+    const core=coreCount(G,si),rj=s.tokens.find(t=>t.role==='raja');
+    return`<div class="p${si===G.turn?' act':''}" style="border-color:${SEATS[si].c}"><b>${SEATS[si].n}</b> ${s.type==='cpu'?'🤖':'🙂'}<br>escort ${Math.min(core,KN.need)}/${KN.need}${s.kills?` · ⚔️${s.kills}`:''}<br>Rāja: ${rj?where(rj):'—'}${s.place===1&&G.over?' 🏆':''}</div>`}).join('');
+  const alive=(G.rathis||[]).filter(r=>r.alive).length,tot=(G.rathis||[]).length;
+  $('chakraInfo').innerHTML=LV?`🧘 Level ${G.cfg.level+1}: ${LV.n} · Round <b>${G.round}</b> of ${LV.limit} (par ${LV.par}) · Mahārathīs: ${alive}/${tot}${LV.slam?' · 🚪 doors slam':''}`:`Round ${G.round}. The wheel turns ${G.spin>1?'every second round':'after every round'}. Mahārathīs standing: ${alive}/${tot}`;
+  if(G.turn>=0)$('who').innerHTML=G.over?'Battle over':`${nm(G.turn)} ${G.seats[G.turn].type==='cpu'?'(computer)':''}<br><span style="font-size:12px;color:var(--muted)">${G.seats[G.turn].type==='human'?'your turn':'thinking…'}</span>`;
+}
+/* sound */
+let AC=null;function ac(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();return AC}catch(e){return null}}
+function tone(f,d=.12,v=.08,type='sine',at=0){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,c.currentTime+at);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+at+d);o.connect(g).connect(c.destination);o.start(c.currentTime+at);o.stop(c.currentTime+at+d+.02)}
+const SND={step:()=>tone(640,.05,.04,'triangle'),roll:()=>{for(let i=0;i<5;i++)tone(200+Math.random()*300,.04,.05,'square',i*.06)},
+ dive:()=>[392,523,659].forEach((f,i)=>tone(f,.18,.07,'sine',i*.07)),cap:()=>{tone(150,.25,.12,'sawtooth');tone(110,.3,.1,'square',.08)},
+ core:()=>[523,659,784,1046].forEach((f,i)=>tone(f,.25,.08,'triangle',i*.1)),turn:()=>{tone(300,.4,.05,'sine');tone(450,.4,.05,'sine',.05)},
+ win:()=>[523,659,784,1046,784,1046].forEach((f,i)=>tone(f,.3,.09,'triangle',i*.14))};
+
+/* ---------- game flow ---------- */
+function save(){if(G&&!G.over)store.set('cv5_game',G);else store.del('cv5_game')}
+function nextTurn(){
+  const lv=live(G);
+  if(lv.length<=1&&active(G).length>1){endGame();return}
+  const order=active(G);let idx=order.indexOf(G.turn),wrapped=false;
+  for(let n=0;n<7;n++){idx++;if(idx>=order.length){idx=0;wrapped=true}if(!G.seats[order[idx]].place)break}
+  if(wrapped&&G.turn>=0){rotateChakra();if(G.over)return}
+  G.turn=order[idx];G.six=0;G.tries=3;
+  if(G.seats[G.turn].skip){G.seats[G.turn].skip=false;log(`${nm(G.turn)} sits out this turn (the Rāja was captured).`);updateSide();setTimeout(nextTurn,500*spd());return}
+  updateSide();save();beginTurn();
+}
+function rotateChakra(){
+  G.round++;
+  if(LV&&G.round>LV.limit){trialLost();return}
+  const turnNow=(G.round-1)%(G.spin||1)===0;
+  if(turnNow)for(let k=0;k<5;k++)G.off[k]=((G.off[k]-DIR[k])%6+6)%6;
+  drawGates();
+  moveRathis();
+  if(!turnNow){toast('🌀 The wheel rests this round; the guardians still move.');return}
+  for(let k=0;k<5;k++){const d=$('deco'+k);if(!d)continue;d.classList.remove('spinCW','spinCCW');void d.getBBox();d.classList.add(DIR[k]<0?'spinCW':'spinCCW')}
+  SND.turn();toast('🌀 चक्रं परिवर्तते · the wheel turns: the doors have moved');
+}
+function moveRathis(){
+  (G.rathis||[]).forEach(r=>{
+    if(!r.alive)return;const k=r.k,d=-DIR[k],n=1+Math.floor(rnd()*(G.step||3));let i=r.i;
+    const bad=j=>isSafe(k,j)||wallAt(G,k,j)>=0||G.rathis.some(o=>o!==r&&o.alive&&o.k===k&&o.i===j);
+    for(let s=0;s<n;s++)i=(i+d+N[k])%N[k];
+    let guard=0;while(bad(i)&&guard++<N[k])i=(i+d+N[k])%N[k];
+    r.i=i;
+    G.seats.forEach((s,si)=>s.tokens.forEach(t=>{if(t.w==='ring'&&t.k===k&&t.i===i&&!guarded(G,si,t)){t.w='base';delete t.k;delete t.i;log(`⚔️ A mahārathī strikes down ${nm(si)}'s ${rname(t)} in ${RING_NAMES[k].toLowerCase()}: back to camp.`);if(t.role==='raja'){s.skip=true;log(`${nm(si)} loses its next turn: the Rāja has fallen back.`)}SND.cap()}}));
+  });
+  drawTokens();
+}
+function beginTurn(){
+  if(G.over)return;
+  $('moves').innerHTML='';
+  const human=G.seats[G.turn].type==='human';
+  $('rollBtn').disabled=!human;
+  $('rollBtn').textContent=human?`Roll (${SEATS[G.turn].n})`:'Computer is playing…';
+  updateSide();drawTokens();
+  if(!human)setTimeout(()=>doRoll(),550*spd());
+}
+async function doRoll(){
+  if(busy||G.over)return;busy=true;$('rollBtn').disabled=true;
+  const v=1+Math.floor(rnd()*6);
+  SND.roll();const d=$('die');d.classList.remove('roll');void d.offsetWidth;d.classList.add('roll');
+  for(let i=0;i<5;i++){showDie(1+Math.floor(Math.random()*6));await wait(70)}
+  showDie(v);await wait(200);
+  const seat=G.turn;
+  if(v===6){G.six++;if(G.six===3){log(`${nm(seat)} rolled three 6s and loses the turn.`);toast('Three sixes! Turn lost');busy=false;await wait(700);nextTurn();return}}
+  const moves=legalMoves(G,seat,v);
+  if(!moves.length){
+    const allCamp=G.seats[seat].tokens.every(t=>t.w!=='ring');const need=KN.entry.join(' or ');
+    if(allCamp&&G.tries>1&&!KN.entry.includes(v)){G.tries--;log(`${nm(seat)} rolled ${v}. ${G.tries} ${G.tries>1?'tries':'try'} left to roll ${need}.`);busy=false;beginTurnRetry();return}
+    log(`${nm(seat)} rolled ${v}: no move.`);busy=false;await wait(650);nextTurn();return;
+  }
+  if(G.seats[seat].type==='cpu'){const m=aiPick(G,seat,moves);await wait(250);busy=false;await doMove(seat,v,m);return}
+  // human
+  const distinct=moves;
+  if(distinct.length===1){busy=false;await doMove(seat,v,distinct[0]);return}
+  busy=false;offerMoves(seat,v,distinct);
+}
+function beginTurnRetry(){if(G.seats[G.turn].type==='human'){$('rollBtn').disabled=false;$('rollBtn').textContent=`Roll again (${G.tries} left)`}else setTimeout(()=>doRoll(),500*spd())}
+function describe(seat,v,m){
+  const t=G.seats[seat].tokens[m.ti],f=m.final;
+  let s=t.w==='base'?`Bring out the ${rname(t)}`:`${rname(t)}: ${where(t)} → ${where(f)}`;
+  if(m.dives&&f.w!=='core')s+=' 🌀 through a door';
+  if(f.w==='core')s+=' 🏆';
+  if(m.defeat)s+=' 🏹 defeat a mahārathī';
+  if(m.victims.length)s+=' ⚔️ capture';
+  else if(f.w==='ring'&&isSafe(f.k,f.i))s+=' 🛡';
+  else if(f.w==='ring'&&threat(G,seat,f,t.role)>0)s+=' ⚠️ exposed';
+  return s;
+}
+function offerMoves(seat,v,moves){
+  const hl=new Map();moves.forEach(m=>hl.set(seat+'_'+m.ti,m));
+  drawTokens(hl);
+  $('moves').innerHTML=moves.map((m,j)=>`<button data-j="${j}" style="border-color:${SEATS[seat].c}">${describe(seat,v,m)}</button>`).join('');
+  const pick=async m=>{$('moves').innerHTML='';$('toks').onclick=null;await doMove(seat,v,m)};
+  $('moves').querySelectorAll('button').forEach(b=>b.onclick=()=>pick(moves[+b.dataset.j]));
+  $('toks').onclick=e=>{const g=e.target.closest('.tok');if(!g)return;const m=hl.get(g.dataset.k);if(m)pick(m)};
+}
+async function doMove(seat,v,m){
+  busy=true;$('moves').innerHTML='';
+  const t=G.seats[seat].tokens[m.ti],from=where(t);
+  for(const p of m.path){
+    const prevK=t.w==='ring'?t.k:-1,prevI=t.w==='ring'?t.i:null;
+    Object.assign(t,p);if(p.w!=='ring'){delete t.k;delete t.i}
+    drawTokens();
+    if(p.w==='core'||(p.w==='ring'&&p.k!==prevK&&prevK>=0)){SND.dive();if(prevK>=0&&prevI!=null)slamDoor(G,prevK,Math.floor(prevI/L[prevK]))}else SND.step();
+    await wait(p.w==='ring'&&p.k!==prevK&&prevK>=0?320:120);
+  }
+  let extra=v===6,msg=`${nm(seat)} rolled ${v}: `;
+  msg+=from==='camp'?`the ${rname(t)} enters the wheel.`:`${rname(t)}, ${from} → ${where(t)}${m.dives&&t.w!=='core'?' (broke through a door)':''}.`;
+  const vic=victimsAt(G,seat,t);
+  if(vic.length){vic.forEach(([si,ti])=>{const vt=G.seats[si].tokens[ti];msg+=` Captures ${nm(si)}'s ${rname(vt)}!`;if(vt.role==='raja'){G.seats[si].skip=true;msg+=` ${nm(si)} loses its next turn.`}vt.w='base';delete vt.k;delete vt.i});SND.cap();extra=true;drawTokens();toast('⚔️ Capture! Back to camp')}
+  if(m.defeat){const rt=G.rathis.find(r=>r.alive&&r.k===m.defeat.k&&r.i===m.defeat.i);if(rt){rt.alive=false;G.seats[seat].kills++;msg+=' The Senādhyakṣa defeats a mahārathī!';SND.core();toast(`🏹 ${SEATS[seat].n}'s Senādhyakṣa defeats a mahārathī!`);extra=true;drawTokens()}}
+  if(t.w==='core'){SND.core();extra=true;toast(`🏆 ${SEATS[seat].n}'s ${rname(t)} reaches the Garbha!`);msg+=' Reaches the core!'}
+  log(msg);
+  const s=G.seats[seat];
+  if(t.role==='raja'&&t.w==='core'){s.place=1;log(`👑 ${nm(seat)}'s Rāja enters the Garbha with his escort: the Chakravyūha is broken!`);SND.win();toast(`🎉 ${SEATS[seat].n} wins!`);busy=false;updateSide();await wait(400);endGame();return}
+  busy=false;updateSide();save();
+  if(extra){log(`${nm(seat)} rolls again.`);G.tries=3;await wait(350);beginTurn();return}
+  await wait(250);nextTurn();
+}
+function endGame(){
+  if(LV){trialWon();return}
+  G.over=true;
+  const val=si=>G.seats[si].place===1?1e9:G.seats[si].tokens.reduce((a,t)=>a+(t.w==='core'?10:depth(t)+1),0)+G.seats[si].kills;
+  const order=active(G).sort((a,b)=>val(b)-val(a));order.forEach((si,j)=>G.seats[si].place=j+1);
+  updateSide();save();$('rollBtn').disabled=true;$('rollBtn').textContent='Battle over';
+  $('moves').innerHTML=`<div style="font-size:14px;line-height:1.6">${order.map((si,j)=>`#${j+1} ${nm(si)}`).join('<br>')}</div><button class="big" onclick="openSetup()">Play again</button>`;
+  window.__result={winner:order[0],rounds:G.round};
+}
+
+/* ---------- Abhimanyu's trial ---------- */
+const TKEY='cv_trial_stars';
+const isRev=()=>{try{return /(?:^|;\s*)smrev=1/.test(document.cookie)}catch(e){return false}};
+function trialStars(){return store.get(TKEY)||{}}
+function trialOpen(i){const st=trialStars();return i===0||!!st[i-1]||isRev()}
+function trialWon(){
+  G.over=true;const r=G.round,st=trialStars(),li=G.cfg.level,stars=r<=LV.par?3:r<=LV.par+4?2:1;st[li]=Math.max(st[li]||0,stars);store.set(TKEY,st);
+  SND.win();updateSide();save();$('rollBtn').disabled=true;$('rollBtn').textContent='Level won';
+  log(`👑 <b>Level ${li+1} won</b> in ${r} round${r>1?'s':''}: ${'★'.repeat(stars)}${'☆'.repeat(3-stars)} (par ${LV.par}).`);
+  const nx=li+1;
+  $('moves').innerHTML=`<div style="font-size:15px;line-height:1.6">👑 The Rāja reaches the Garbha in ${r} rounds · ${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div>`+(nx<TRIAL.length?`<div style="font-size:13px;color:var(--muted)">Level ${nx+1}: ${TRIAL[nx].n} starts in a moment…</div>`:`<div>🏆 All ten levels of Abhimanyu's trial are won!</div><button class="big" onclick="openSetup()">Choose a level</button>`);
+  window.__result={winner:0,rounds:r,stars};
+  if(nx<TRIAL.length){const g=G;setTimeout(()=>{if(G===g)startTrial(nx)},3000*Math.max(.3,spd()))}
+}
+function trialLost(){
+  G.over=true;SND.cap();updateSide();save();$('rollBtn').disabled=true;$('rollBtn').textContent='Out of time';
+  log(`🌇 Level ${G.cfg.level+1}: the ${LV.limit} rounds are over before the Rāja reached the Garbha.`);toast('🌇 Out of rounds');
+  $('moves').innerHTML=`<div style="font-size:14px">🌇 The rounds ran out. The dice of a level are always the same, so try a different plan.</div><button class="big" onclick="startTrial(${G.cfg.level})">Try level ${G.cfg.level+1} again</button><button class="big sec" onclick="openSetup()">Choose a level</button>`;
+  window.__result={lost:true,rounds:G.round};
+}
+function startTrial(li){const sp=(store.get('cv5_cfg')||{}).spd||'1';const T=TRIAL[li];start({mode:'trial',level:li,seats:['human','off','off'],ai:'hard',spd:sp,rathi:T.rathi,spin:T.spin,step:T.step,army:T.army||ORDER})}
+function renderLevels(){const st=trialStars();let first=TRIAL.findIndex((t,i)=>!st[i]);if(first<0)first=0;
+  $('lvList').innerHTML=TRIAL.map((t,i)=>{const op=trialOpen(i);return`<button class="lvb${i===first?' cur':''}" data-i="${i}" ${op?'':'disabled'}><b>${i+1}</b> ${t.n}<i>${op?(st[i]?'★'.repeat(st[i])+'☆'.repeat(3-st[i]):'☆☆☆'):'🔒'}</i></button>`}).join('');
+  $('lvList').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(!b.disabled)startTrial(+b.dataset.i)})}
+function showMode(m){$('modeBattle').hidden=m!=='battle';$('modeTrial').hidden=m!=='trial';$('mB').classList.toggle('on',m==='battle');$('mT').classList.toggle('on',m==='trial');if(m==='trial')renderLevels()}
+
+/* ---------- setup ---------- */
+function openSetup(){
+  let saved=store.get('cv5_cfg');if(!saved||!saved.seats||saved.seats.length!==3)saved={seats:['human','cpu','cpu'],ai:'hard',spd:'1'};
+  $('seatRows').innerHTML=SEATS.map((c,i)=>`<div class="seatRow"><div class="sw" style="background:${c.c}"></div><span>${c.n} · ${c.s}</span>
+   <select data-i="${i}"><option value="human">Human</option><option value="cpu">Computer</option><option value="off">Empty</option></select></div>`).join('');
+  $('seatRows').querySelectorAll('select').forEach(s=>s.value=saved.seats[+s.dataset.i]);
+$('optAI').value=saved.ai;$('optSpd').value=saved.spd;
+  $('optGuard').value=String(saved.rathi==null?7:saved.rathi);$('optSpin').value=String(saved.spin||1);
+  $('resumeBtn').hidden=!store.get('cv5_game');showMode(saved.mode==='trial'?'trial':'battle');
+  $('setup').hidden=false;
+}
+function start(cfg){
+  if(cfg.mode!=='trial')store.set('cv5_cfg',cfg);else{const c=store.get('cv5_cfg')||{seats:['human','cpu','cpu'],ai:'hard',spd:'1'};c.mode='trial';c.spd=cfg.spd;store.set('cv5_cfg',c)}
+  window.__result=null;
+  applyCfg(cfg);RNG=cfg.mode==='trial'?seeded(1009+cfg.level*7919):Math.random;
+  G=newGame(cfg);$('setup').hidden=true;$('log').innerHTML='';
+  drawBoard();showDie(0);$('moves').innerHTML='';
+  if(LV){log(`🧘 <b>Abhimanyu's trial · Level ${cfg.level+1}: ${LV.n}.</b> Bring ${LV.need?LV.need+' escort'+(LV.need>1?'s':'')+' and then ':''}your Rāja into the Garbha within ${LV.limit} rounds (par ${LV.par}). ${LV.entry.length<6?'Roll '+LV.entry.join(' or ')+' to bring a warrior out.':'Any roll brings a warrior out.'}${LV.slam?' Doors slam: a door you pass stays shut for the next round.':''}`);toast(`🧘 Level ${cfg.level+1}: ${LV.n}`)}
+  else log('The Chakravyūha is formed. Roll a 1 or 6 to bring a warrior out.');
+  nextTurn();
+}
+$('startBtn').onclick=()=>{
+  const seats=[...$('seatRows').querySelectorAll('select')].map(s=>s.value);
+  if(seats.filter(s=>s!=='off').length<2){toast('Seat at least two players.');return}
+  start({mode:'battle',seats,ai:$('optAI').value,spd:$('optSpd').value,rathi:+$('optGuard').value,spin:+$('optSpin').value,step:3});
+};
+$('mB').onclick=()=>showMode('battle');$('mT').onclick=()=>showMode('trial');
+$('resumeBtn').onclick=()=>{const g=store.get('cv5_game');if(!g)return;G=g;applyCfg(G.cfg||{});RNG=LV?seeded(1009+G.cfg.level*7919+G.round*31):Math.random;$('setup').hidden=true;drawBoard();showDie(0);$('log').innerHTML=G.log.map(x=>`<div>${x}</div>`).join('');busy=false;beginTurn()};
+$('rollBtn').onclick=()=>{ac();doRoll()};
+$('newBtn').onclick=openSetup;
+$('rulesBtn').onclick=$('rulesBtn2').onclick=()=>{$('rules').hidden=false};
+window.__start=start;window.__G=()=>G;
+// first paint: an empty wheel behind the setup dialog
+G=newGame({seats:['human','cpu','cpu'],ai:'hard',spd:'1'});drawBoard();drawTokens();updateSide();showDie(0);
+openSetup();
+</script>
+</body>
+</html>

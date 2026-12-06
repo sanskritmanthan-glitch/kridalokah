@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VyuhX · Guide to the Vyūha Games · व्यूह-क्रीडा-मार्गदर्शिका</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;800&family=Noto+Serif+Devanagari:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120c08;--ink:#fbf2e2;--muted:#d6c3a2;--gold:#f2c14e;--card:#22170f;--line:#4a3420;--accent:#e0a526}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#4a2c14,var(--bg) 70%);color:var(--ink);font-family:"Noto Sans Devanagari",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+a{color:var(--gold)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.top{position:sticky;top:0;z-index:5;background:rgba(18,12,8,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;padding:8px 16px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;letter-spacing:.5px;background:linear-gradient(90deg,#f7d36b,#ffb347);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lang{margin-left:auto;display:flex;gap:4px;background:#2b1d12;border:1px solid var(--line);border-radius:12px;padding:3px}
+.lang button{border:0;background:transparent;color:var(--muted);padding:6px 10px;border-radius:9px;font:inherit;font-size:13px;cursor:pointer}
+.lang button.on{background:var(--gold);color:#2b1600;font-weight:700}
+nav.toc{display:flex;flex-direction:column;gap:6px;padding:6px 12px 10px;max-width:1040px;margin:0 auto}nav.toc .trow{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}nav.toc .trow.vy svg.ti{width:16px;height:16px;vertical-align:-3px;margin:0 2px}nav.toc .trow.vy a{border-color:var(--gold);color:var(--gold)}
+nav.toc a{white-space:nowrap;font-size:12px;text-decoration:none;color:var(--ink);background:#2b1d12;border:1px solid var(--line);padding:4px 10px;border-radius:20px}
+.hero{padding:40px 0 24px;text-align:center}
+.hero h1{font-family:"Noto Serif Devanagari",serif;font-size:clamp(30px,6vw,52px);margin:0;line-height:1.15}
+.hero .tag{font-size:clamp(15px,2.6vw,20px);color:var(--gold);margin-top:8px;font-weight:600}
+.hero .sub{color:var(--muted);max-width:720px;margin:12px auto 0}
+.wheel{width:120px;height:120px;margin:0 auto 14px;display:block}
+h2,article{scroll-margin-top:110px}
+h2{font-family:"Noto Serif Devanagari",serif;font-size:clamp(22px,4vw,30px);margin:40px 0 10px;border-left:5px solid var(--gold);padding-left:12px}
+h3{margin:18px 0 6px;color:var(--gold);font-size:18px}
+.bi{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+body.en .bi{grid-template-columns:1fr}body.hi .bi{grid-template-columns:1fr}
+body.en [lang=hi]{display:none}body.hi [lang=en]{display:none}
+[lang=hi]{font-size:1.02em}
+@media(max-width:760px){.bi{grid-template-columns:1fr}body.both [lang=hi]{border-top:1px dashed var(--line);padding-top:10px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.quote{border-left:3px solid var(--gold);padding:6px 12px;margin:10px 0;background:#2a1c11;border-radius:0 10px 10px 0;font-family:"Noto Serif Devanagari",serif}
+.quote small{display:block;color:var(--muted);font-family:"Noto Sans Devanagari",sans-serif}
+.arrays{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.arrays div{background:#2a1c11;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-size:14px}
+.arrays b{display:block;font-size:17px;color:var(--gold)}
+@media(max-width:640px){.arrays{grid-template-columns:1fr 1fr}}
+.games{display:grid;gap:18px}
+.game{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.game header{display:flex;gap:14px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,var(--c1),transparent)}
+.game header svg{flex:0 0 64px;width:64px;height:64px}
+.game header h3{margin:0;color:#fff;font-family:"Noto Serif Devanagari",serif;font-size:22px}
+.game header .meta{font-size:12.5px;color:#f3e3c3}
+.game .body{padding:12px 18px 16px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.badges span{font-size:12px;background:#2a1c11;border:1px solid var(--line);border-radius:20px;padding:2px 9px}
+.play{display:inline-block;margin-top:8px;background:linear-gradient(180deg,#f7d36b,#e0a526);color:#2b1600;font-weight:800;text-decoration:none;padding:9px 16px;border-radius:11px}
+ul{padding-left:20px;margin:6px 0}
+li{margin:3px 0}
+.legal{background:#1b120b;border:1px solid #6a4a2c}
+.legal h3{color:#ffcf6b}
+.small{font-size:13px;color:var(--muted)}
+footer{padding:40px 0 60px;text-align:center;color:var(--muted);font-size:13px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.mode{background:#2a1c11;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.mode b{color:var(--gold)}
+.fbwrap{--line:#4a3420;--card:#22170f;--paper:#1a120b;--ink:#fbf2e2;--muted:#d6c3a2;--saffron:#e0a526;color:var(--ink)}
+.draft{display:inline-block;margin-top:10px;font-size:12.5px;border:1px dashed #e0a526;border-radius:20px;padding:3px 12px;color:#ffd98a}
+</style>
+<link rel="manifest" href="/vyuhx/manifest.webmanifest">
+<link rel="icon" href="/vyuhx/icon-192.png">
+<link rel="apple-touch-icon" href="/vyuhx/icon-192.png">
+<script src="/vyuhx/app.js" defer></script>
+</head>
+<body class="hi">
+<div class="top">
+  <div class="wrap"><a href="/" target="_blank" rel="noopener" style="text-decoration:none;font-size:13px;color:var(--muted)" title="संस्कृतमन्थनम् · Sanskrit Manthan">🪔</a><span class="logo">VyuhX</span><span class="small" style="margin-left:2px">व्यूहभेदी भव</span>
+    <div class="lang" role="group" aria-label="Language"><button data-l="sa">संस्कृतम्</button><button data-l="en">English</button><button data-l="hi">हिन्दी</button><button data-l="te">తెలుగు</button></div></div>
+  <nav class="toc">
+    <div class="trow"><a href="#why"><span lang="en">Why vyūhas</span><span lang="hi">व्यूह क्यों</span></a><a href="#arthashastra"><span lang="en">Arthaśāstra</span><span lang="hi">अर्थशास्त्र</span></a><a href="#mahabharata"><span lang="en">Mahābhārata</span><span lang="hi">महाभारत</span></a><a href="#online"><span lang="en">Playing online</span><span lang="hi">अन्तर्जाल पर क्रीडा</span></a><a href="#rights"><span lang="en">© Rights</span><span lang="hi">© अधिकार</span></a><a href="#feedback"><span lang="en">💬 Feedback</span><span lang="hi">💬 प्रतिक्रिया</span></a></div>
+    <div class="trow vy"><a href="#krauncha"><span lang="en">Krauñca <svg class="ti" aria-hidden="true" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#1a2140"/><path d="M32 8 L35 20 L56 24 L36 30 L34 52 L32 46 L30 52 L28 30 L8 24 L29 20Z" fill="#cdd6f6"/><circle cx="32" cy="16" r="3" fill="#f2c14e"/></svg> Vyūha</span><span lang="hi">क्रौञ्च <svg class="ti" aria-hidden="true" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#1a2140"/><path d="M32 8 L35 20 L56 24 L36 30 L34 52 L32 46 L30 52 L28 30 L8 24 L29 20Z" fill="#cdd6f6"/><circle cx="32" cy="16" r="3" fill="#f2c14e"/></svg> व्यूह</span></a><a href="#garuda"><span lang="en">Garuḍa <svg class="ti" aria-hidden="true" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#14233e"/><path d="M32 10 L36 22 L54 20 L40 30 L36 48 L32 42 L28 48 L24 30 L10 20 L28 22Z" fill="#ffcf5a"/><path d="M48 52 L58 46" stroke="#ff5a4f" stroke-width="4"/></svg> Vyūha</span><span lang="hi">गरुड <svg class="ti" aria-hidden="true" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#14233e"/><path d="M32 10 L36 22 L54 20 L40 30 L36 48 L32 42 L28 48 L24 30 L10 20 L28 22Z" fill="#ffcf5a"/><path d="M48 52 L58 46" stroke="#ff5a4f" stroke-width="4"/></svg> व्यूह</span></a><a href="#makara"><span lang="en">Makara <svg class="ti" aria-hidden="true" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#132a24"/><path d="M14 44 Q22 30 32 34 T50 22" stroke="#4f9a5c" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M46 18 L58 10 M46 26 L58 26" stroke="#3f8a4f" stroke-width="5" stroke-linecap="round"/><path d="M54 15 l4 -6 l2 7z" fill="#7ef0ff"/></svg> Vyūha</span><span lang="hi">मकर <svg class="ti" aria-hidden="true" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#132a24"/><path d="M14 44 Q22 30 32 34 T50 22" stroke="#4f9a5c" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M46 18 L58 10 M46 26 L58 26" stroke="#3f8a4f" stroke-width="5" stroke-linecap="round"/><path d="M54 15 l4 -6 l2 7z" fill="#7ef0ff"/></svg> व्यूह</span></a><a href="#sarvato"><span lang="en">Sarvatobhadra <svg class="ti" aria-hidden="true" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2b1d14"/><rect x="12" y="12" width="40" height="40" fill="none" stroke="#f3e2bd" stroke-width="4"/><rect x="22" y="22" width="20" height="20" fill="#f0c86a"/><path d="M32 8v8M32 48v8M8 32h8M48 32h8" stroke="#ffcf3f" stroke-width="4"/></svg></span><span lang="hi">सर्वतोभद्र <svg class="ti" aria-hidden="true" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2b1d14"/><rect x="12" y="12" width="40" height="40" fill="none" stroke="#f3e2bd" stroke-width="4"/><rect x="22" y="22" width="20" height="20" fill="#f0c86a"/><path d="M32 8v8M32 48v8M8 32h8M48 32h8" stroke="#ffcf3f" stroke-width="4"/></svg></span></a><a href="#chakra"><span lang="en">Chakra <svg class="ti" aria-hidden="true" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2a1a3a"/><circle cx="32" cy="32" r="24" fill="none" stroke="#f2c14e" stroke-width="3"/><circle cx="32" cy="32" r="16" fill="none" stroke="#f2c14e" stroke-width="2" stroke-dasharray="4 3"/><circle cx="32" cy="32" r="7" fill="#f2c14e"/><circle cx="32" cy="8" r="4" fill="#e53935"/><circle cx="12" cy="44" r="4" fill="#2e9d48"/><circle cx="52" cy="44" r="4" fill="#1e78d8"/></svg> Vyūha</span><span lang="hi">चक्र <svg class="ti" aria-hidden="true" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2a1a3a"/><circle cx="32" cy="32" r="24" fill="none" stroke="#f2c14e" stroke-width="3"/><circle cx="32" cy="32" r="16" fill="none" stroke="#f2c14e" stroke-width="2" stroke-dasharray="4 3"/><circle cx="32" cy="32" r="7" fill="#f2c14e"/><circle cx="32" cy="8" r="4" fill="#e53935"/><circle cx="12" cy="44" r="4" fill="#2e9d48"/><circle cx="52" cy="44" r="4" fill="#1e78d8"/></svg> व्यूह</span></a><a href="#padma"><span lang="en">Padma <svg class="ti" aria-hidden="true" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2c1420"/><g fill="#f08aaf"><ellipse cx="32" cy="14" rx="7" ry="12"/><ellipse cx="32" cy="50" rx="7" ry="12"/><ellipse cx="14" cy="32" rx="12" ry="7"/><ellipse cx="50" cy="32" rx="12" ry="7"/></g><circle cx="32" cy="32" r="9" fill="#f2c14e"/></svg> Vyūha</span><span lang="hi">पद्म <svg class="ti" aria-hidden="true" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2c1420"/><g fill="#f08aaf"><ellipse cx="32" cy="14" rx="7" ry="12"/><ellipse cx="32" cy="50" rx="7" ry="12"/><ellipse cx="14" cy="32" rx="12" ry="7"/><ellipse cx="50" cy="32" rx="12" ry="7"/></g><circle cx="32" cy="32" r="9" fill="#f2c14e"/></svg> व्यूह</span></a><a href="#shakata"><span lang="en">Śakaṭa–Sūcī <svg class="ti" aria-hidden="true" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2a1d12"/><rect x="16" y="26" width="32" height="16" rx="4" fill="#e0a526"/><circle cx="22" cy="44" r="5" fill="#5a3200" stroke="#fff" stroke-width="2"/><circle cx="42" cy="44" r="5" fill="#5a3200" stroke="#fff" stroke-width="2"/><circle cx="46" cy="14" r="7" fill="#ff9a1f"/></svg> Vyūha</span><span lang="hi">शकट–सूची <svg class="ti" aria-hidden="true" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2a1d12"/><rect x="16" y="26" width="32" height="16" rx="4" fill="#e0a526"/><circle cx="22" cy="44" r="5" fill="#5a3200" stroke="#fff" stroke-width="2"/><circle cx="42" cy="44" r="5" fill="#5a3200" stroke="#fff" stroke-width="2"/><circle cx="46" cy="14" r="7" fill="#ff9a1f"/></svg> व्यूह</span></a><a href="#sarpa"><span lang="en">Sarpa <svg class="ti" aria-hidden="true" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#18261a"/><path d="M12 46 Q20 30 32 40 T50 22" stroke="#c7a12a" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="51" cy="20" r="7" fill="#c7a12a"/><circle cx="53" cy="18" r="2" fill="#111"/></svg> Vyūha</span><span lang="hi">सर्प <svg class="ti" aria-hidden="true" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#18261a"/><path d="M12 46 Q20 30 32 40 T50 22" stroke="#c7a12a" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="51" cy="20" r="7" fill="#c7a12a"/><circle cx="53" cy="18" r="2" fill="#111"/></svg> व्यूह</span></a></div>
+  </nav>
+</div>
+
+<div class="wrap">
+<section class="hero">
+  <svg class="wheel" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="hg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff2b0"/><stop offset="1" stop-color="#e0a526"/></radialGradient></defs>
+    <circle cx="60" cy="60" r="56" fill="none" stroke="#f2c14e" stroke-width="3"/><circle cx="60" cy="60" r="42" fill="none" stroke="#f2c14e" stroke-width="2" stroke-dasharray="6 5"/><circle cx="60" cy="60" r="28" fill="none" stroke="#f2c14e" stroke-width="2"/><circle cx="60" cy="60" r="12" fill="url(#hg)"/>
+    <g stroke="#f2c14e" stroke-width="2"><line x1="60" y1="4" x2="60" y2="32"/><line x1="60" y1="88" x2="60" y2="116"/><line x1="4" y1="60" x2="32" y2="60"/><line x1="88" y1="60" x2="116" y2="60"/></g></svg>
+  <h1>VyuhX</h1>
+  <div class="draft"><span lang="en">Version 1.0.0 · November 2026</span><span lang="hi">संस्करण 1.0.0 · नवम्बर 2026</span></div>
+  <div class="tag"><span lang="en">Break the ancient formations</span> <span lang="hi">व्यूहभेदी भव</span></div>
+  <div class="bi" style="margin-top:14px;text-align:left">
+    <p lang="en" class="sub">Eight strategy games built on the battle formations (<i>vyūha</i>) of the Mahābhārata and the war-science of Kauṭilya's Arthaśāstra. Each formation becomes a game with its own idea, so each one feels different to play. Play on your phone or computer, alone against the computer or with family and friends.</p>
+    <p lang="hi" class="sub">महाभारत के युद्ध-व्यूहों तथा कौटिल्य के अर्थशास्त्र में वर्णित युद्ध-विद्या पर आधारित अष्ट रणनीति-क्रीडाएँ। प्रत्येक व्यूह का अपना पृथक् सिद्धान्त है, अतः प्रत्येक क्रीडा का अनुभव भी भिन्न है। चलभाष अथवा सङ्गणक पर क्रीडा कीजिए — एकाकी सङ्गणक के साथ, अथवा परिवार और मित्रों के साथ।</p>
+  </div>
+</section>
+
+<!-- ===================== WHY ===================== -->
+<h2 id="why"><span lang="en">Why vyūhas?</span> <span lang="hi">व्यूह क्यों?</span></h2>
+<div class="bi">
+  <div lang="en">
+    <p>A <b>vyūha</b> is an arrangement of an army: who stands where, who protects whom, which part attacks and which part waits. Ancient Indian thinkers treated it as a science. They asked how a shape can make a smaller force stronger, how every arrangement has a weakness, and how a wise commander reads the field before acting.</p>
+    <p>These ideas are not only about war. Planning ahead, seeing the whole pattern, working as a team, using the right moment, and knowing when to hold back are skills for study, work and life. VyuhX turns these ideas into games you can play in a few minutes, so that children and adults meet the Mahābhārata and the Arthaśāstra through play, then want to read more.</p>
+  </div>
+  <div lang="hi">
+    <p><b>व्यूह</b> सेना की रचना है: कौन कहाँ स्थित होगा, कौन किसकी रक्षा करेगा, कौन-सा अंग आक्रमण करेगा और कौन-सा प्रतीक्षा करेगा। प्राचीन भारतीय मनीषियों ने इसे एक शास्त्र के रूप में देखा: कोई आकृति अल्प सेना को भी कैसे सशक्त बनाती है, प्रत्येक रचना में कोई न कोई दुर्बलता अवश्य होती है, और विवेकशील सेनापति कार्य से पूर्व रणभूमि का अध्ययन कैसे करता है।</p>
+    <p>ये विचार केवल युद्ध तक सीमित नहीं हैं। दूरदर्शी योजना, समग्र स्वरूप का दर्शन, सहयोगपूर्वक कार्य, उचित क्षण की पहचान, और संयम का विवेक — ये सब अध्ययन, कार्य और जीवन के कौशल हैं। VyuhX इन विचारों को अल्पकालिक क्रीडाओं में रूपान्तरित करता है, ताकि बालक और वयस्क क्रीडा के माध्यम से महाभारत और अर्थशास्त्र से परिचित हों, और उनमें इन ग्रन्थों के अध्ययन की जिज्ञासा जागृत हो।</p>
+  </div>
+</div>
+
+<!-- ===================== ARTHASHASTRA ===================== -->
+<h2 id="arthashastra"><span lang="en">The Arthaśāstra: war as a science</span> <span lang="hi">अर्थशास्त्र: युद्ध एक शास्त्र</span></h2>
+<div class="bi">
+  <div lang="en">
+    <p>Kauṭilya's Arthaśāstra gives a whole book to war (Book 10, <i>Sāṅgrāmika</i>). In its sixth chapter it describes how an array is built from parts: a <b>centre</b> (<i>uras</i>), <b>flanks</b> (<i>kakṣa</i>), <b>wings</b> (<i>pakṣa</i>) and a <b>reserve</b> (<i>pratigraha</i>). It also names four basic arrays (<i>prakṛti-vyūha</i>):</p>
+  </div>
+  <div lang="hi">
+    <p>कौटिल्य के अर्थशास्त्र में युद्ध पर एक सम्पूर्ण अधिकरण है (दशम, <i>साङ्ग्रामिक</i>)। उसके षष्ठ अध्याय में वर्णित है कि व्यूह अपने अङ्गों से किस प्रकार निर्मित होता है: <b>उरस्</b> (मध्यभाग), <b>कक्ष</b> (पार्श्वभाग), <b>पक्ष</b> और <b>प्रतिग्रह</b> (आरक्षित सेना)। उसमें चार मूल व्यूहों (<i>प्रकृति-व्यूह</i>) का भी उल्लेख है:</p>
+  </div>
+</div>
+<div class="arrays">
+  <div><b>दण्ड · Daṇḍa</b><span lang="en">the staff: troops abreast</span><span lang="hi"> · दण्डाकार, पार्श्व-से-पार्श्व पंक्तिबद्ध</span></div>
+  <div><b>भोग · Bhoga</b><span lang="en">the snake: one following another</span><span lang="hi"> · सर्पाकार, एक के पश्चात् एक</span></div>
+  <div><b>मण्डल · Maṇḍala</b><span lang="en">the circle: facing every direction</span><span lang="hi"> · वृत्ताकार, सर्वतोमुख</span></div>
+  <div><b>असंहत · Asaṃhata</b><span lang="en">detached bodies, each acting alone</span><span lang="hi"> · पृथक्-पृथक् स्वतन्त्र गुल्म</span></div>
+</div>
+<div class="bi">
+  <div lang="en">
+    <p>From these come many named varieties. For example, Kauṭilya lists the <b>sarvatobhadra</b> ("auspicious on all sides") as a kind of circle array, and he pairs arrays with counter-arrays: every formation can be met by another. That one idea, that <b>every formation has an answer</b>, is the heart of VyuhX. Each game asks you to find the answer.</p>
+    <p class="small">Later works such as the Kāmandakīya Nītisāra continue this classification.</p>
+  </div>
+  <div lang="hi">
+    <p>इन्हीं से अनेक नामित भेद उत्पन्न होते हैं। उदाहरणार्थ, कौटिल्य <b>सर्वतोभद्र</b> ("सर्वतः कल्याणकारी") को मण्डल-व्यूह का एक भेद बताते हैं, तथा व्यूहों के साथ उनके प्रतिव्यूहों का भी विधान करते हैं: प्रत्येक रचना का प्रतिकार किसी अन्य रचना से सम्भव है। यही विचार — कि <b>प्रत्येक व्यूह का कोई उत्तर है</b> — VyuhX का हृदय है। प्रत्येक क्रीडा आपसे वही उत्तर खोजने का आह्वान करती है।</p>
+    <p class="small">कामन्दकीय नीतिसार जैसे परवर्ती ग्रन्थ भी इसी वर्गीकरण की परम्परा को आगे बढ़ाते हैं।</p>
+  </div>
+</div>
+
+<!-- ===================== MAHABHARATA ===================== -->
+<h2 id="mahabharata"><span lang="en">The Mahābhārata: formations in action</span> <span lang="hi">महाभारत: रणभूमि में व्यूह</span></h2>
+<div class="bi">
+  <div lang="en">
+    <p>In the eighteen days of the Kurukṣetra war, the commanders on both sides arranged their armies in a new formation almost every morning, and the other side answered with a counter-formation. The epic names the heron (<i>krauñca</i>), the eagle (<i>garuḍa</i>), the crocodile (<i>makara</i>), the all-sided square (<i>sarvatobhadra</i>), the wheel (<i>cakra</i>), the cart (<i>śakaṭa</i>), the needle (<i>sūcī</i>) and many more.</p>
+    <p>Two days are especially remembered. On the <b>thirteenth day</b>, Droṇa's wheel formation was broken into by young <b>Abhimanyu</b>, who knew how to enter it but not how to come out. On the <b>fourteenth day</b>, Droṇa hid <b>Jayadratha</b> deep inside a cart formation with a needle-point at its heart, and Arjuna, helped by Kṛṣṇa, reached him before sunset.</p>
+    <p>The epic also speaks of rules for a fair fight (<i>dharma-yuddha</i>), and it shows what happens when they are broken. VyuhX keeps to that spirit: our games are about cleverness, not cruelty.</p>
+    <p class="small">The epic's many recensions and retellings sometimes differ on which formation was used on which day. In this guide we follow the commonly told version and note where the game is our own imagining.</p>
+  </div>
+  <div lang="hi">
+    <p>कुरुक्षेत्र-युद्ध के अष्टादश दिनों में दोनों पक्षों के सेनापति प्रायः प्रतिदिन प्रातःकाल सेना को नवीन व्यूह में स्थापित करते थे, और प्रतिपक्ष प्रतिव्यूह से उत्तर देता था। महाकाव्य में क्रौञ्च, गरुड, मकर, सर्वतोभद्र, चक्र, शकट, सूची तथा अनेक अन्य व्यूहों के नाम प्राप्त होते हैं।</p>
+    <p>दो दिन विशेष रूप से स्मरणीय हैं। <b>त्रयोदश दिवस</b> पर द्रोणाचार्य के चक्रव्यूह में युवा <b>अभिमन्यु</b> ने प्रवेश किया; उन्हें प्रवेश का ज्ञान था, निर्गमन का नहीं। <b>चतुर्दश दिवस</b> पर द्रोणाचार्य ने <b>जयद्रथ</b> को शकट-व्यूह के अन्तर्गत सूचीमुख के गहन छोर पर सुरक्षित रखा, और अर्जुन ने श्रीकृष्ण की सहायता से सूर्यास्त से पूर्व उस तक पहुँचकर अपनी प्रतिज्ञा पूर्ण की।</p>
+    <p>महाकाव्य न्यायपूर्ण युद्ध (<i>धर्मयुद्ध</i>) के नियमों का भी प्रतिपादन करता है, और उनके उल्लङ्घन के परिणाम भी दिखाता है। VyuhX उसी भावना का अनुसरण करता है: हमारी क्रीडाएँ बुद्धिकौशल की हैं, क्रूरता की नहीं।</p>
+    <p class="small">महाकाव्य के विविध पाठों और पुनर्कथनों में कभी-कभी यह भिन्न मिलता है कि किस दिवस कौन-सा व्यूह रचा गया। इस मार्गदर्शिका में हम प्रचलित कथा का अनुसरण करते हैं, और जहाँ क्रीडा हमारी अपनी कल्पना है, वहाँ उसका स्पष्ट उल्लेख करते हैं।</p>
+  </div>
+</div>
+
+<!-- ===================== ONLINE ===================== -->
+<h2 id="online"><span lang="en">How to play online</span> <span lang="hi">अन्तर्जाल पर क्रीडा-विधि</span></h2>
+<div class="grid2">
+  <div class="mode"><b>🤖 <span lang="en">Against the computer</span><span lang="hi"> · सङ्गणक के विरुद्ध</span></b><br><span lang="en">Choose Easy or Hard. Every game has a computer player.</span><span lang="hi"> सरल अथवा कठिन स्तर का चयन कीजिए। प्रत्येक क्रीडा में सङ्गणक-क्रीडक उपलब्ध है।</span></div>
+  <div class="mode"><b>📱 <span lang="en">Pass and play</span><span lang="hi"> · एक ही चलभाष पर</span></b><br><span lang="en">Family on one phone: set more seats to "Human" and pass the phone on each turn.</span><span lang="hi"> एक ही चलभाष पर परिवार: अधिक आसनों के लिए "Human" का चयन कीजिए और प्रत्येक पारी पर चलभाष अगले क्रीडक को दीजिए।</span></div>
+  <div class="mode"><b>👥 <span lang="en">Friends' rooms (coming)</span><span lang="hi"> · मित्र-कक्ष (शीघ्र उपलब्ध)</span></b><br><span lang="en">Create a room, share the code or link on WhatsApp, and play together from different phones or computers. Empty seats are filled by the computer.</span><span lang="hi"> कक्ष का निर्माण कीजिए, उसका सङ्केत अथवा सम्पर्क-सूत्र WhatsApp पर प्रेषित कीजिए, और विभिन्न चलभाषों या सङ्गणकों से साथ-साथ क्रीडा कीजिए। रिक्त आसनों पर सङ्गणक क्रीडा करेगा।</span></div>
+  <div class="mode"><b>🌐 <span lang="en">Quick match (coming)</span><span lang="hi"> · त्वरित प्रतिस्पर्धा (शीघ्र उपलब्ध)</span></b><br><span lang="en">Tap "Play online" and meet other players. Seats still empty after a short wait are filled by the computer, clearly marked 🤖.</span><span lang="hi"> "Play online" का स्पर्श कीजिए और अन्य क्रीडकों से जुड़िए। अल्प प्रतीक्षा के पश्चात् भी रिक्त रहे आसनों पर सङ्गणक क्रीडा करेगा, स्पष्ट 🤖 चिह्न के साथ।</span></div>
+</div>
+<div class="bi" style="margin-top:12px">
+  <ul lang="en">
+    <li>Every game has a <b>Rules</b> button and saves your game on your device, so you can continue later.</li>
+    <li>Online play will use nicknames only. There is no free chat, only friendly fixed phrases, so it is safe for children.</li>
+    <li>The games are free to play.</li>
+  </ul>
+  <ul lang="hi">
+    <li>प्रत्येक क्रीडा में <b>Rules</b> (नियमावली) की कुञ्जी है, और आपकी क्रीडा आपके उपकरण पर सुरक्षित रहती है, ताकि आप उसे पश्चात् आगे बढ़ा सकें।</li>
+    <li>अन्तर्जालीय क्रीडा में केवल उपनामों का प्रयोग होगा। मुक्त वार्तालाप नहीं होगा, केवल कुछ निश्चित शुभ वाक्य, ताकि बालकों के लिए यह सुरक्षित रहे।</li>
+    <li>सभी क्रीडाएँ निःशुल्क हैं।</li>
+  </ul>
+</div>
+
+<!-- ===================== GAMES ===================== -->
+<h2><span lang="en">The eight games</span> <span lang="hi">अष्ट क्रीडाएँ</span></h2>
+<div class="games">
+
+<article class="game" id="krauncha" style="--c1:#2b3a6e">
+  <header><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#1a2140"/><path d="M32 8 L35 20 L56 24 L36 30 L34 52 L32 46 L30 52 L28 30 L8 24 L29 20Z" fill="#cdd6f6"/><circle cx="32" cy="16" r="3" fill="#f2c14e"/></svg>
+    <div><h3>क्रौञ्चव्यूहः · Krauñcavyūha</h3><div class="meta"><span lang="en">The heron formation · 2 players · no dice</span><span lang="hi"> · क्रौञ्च-व्यूह · 2 क्रीडक · पाशक-रहित</span></div></div></header>
+  <div class="body">
+    <div class="badges"><span>🧠 <span lang="en">Pure strategy</span><span lang="hi"> शुद्ध रणनीति</span></span><span>📖 <span lang="en">Pāṇḍavas, 2nd day</span><span lang="hi"> पाण्डव, द्वितीय दिवस</span></span></div>
+    <div class="bi">
+      <div lang="en"><p><b>Story.</b> On the second day the Pāṇḍavas drew up their army as a heron with spread wings. In our game the heron is the formation, and an army of 15 soldiers tries to silence its beak. It is a hunt game in the family of the Indian <i>puli-meka</i> (tigers and goats).</p>
+        <ul><li>One side has the <b>Tuṇḍa</b> (beak) and two <b>Pakṣa</b> (wings); the other has 15 soldiers, placed one per turn and then moved.</li>
+        <li>Heron pieces capture by <b>jumping</b> over a soldier. The beak may jump twice in one turn.</li>
+        <li>Soldiers capture by <b>trapping</b> a piece between two of them. A wing falls to one trap; the beak only when trapped on two lines at once.</li>
+        <li><b>Heron wins</b> by taking 5 soldiers or holding out for 50 soldier-moves. <b>Army wins</b> by taking or boxing in the beak.</li></ul></div>
+      <div lang="hi"><p><b>कथा।</b> द्वितीय दिवस पर पाण्डवों ने अपनी सेना को पक्ष-प्रसारित क्रौञ्च पक्षी के आकार में स्थापित किया। हमारी क्रीडा में क्रौञ्च ही व्यूह है, और पञ्चदश सैनिकों की सेना उसके तुण्ड को निष्क्रिय करने का प्रयास करती है। यह भारतीय <i>पुली-मेका</i> (व्याघ्र-अजा) परम्परा की आखेट-क्रीडा है।</p>
+        <ul><li>एक पक्ष के पास <b>तुण्ड</b> तथा दो <b>पक्ष</b> हैं; दूसरे पक्ष के पास पञ्चदश सैनिक, जिन्हें प्रथम एक-एक कर स्थापित किया जाता है, तत्पश्चात् चलाया जाता है।</li>
+        <li>क्रौञ्च की गुटिकाएँ सैनिक के ऊपर से <b>प्लवन</b> करके उसे बन्दी बनाती हैं। तुण्ड एक पारी में दो बार प्लवन कर सकता है।</li>
+        <li>सैनिक किसी गुटिका को अपने दो सैनिकों के मध्य <b>घेरकर</b> बन्दी बनाते हैं। पक्ष एक घेरे से गिरता है; तुण्ड तभी, जब वह एक साथ दो रेखाओं पर घिरा हो।</li>
+        <li>पाँच सैनिकों को बन्दी बनाने पर, अथवा सेना की पचास चालों तक अडिग रहने पर <b>क्रौञ्च विजयी</b> होता है। तुण्ड को बन्दी बनाने अथवा अवरुद्ध करने पर <b>सेना विजयी</b> होती है।</li></ul></div>
+    </div>
+    <a class="play" href="/vyuhx/kraunchavyuha" target="_blank" rel="noopener"><span lang="en">Play</span><span lang="hi"> · क्रीडा करें</span> ▶</a>
+  </div>
+</article>
+
+<article class="game" id="garuda" style="--c1:#2c5a8f">
+  <header><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#14233e"/><path d="M32 10 L36 22 L54 20 L40 30 L36 48 L32 42 L28 48 L24 30 L10 20 L28 22Z" fill="#ffcf5a"/><path d="M48 52 L58 46" stroke="#ff5a4f" stroke-width="4"/></svg>
+    <div><h3>गरुडव्यूहः · Garuḍavyūha</h3><div class="meta"><span lang="en">The eagle flight · 1–4 players · no dice</span><span lang="hi"> · गरुड-उड्डयन · 1–4 क्रीडक · पाशक-रहित</span></div></div></header>
+  <div class="body">
+    <div class="badges"><span>🎯 <span lang="en">Skill</span><span lang="hi"> कौशल</span></span><span>📖 <span lang="en">Bhīṣma's eagle array</span><span lang="hi"> भीष्म का गरुड-व्यूह</span></span></div>
+    <div class="bi">
+      <div lang="en"><p><b>Story.</b> Bhīṣma drew up the Kaurava army as Garuḍa, wings spread wide. You fly your own Garuḍa once round the whole formation. In the air you cannot stop at once: a bird in flight keeps its speed.</p>
+        <ul><li>Each turn your Garuḍa repeats its last move, but you may change it by <b>one step</b> in any direction: faster, slower, left or right (up to 9 dots).</li>
+        <li>Fly clockwise past the right wing, the tail and the left wing, and home across the beak line.</li>
+        <li>Leaving the sky lane is a <b>crash</b>: you stop and lose a turn. Red dots warn you.</li>
+        <li>First home wins.</li></ul></div>
+      <div lang="hi"><p><b>कथा।</b> भीष्म ने कौरव-सेना को पक्ष-प्रसारित गरुड के आकार में स्थापित किया। आप अपने गरुड को सम्पूर्ण व्यूह की एक परिक्रमा कराते हैं। आकाश में तत्क्षण रुकना सम्भव नहीं: उड्डीयमान पक्षी अपना वेग बनाए रखता है।</p>
+        <ul><li>प्रत्येक पारी में गरुड अपनी पूर्व गति को दोहराता है, किन्तु आप उसे किसी भी दिशा में <b>एक पद</b> परिवर्तित कर सकते हैं: द्रुत, मन्द, वाम अथवा दक्षिण (अधिकतम नौ बिन्दु)।</li>
+        <li>प्रदक्षिण क्रम में दक्षिण पक्ष, पुच्छ और वाम पक्ष को पार करके तुण्ड-रेखा से गन्तव्य पर लौटिए।</li>
+        <li>आकाश-मार्ग से बाहर जाना <b>संघट्ट</b> है: आप रुक जाते हैं और एक पारी खो देते हैं। रक्त बिन्दु चेतावनी देते हैं।</li>
+        <li>जो प्रथम गन्तव्य पर पहुँचे, वही विजयी है।</li></ul></div>
+    </div>
+    <a class="play" href="/vyuhx/garudavyuha" target="_blank" rel="noopener"><span lang="en">Play</span><span lang="hi"> · क्रीडा करें</span> ▶</a>
+  </div>
+</article>
+
+<article class="game" id="makara" style="--c1:#1f4a3f">
+  <header><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#132a24"/><path d="M14 44 Q22 30 32 34 T50 22" stroke="#4f9a5c" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M46 18 L58 10 M46 26 L58 26" stroke="#3f8a4f" stroke-width="5" stroke-linecap="round"/><path d="M54 15 l4 -6 l2 7z" fill="#7ef0ff"/></svg>
+    <div><h3>मकरव्यूहः · Makaravyūha</h3><div class="meta"><span lang="en">The crocodile formation · 2–4 players · two dice</span><span lang="hi"> · मकर-व्यूह · 2–4 क्रीडक · दो पाशक</span></div></div></header>
+  <div class="body">
+    <div class="badges"><span>🎲 <span lang="en">Race</span><span lang="hi"> धावन</span></span><span>📖 <span lang="en">Bhīṣma's crocodile array</span><span lang="hi"> भीष्म का मकर-व्यूह</span></span></div>
+    <div class="bi">
+      <div lang="en"><p><b>Story.</b> The army stands as a giant crocodile. Your three warriors climb on at the tail, run along its back, slip between the snapping jaws and seize the <b>Makara-maṇi</b>, the jewel at its snout.</p>
+        <ul><li>Roll two dice and use each die separately. A <b>1 or 6</b> brings a warrior out. You may <b>hold</b> a die.</li>
+        <li>The <b>jaw count</b> on the head drops each round. At 0 the jaws <b>snap</b>, and everyone between them goes back to camp.</li>
+        <li>On any <b>double</b> the tail lashes and clears the tail boxes.</li>
+        <li>Legs are safe boxes. Two of your warriors on one box make a block. The jewel needs an exact count.</li></ul></div>
+      <div lang="hi"><p><b>कथा।</b> सेना एक विशाल मकर के आकार में स्थित है। आपके तीन योद्धा पुच्छ से आरोहण करते हैं, उसके पृष्ठ पर धावन करते हैं, बन्द होते हनुओं के मध्य से निकलते हैं और तुण्डाग्र पर स्थित <b>मकर-मणि</b> को प्राप्त करते हैं।</p>
+        <ul><li>दो पाशक फेंकिए और प्रत्येक पाशक का पृथक् उपयोग कीजिए। <b>1 अथवा 6</b> आने पर योद्धा शिविर से बाहर आता है। आप किसी पाशक का उपयोग <b>स्थगित</b> भी कर सकते हैं।</li>
+        <li>शीर्ष पर अङ्कित <b>हनु-गणना</b> प्रत्येक चक्र में घटती है। शून्य होने पर हनु <b>बन्द</b> होते हैं, और उनके मध्य स्थित सभी योद्धा शिविर लौटते हैं।</li>
+        <li>किसी भी <b>युग्म</b> (दोनों पाशकों पर समान अङ्क) पर पुच्छ प्रहार करती है और पुच्छ के कोष्ठ रिक्त हो जाते हैं।</li>
+        <li>पाद सुरक्षित कोष्ठ हैं। एक कोष्ठ पर आपके दो योद्धा अवरोध रचते हैं। मणि तक पहुँचने के लिए यथार्थ अङ्क आवश्यक है।</li></ul></div>
+    </div>
+    <a class="play" href="/vyuhx/makaravyuha" target="_blank" rel="noopener"><span lang="en">Play</span><span lang="hi"> · क्रीडा करें</span> ▶</a>
+  </div>
+</article>
+
+<article class="game" id="sarvato" style="--c1:#4a2f1d">
+  <header><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2b1d14"/><rect x="12" y="12" width="40" height="40" fill="none" stroke="#f3e2bd" stroke-width="4"/><rect x="22" y="22" width="20" height="20" fill="#f0c86a"/><path d="M32 8v8M32 48v8M8 32h8M48 32h8" stroke="#ffcf3f" stroke-width="4"/></svg>
+    <div><h3>सर्वतोभद्रव्यूहः · Sarvatobhadra</h3><div class="meta"><span lang="en">Hold the sanctum · 2–4 players · one die</span><span lang="hi"> · गर्भगृह पर अधिकार · 2–4 क्रीडक · एक पाशक</span></div></div></header>
+  <div class="body">
+    <div class="badges"><span>🏰 <span lang="en">King of the hill</span><span lang="hi"> केन्द्राधिकार</span></span><span>📖 <span lang="en">Bhīṣma, 9th day · Arthaśāstra: a maṇḍala array</span><span lang="hi"> भीष्म, नवम दिवस · अर्थशास्त्र: मण्डल-भेद</span></span></div>
+    <div class="bi">
+      <div lang="en"><p><b>Story.</b> <i>Sarvato-bhadra</i>, auspicious on every side: a square fortress with gates in all four directions, like a temple plan. Four armies attack from four sides, and the sanctum belongs to whoever can hold it.</p>
+        <ul><li>Roll one die and move one warrior <b>exactly</b> that many steps, turning as you like, never through walls or other warriors.</li>
+        <li>The outer gates face straight; the inner gates turn like a wheel, so no road is straight.</li>
+        <li>At the end of every round, warriors in the golden sanctum score: <b>2</b> on the centre, <b>1</b> elsewhere.</li>
+        <li>Land on an enemy to send it home. First to <b>15 points</b> wins.</li></ul></div>
+      <div lang="hi"><p><b>कथा।</b> <i>सर्वतोभद्र</i>, सर्वतः कल्याणकारी: मन्दिर-वास्तु के समान चतुरस्र दुर्ग, जिसकी चारों दिशाओं में द्वार हैं। चार सेनाएँ चार दिशाओं से आक्रमण करती हैं, और गर्भगृह उसी का है जो उसे धारण किए रहे।</p>
+        <ul><li>एक पाशक फेंकिए और एक योद्धा को <b>यथार्थतः</b> उतने ही पद चलाइए, इच्छानुसार मुड़ते हुए, किन्तु भित्ति अथवा अन्य योद्धा के आर-पार नहीं।</li>
+        <li>बाह्य द्वार सम्मुख हैं; आन्तरिक द्वार चक्रवत् परिवर्तित हैं, अतः कोई भी मार्ग ऋजु नहीं है।</li>
+        <li>प्रत्येक चक्र के अन्त में स्वर्णिम गर्भगृह के योद्धा अङ्क अर्जित करते हैं: केन्द्र पर <b>2</b>, अन्यत्र <b>1</b>।</li>
+        <li>शत्रु के कोष्ठ पर पहुँचकर उसे शिविर भेजिए। जो प्रथम <b>पञ्चदश अङ्क</b> प्राप्त करे, वही विजयी है।</li></ul></div>
+    </div>
+    <a class="play" href="/vyuhx/sarvatobhadra" target="_blank" rel="noopener"><span lang="en">Play</span><span lang="hi"> · क्रीडा करें</span> ▶</a>
+  </div>
+</article>
+
+<article class="game" id="chakra" style="--c1:#3b2152">
+  <header><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2a1a3a"/><circle cx="32" cy="32" r="24" fill="none" stroke="#f2c14e" stroke-width="3"/><circle cx="32" cy="32" r="16" fill="none" stroke="#f2c14e" stroke-width="2" stroke-dasharray="4 3"/><circle cx="32" cy="32" r="7" fill="#f2c14e"/><circle cx="32" cy="8" r="4" fill="#e53935"/><circle cx="12" cy="44" r="4" fill="#2e9d48"/><circle cx="52" cy="44" r="4" fill="#1e78d8"/></svg>
+    <div><h3>चक्रव्यूहः · Chakravyūha</h3><div class="meta"><span lang="en">The turning wheel · 2–3 armies of five · one die</span><span lang="hi"> · परिभ्रमणशील चक्र · पञ्च-पञ्च योद्धाओं की 2–3 सेनाएँ · एक पाशक</span></div></div></header>
+  <div class="body">
+    <div class="badges"><span>🎲 <span lang="en">Strategy race</span><span lang="hi"> रणनीतिक धावन</span></span><span>📖 <span lang="en">Droṇa, 13th day · Abhimanyu</span><span lang="hi"> द्रोणाचार्य, त्रयोदश दिवस · अभिमन्यु</span></span></div>
+    <div class="bi">
+      <div lang="en"><p><b>Story.</b> Droṇa's wheel: rings within rings, doors that keep moving, seven great warriors (the <i>Saptarathī</i>) guarding the inside, and a core that only the bold reach. Like Abhimanyu, nobody comes back out.</p>
+        <ul><li>Each army has five: <b>Rāja</b> (protects warriors beside him), <b>Mantrī</b> (holds a door open), <b>Senādhyakṣa</b> (the only one who can defeat a guardian) and two <b>Yoddhās</b> (together they make a wall).</li>
+        <li>Pass over an open door to step into the next ring. After every round the wheel turns: doors shift and guardians charge.</li>
+        <li>Win by bringing <b>two escorts</b> and then your <b>Rāja</b> into the core.</li>
+        <li><b>🧘 Abhimanyu's trial:</b> ten solo levels against the wheel and its guardians, from a lone Rāja to Abhimanyu's day. Stars for finishing within par.</li></ul></div>
+      <div lang="hi"><p><b>कथा।</b> द्रोणाचार्य का चक्र: वलयों के अन्तर्गत वलय, स्थान बदलते द्वार, भीतर रक्षारत सात महारथी (<i>सप्तरथी</i>), और एक केन्द्र जहाँ केवल साहसी पहुँचते हैं। अभिमन्यु के समान, कोई भी बाहर नहीं लौटता।</p>
+        <ul><li>प्रत्येक सेना में पाँच योद्धा हैं: <b>राजा</b> (समीपस्थ योद्धाओं की रक्षा करता है), <b>मन्त्री</b> (द्वार को खुला रखता है), <b>सेनाध्यक्ष</b> (केवल वही रक्षक-महारथी को पराजित कर सकता है) तथा दो <b>योद्धा</b> (साथ मिलकर प्राचीर रचते हैं)।</li>
+        <li>खुले द्वार से होकर अगले वलय में प्रवेश कीजिए। प्रत्येक चक्र के पश्चात् चक्र परिभ्रमण करता है: द्वार स्थान बदलते हैं और महारथी आक्रमण करते हैं।</li>
+        <li>प्रथम <b>दो रक्षकों</b> को और तत्पश्चात् अपने <b>राजा</b> को केन्द्र में पहुँचाकर विजय प्राप्त कीजिए।</li>
+        <li><b>🧘 अभिमन्यु-परीक्षा:</b> चक्र और उसके रक्षकों के विरुद्ध दश एकल स्तर, एकाकी राजा से अभिमन्यु के दिवस तक। निर्धारित चक्रों में पूर्ण करने पर तारे।</li></ul></div>
+    </div>
+    <a class="play" href="/vyuhx/chakravyuha" target="_blank" rel="noopener"><span lang="en">Play</span><span lang="hi"> · क्रीडा करें</span> ▶</a>
+  </div>
+</article>
+
+<article class="game" id="padma" style="--c1:#5a2440">
+  <header><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2c1420"/><g fill="#f08aaf"><ellipse cx="32" cy="14" rx="7" ry="12"/><ellipse cx="32" cy="50" rx="7" ry="12"/><ellipse cx="14" cy="32" rx="12" ry="7"/><ellipse cx="50" cy="32" rx="12" ry="7"/></g><circle cx="32" cy="32" r="9" fill="#f2c14e"/></svg>
+    <div><h3>पद्मव्यूहः · Padmavyūha</h3><div class="meta"><span lang="en">The turning lotus · 2–4 players · one die · 10 lotuses</span><span lang="hi">परिभ्रमणशील पद्म · 2–4 क्रीडक · एक पाशक · दश पद्म</span></div></div></header>
+  <div class="body">
+    <div class="badges"><span>🧩 <span lang="en">Puzzle</span><span lang="hi"> प्रहेलिका</span></span><span>📖 <span lang="en">Lotus array (often another name for the wheel)</span><span lang="hi"> पद्म-व्यूह (प्रायः चक्रव्यूह का ही अपर नाम)</span></span></div>
+    <div class="bi">
+      <div lang="en"><p><b>Story.</b> Many tellings call Droṇa's formation a lotus as well as a wheel. Here we imagine it as a living lotus: four rings of petals around a golden heart (<i>Karṇikā</i>), and the petals can be turned.</p>
+        <ul><li>First turn any one petal a quarter turn (optional). You may not turn the petal the last player turned.</li>
+        <li>Then roll and move a warrior up to that many petals, only along paths that meet across a shared edge.</li>
+        <li>Turning a petal can open your road, or your rival's.</li>
+        <li>The heart needs an exact count. First to bring all <b>three</b> warriors into the heart wins.</li>
+        <li>Ten lotuses, from the 3-ring bud to Brahmā's lotus: stone petals that cannot turn 🪨, thorns that send you back 🌵, nectar for another roll 🍯, and whirling rings that turn by themselves ↻.</li></ul></div>
+      <div lang="hi"><p><b>कथा।</b> अनेक कथाओं में द्रोणाचार्य के व्यूह को चक्र के साथ पद्म भी कहा गया है। यहाँ हम उसकी कल्पना एक सजीव पद्म के रूप में करते हैं: स्वर्णिम <i>कर्णिका</i> के चारों ओर दलों के चार वलय, और दल घुमाए जा सकते हैं।</p>
+        <ul><li>प्रथम किसी एक दल को चतुर्थांश घुमाइए (यह ऐच्छिक है)। पूर्ववर्ती क्रीडक द्वारा घुमाया गया दल आप नहीं घुमा सकते।</li>
+        <li>तत्पश्चात् पाशक फेंककर योद्धा को उतने तक दल चलाइए, केवल उन मार्गों पर जो साझा किनारे पर परस्पर मिलते हों।</li>
+        <li>दल घुमाने से आपका मार्ग खुल सकता है, अथवा प्रतिपक्षी का।</li>
+        <li>कर्णिका तक पहुँचने के लिए यथार्थ अङ्क आवश्यक है। जो प्रथम अपने <b>तीनों</b> योद्धाओं को वहाँ पहुँचाए, वही विजयी है।</li>
+        <li>दश पद्म, त्रिवलय कलिका से ब्रह्मपद्म तक: न घूमने वाले शिलादल 🪨, शिविर लौटाने वाले कण्टक 🌵, पुनः पाशक हेतु मधु 🍯, और स्वयं घूमने वाले आवर्त-वलय ↻।</li></ul></div>
+    </div>
+    <a class="play" href="/vyuhx/padmavyuha" target="_blank" rel="noopener"><span lang="en">Play</span><span lang="hi"> · क्रीडा करें</span> ▶</a>
+  </div>
+</article>
+
+<article class="game" id="shakata" style="--c1:#6b3f1c">
+  <header><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2a1d12"/><rect x="16" y="26" width="32" height="16" rx="4" fill="#e0a526"/><circle cx="22" cy="44" r="5" fill="#5a3200" stroke="#fff" stroke-width="2"/><circle cx="42" cy="44" r="5" fill="#5a3200" stroke="#fff" stroke-width="2"/><circle cx="46" cy="14" r="7" fill="#ff9a1f"/></svg>
+    <div><h3>शकटसूचीव्यूहः · Śakaṭa–Sūcī</h3><div class="meta"><span lang="en">Arjuna's fourteenth day · solo campaign · 10 levels · no dice</span><span lang="hi"> · अर्जुन का चतुर्दश दिवस · एकल अभियान · दश स्तर · पाशक-रहित</span></div></div></header>
+  <div class="body">
+    <div class="badges"><span>🧩 <span lang="en">Solo puzzle levels</span><span lang="hi"> एकल प्रहेलिका-स्तर</span></span><span>📖 <span lang="en">Droṇa, 14th day · Jayadratha</span><span lang="hi"> द्रोणाचार्य, चतुर्दश दिवस · जयद्रथ</span></span></div>
+    <div class="bi">
+      <div lang="en"><p><b>Story.</b> Arjuna vowed to slay Jayadratha before sunset. Droṇa hid him inside a cart formation, at the tip of a needle. Kṛṣṇa raised his discus and covered the sun; Jayadratha stepped out believing the day was over, and Arjuna's arrow found him.</p>
+        <ul><li>Each turn: drive 1–2 boxes, shoot an enemy in a straight line (arrows are limited), or hold.</li>
+        <li>Foot-soldiers march, archers turn and strike, elephants block, and the <b>mahārathī hunts you</b>, one box a turn, striking all around him. Red boxes mean danger.</li>
+        <li><b>Sudarśana</b>, once per level: the guards freeze for 2 turns and Jayadratha steps out. You must already be within 2 boxes.</li>
+        <li>Win before the sun sets. Earn up to ★★★. The 💡 Hint always shows a move that can still win.</li></ul></div>
+      <div lang="hi"><p><b>कथा।</b> अर्जुन ने सूर्यास्त से पूर्व जयद्रथ-वध की प्रतिज्ञा की। द्रोणाचार्य ने उसे शकट-व्यूह के अन्तर्गत सूची के छोर पर सुरक्षित रखा। श्रीकृष्ण ने अपने सुदर्शन चक्र से सूर्य को आच्छादित किया; दिवस का अन्त समझकर जयद्रथ बाहर निकला, और अर्जुन का बाण उस तक पहुँचा।</p>
+        <ul><li>प्रत्येक पारी में: रथ को 1–2 कोष्ठ चलाइए, ऋजु रेखा में शत्रु पर बाण-प्रहार कीजिए (बाण सीमित हैं), अथवा स्थिर रहिए।</li>
+        <li>पदाति सैनिक चलते हैं, धनुर्धर घूमकर प्रहार करते हैं, गज मार्ग अवरुद्ध करते हैं, और <b>महारथी आपका अनुसरण करता है</b>, प्रति पारी एक कोष्ठ, अपने चतुर्दिक् प्रहार करते हुए। रक्त कोष्ठ सङ्कट के सूचक हैं।</li>
+        <li><b>सुदर्शन</b>, प्रत्येक स्तर में एक बार: रक्षक दो पारियों तक निश्चल हो जाते हैं और जयद्रथ बाहर आता है। आपको पूर्व से ही दो कोष्ठों के भीतर होना चाहिए।</li>
+        <li>सूर्यास्त से पूर्व विजय प्राप्त कीजिए। ★★★ तक अर्जित कीजिए। 💡 सङ्केत सदा विजय की ओर ले जाने वाली चाल दर्शाता है।</li></ul></div>
+    </div>
+    <a class="play" href="/vyuhx/shakata-suci" target="_blank" rel="noopener"><span lang="en">Play</span><span lang="hi"> · क्रीडा करें</span> ▶</a>
+  </div>
+</article>
+
+<article class="game" id="sarpa" style="--c1:#2f4a2a">
+  <header><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#18261a"/><path d="M12 46 Q20 30 32 40 T50 22" stroke="#c7a12a" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="51" cy="20" r="7" fill="#c7a12a"/><circle cx="53" cy="18" r="2" fill="#111"/></svg>
+    <div><h3>सर्पव्यूहः · Sarpavyūha</h3><div class="meta"><span lang="en">Four living serpents · 2–4 players · one die · 5 battlefields</span><span lang="hi">चतुर्विध सजीव सर्प · 2–4 क्रीडक · एक पाशक · पञ्च रणभूमियाँ</span></div></div></header>
+  <div class="body">
+    <div class="badges"><span>🐍 <span lang="en">The formation hunts you</span><span lang="hi"> व्यूह आपका अनुसरण करता है</span></span><span>📖 <span lang="en">Arthaśāstra: bhoga, the snake-like array</span><span lang="hi"> अर्थशास्त्र: भोग, सर्पाकार व्यूह</span></span></div>
+    <div class="bi">
+      <div lang="en"><p><b>Story.</b> The Arthaśāstra's <i>bhoga</i> array moves like a snake, one unit following another. In our game every army has its own living serpent, in its own colour. Your serpent hunts the rivals' warriors; theirs hunt yours.</p>
+        <ul><li>Roll and move a warrior up to that many steps. End next to a serpent of <b>another colour</b> to strike; you never strike your own.</li>
+        <li><b>Head strike +3.</b> <b>Body cut +1</b>, but the serpent <b>splits in two</b>, both parts keeping their colour.</li>
+        <li>After each round every serpent moves 2 steps towards the nearest rival warrior. A bite sends that warrior home: −1 for its army, +1 for the serpent's army.</li>
+        <li>Five battlefields: open field, rocky ground, a river (serpents swim, warriors use the bridges), a ring of fire that burns in turns, and Kurukṣetra. With two armies, they sit in opposite corners.</li>
+        <li>Most points when the serpents are gone (or after 25 rounds) wins.</li></ul></div>
+      <div lang="hi"><p><b>कथा।</b> अर्थशास्त्र का <i>भोग</i>-व्यूह सर्प के समान चलता है, एक गुल्म के पश्चात् दूसरा। हमारी क्रीडा में प्रत्येक सेना का अपना सजीव सर्प है, उसी के वर्ण का। आपका सर्प प्रतिपक्षियों के योद्धाओं का अनुसरण करता है, उनके सर्प आपके योद्धाओं का।</p>
+        <ul><li>पाशक फेंककर योद्धा को उतने तक पद चलाइए। <b>अन्य वर्ण</b> के सर्प के समीप रुककर प्रहार कीजिए; अपने सर्प पर कभी नहीं।</li>
+        <li><b>शीर्ष पर प्रहार +3।</b> <b>शरीर-छेदन +1</b>, किन्तु सर्प <b>दो खण्डों में विभक्त</b> हो जाता है, दोनों खण्ड अपना वर्ण रखते हैं।</li>
+        <li>प्रत्येक चक्र के अन्त में प्रत्येक सर्प निकटतम प्रतिपक्षी योद्धा की ओर दो पद चलता है। दंश होने पर वह योद्धा शिविर लौटता है: उसकी सेना का एक अङ्क घटता है, सर्प की सेना का एक अङ्क बढ़ता है।</li>
+        <li>पञ्च रणभूमियाँ: मुक्त क्षेत्र, शिलाभूमि, नदी (सर्प तैरते हैं, योद्धा सेतुओं से पार करते हैं), बारी-बारी से प्रज्वलित अग्निवलय, और कुरुक्षेत्र। दो सेनाएँ होने पर वे सम्मुख कोणों में स्थित होती हैं।</li>
+        <li>सभी सर्पों के नष्ट होने पर (अथवा पच्चीस चक्रों के पश्चात्) सर्वाधिक अङ्कों वाला विजयी होता है।</li></ul></div>
+    </div>
+    <a class="play" href="/vyuhx/sarpavyuha" target="_blank" rel="noopener"><span lang="en">Play</span><span lang="hi"> · क्रीडा करें</span> ▶</a>
+  </div>
+</article>
+</div>
+
+<!-- ===================== RIGHTS ===================== -->
+<h2 id="rights"><span lang="en">Copyright and permissions</span> <span lang="hi">प्रतिलिप्यधिकार एवं अनुमति</span></h2>
+<div class="card legal">
+  <div class="bi">
+    <div lang="en">
+      <h3>© 2026 Dr. Mantha Srinivasu · All rights reserved</h3>
+      <p>The VyuhX name and logo, the game boards and artwork, the rulebook texts in all languages, the screens and the software of every VyuhX game are original works protected by copyright.</p>
+      <ul>
+        <li><b>You are welcome to:</b> play the games online for free, for yourself, your family or your classroom, and share links to this site.</li>
+        <li><b>You need written permission to:</b> print, copy or sell any VyuhX board, card, piece design or rulebook; make a physical (offline) edition or adaptation of any VyuhX game; publish its rules, boards or artwork elsewhere; or use the VyuhX name in a product, event or tournament.</li>
+        <li>Requests: write through the <a href="#feedback">feedback box</a> at the end of this page. We are happy to hear from schools, teachers and publishers.</li>
+      </ul>
+      <p class="small">Plain note: the Mahābhārata, the Arthaśāstra and the general idea of a battle-formation game belong to everyone. What is reserved here is the VyuhX expression of them: our boards, art, text, name and software. These games were designed by Dr. Mantha Srinivasu and built with the help of AI tools.</p>
+    </div>
+    <div lang="hi">
+      <h3>© 2026 डॉ. मन्था श्रीनिवासु · सर्वाधिकार सुरक्षित</h3>
+      <p>VyuhX नाम और प्रतीक-चिह्न, क्रीडा-पट और चित्र, सभी भाषाओं के नियम-पाठ, तथा प्रत्येक VyuhX क्रीडा के दृश्यपटल और तन्त्रांश (सॉफ़्टवेयर) मौलिक कृतियाँ हैं और प्रतिलिप्यधिकार से संरक्षित हैं।</p>
+      <ul>
+        <li><b>आपको अनुमति है:</b> स्वयं, परिवार अथवा कक्षा के लिए क्रीडाओं का अन्तर्जाल पर निःशुल्क उपयोग करने की, और इस जालस्थान के सम्पर्क-सूत्र साझा करने की।</li>
+        <li><b>लिखित अनुमति अनिवार्य है:</b> किसी VyuhX क्रीडा-पट, पत्रक, गुटिका-रूपाङ्कन अथवा नियमावली के मुद्रण, प्रतिलिपि या विक्रय के लिए; किसी VyuhX क्रीडा के भौतिक (अन्तर्जाल-रहित) संस्करण अथवा रूपान्तर के निर्माण के लिए; उसके नियम, पट अथवा चित्र अन्यत्र प्रकाशित करने के लिए; अथवा VyuhX नाम का किसी उत्पाद, आयोजन या प्रतियोगिता में प्रयोग करने के लिए।</li>
+        <li>अनुरोध: इस पृष्ठ के अन्त में दिए गए <a href="#feedback">प्रतिक्रिया-पत्रक</a> के माध्यम से भेजिए। विद्यालयों, शिक्षकों और प्रकाशकों का स्वागत है।</li>
+      </ul>
+      <p class="small">स्पष्टीकरण: महाभारत, अर्थशास्त्र और व्यूह-क्रीडा का सामान्य विचार सर्वजनीन है। यहाँ जो संरक्षित है, वह उनकी VyuhX अभिव्यक्ति है: हमारे क्रीडा-पट, चित्र, पाठ, नाम और तन्त्रांश। इन क्रीडाओं की परिकल्पना डॉ. मन्था श्रीनिवासु ने की है, और इनका निर्माण कृत्रिम-बुद्धि उपकरणों की सहायता से हुआ है।</p>
+    </div>
+  </div>
+</div>
+
+<h2 id="feedback"><span lang="en">Your feedback</span> <span lang="hi">आपकी प्रतिक्रिया</span></h2>
+<div class="bi"><p lang="en">VyuhX is a <b>draft for peer review</b>. Please play, then tell us what felt confusing, too easy, too long, or wrong in the history and the Hindi. Your suggestions decide the final version.</p>
+<p lang="hi">VyuhX सम्प्रति <b>समीक्षार्थ प्रारूप</b> है। कृपया क्रीडा कीजिए, तत्पश्चात् सूचित कीजिए कि क्या अस्पष्ट, अतिसरल अथवा अतिदीर्घ प्रतीत हुआ, अथवा इतिहास और हिन्दी में क्या अशुद्ध लगा। आपके सुझाव ही अन्तिम संस्करण का निर्धारण करेंगे।</p></div>
+<div class="fbwrap"><div data-fb data-topic="VyuhX feedback"></div></div>
+<footer>
+  <div class="small" style="max-width:760px;margin:0 auto 8px"><span lang="en">Cite as:</span><span lang="hi">सन्दर्भ:</span> Mantha, Srinivasu (2026). <i>VyuhX: Strategy games of the vyūhas of the Mahābhārata and the Arthaśāstra</i> (Version 1.0.0). Zenodo. <a href="https://doi.org/10.5281/zenodo.24332830" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.24332830</a></div>
+  <div style="margin-top:8px">VyuhX · व्यूहभेदी भव · kridalokah.in</div>
+</footer>
+</div>
+<script>
+(function(){
+  const LS=['sa','en','hi','te'];
+  const get=()=>{try{const l=localStorage.getItem('sm-lang');if(LS.includes(l))return l}catch(e){}return 'sa'};
+  const set=(l,save)=>{const m=(l==='sa'||l==='hi')?'hi':'en';document.body.className=m;document.documentElement.lang=m;
+    document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+    if(save)try{localStorage.setItem('sm-lang',l)}catch(e){}};
+  document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>set(b.dataset.l,1));
+  window.addEventListener('storage',e=>{if(e.key==='sm-lang')set(get())});
+  set(get());
+})();
+</script>
+
+</body>
+</html>

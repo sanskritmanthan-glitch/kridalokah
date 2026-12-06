@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="sa"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>शब्दक्रीडा · Sanskrit Word Games · Sanskrit Manthan</title>
+<meta name="description" content="Sanskrit word games: build words from akṣaras on a wheel, solve Sanskrit crosswords from clues, and rebuild citra-bandha verses such as Māgha's sarvatobhadra. Basic, medium and advanced levels.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Sanskrit Manthan"><meta property="og:title" content="शब्दक्रीडा · Sanskrit Word Games"><meta property="og:url" content="https://kridalokah.in/word-games"><link rel="canonical" href="https://kridalokah.in/word-games">
+<link rel="icon" href="https://sanskritmanthan.in/cv/author.jpg">
+<meta name="theme-color" content="#b4531f">
+<script src="/kbar.js?v=1" defer></script>
+<style>
+:root{--bg:#fbf6ec;--ink:#2b1d0e;--mut:#7a6650;--acc:#b5531c;--acc2:#e9a23b;--cell:#fff;--line:#d9c7a8;--ok:#2f7d4f;--bad:#c0392b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Devanagari","Mangal","Nirmala UI",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+#app{max-width:480px;margin:0 auto;padding:12px 14px 40px}
+.hero{text-align:center;padding:10px 0 6px}.hero h1{margin:0;font-size:38px;color:var(--acc);letter-spacing:1px}.hero p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.seg{display:flex;gap:6px;margin:12px 0}.seg button{flex:1;padding:10px 4px;border:1.5px solid var(--line);background:#fff;border-radius:12px;font:inherit;font-size:17px;color:var(--ink)}
+.seg button small{display:block;font-size:11px;color:var(--mut)}.seg button.on{background:var(--acc);border-color:var(--acc);color:#fff}.seg button.on small{color:#ffe9d6}
+.rule{font-size:13.5px;color:var(--mut);line-height:1.45;margin:8px 2px}.foot{font-size:12px;color:var(--mut);text-align:center;margin-top:18px}
+.levels{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.lvbtn{padding:14px 8px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font:inherit;color:var(--ink)}
+.lvbtn b{display:block;font-size:26px;color:var(--acc)}.lvbtn span{font-size:12px;color:var(--mut)}.lvbtn.done{border-color:var(--ok)}.lvbtn.done span{color:var(--ok)}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:10px}.back{font-size:28px;border:0;background:none;color:var(--acc);padding:0 8px}.tt{flex:1;font-weight:600}
+#tm{font-variant-numeric:tabular-nums;font-size:15px}#tm.warn{color:var(--bad);font-weight:700}
+.gwrap{display:flex;justify-content:center;margin:6px 0 10px;overflow-x:auto}.grid{display:grid;gap:3px}
+.cell{position:relative;background:var(--cell);border:1.5px solid var(--line);border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:600;cursor:pointer}
+.cell i{position:absolute;top:1px;left:3px;font-size:10px;font-style:normal;color:var(--mut);font-weight:400}
+.cell.fill{background:var(--acc2);border-color:var(--acc2);color:#fff;animation:pop .25s}.cell.hl{background:#fdecd2}.cell.cur{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.cell.lock{color:var(--acc)}.cell.bad{color:var(--bad);background:#fde2df}
+.bandha .cell.lock{background:#f3e3c7}
+@keyframes pop{0%{transform:scale(.7)}100%{transform:scale(1)}}
+.bonus{text-align:center;font-size:13px;color:var(--mut);min-height:18px}
+.cur{text-align:center;font-size:30px;min-height:44px;font-weight:700;color:var(--acc)}.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.wheel{position:relative;width:220px;height:220px;margin:4px auto;border-radius:50%;background:#fff;border:2px solid var(--line)}
+.tile{position:absolute;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;border:0;background:var(--acc);color:#fff;font:inherit;font-size:26px;font-weight:700;box-shadow:0 3px 0 #7d3410}
+.tile.used{background:var(--line);color:var(--mut);box-shadow:none}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.ctl{margin:12px 0}
+.row button,.ctl button{padding:10px 16px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:inherit;font-size:17px;color:var(--ink)}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.keys{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}.key{min-width:48px;height:48px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font:inherit;font-size:22px;font-weight:600;color:var(--ink)}
+.key:active,.tile:active{transform:translate(-50%,-50%) scale(.94)}.key:active{transform:scale(.94)}
+.active{background:#fff;border:1.5px solid var(--acc2);border-radius:10px;padding:8px 10px;font-size:15px;min-height:40px}
+.clues h3{font-size:15px;margin:14px 0 4px;color:var(--acc)}.clues p{margin:0;padding:6px 8px;border-radius:8px;font-size:14.5px}.clues p.on{background:#fdecd2}
+em{color:var(--mut);font-size:13px}small{color:var(--mut)}
+.verse{text-align:center;font-size:17px;line-height:1.6;background:#fff;border-radius:10px;padding:8px;border:1px dashed var(--line)}
+.sk-done{position:fixed;inset:0;background:rgba(43,29,14,.45);display:flex;align-items:center;justify-content:center;z-index:9999}.sk-card{background:var(--bg);border-radius:18px;padding:22px;width:min(90vw,340px);text-align:center;animation:pop .3s}.sk-next{color:var(--acc);font-weight:600}
+.modal{position:fixed;inset:0;background:rgba(43,29,14,.45);display:flex;align-items:center;justify-content:center;z-index:9999}
+.card{background:var(--bg);border-radius:18px;padding:22px;width:min(90vw,340px);text-align:center}.big{font-size:30px;font-weight:700;color:var(--acc)}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:8px 18px;border-radius:20px;transition:.25s;opacity:0}#toast.on{transform:translateX(-50%);opacity:1}
+.nums{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:12px 0}.nums button{padding:7px 0;border-radius:8px;border:1px solid var(--line);background:#fff;font:inherit;font-size:14px;color:var(--ink)}.nums button.done{background:#e3f1e8;border-color:var(--ok);color:var(--ok)}
+.play{display:block;width:100%;padding:14px;border-radius:14px;border:0;background:var(--acc);color:#fff;font:inherit;font-size:20px;font-weight:600;margin:6px 0}.play small{display:block;font-size:12px;color:#ffe9d6;font-weight:400}
+.seg.sub button{padding:7px 4px;font-size:15px}.cell.gold{border-color:#d4a017;box-shadow:0 0 0 2px #f2c94c inset}.cell.gold.fill{background:#d4a017;border-color:#d4a017}
+.tr{display:flex;gap:10px;align-items:center}.pts{font-size:13px;color:var(--mut)}.pts b{color:var(--acc)}
+#toast.big{font-size:20px;background:var(--acc)}
+.wheel.n6 .tile,.wheel.n7 .tile{width:50px;height:50px;font-size:22px}.wheel.n6,.wheel.n7{width:236px;height:236px}
+.bonus{font-size:14px;color:var(--ok)}
+.wclue{min-height:26px;margin:2px 4px 6px;font-size:15px;line-height:1.45;text-align:center}.wclue p{margin:2px 0;background:#fff;border:1.5px solid var(--acc2);border-radius:10px;padding:6px 10px}.wclue small{color:var(--mut)}
+.cell.fill.hl{background:#d9822b;border-color:#d9822b}
+.grid.full{gap:3px}.grid.full>div:not(.cell){display:flex;align-items:center;justify-content:center}.grid.full>div:not(.cell)::after{content:"";width:22%;height:22%;border-radius:50%;background:#e2d3b8}.grid.full .cell{border-radius:3px;border-width:1px}
+.key.sm{font-size:17px}.vlist{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:12px 0}.vlist button{padding:9px 6px;border-radius:10px;border:1px solid var(--line);background:#fff;font:inherit;font-size:15px;color:var(--ink)}.vlist button.done{background:#e3f1e8;border-color:var(--ok)}
+.pic{font-size:20px;margin-right:6px;vertical-align:middle}.pic.big{font-size:36px;display:inline-block;margin:0 8px 0 0;vertical-align:middle}
+.klist h3{font-size:15px;color:var(--acc);margin:14px 0 6px}.klist button{display:block;width:100%;text-align:left;padding:9px 12px;margin:5px 0;border-radius:10px;border:1px solid var(--line);background:#fff;font:inherit;font-size:15px;color:var(--ink)}.klist button.done{background:#e3f1e8;border-color:var(--ok)}.klist button.done::after{content:" ✓";color:var(--ok)}
+.seg button[disabled]{opacity:.45}.star{color:#d4a017}.cell.th{box-shadow:inset 0 0 0 2px #f2c94c}.cell.th.cur{box-shadow:0 0 0 2px var(--acc) inset}
+.story{background:#fff;border:1.5px dashed var(--line);border-radius:12px;padding:8px 12px;margin-top:14px;line-height:1.9;font-size:15.5px}.story h3{margin:2px 0 4px;color:var(--acc);font-size:15px}
+.blank{color:var(--acc);font-weight:600;white-space:nowrap;cursor:pointer}.story b.ok,.st b.ok{color:var(--ok)}b.given{color:var(--mut)}
+.story-card{max-height:86vh;overflow:auto;text-align:left}.story-card .big{text-align:center}.story-card h3{color:var(--acc);font-size:16px;margin:6px 0}.story-card .st{line-height:1.8;font-size:16px}.story-card .en{font-size:13.5px;color:var(--mut);line-height:1.5}
+</style></head><body><div id="app"></div><div id="toast"></div><script>
+const BANDHAS = [
+  { name: "सर्वतोभद्रम् (सूचितम्)", en: "Sarvatobhadra — verse shown", src: "माघः, शिशुपालवधम् १९.२७",
+    rows: ["स|का|र|ना","का|य|सा|द","र|सा|ह|वा","ना|द|वा|द"], showVerse: true, givens: "row1diag" },
+  { name: "सर्वतोभद्रम् (स्मृत्या)", en: "Sarvatobhadra — from memory", src: "माघः, शिशुपालवधम् १९.२७",
+    rows: ["स|का|र|ना","का|य|सा|द","र|सा|ह|वा","ना|द|वा|द"], showVerse: false, givens: "row1" },
+];
+// ---------- शब्दक्रीडा v2: 500 puzzles from the Amarakośa word bank ----------
+const SETS = { b2: "basic", b3: "basic", b4: "basic", medium: "medium", advanced: "advanced", cb: "basic", cm: "medium", ca: "advanced", cv: "varga", kr: "katha", km: "katha", kt: "katha" };
+const ORDERS = { wheel: ["b2", "b3", "b4", "medium", "advanced"], cross: ["cb", "cm", "ca", "cv"], katha: ["kr", "km", "kt"] };
+const LV = {
+  basic:    { name: "प्राथमिकम्", en: "Basic",    help: 5, timer: 0, reveal: 99, en_clue: true,  clock: false },
+  medium:   { name: "मध्यमम्",   en: "Medium",   help: 2, timer: 1, reveal: 3,  en_clue: false, clock: true },
+  advanced: { name: "उत्तमम्",   en: "Advanced", help: 0, timer: 1, reveal: 0,  en_clue: false, clock: true },
+  katha:    { name: "कथा",       en: "Story & śāstra", help: 0, timer: 0, reveal: 6, en_clue: true, clock: true },
+  varga:    { name: "वर्गाः",     en: "Amarakośa themes", help: 0, timer: 0, reveal: 5, en_clue: false, clock: true },
+};
+const SETNAME = { b2: "द्व्यक्षरम्", b3: "त्र्यक्षरम्", b4: "चतुरक्षरम्", medium: "मध्यमम्", advanced: "उत्तमम्", cb: "प्राथमिकम्", cm: "मध्यमम्", ca: "उत्तमम्", cv: "वर्गः", kr: "रामायणम्", km: "महाभारतम्", kt: "तर्कसङ्ग्रहः" };
+const PRAISE = ["साधु!", "शोभनम्!", "उत्तमम्!", "अद्भुतम्!", "सुन्दरम्!", "प्रशस्यम्!", "अतिशोभनम्!", "विलक्षणम्!", "अहो, उत्कृष्टम्!", "धन्योऽसि!", "रमणीयम्!", "अनुपमम्!"];
+const BIG = ["अत्युत्तमम्!", "अतीव अद्भुतम्!", "परमं शोभनम्!", "वाह! महत्पदम्!"];
+const PIC = {"जलम्":"💧","विष्णुः":"🐚","शब्दः":"🔊","वस्त्रम्":"👕","शिवः":"🔱","भूमिः":"🌍","कृत्रिमपद्माकरः":"🏞️","रसनेन्द्रियविषयः":"👅","सूर्यः":"☀️","युद्धम्":"⚔️","मनुष्यः":"🧍","सर्पः":"🐍","कामदेवः":"🏹","यज्ञः":"🔥","समूहः":"👥","किरणः":"✨","अग्निः":"🔥","ब्रह्मा":"🪷","वायुः":"💨","पद्मम्":"🪷","बिलम्":"🕳️","पर्वतः":"⛰️","रात्रिः":"🌃","ब्राह्मणः":"📿","इन्द्रः":"⚡","हस्ती":"🐘","हस्तिः":"🐘","कुबेरः":"💰","दानम्":"🎁","पक्षी":"🐦","उष्ट्रः":"🐪","मांसम्":"🥩","ग्रीष्मऋतुः":"🌞","चन्द्रः":"🌙","मृतशरीरम्":"⚰️","मद्यपानम्":"🍷","हास्यरसः":"😄","इन्द्रस्य वज्रायुधम्":"⚡","विद्वान्":"📚","इच्छा":"💭","पतिः":"🤵","गृहम्":"🏠","मनस्":"🧠","यमः":"☠️","चिह्नम्":"🔖","सुवर्णम्":"🪙","कामबाणः":"🏹","समुद्रः":"🌊","जम्बूफलम्":"🫐","घटः":"🏺","पनसवृक्षः":"🌳","आकाशः":"🌌","दुःखम्":"😢","बुद्धिः":"🧠","अन्धकारः":"🌑","बुद्धः":"☸️","मौक्तिकमाला":"📿","कार्तिकेयः":"🦚","आनन्दः":"😊","वदनम्":"🙂","वानरः":"🐒","पुत्रः":"👦","नेत्रम्":"👁️","नगरम्":"🏙️","राक्षसः":"👹","दर्भः":"🌾","काकः":"🐦‍⬛","भ्रमरः":"🐝","राजा":"👑","मोक्षः":"🕊️","कर्णाभरणम्":"💎","नृत्यम्":"💃","चोरः":"🦹","नदी":"🏞️","पत्नी":"👰","मरणम्":"⚰️","जिह्वा":"👅","भूषणम्":"💍","देहः":"🧍","खड्गः":"🗡️","अश्वः":"🐎","शुनी":"🐕","गरुडः":"🦅","सुरा":"🍶","कूपः":"🪣","गणेशः":"🐘","हस्तः":"✋","कुमारी":"👧","तीरम्":"🏖️","केशः":"💇","वृक्षः":"🌳","शिशुः":"👶","निद्रा":"😴","असुरः":"👹","धनुः":"🏹","पुष्पम्":"🌸","तडित्":"⚡","सिंहः":"🦁","रक्तम्":"🩸","गङ्गा":"🌊","मेरुपर्वतः":"🏔️","देववृक्षः":"🌳","नौका":"⛵","लक्ष्मी":"🪷","नखः":"💅","मयूरः":"🦚","नक्षत्रम्":"⭐","रजतम्":"🥈","लता":"🌿","बाणः":"🏹","पत्रम्":"🍃","वटवृक्षः":"🌳","आम्रवृक्षः":"🥭","वीणा":"🪕","वैद्यः":"🩺","मर्कटी":"🐒","क्षारसमुद्रः":"🌊","आसनम्":"🪑","कोपः":"😠","क्रोधः":"😠","भयम्":"😨","लज्जा":"😳","सभा":"🏛️","स्तुतिः":"🙏","राहुः":"🌑","मार्गः":"🛣️","शुनकः":"🐕","अद्भुतरसः":"😲","करुणरसः":"😢","भयानकरसः":"😱","स्त्री":"👩","चित्रकारः":"🎨","सन्नाहः":"🛡️","वर्षोपलः":"🧊","वनवह्निः":"🔥","अश्विनीकुमारौ":"👬","मधुररसः":"🍯","कदम्बः":"🌳","मत्स्यः":"🐟","मृगः":"🦌","गौः":"🐄","वृषभः":"🐂","मेषः":"🐏","अजः":"🐐","शूकरः":"🐖","सूकरः":"🐖","व्याघ्रः":"🐅","शृगालः":"🦊","मूषकः":"🐀","बिडालः":"🐈","मार्जारः":"🐈","कूर्मः":"🐢","मण्डूकः":"🐸","हंसः":"🦢","शुकः":"🦜","कपोतः":"🕊️","कोकिलः":"🐦","उलूकः":"🦉","कुक्कुटः":"🐓","वृश्चिकः":"🦂","मक्षिका":"🪰","पिपीलिका":"🐜","मेघः":"☁️","वर्षा":"🌧️","हिमम्":"❄️","पादः":"🦶","चरणः":"🦶","कर्णः":"👂","नासिका":"👃","मुखम्":"👄","दन्तः":"🦷","हृदयम्":"❤️","अस्थि":"🦴","ओष्ठः":"👄","अधरोष्ठमात्रम्":"👄","अङ्गुली":"☝️","अङ्गुष्ठसमीपाङ्गुली":"☝️","अन्नम्":"🍚","दुग्धम्":"🥛","क्षीरम्":"🥛","घृतम्":"🧈","मधु":"🍯","फलम्":"🍎","कदली":"🍌","नारिकेलः":"🥥","इक्षुः":"🎋","रथः":"🛞","छत्रम्":"☂️","दीपः":"🪔","शङ्खः":"🐚","घण्टा":"🔔","पुस्तकम्":"📖","दर्पणः":"🪞","कुम्भः":"🏺","ध्वजः":"🚩","मुकुटः":"👑","अङ्गुलीयकम्":"💍","हारः":"📿","माला":"💐","सूचिः":"🪡","कुठारः":"🪓","शस्त्रम्":"🗡️","कवचः":"🛡️","धान्यम्":"🌾","तृणम्":"🌱","तृणविशेषः":"🌱","बीजम्":"🌰","मूलम्":"🫚","वनम्":"🌲","अरण्यम्":"🌲","दिवसः":"🌅","प्रभातम्":"🌅","सन्ध्या":"🌇","वसन्तः":"🌸","शरद्":"🍂","हेमन्तः":"❄️","शिशिरः":"❄️","वर्षाऋतुः":"🌧️","ज्वरः":"🤒","रोगः":"🤒","औषधम्":"💊","वैद्यकम्":"💊","विषम्":"☠️","स्वर्गः":"🌈","पातालम्":"🕳️","नरकः":"🔥","नरकभेदः":"🔥","पिशाचः":"👻","भूतः":"👻","यक्षः":"🧞","गन्धर्वः":"🎶","गानम्":"🎵","गीतम्":"🎵","वाद्यम्":"🥁","मृदङ्गः":"🥁","वेणुः":"🎋","नाटकम्":"🎭","नटः":"🎭","शृङ्गाररसः":"💞","वीररसः":"💪","रौद्ररसः":"😡","बीभत्सरसः":"🤢","जुगुप्सा":"🤢","शान्तरसः":"🧘","नवरसेष्वेकः":"🎭","हर्षः":"😃","शोकः":"😞","स्मितम्":"🙂","रोदनम्":"😭","चुम्बनम्":"😘","मुद्रा":"🪙","धनम्":"💰","द्रव्यम्":"💰","वणिक्":"🏪","आपणः":"🏪","कृषिः":"🚜","क्षेत्रम्":"🌾","लाङ्गलम्":"🌾","ग्रामः":"🏘️","द्वारम्":"🚪","प्राकारः":"🧱","सेतुः":"🌉","गुहा":"🕳️","शिला":"🪨","पाषाणः":"🪨","मणिः":"💎","रत्नम्":"💎","मरतकमणिः":"💚","वज्रम्":"💎","लोहम्":"⚙️","ताम्रम्":"🟠","पित्तलम्":"🟡","चन्दनम्":"🪵","रक्तचन्दनः":"🪵","काष्ठम्":"🪵","अगरु":"🪵","धूमः":"💨","भस्म":"⚱️","अङ्गारः":"🔥","तारा":"⭐","ग्रहः":"🪐","बृहस्पतिः":"🪐","शुक्राचार्यः":"🪐","शनिः":"🪐","मङ्गलः":"🔴","पूर्वदिशायाः ग्रहः":"🌅","पूर्णचन्द्रसहिता पूर्णिमा":"🌕","अमावासी":"🌑","बलभद्रः":"🌾","गरुत्मान्":"🦅","सर्पभेदः":"🐍","नागः":"🐍","वृक्षत्वक्":"🪵","पिप्पलवृक्षः":"🌳","उदुम्बरः":"🌳","एरण्डः":"🌿","हरीतकी":"🌿","नीली":"💙","शुक्लवर्णः":"⚪","कृष्णवर्णः":"⚫","नीलवर्णः":"🔵","पीतवर्णः":"🟡","रक्तवर्णः":"🔴","हरितवर्णः":"🟢","अधिकरक्तवर्णः":"🔴","पीतसंवलितशुक्लः":"🟡","कुङ्कुमम्":"🌼","त्वक्पत्रम्":"🍃","पटोलः":"🥒","दाडिमः":"🍎","मधूकः":"🌳","कुष्ठः":"🌿","वास्तुकादिशाकः":"🥬","शाकः":"🥬","मुण्डनम्":"💈","दासः":"🧹","पितामहस्य पिता":"👴","पितामहः":"👴","माता":"👩","पिता":"👨","भ्राता":"👦","एकोदरभ्राता":"👬","भगिनी":"👧","सखा":"🤝","मित्रम्":"🤝","शत्रुः":"⚔️","सेना":"🪖","योद्धा":"🪖","धृतकवचः":"🛡️","राजवृक्षः":"🌳","देवदारुवृक्षः":"🌲","काश्मरीवृक्षः":"🌳","प्रियङ्गुवृक्षः":"🌳","कटिः":"🧍","जठरम्":"🫃","देहमध्यः":"🧍","ग्रीवाग्रभागः":"🧍","शल्यरोमाणि":"🦔","कुटिलकेशाः":"💇","रोमाञ्चः":"😮","घटत्वादिजातिः":"🏺","प्रसूता":"🤱","रजस्वला":"🩸","चित्रम्":"🖼️","लेखः":"✍️","लेखकः":"✍️","विद्या":"📖","गुरुः":"🧑‍🏫","शिष्यः":"🧑‍🎓","तपस्वी":"🧘","मुनिः":"🧘","ऋषिः":"🧘","यतिः":"🧘","संन्यासी":"🧘","उपासनम्":"🙏","पूजा":"🪔","आज्ञा":"📜","नाम":"🏷️","वचनम्":"💬","सत्यवचनम्":"✅","स्पष्टवचनम्":"💬","अप्रियवादिः":"🗯️","शापवचनम्":"🗯️","कलहः":"🗯️","चारपुरुषः":"🕵️","दूतः":"📨","वाहनम्":"🛞","गजसज्जीकरणम्":"🐘","अश्वगतिविशेषः":"🐎","धुरन्धरवृषभः":"🐂","वृषभस्कन्धदेशः":"🐂","शकटः":"🛒","अङ्गारशकटी":"🔥"};
+const picOf = (sa) => PIC[sa.replace(/\s*\(अमरकोशः.*$/, "")] || "";
+const picHTML = (sa, big) => { const e = picOf(sa); return e ? `<span class="pic${big ? " big" : ""}" aria-hidden="true">${e}</span>` : ""; };
+const pick = (a) => a[Math.floor(Math.random() * a.length)];
+const MEM = {};
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("shabdakrida." + k); if (v) return JSON.parse(v); } catch (e) {} return k in MEM ? MEM[k] : d; },
+  set(k, v) { MEM[k] = v; try { localStorage.setItem("shabdakrida." + k, JSON.stringify(v)); } catch (e) {} },
+};
+const $ = (s) => document.querySelector(s);
+const app = $("#app");
+let DATA = null, timerId = null;
+function stopTimer() { if (timerId) clearInterval(timerId); timerId = null; }
+const fmt = (s) => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+const NUM = (n) => String(n).replace(/\d/g, (d) => "०१२३४५६७८९"[d]);
+function toast(msg, big) { const t = $("#toast"); t.textContent = msg; t.classList.toggle("big", !!big); t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), 1500); }
+function addScore(n) { store.set("score", store.get("score", 0) + n); const s = $("#sc"); if (s) s.textContent = NUM(store.get("score", 0)); }
+const lvOf = (set) => LV[SETS[set]];
+
+function grid(set, i) {
+  const p = DATA[set][i];
+  const ws = p.w.map((w) => w.w.split("|"));
+  const placed = p.g.map(([idx, r, c, d]) => ({ idx, r, c, d }));
+  const cells = {};
+  placed.forEach((pl) => ws[pl.idx].forEach((t, k) => {
+    const r = pl.d ? pl.r + k : pl.r, c = pl.d ? pl.c : pl.c + k, key = r + "," + c;
+    (cells[key] = cells[key] || { r, c, t, words: [] }).words.push(pl.idx);
+  }));
+  return { p, ws, placed, cells, rows: p.R, cols: p.C, extra: new Set(p.x || []) };
+}
+
+// ---------- home ----------
+function home() {
+  stopTimer();
+  const game = store.get("game", "wheel");
+  let set = store.get("set." + game, game === "cross" ? "cb" : game === "katha" ? "kr" : "b2");
+  if (game !== "bandha" && !ORDERS[game].includes(set)) set = ORDERS[game][0];
+  const done = store.get("done", {});
+  const lvKey = SETS[set] || "basic";
+  const tabs = Object.keys(LV).filter((k) => k !== "katha" && (game === "cross" || k !== "varga")).map((k) => `<button data-l="${k}" class="${lvKey === k ? "on" : ""}">${LV[k].name}<small>${LV[k].en}</small></button>`).join("");
+  let body = "";
+  if (game === "katha") {
+    const list = DATA[set];
+    let lastK = "";
+    body = `<div class="seg lv">${ORDERS.katha.map((k) => `<button data-s="${k}" class="${set === k ? "on" : ""}">${SETNAME[k]}<small>${{ kr: "Vālmīki, kāṇḍa by kāṇḍa", km: "Vyāsa, parva by parva", kt: "Annaṁbhaṭṭa" }[k]}</small></button>`).join("")}<button disabled>पुराणानि<small>coming</small></button></div>
+      <p class="rule">${set === "km" ? "The whole Mahābhārata in crosswords, parva by parva from Ādi to Svargārohaṇa. ★ answers are the story's people, places and things — every name checked against the critical-edition text on this site; ☆ are names from other episodes; unmarked words are Amarakośa linking words. Solve, and the episode's story appears with your answers in its blanks." : set === "kr" ? "The whole Rāmāyaṇa told in crosswords, episode by episode. ★ answers are the story's people, places and things — every name checked against the critical-edition text on this site. Solve, and the episode's story appears with your answers in its blanks." : "The Tarkasaṅgraha in crosswords: padārthas, dravyas, guṇas, karmas, abhāvas, pramāṇas. ★ clues are the text's own definitions (lakṣaṇas); ☆ are further Tarkasaṅgraha terms; unmarked words are Amarakośa linking words."}</p>
+      <p class="rule"><a href="/word-games-key.html#${set}" target="_blank" rel="noopener">उत्तरकुञ्जिका · answer key for review ›</a></p>
+      <div class="klist">${list.map((q, i) => { const h = q.k !== lastK ? `<h3>${(lastK = q.k)}</h3>` : ""; return h + `<button class="${done["cross" + set + i] ? "done" : ""}" data-i="${i}">${q.t.split("·")[1] || q.t}</button>`; }).join("")}</div>`;
+  } else if (game === "bandha") {
+    body = `<p class="rule">For advanced scholars: rebuild a citra-bandha verse in its figure. Your time is recorded.</p>
+    <div class="levels">${BANDHAS.map((b, i) => { const d = done["bandhax" + i]; return `<button class="lvbtn ${d ? "done" : ""}" data-b="${i}"><b>${NUM(i + 1)}</b><span>${d ? "✓ " + fmt(d.t) : b.en}</span></button>`; }).join("")}</div>`;
+  } else {
+    const list = DATA[set], solved = list.filter((_, i) => done[game + set + i]).length;
+    const next = Math.max(0, list.findIndex((_, i) => !done[game + set + i]));
+    body = `<div class="seg lv">${tabs}</div>
+      ${lvKey === "basic" && game === "wheel" ? `<div class="seg sub">${["b2", "b3", "b4"].map((s) => `<button data-s="${s}" class="${set === s ? "on" : ""}">${SETNAME[s]}<small>${s[1]} akṣaras</small></button>`).join("")}</div>` : ""}
+      <p class="rule">${ruleText(game, set)}</p>
+      <button class="play" data-i="${next}">▶ क्रीडतु · ${set === "cv" ? list[next].t : SETNAME[set] + " " + NUM(next + 1)}<small>${NUM(solved)} / ${NUM(list.length)} solved</small></button>
+      ${set === "cv" ? `<div class="vlist">${list.map((q, i) => `<button class="${done[game + set + i] ? "done" : ""}" data-i="${i}">${q.t} <small>${NUM(list.slice(0, i + 1).filter((z) => z.t === q.t).length)}</small></button>`).join("")}</div>`
+      : `<div class="nums">${list.map((_, i) => `<button class="${done[game + set + i] ? "done" : ""}" data-i="${i}">${NUM(i + 1)}</button>`).join("")}</div>`}`;
+  }
+  app.innerHTML = `
+    <div class="hero"><h1>शब्दक्रीडा</h1><p>Sanskrit word games · संस्कृतप्रेमिभ्यः · <b>गुणाः <span id="sc">${NUM(store.get("score", 0))}</span></b></p></div>
+    <div class="seg" id="g">
+      <button data-g="wheel" class="${game === "wheel" ? "on" : ""}">शब्दचक्रम्<small>Word builder</small></button>
+      <button data-g="cross" class="${game === "cross" ? "on" : ""}">पदजालम्<small>Crossword</small></button>
+      <button data-g="katha" class="${game === "katha" ? "on" : ""}">कथाजालम्<small>Story & śāstra</small></button>
+      <button data-g="bandha" class="${game === "bandha" ? "on" : ""}">बन्धः<small>Citra-bandha</small></button>
+    </div>${body}
+    <p class="foot">Words and clues come from the Amarakośa (stems, प्रातिपदिकम्). Every grid cell holds one akṣara. Any other real word you can make from the letters also earns points.</p>`;
+  app.querySelectorAll("[data-g]").forEach((b) => (b.onclick = () => { store.set("game", b.dataset.g); home(); }));
+  app.querySelectorAll("[data-l]").forEach((b) => (b.onclick = () => { const k = b.dataset.l; store.set("set." + game, game === "cross" ? { basic: "cb", medium: "cm", advanced: "ca", varga: "cv" }[k] : (k === "basic" ? "b2" : k)); home(); }));
+  app.querySelectorAll("[data-s]").forEach((b) => (b.onclick = () => { store.set("set." + game, b.dataset.s); home(); }));
+  app.querySelectorAll("[data-b]").forEach((b) => (b.onclick = () => bandha(+b.dataset.b)));
+  app.querySelectorAll("[data-i]").forEach((b) => (b.onclick = () => (game === "wheel" ? wheel : cross)(set, +b.dataset.i)));
+  if (game === "katha") app.querySelectorAll("[data-s]").forEach((b) => (b.onclick = () => { store.set("set.katha", b.dataset.s); home(); }));
+}
+function ruleText(game, set) {
+  const c = lvOf(set), k = SETS[set];
+  if (game === "wheel") {
+    if (k === "basic") return `Make words from the akṣaras to fill the blanks — no clues, no timer. ${c.help} helps reveal an akṣara. Extra real words earn bonus points.`;
+    if (k === "medium") return `Longer words, against the clock. ${c.help} helps. Extra real words earn bonus points.`;
+    return `Hardest words with conjuncts, against the clock, no help. The golden word ★ scores triple; quick finds in a row score double (सन्ततिः ×२).`;
+  }
+  if (set === "cv") return "A full 10×10 crossword on one Amarakośa varga — every clue is a paryāya from that varga. Tap a box or a clue, then pick the akṣara.";
+  if (["cb", "cm", "ca"].includes(set)) return `A full 10×10 crossword with black squares — words of every length, rich in conjuncts (क्ष, ज्ञ, त्र…). Clues from the Amarakośa. ` + (c.reveal >= 99 ? "Reveals unlimited." : c.reveal ? `${c.reveal} reveals.` : "No reveals; the keypad shows every akṣara.") + (c.clock ? " Your time is recorded." : "");
+  return `Solve from Amarakośa clues${c.en_clue ? " (with English where available)" : " (Sanskrit only)"}. ` +
+    (c.reveal >= 99 ? "Reveals unlimited. " : c.reveal ? `${c.reveal} reveals. ` : "No reveals. ") + (c.clock ? "Your time is recorded." : "No timer.");
+}
+function topbar(title, right) {
+  return `<div class="top"><button class="back" id="back">‹</button><div class="tt">${title}</div><div class="tr"><span class="pts">गुणाः <b id="sc">${NUM(store.get("score", 0))}</b></span>${right || ""}</div></div>`;
+}
+function gridHTML(G, size, numbers, gold) {
+  let h = `<div class="grid${G.rows >= 10 || G.cols >= 10 || G.p.story ? " full" : ""}" style="grid-template-columns:repeat(${G.cols},${size}px);grid-template-rows:repeat(${G.rows},${size}px);font-size:${Math.round(size * 0.42)}px">`;
+  for (let r = 0; r < G.rows; r++) for (let c = 0; c < G.cols; c++) {
+    const cell = G.cells[r + "," + c], k = r + "," + c;
+    h += cell ? `<div class="cell${gold && gold.has(k) ? " gold" : ""}" data-k="${k}">${numbers && numbers[k] ? `<i>${NUM(numbers[k])}</i>` : ""}<span></span></div>` : `<div></div>`;
+  }
+  return h + "</div>";
+}
+function cellSize(G) { return Math.max(G.cols >= 10 ? 26 : 22, Math.min(50, Math.floor((Math.min(window.innerWidth, 480) - 34) / G.cols) - 3)); }
+
+function finish(game, set, i, t, extra) {
+  stopTimer();
+  const done = store.get("done", {}), k = game + set + i;
+  if (!done[k] || (t && (!done[k].t || t < done[k].t))) done[k] = { t };
+  store.set("done", done);
+  let go, msg;
+  if (game === "bandha") {
+    if (i + 1 < BANDHAS.length) { go = () => bandha(i + 1); msg = "अग्रिमः बन्धः"; }
+  } else if (i + 1 < DATA[set].length) {
+    go = () => (game === "wheel" ? wheel : cross)(set, i + 1); msg = "अग्रिमा क्रीडा · " + SETNAME[set] + " " + NUM(i + 2);
+  } else if (ORDERS[game].indexOf(set) + 1 < ORDERS[game].length) {
+    const ns = ORDERS[game][ORDERS[game].indexOf(set) + 1];
+    go = () => { store.set("set." + game, ns); (game === "wheel" ? wheel : cross)(ns, 0); }; msg = "नूतनः स्तरः · " + SETNAME[ns];
+  }
+  const m = document.createElement("div");
+  m.className = "sk-done";
+  m.innerHTML = `<div class="sk-card"><div class="big">${pick(BIG)} 🎉</div><p>${extra || ""}${t ? "समयः " + fmt(t) : ""}</p><p class="sk-next">${go ? msg + " →" : "सर्वाः क्रीडाः समाप्ताः! 🏆"}</p></div>`;
+  document.body.appendChild(m);
+  setTimeout(() => { m.remove(); window.scrollTo(0, 0); go ? go() : home(); }, go ? 2000 : 2800);
+}
+function timeUp(again, found, total) {
+  stopTimer();
+  const m = document.createElement("div"); m.className = "sk-done";
+  m.innerHTML = `<div class="sk-card"><div class="big">समयः समाप्तः ⏳</div><p>${NUM(found)} / ${NUM(total)} पदानि</p><div class="row"><button id="rt" class="pri">पुनः</button><button id="hm">मुखपृष्ठम्</button></div></div>`;
+  document.body.appendChild(m);
+  m.querySelector("#rt").onclick = () => { m.remove(); again(); };
+  m.querySelector("#hm").onclick = () => { m.remove(); home(); };
+}
+
+// ---------- word wheel ----------
+function wheel(set, i) {
+  stopTimer();
+  const G = grid(set, i), c = lvOf(set), adv = SETS[set] === "advanced";
+  let letters = G.p.l.split("|"), cur = [], found = new Set(), bonus = new Set(), revealed = new Set(), helps = c.help, used = 0, lastAt = -99, pts = 0;
+  const total = G.ws.length;
+  let left = c.timer ? (SETS[set] === "medium" ? 60 + 25 * total : 45 + 20 * total) : 0;
+  // golden word: the longest word on the grid (advanced)
+  let goldIdx = -1, gold = new Set();
+  if (adv) {
+    goldIdx = G.ws.reduce((b, w, k) => (w.length > G.ws[b].length ? k : b), 0);
+    const pl = G.placed.find((x) => x.idx === goldIdx);
+    G.ws[goldIdx].forEach((_, k) => gold.add((pl.d ? pl.r + k : pl.r) + "," + (pl.d ? pl.c : pl.c + k)));
+  }
+  const size = cellSize(G);
+  app.innerHTML = topbar(`शब्दचक्रम् · ${SETNAME[set]} ${NUM(i + 1)}`, c.timer ? ` <span id="tm"></span>` : "") +
+    `<div class="gwrap">${gridHTML(G, size, null, gold)}</div>
+     <div class="wclue" id="wclue">${SETS[set] === "basic" ? "Tip: tap a filled akṣara to see the clue of a word passing through it." : ""}</div>
+     <div class="bonus" id="bonus"></div>
+     <div class="cur" id="cur">&nbsp;</div>
+     <div class="wheel n${letters.length}" id="wh"></div>
+     <div class="row ctl">
+       <button id="del" title="Delete">⌫</button>
+       <button id="shuf" title="Shuffle">⟳</button>
+       ${c.help ? `<button id="help">साहाय्यम् <b id="hc">${NUM(helps)}</b></button>` : ""}
+       <button id="ok" class="pri">✓</button>
+     </div>`;
+  $("#back").onclick = home;
+  function paint() {
+    for (const k in G.cells) {
+      const el = app.querySelector(`[data-k="${k}"]`), cell = G.cells[k];
+      const show = cell.words.some((w) => found.has(w)) || revealed.has(k);
+      el.querySelector("span").textContent = show ? cell.t : "";
+      el.classList.toggle("fill", show);
+    }
+    $("#cur").innerHTML = cur.length ? cur.map((j) => letters[j]).join("") : "&nbsp;";
+    app.querySelectorAll(".tile").forEach((t) => t.classList.toggle("used", cur.includes(+t.dataset.j)));
+    $("#bonus").innerHTML = bonus.size ? "अतिरिक्तपदानि: " + [...bonus].join(" · ") : "";
+  }
+  function drawWheel() {
+    const n = letters.length, R = n <= 3 ? 62 : n <= 4 ? 72 : n <= 5 ? 80 : 88;
+    $("#wh").innerHTML = letters.map((t, j) => {
+      const a = (j / n) * 2 * Math.PI - Math.PI / 2;
+      return `<button class="tile" data-j="${j}" style="left:calc(50% + ${Math.cos(a) * R}px);top:calc(50% + ${Math.sin(a) * R}px)">${t}</button>`;
+    }).join("");
+    app.querySelectorAll(".tile").forEach((b) => (b.onclick = () => { const j = +b.dataset.j; if (!cur.includes(j)) { cur.push(j); paint(); } }));
+  }
+  function submit() {
+    if (!cur.length) return;
+    const w = cur.map((j) => letters[j]).join(""), len = cur.length;
+    cur = [];
+    const idx = G.ws.findIndex((x) => x.join("") === w);
+    let gain = 0, label = "", lastFound = -1;
+    if (idx >= 0 && !found.has(idx)) {
+      found.add(idx); gain = 10 * len; lastFound = idx;
+      if (idx === goldIdx) { gain *= 3; label = "★ सुवर्णपदम् ×३ · "; }
+    } else if (idx < 0 && G.extra.has(w) && !bonus.has(w)) {
+      bonus.add(w); gain = 5 * len; label = "अतिरिक्तपदम् · ";
+    } else if (idx >= 0 || bonus.has(w)) { toast("पूर्वमेव प्राप्तम्"); paint(); return; }
+    else { $("#cur").classList.add("shake"); setTimeout(() => $("#cur").classList.remove("shake"), 400); toast("न विद्यते"); paint(); return; }
+    if (adv && used - lastAt <= 8) { gain *= 2; label += "सन्ततिः ×२ · "; }
+    lastAt = used; pts += gain; addScore(gain);
+    toast(`${len >= 4 ? pick(BIG) : pick(PRAISE)} ${label}+${NUM(gain)}`, len >= 4);
+    if (lastFound >= 0) $("#wclue").innerHTML = `<p>${picHTML(G.p.w[lastFound].sa, true)}✓ <b>${w}</b> — ${G.p.w[lastFound].sa}${SETS[set] === "basic" && G.p.w[lastFound].en ? ` <em>${G.p.w[lastFound].en}</em>` : ""}</p>`;
+    paint();
+    settle();
+  }
+  // a word whose every akṣara is already showing (through crossing words or helps) counts as found
+  const cellsOfW = (idx) => { const pl = G.placed.find((x) => x.idx === idx); return G.ws[idx].map((_, k) => (pl.d ? pl.r + k : pl.r) + "," + (pl.d ? pl.c : pl.c + k)); };
+  const shown = (k) => revealed.has(k) || G.cells[k].words.some((w) => found.has(w));
+  function settle() {
+    let more = true;
+    while (more) { more = false; G.ws.forEach((_, idx) => { if (!found.has(idx) && cellsOfW(idx).every(shown)) { found.add(idx); more = true; } }); }
+    paint();
+    if (found.size === total) finish("wheel", set, i, c.timer ? used : 0, `${NUM(total)} पदानि${bonus.size ? " + " + NUM(bonus.size) + " अतिरिक्तानि" : ""} · +${NUM(pts)} गुणाः · `);
+  }
+  $("#del").onclick = () => { cur.pop(); paint(); };
+  $("#shuf").onclick = () => { for (let a = letters.length - 1; a > 0; a--) { const b = Math.floor(Math.random() * (a + 1)); [letters[a], letters[b]] = [letters[b], letters[a]]; } cur = []; drawWheel(); paint(); };
+  $("#ok").onclick = submit;
+  if (c.help) $("#help").onclick = () => {
+    if (!helps) return toast("साहाय्यं समाप्तम्");
+    const hidden = Object.keys(G.cells).filter((k) => !revealed.has(k) && !G.cells[k].words.some((w) => found.has(w)));
+    if (!hidden.length) return;
+    revealed.add(hidden[Math.floor(Math.random() * hidden.length)]);
+    helps--; $("#hc").textContent = NUM(helps); settle();
+  };
+  timerId = setInterval(() => {
+    used++;
+    if (c.timer) { left--; const t = $("#tm"); if (t) { t.textContent = "⏱ " + fmt(Math.max(0, left)); t.classList.toggle("warn", left <= 20); } if (left <= 0) timeUp(() => wheel(set, i), found.size, total); }
+  }, 1000);
+  if (c.timer) $("#tm").textContent = "⏱ " + fmt(left);
+  // tap a box: show the clue of each word through it that already has at least one akṣara showing
+  const meaning = (idx) => picHTML(G.p.w[idx].sa, true) + G.p.w[idx].sa + (SETS[set] === "basic" && G.p.w[idx].en ? ` <em>${G.p.w[idx].en}</em>` : "");
+  app.querySelectorAll(".grid .cell").forEach((el) => (el.onclick = () => {
+    const k = el.dataset.k;
+    app.querySelectorAll(".grid .cell").forEach((e) => e.classList.remove("hl"));
+    const lines = G.cells[k].words.filter((idx) => found.has(idx) || cellsOfW(idx).some(shown)).map((idx) => {
+      const pl = G.placed.find((x) => x.idx === idx);
+      cellsOfW(idx).forEach((cc) => app.querySelector(`[data-k="${cc}"]`).classList.add("hl"));
+      return found.has(idx)
+        ? `<p>✓ <b>${G.ws[idx].join("")}</b> — ${meaning(idx)}</p>`
+        : `<p>${pl.d ? "↓" : "→"} ${meaning(idx)} <small>(${NUM(G.ws[idx].length)} अक्षराणि)</small></p>`;
+    });
+    $("#wclue").innerHTML = lines.length ? lines.join("") : "<small>No akṣara of this word is showing yet — find a crossing word first.</small>";
+  }));
+  drawWheel(); paint();
+}
+
+// ---------- crossword ----------
+function cross(set, i) {
+  stopTimer();
+  const G = grid(set, i), c = lvOf(set), p = G.p;
+  const pl = G.placed.slice().sort((a, b) => a.r - b.r || a.c - b.c);
+  const numbers = {}; let n = 0;
+  pl.forEach((x) => { const k = x.r + "," + x.c; if (!numbers[k]) numbers[k] = ++n; x.n = numbers[k]; });
+  const entry = {}, locked = new Set();
+  let reveals = c.reveal, sel = pl[0], pos = 0, secs = 0;
+  const cellsOf = (x) => G.ws[x.idx].map((_, k) => (x.d ? x.r + k : x.r) + "," + (x.d ? x.c : x.c + k));
+  // keypad: the selected word's akṣaras + decoys from the puzzle (all of them at उत्तमम्), in varṇamālā order
+  const all = [...new Set(G.ws.flat())];
+  const coll = new Intl.Collator("sa");
+  const isK = SETS[set] === "katha";
+  const big = G.rows >= 10 || isK, decoys = { basic: 4, medium: 8, varga: 8, katha: 6 }[SETS[set]];
+  function keypad() {
+    let ks;
+    if (!big || !decoys) ks = all.slice();
+    else {
+      ks = [...new Set(G.ws[sel.idx])];
+      const others = all.filter((t) => !ks.includes(t)), seed = sel.idx * 7919;
+      for (let k = 0; k < decoys && others.length; k++) ks.push(others.splice((seed + k * 104729) % others.length, 1)[0]);
+    }
+    ks.sort(coll.compare);
+    $("#keys").innerHTML = ks.map((t) => `<button class="key${t.length > 3 ? " sm" : ""}">${t}</button>`).join("");
+    app.querySelectorAll(".key").forEach((b) => (b.onclick = () => typeKey(b.textContent)));
+  }
+  let lastSel = null;
+  const size = cellSize(G);
+  const pic = (w, big) => (w.e ? `<span class="pic${big ? " big" : ""}" aria-hidden="true">${w.e}</span>` : picHTML(w.sa, big));
+  const clue = (x, big) => `${pic(p.w[x.idx], big)}<b>${NUM(x.n)}</b> ${p.w[x.idx].th ? "<span class='star'>★</span> " : p.w[x.idx].rel ? "<span class='star'>☆</span> " : ""}${p.w[x.idx].sa}${c.en_clue && p.w[x.idx].en ? ` <em>${p.w[x.idx].en}</em>` : ""} <small>(${NUM(G.ws[x.idx].length)})</small>`;
+  app.innerHTML = topbar(`${isK ? "" : "पदजालम् · "}${p.t || SETNAME[set] + " " + NUM(i + 1)}`, c.clock ? ` <span id="tm">⏱ 0:00</span>` : "") +
+    `<div class="gwrap">${gridHTML(G, size, numbers)}</div>
+     <div class="active" id="act"></div>
+     <div class="keys" id="keys"></div>
+     <div class="row ctl">
+       <button id="del">⌫</button>
+       ${c.reveal ? `<button id="rev">प्रकाशय <b id="rc">${c.reveal >= 99 ? "∞" : NUM(reveals)}</b></button>` : ""}
+       <button id="chk" class="pri">परीक्षस्व</button>
+     </div>
+     <div class="clues">
+       <h3>पार्श्वतः →</h3>${pl.filter((x) => !x.d).map((x) => `<p data-c="${x.idx}">${clue(x)}</p>`).join("")}
+       <h3>अधः ↓</h3>${pl.filter((x) => x.d).map((x) => `<p data-c="${x.idx}">${clue(x)}</p>`).join("")}
+     </div>${isK ? `<div class="story"><h3>कथा</h3><div id="story"></div></div>` : ""}`;
+  // story: each ★ answer is a numbered blank that fills in as it is solved
+  function storyHTML(final) {
+    return p.story.replace(/\{([^}]+)\}/g, (_, a) => {
+      if ((p.x || []).includes(a)) return `<b class="given">${a}</b>`;
+      const k = p.w.findIndex((w) => w.a === a), x = pl.find((y) => y.idx === k);
+      if (final || wordDone.has(k)) return `<b class="ok">${a}</b>`;
+      return `<span class="blank" data-c="${k}">(${NUM(x.n)}) ${"＿".repeat(G.ws[k].length)}</span>`;
+    });
+  }
+  function drawStory() { if (!isK) return; $("#story").innerHTML = storyHTML(false); $("#story").querySelectorAll("[data-c]").forEach((e) => (e.onclick = () => { sel = pl.find((x) => x.idx === +e.dataset.c); pos = 0; paint(); window.scrollTo({ top: 0, behavior: "smooth" }); })); }
+  $("#back").onclick = home;
+  function paint() {
+    const act = cellsOf(sel);
+    for (const k in G.cells) {
+      const el = app.querySelector(`[data-k="${k}"]`);
+      const sp = el.querySelector("span"); sp.textContent = entry[k] || "";
+      sp.style.fontSize = (entry[k] || "").length > 4 ? "0.66em" : (entry[k] || "").length > 2 ? "0.82em" : "";
+      el.classList.toggle("hl", act.includes(k));
+      el.classList.toggle("cur", act[pos] === k);
+      el.classList.toggle("lock", locked.has(k));
+      if (isK) el.classList.toggle("th", G.cells[k].words.some((w) => p.w[w].th));
+    }
+    $("#act").innerHTML = clue(sel, true);
+    if (lastSel !== sel) { lastSel = sel; keypad(); }
+    app.querySelectorAll("[data-c]").forEach((e) => e.classList.toggle("on", +e.dataset.c === sel.idx));
+  }
+  function advance() { const a = cellsOf(sel); for (let k = pos + 1; k < a.length; k++) if (!locked.has(a[k])) { pos = k; return; } }
+  app.querySelectorAll(".cell").forEach((el) => (el.onclick = () => {
+    const k = el.dataset.k, ws = G.cells[k].words;
+    const cand = pl.filter((x) => ws.includes(x.idx));
+    sel = cand.length > 1 && cand.includes(sel) && cellsOf(sel)[pos] === k ? cand.find((x) => x !== sel) : (cand.find((x) => x === sel) || cand[0]);
+    pos = cellsOf(sel).indexOf(k); paint();
+  }));
+  app.querySelectorAll("[data-c]").forEach((e) => (e.onclick = () => { sel = pl.find((x) => x.idx === +e.dataset.c); pos = 0; paint(); window.scrollTo({ top: 0, behavior: "smooth" }); }));
+  const wordDone = new Set();
+  function checkWords() {
+    pl.forEach((x) => { if (!wordDone.has(x.idx) && cellsOf(x).every((k) => entry[k] === G.cells[k].t)) { wordDone.add(x.idx); const g = 10 * G.ws[x.idx].length; addScore(g); toast(pick(PRAISE) + " +" + NUM(g) + (p.w[x.idx].th ? " · ★ " + p.w[x.idx].a : "")); } });
+    drawStory();
+  }
+  function typeKey(t) {
+    const k = cellsOf(sel)[pos]; if (locked.has(k)) { advance(); paint(); return; }
+    entry[k] = t; app.querySelector(`[data-k="${k}"]`).classList.remove("bad"); advance(); paint(); checkWords(); checkDone();
+  }
+  $("#del").onclick = () => {
+    const a = cellsOf(sel);
+    if (!entry[a[pos]] || locked.has(a[pos])) { for (let k = pos - 1; k >= 0; k--) if (!locked.has(a[k])) { pos = k; break; } }
+    if (!locked.has(a[pos])) delete entry[a[pos]]; paint();
+  };
+  if (c.reveal) $("#rev").onclick = () => {
+    if (!reveals) return toast("प्रकाशनानि समाप्तानि");
+    const k = cellsOf(sel)[pos]; entry[k] = G.cells[k].t; locked.add(k);
+    if (c.reveal < 99) { reveals--; $("#rc").textContent = NUM(reveals); }
+    advance(); paint(); checkDone();
+  };
+  $("#chk").onclick = () => {
+    let bad = 0;
+    for (const k in G.cells) { const el = app.querySelector(`[data-k="${k}"]`), wrong = entry[k] && entry[k] !== G.cells[k].t; el.classList.toggle("bad", !!wrong); if (wrong) bad++; }
+    toast(bad ? `${NUM(bad)} अशुद्धानि` : "सर्वं शुद्धम् (यावत्)");
+  };
+  function checkDone() {
+    if (!Object.keys(G.cells).every((k) => entry[k] === G.cells[k].t)) return;
+    if (!isK) return finish("cross", set, i, c.clock ? secs : 0);
+    stopTimer();
+    const done = store.get("done", {}); done["cross" + set + i] = { t: secs }; store.set("done", done);
+    const nx = i + 1 < DATA[set].length;
+    const m = document.createElement("div"); m.className = "sk-done";
+    m.innerHTML = `<div class="sk-card story-card"><div class="big">${pick(BIG)} 🎉</div><h3>${p.t}</h3><p class="st">${storyHTML(true)}</p><p class="en">${p.story_en}</p>
+      <div class="row">${nx ? `<button id="nx" class="pri">अग्रिमः भागः ›</button>` : ""}<button id="hm">मुखपृष्ठम्</button></div></div>`;
+    document.body.appendChild(m);
+    m.querySelector("#hm").onclick = () => { m.remove(); home(); };
+    if (nx) m.querySelector("#nx").onclick = () => { m.remove(); window.scrollTo(0, 0); cross(set, i + 1); };
+  }
+  if (c.clock) timerId = setInterval(() => { secs++; $("#tm").textContent = "⏱ " + fmt(secs); }, 1000);
+  paint(); drawStory();
+}
+
+// ---------- bandha ----------
+function bandha(i) {
+  stopTimer();
+  const b = BANDHAS[i];
+  const half = b.rows.map((r) => r.split("|"));
+  const full = half.map((r) => [...r, ...r.slice().reverse()]);
+  const G = [...full, ...full.slice().reverse()], N = 8;
+  const given = new Set(), entry = {};
+  for (let c = 0; c < N; c++) given.add("0," + c);
+  if (b.givens === "row1diag") for (let k = 0; k < N; k++) given.add(k + "," + k);
+  given.forEach((k) => { const [r, c] = k.split(",").map(Number); entry[k] = G[r][c]; });
+  const toks = [...new Set(G.flat())].sort(() => Math.random() - 0.5);
+  let cur = "1,0", secs = 0;
+  const size = Math.max(32, Math.min(50, Math.floor((Math.min(window.innerWidth, 480) - 36) / N) - 3));
+  const verse = half.map((r) => [...r, ...r.slice().reverse()].join("")).join(" ");
+  app.innerHTML = topbar(`बन्धः · ${NUM(i + 1)}`, `<span id="tm">⏱ 0:00</span>`) +
+    `<p class="rule"><b>${b.name}</b> — ${b.src}. Each row reads the same as its column, forwards and backwards.</p>
+     ${b.showVerse ? `<p class="verse">${half.map((r) => [...r, ...r.slice().reverse()].join("")).join(" ।<br>")} ॥</p>` : `<p class="rule">Recall the verse; use the symmetry.</p>`}
+     <div class="gwrap"><div class="grid bandha" style="grid-template-columns:repeat(${N},${size}px);grid-template-rows:repeat(${N},${size}px);font-size:${Math.round(size * 0.4)}px">
+     ${G.map((row, r) => row.map((_, c) => `<div class="cell ${given.has(r + "," + c) ? "lock" : ""}" data-k="${r},${c}"><span></span></div>`).join("")).join("")}</div></div>
+     <div class="keys">${toks.map((t) => `<button class="key">${t}</button>`).join("")}</div>
+     <div class="row ctl"><button id="del">⌫</button><button id="mir">प्रतिबिम्बय</button><button id="chk" class="pri">परीक्षस्व</button></div>
+     <p class="foot">प्रतिबिम्बय copies the selected akṣara to its mirror cells (row↔column, both reversals).</p>`;
+  $("#back").onclick = home;
+  const paint = () => app.querySelectorAll(".bandha .cell").forEach((el) => { const k = el.dataset.k; el.querySelector("span").textContent = entry[k] || ""; el.classList.toggle("cur", k === cur); });
+  const next = () => { let [r, c] = cur.split(",").map(Number); do { c++; if (c >= N) { c = 0; r = (r + 1) % N; } } while (given.has(r + "," + c)); cur = r + "," + c; };
+  app.querySelectorAll(".bandha .cell").forEach((el) => (el.onclick = () => { if (!given.has(el.dataset.k)) { cur = el.dataset.k; paint(); } }));
+  app.querySelectorAll(".key").forEach((btn) => (btn.onclick = () => { entry[cur] = btn.textContent; app.querySelector(`[data-k="${cur}"]`).classList.remove("bad"); next(); paint(); done(); }));
+  $("#del").onclick = () => { delete entry[cur]; paint(); };
+  $("#mir").onclick = () => {
+    const t = entry[cur]; if (!t) return toast("प्रथमम् अक्षरं लिख");
+    const [r, c] = cur.split(",").map(Number);
+    [[r, c], [c, r], [r, N - 1 - c], [N - 1 - r, c], [N - 1 - r, N - 1 - c], [c, N - 1 - r], [N - 1 - c, r], [N - 1 - c, N - 1 - r]]
+      .forEach(([a, z]) => { if (!given.has(a + "," + z)) entry[a + "," + z] = t; });
+    paint(); done();
+  };
+  $("#chk").onclick = () => { let bad = 0; app.querySelectorAll(".bandha .cell").forEach((el) => { const [r, c] = el.dataset.k.split(",").map(Number), w = entry[el.dataset.k] && entry[el.dataset.k] !== G[r][c]; el.classList.toggle("bad", !!w); if (w) bad++; }); toast(bad ? `${NUM(bad)} अशुद्धानि` : "सर्वं शुद्धम् (यावत्)"); };
+  function done() { for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (entry[r + "," + c] !== G[r][c]) return; finish("bandha", "x", i, secs, verse.length ? "बन्धः सिद्धः · " : ""); }
+  timerId = setInterval(() => { secs++; $("#tm").textContent = "⏱ " + fmt(secs); }, 1000);
+  paint();
+}
+
+app.innerHTML = '<p class="rule" style="text-align:center;margin-top:40px">शब्दकोशः आनीयते…</p>';
+Promise.all(["/shabdakrida-data.json?v=2", "/shabdakrida-cw.json?v=2", "/shabdakrida-katha.json?v=2"].map((u) => fetch(u).then((r) => r.json())))
+  .then(([d, cw, k]) => { DATA = Object.assign(d, cw, k); home(); })
+  .catch(() => { app.innerHTML = '<p class="rule">Could not load the word bank. Please refresh.</p>'; });
+</script>
+</body></html>

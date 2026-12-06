@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>VyuhX · Sarpavyūha · सर्पव्यूहः — the serpent formation</title>
+<style>
+:root{--ink:#f1f8ec;--gold:#f2c14e;--muted:#bcd3b3;--panel:#18261a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(circle at 50% 0,#2f4a2a,#0a120a 72%);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;gap:8px}
+h1{font-size:18px;margin:0}
+h1 small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.brand{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.5px;color:#1b1026;background:linear-gradient(90deg,#f7d36b,#ffb347);border-radius:6px;padding:2px 7px;margin-bottom:3px}.brand i{font-style:normal;font-weight:600;color:#3b2000}
+.hb{background:#253a26;color:var(--ink);border:1px solid #3f6340;border-radius:10px;padding:7px 10px;font-size:13px;cursor:pointer}
+main{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:0 8px 16px}
+#boardWrap{width:min(100%,620px)}
+svg#B{width:100%;height:auto;display:block;touch-action:manipulation}
+#side{width:min(100%,360px);display:flex;flex-direction:column;gap:8px}
+.card{background:var(--panel);border:1px solid #33553a;border-radius:14px;padding:10px}
+#turnRow{display:flex;align-items:center;gap:12px}
+#who{flex:1;font-size:15px}
+#who small{display:block;color:var(--muted);font-size:12px}
+#die{width:58px;height:58px;border-radius:13px;background:linear-gradient(145deg,#fff,#e8dccb);box-shadow:0 5px 0 #a78f73,0 8px 16px #0008;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:8px}
+#die i{width:11px;height:11px;border-radius:50%;background:#2b1636;margin:auto;opacity:0}
+#die.roll{animation:rl .5s ease-out}
+@keyframes rl{40%{transform:rotate(220deg) scale(1.15) translateY(-8px)}100%{transform:rotate(360deg)}}
+#rollBtn{width:100%;margin-top:8px;font-size:18px;font-weight:700;padding:12px;border-radius:12px;border:0;background:linear-gradient(180deg,#f7d36b,#e0a526);color:#3b2000;cursor:pointer;box-shadow:0 4px 0 #9c6b10}
+#rollBtn:disabled{filter:grayscale(.8) brightness(.7)}
+#hint{font-size:13px;color:var(--muted);margin-top:6px}
+#score{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:13px}
+#score .p{border-radius:8px;padding:6px;background:#0f1a10;border-left:5px solid}
+#score .p.act{outline:2px solid var(--gold)}
+#log{font-size:13px;line-height:1.45;max-height:150px;overflow:auto}
+#log div{border-bottom:1px dashed #33553a;padding:2px 0}
+.modal{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;z-index:20;padding:12px}
+.modal[hidden]{display:none}
+.box{background:#18261a;border:1px solid #3f6340;border-radius:16px;max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:16px}
+.box h2{margin:0 0 8px;font-size:20px}
+.box h3{margin:14px 0 4px;font-size:15px;color:var(--gold)}
+.box p,.box li{font-size:14px;line-height:1.5}
+.box ul,.box ol{padding-left:18px;margin:4px 0}
+.seatRow{display:flex;align-items:center;gap:8px;margin:6px 0}
+.sw{width:22px;height:22px;border-radius:50%;border:2px solid #fff}
+.seatRow span{flex:1;font-size:14px}
+select{background:#0f1a10;color:var(--ink);border:1px solid #3f6340;border-radius:8px;padding:6px;font-size:14px}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:14px}
+.big{width:100%;margin-top:12px;font-size:17px;font-weight:700;padding:12px;border-radius:12px;border:0;background:linear-gradient(180deg,#f7d36b,#e0a526);color:#3b2000;cursor:pointer}
+.sec{background:#253a26;color:var(--ink);border:1px solid #3f6340}
+#toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#f2c14e;color:#2b1600;font-weight:700;padding:8px 14px;border-radius:20px;z-index:30;opacity:0;transition:opacity .3s;pointer-events:none;font-size:14px;text-align:center;max-width:92vw}
+#toast.on{opacity:1}
+.tgt{animation:pu 1s infinite}
+@keyframes pu{50%{opacity:.35}}
+</style>
+<link rel="manifest" href="/vyuhx/manifest.webmanifest">
+<link rel="icon" href="/vyuhx/icon-192.png">
+<link rel="apple-touch-icon" href="/vyuhx/icon-192.png">
+<script src="/vyuhx/app.js" defer></script>
+</head>
+<body>
+<header>
+  <h1><span class="brand">VyuhX <i>· Break the ancient formations · व्यूहभेदी भव</i></span><br>सर्पव्यूहः · Sarpavyūha<small>the formation that hunts you · strike the head, cut the coils</small></h1>
+  <div style="display:flex;gap:6px"><a class="hb" href="/vyuhx/" target="_blank" rel="noopener" style="text-decoration:none">VyuhX ☰</a><button class="hb" id="rulesBtn">Rules</button><button class="hb" id="newBtn">New game</button></div>
+</header>
+<main>
+  <div id="boardWrap"><svg id="B" viewBox="0 0 660 660"></svg></div>
+  <div id="side">
+    <div class="card">
+      <div id="turnRow"><div id="who">—</div><div id="die"></div></div>
+      <button id="rollBtn">Roll</button>
+      <div id="hint"></div>
+    </div>
+    <div class="card"><div id="score"></div><div id="info" style="font-size:12px;color:var(--muted);margin-top:6px"></div></div>
+    <div class="card"><div id="log"></div></div>
+  </div>
+</main>
+
+<div class="modal" id="setup" hidden><div class="box">
+  <h2>New battle</h2>
+  <p style="margin:0 0 6px;color:var(--muted)">Two to four armies, one in each corner, three warriors and one serpent each. Two armies sit in opposite corners.</p>
+  <div id="seatRows"></div>
+  <div class="opts">
+    <label>Battlefield <select id="optField"><option value="0">1 · Open field</option><option value="1">2 · Rocky ground</option><option value="2">3 · The river</option><option value="3">4 · Ring of fire</option><option value="4">5 · Kurukṣetra</option></select></label>
+    <label>Computer <select id="optAI"><option value="easy">Easy</option><option value="hard" selected>Hard</option></select></label>
+    <label>Speed <select id="optSpd"><option value="1">Normal</option><option value="0.5">Fast</option><option value="0.15">Very fast</option></select></label>
+  </div>
+  <button class="big" id="startBtn">Start</button>
+  <button class="big sec" id="rulesBtn2">Read the rules</button>
+</div></div>
+
+<div class="modal" id="rules" hidden><div class="box">
+  <h2>How Sarpavyūha is played</h2>
+  <p>The Arthaśāstra's <i>bhoga</i> array moves like a snake. Here <b>every army has its own serpent</b>, in its own colour. Your serpent hunts the other armies' warriors; their serpents hunt yours. Strike the rivals' serpents, keep your own alive, and score the most.</p>
+  <h3>Your turn</h3>
+  <ul>
+   <li>Roll one die and move <b>one</b> warrior <b>up to</b> that many steps, up, down, left or right. You may not pass through a serpent, another warrior, rock, water or burning fire.</li>
+   <li>If your warrior ends <b>next to</b> a serpent of <b>another colour</b> (side by side, not diagonal), it strikes. You never strike your own serpent.
+    <ul><li><b>Head strike, 3 points:</b> the head is cut off and the next segment becomes the head.</li>
+    <li><b>Body cut, 1 point:</b> the serpent <b>splits in two</b>; both parts keep their colour. A piece only one segment long withers away.</li></ul>
+    If you are next to both, you strike the head.</li>
+  </ul>
+  <h3>🐍 The serpents (end of every round)</h3>
+  <ol>
+   <li>Every serpent moves head first along the shortest way to the nearest warrior of <b>another</b> army, <b>2 steps</b> every round. Your own warriors block your serpent.</li>
+   <li>If its head enters a rival warrior's box, it <b>bites</b>: that warrior goes back to its corner, its army <b>loses 1 point</b>, the serpent's army <b>gains 1 point</b>. In a two-army battle the serpent also grows one segment.</li>
+  </ol>
+  <h3>🗺️ Battlefields</h3>
+  <ul>
+   <li><b>1 Open field</b> (11×11) · <b>2 Rocky ground</b> (13×13): 🪨 rock blocks warriors and serpents.</li>
+   <li><b>3 The river</b> (13×13): 🌊 water stops warriors (cross at the four bridges) but <b>serpents swim</b>.</li>
+   <li><b>4 Ring of fire</b> (13×13): 🔥 the ring burns in two sets that take turns, round by round. A burning box blocks warriors; if it flares up under a warrior, the warrior goes back to its corner. Serpents never enter fire.</li>
+   <li><b>5 Kurukṣetra</b> (15×15): rock, water and fire together.</li>
+  </ul>
+  <h3>End</h3>
+  <ul><li>The game ends when no serpent is left, or after 25 rounds. Highest score wins.</li></ul>
+  <h3>🖨️ On paper</h3>
+  <p>Lay out each army's serpent with coins of its colour (one coin with a mark as the head). At the end of each round, move each head two steps towards the nearest warrior of another army (count the boxes; if two are equally near, the warrior of the player who just moved), shifting each coin into the box ahead of it.</p>
+  <button class="big" onclick="document.getElementById('rules').hidden=true">Got it</button>
+</div></div>
+<div id="toast"></div>
+
+<script>
+'use strict';
+let S=11;const CELL=56,OFF=22,NW=3,ROUNDS=25;let SNAKE_STEPS=2,GROW=true;window.setK=(a,b)=>{SNAKE_STEPS=a;GROW=b};
+const SEATS=[{c:'#e53935',n:'Red'},{c:'#1e78d8',n:'Blue'},{c:'#d49a00',n:'Gold'},{c:'#8e3bc4',n:'Violet'}];
+/* ---------- battlefields: rock blocks everyone; water stops warriors but serpents swim; fire (two sets) burns on alternate rounds ---------- */
+const ROT=[(r,c)=>[r,c],(r,c)=>[c,S-1-r],(r,c)=>[S-1-r,S-1-c],(r,c)=>[S-1-c,r]];
+const FIELDS=[
+ {n:'Open field',hi:'खुला मैदान',S:11,q:[]},
+ {n:'Rocky ground',hi:'शिलाभूमि',S:13,q:[['#',2,2],['#',1,6],['#',4,1],['#',6,4],['#',2,9]]},
+ {n:'The river',hi:'नदी',S:13,b:()=>{const t=[];for(let k=0;k<S;k++){if(k!==2&&k!==S-3){t.push(['~',6,k]);t.push(['~',k,6])}}return t}},
+ {n:'Ring of fire',hi:'अग्निवलय',S:13,b:()=>{const t=[],m=6;for(let r=0;r<S;r++)for(let c=0;c<S;c++){if(Math.max(Math.abs(r-m),Math.abs(c-m))===4&&r!==m&&c!==m)t.push([(r+c)%2?'f':'F',r,c])}return t}},
+ {n:'Kurukṣetra',hi:'कुरुक्षेत्र',S:15,q:[['#',2,3],['#',3,2],['#',7,3],['~',6,0],['~',6,1],['~',5,0],['F',2,9],['f',3,9],['F',4,9],['f',1,9],['#',10,6]]}
+];
+let FIELD=0,TER=new Map(); // cell -> '#','~','F','f'
+let id=(r,c)=>r*S+c, rc=i=>[Math.floor(i/S),i%S];
+let NB=[];
+const HOME0=[[0,0],[0,1],[1,0]];
+const homeOf=si=>HOME0.map(([r,c])=>ROT[si](r,c)).map(([r,c])=>id(r,c));
+const SNAKE0=[[4,4],[3,4],[2,4],[2,3],[2,2],[3,2],[4,2]]; // for an 11-board; shifted to the middle on bigger fields
+function startSnake(si){const d=(S-11)/2;return SNAKE0.map(([r,c])=>ROT[si](r+d,c+d)).map(([r,c])=>id(r,c))}
+function setField(fi){FIELD=fi;const F=FIELDS[fi];S=F.S;
+  NB=[...Array(S*S)].map((_,i)=>{const[r,c]=rc(i);return[[r-1,c],[r+1,c],[r,c-1],[r,c+1]].filter(([y,x])=>y>=0&&y<S&&x>=0&&x<S).map(([y,x])=>id(y,x))});
+  TER=new Map();const add=([t,r,c])=>TER.set(id(r,c),t);
+  if(F.b)F.b().forEach(add);(F.q||[]).forEach(([t,r,c])=>[0,1,2,3].forEach(k=>{const[y,x]=ROT[k](r,c);add([t,y,x])}));
+  const keep=new Set();[0,1,2,3].forEach(si=>{homeOf(si).forEach(x=>keep.add(x));startSnake(si).forEach(x=>keep.add(x))});keep.forEach(x=>TER.delete(x));
+}
+const lit=(g,cell)=>{const t=TER.get(cell);return t==='F'?g.round%2===1:t==='f'?g.round%2===0:false};
+const wBlock=(g,cell)=>{const t=TER.get(cell);return t==='#'||t==='~'||lit(g,cell)};   // warriors
+const sBlock=(g,cell)=>{const t=TER.get(cell);return t==='#'||t==='F'||t==='f'};      // serpents fear fire, but swim
+setField(0);
+
+/* ---------- state ---------- */
+const $=x=>document.getElementById(x);
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let G=null,busy=false,sel=-1,MOV=[];
+function newGame(cfg){setField(cfg.field||0);const seats=cfg.seats.map((t,si)=>({type:t,w:t==='off'?[]:homeOf(si),score:0,bitten:0}));
+  const snakes=[],own=[];seats.forEach((st,si)=>{if(st.type!=='off'){snakes.push(startSnake(si));own.push(si)}});
+  return{cfg,seats,snakes,own,turn:-1,round:1,die:0,over:false,log:[]}}
+const active=g=>g.seats.map((s,i)=>i).filter(i=>g.seats[i].type!=='off');
+function snakeAt(g){const m=new Map();g.snakes.forEach((sn,k)=>sn.forEach((c,j)=>m.set(c,[k,j])));return m}
+function warAt(g){const m=new Map();g.seats.forEach((s,si)=>s.w.forEach((p,wi)=>m.set(p,[si,wi])));return m}
+const segCount=g=>g.snakes.reduce((a,s)=>a+s.length,0);
+
+/* ---------- warrior moves: every box reachable in 1..n steps ---------- */
+function movesFor(g,seat,n){
+  const sm=snakeAt(g),wm=warAt(g),out=[];
+  g.seats[seat].w.forEach((p,wi)=>{
+    const dist=new Map([[p,0]]),prev=new Map(),q=[p];
+    while(q.length){const u=q.shift();if(dist.get(u)>=n)continue;for(const v of NB[u]){if(dist.has(v)||sm.has(v)||wm.has(v)||wBlock(g,v))continue;dist.set(v,dist.get(u)+1);prev.set(v,u);q.push(v)}}
+    dist.forEach((d,to)=>{if(d===0)return;const path=[];let x=to;while(x!==p){path.unshift(x);x=prev.get(x)}out.push({wi,to,path,strike:strikeAt(g,to,sm,seat)})});
+    // staying put is allowed only to strike
+    const st=strikeAt(g,p,sm,seat);if(st)out.push({wi,to:p,path:[],strike:st});
+  });
+  return out;
+}
+// a warrior strikes only serpents of the other armies (never its own army's serpent)
+function strikeAt(g,cell,sm,seat){let best=null;for(const v of NB[cell]){const h=sm.get(v);if(!h||g.own[h[0]]===seat)continue;const isHead=h[1]===0;if(!best||(isHead&&!best.head))best={k:h[0],j:h[1],head:isHead,cell:v}}return best}
+function applyStrike(g,seat,st){
+  const sn=g.snakes[st.k],o=g.own[st.k];
+  if(st.head){sn.shift();g.seats[seat].score+=3;if(sn.length<2){g.snakes.splice(st.k,1);g.own.splice(st.k,1)}return'head'}
+  const a=sn.slice(0,st.j),b=sn.slice(st.j+1);g.seats[seat].score+=1;
+  const parts=[a,b].filter(x=>x.length>=2);g.snakes.splice(st.k,1,...parts);g.own.splice(st.k,1,...parts.map(()=>o));return'cut';
+}
+/* ---------- serpent turn: every army's serpent hunts the nearest warrior of the OTHER armies ---------- */
+function snakeStep(g){ // each serpent moves one step; returns bite events
+  const ev=[];
+  g.snakes.forEach((sn,k)=>{
+    const sm=snakeAt(g),wm=warAt(g),o=g.own[k];
+    const head=sn[0];
+    const tail=sn[sn.length-1];const prev=new Map([[head,-1]]);const q=[head];let goal=-1;
+    const free=v=>!(sm.has(v)&&v!==tail)&&!sBlock(g,v)&&!(wm.has(v)&&wm.get(v)[0]===o);
+    while(q.length&&goal<0){const u=q.shift();for(const v of NB[u]){if(prev.has(v)||!free(v))continue;prev.set(v,u);if(wm.has(v)){goal=v;break}q.push(v)}}
+    let next=-1;
+    if(goal>=0){let x=goal;while(prev.get(x)!==head)x=prev.get(x);next=x}
+    else{const f=NB[head].filter(free);if(f.length)next=f[0]}
+    if(next<0)return;
+    const victim=wm.get(next);
+    sn.unshift(next);
+    if(victim){const[si,wi]=victim;const occ=warAt(g),sm2=snakeAt(g);let spot=homeOf(si).find(c=>!occ.has(c)&&!sm2.has(c));
+      if(spot===undefined){spot=[...Array(S*S).keys()].find(c=>!occ.has(c)&&!sm2.has(c)&&!TER.has(c))}
+      g.seats[si].w[wi]=spot;g.seats[si].score-=1;g.seats[si].bitten++;g.seats[o].score+=1;ev.push([si,wi,o]);if(!GROW)sn.pop()}
+    else sn.pop();
+  });
+  return ev;
+}
+// fire that flares up under a warrior sends it back to its corner (no points lost)
+function scorch(g){const ev=[];const sm=snakeAt(g);g.seats.forEach((st,si)=>st.w.forEach((p,wi)=>{if(lit(g,p)){const occ=warAt(g);const spot=homeOf(si).find(c=>!occ.has(c)&&!sm.has(c));if(spot!==undefined){st.w[wi]=spot;ev.push([si,wi])}}}));return ev}
+
+/* ---------- AI ---------- */
+function evalMove(g,seat,m){
+  let v=0;
+  if(m.strike)v+=m.strike.head?60:22;
+  // danger: distance from serpent heads after the move (heads move 2 per round)
+  const heads=g.snakes.filter((x,k)=>g.own[k]!==seat).map(x=>x[0]);if(!heads.length)heads.push(-1);
+  const d=Math.min(99,...heads.map(h=>{if(h<0)return 99;const[a,b]=rc(h),[c,e]=rc(m.to);return Math.abs(a-c)+Math.abs(b-e)}));
+  if(m.strike&&m.strike.head){} else if(d<=2)v-=18;else if(d<=3)v-=6;
+  // approach: getting next to a head is good for next turn
+  v+=Math.max(0,8-d)*1.5;
+  // prefer being near body segments (cuts available)
+  const sm=snakeAt(g);let near=0;NB[m.to].forEach(x=>{const h=sm.get(x);if(h&&g.own[h[0]]!==seat)near++});v+=near*2;
+  return v+Math.random()*2;
+}
+function aiPick(g,seat,ms){if(g.cfg.ai==='easy'&&Math.random()<.4)return ms[Math.floor(Math.random()*ms.length)];let b=ms[0],bv=-1e9;ms.forEach(m=>{const v=evalMove(g,seat,m);if(v>bv){bv=v;b=m}});return b}
+
+/* ---------- drawing ---------- */
+const X=c=>OFF+c*CELL+CELL/2,Y=r=>OFF+r*CELL+CELL/2,W=()=>2*OFF+S*CELL;
+function drawTerrain(){let h='';TER.forEach((t,cell)=>{const[r,c]=rc(cell),x=OFF+c*CELL,y=OFF+r*CELL,cx=x+CELL/2,cy=y+CELL/2;
+    if(t==='#')h+=`<rect x="${x+3}" y="${y+3}" width="${CELL-6}" height="${CELL-6}" rx="14" fill="#7c7468" stroke="#3a352e" stroke-width="3"/><path d="M${x+12} ${y+30} q12 -14 30 -6" stroke="#a39a8c" stroke-width="3" fill="none"/>`;
+    else if(t==='~')h+=`<rect x="${x+1}" y="${y+1}" width="${CELL-2}" height="${CELL-2}" rx="6" fill="#2f7fc1" opacity=".9"/><path d="M${x+8} ${cy-6} q7 -6 14 0 t14 0 t14 0 M${x+8} ${cy+8} q7 -6 14 0 t14 0 t14 0" stroke="#bfe4ff" stroke-width="2.5" fill="none"/>`;
+    else{const on=G&&lit(G,cell);h+=on?`<rect x="${x+2}" y="${y+2}" width="${CELL-4}" height="${CELL-4}" rx="8" fill="#7a1d05"/><path d="M${cx} ${y+8} C${cx+16} ${cy} ${cx+10} ${y+CELL-8} ${cx} ${y+CELL-8} C${cx-10} ${y+CELL-8} ${cx-16} ${cy} ${cx} ${y+8}Z" fill="#ff7a1a"/><path d="M${cx} ${cy-2} C${cx+7} ${cy+6} ${cx+4} ${y+CELL-11} ${cx} ${y+CELL-11} C${cx-4} ${y+CELL-11} ${cx-7} ${cy+6} ${cx} ${cy-2}Z" fill="#ffd34d"/>`:`<rect x="${x+2}" y="${y+2}" width="${CELL-4}" height="${CELL-4}" rx="8" fill="#4a2a12" opacity=".85"/><circle cx="${cx-8}" cy="${cy+6}" r="3" fill="#ff8a3a"/><circle cx="${cx+7}" cy="${cy+2}" r="2.5" fill="#ffb35a"/><circle cx="${cx}" cy="${cy+10}" r="2" fill="#ff6a1a"/>`}});
+  $('ter').innerHTML=h}
+function drawBoard(){
+  let s=`<defs><radialGradient id="gr" cx="50%" cy="50%" r="70%"><stop offset="0" stop-color="#4f7a3a"/><stop offset="1" stop-color="#2a4521"/></radialGradient>
+   <filter id="sh"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity=".5"/></filter></defs>
+   <rect width="${W()}" height="${W()}" rx="24" fill="url(#gr)"/>`;
+  for(let r=0;r<S;r++)for(let c=0;c<S;c++){s+=`<rect x="${OFF+c*CELL+2}" y="${OFF+r*CELL+2}" width="${CELL-4}" height="${CELL-4}" rx="8" fill="${(r+c)%2?'#5f8a45':'#6a9750'}" opacity=".55"/>`}
+  SEATS.forEach((p,si)=>{const on=G&&G.seats[si].type!=='off';homeOf(si).map(rc).forEach(([r,c])=>{s+=`<rect x="${OFF+c*CELL+4}" y="${OFF+r*CELL+4}" width="${CELL-8}" height="${CELL-8}" rx="8" fill="none" stroke="${p.c}" stroke-width="3" opacity="${on?.8:.2}" stroke-dasharray="5 4"/>`})});
+  s+=`<g id="ter"></g><g id="snk"></g><g id="hl"></g><g id="pcs"></g><rect id="hit" width="${W()}" height="${W()}" fill="transparent"/>`;
+  $('B').setAttribute('viewBox',`0 0 ${W()} ${W()}`);$('B').innerHTML=s;
+  $('hit').onclick=e=>{const pt=$('B').createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform($('B').getScreenCTM().inverse());tapAt(q.x,q.y)};
+}
+const SN_COL=['#c7a12a','#d4693a','#9fb83a','#c94f8a','#3ab0a0','#e0c060'];
+function drawSnakes(){
+  let h='';
+  G.snakes.forEach((sn,k)=>{const col=SEATS[G.own[k]].c;
+    const pts=sn.map(c=>{const[r,cc]=rc(c);return[X(cc),Y(r)]});
+    if(pts.length>1)h+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#1f2d14" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/><polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${col}" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>`;
+    pts.forEach((p,j)=>{if(j===0)return;h+=`<circle cx="${p[0]}" cy="${p[1]}" r="${Math.max(7,12-j*.25)}" fill="none" stroke="#5a3d0a" stroke-width="2" opacity=".55"/><path d="M${p[0]-7} ${p[1]} q 7 -7 14 0" stroke="#5a3d0a" stroke-width="2" fill="none" opacity=".4"/>`});
+    const[hx,hy]=pts[0];const[nx,ny]=pts[1]||[hx,hy+1];const a=Math.atan2(hy-ny,hx-nx)*180/Math.PI;
+    h+=`<g transform="translate(${hx} ${hy}) rotate(${a})" filter="url(#sh)"><path d="M18 0 l12 -4 m-12 4 l12 4" stroke="#e0263a" stroke-width="2.5"/><ellipse rx="22" ry="19" fill="${col}" stroke="#3b2a05" stroke-width="2.5"/><circle cx="8" cy="-8" r="5" fill="#fff"/><circle cx="8" cy="8" r="5" fill="#fff"/><ellipse cx="9" cy="-8" rx="1.6" ry="4" fill="#111"/><ellipse cx="9" cy="8" rx="1.6" ry="4" fill="#111"/>
+      ${[0,1,2,3,4].map(i=>`<path d="M${-14+i*5} -10 l3 -8 l3 8" fill="#fff3b0" opacity=".9"/>`).join('')}</g>`;
+  });
+  $('snk').innerHTML=h;
+}
+function drawPieces(){
+  let h='';
+  G.seats.forEach((s,si)=>s.w.forEach((p,wi)=>{const[r,c]=rc(p),x=X(c),y=Y(r),col=SEATS[si].c,can=si===G.turn&&myTurn()&&MOV.some(m=>m.wi===wi);
+    h+=`<g>${can?`<circle class="tgt" cx="${x}" cy="${y}" r="25" fill="none" stroke="#fff" stroke-width="3"/>`:''}${sel===wi&&si===G.turn?`<circle cx="${x}" cy="${y}" r="25" fill="none" stroke="#f2c14e" stroke-width="5"/>`:''}
+     <circle cx="${x}" cy="${y+3}" r="18" fill="#0007"/><circle cx="${x}" cy="${y}" r="18" fill="${col}" stroke="#fff" stroke-width="3"/><path d="M${x-7} ${y+7} L${x+7} ${y-7} M${x+3} ${y-8} L${x+8} ${y-8} L${x+8} ${y-3}" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>`}));
+  $('pcs').innerHTML=h;
+  let hl='';
+  if(sel>=0)MOV.filter(m=>m.wi===sel).forEach(m=>{const[r,c]=rc(m.to);hl+=`<circle class="tgt" cx="${X(c)}" cy="${Y(r)}" r="${m.strike?15:11}" fill="${m.strike?(m.strike.head?'#ff3b30':'#ff9f40'):'#c8ffb0'}" stroke="#fff" stroke-width="${m.strike?2:0}"/>`});
+  $('hl').innerHTML=hl;
+}
+function draw(){drawTerrain();drawSnakes();drawPieces()}
+
+/* ---------- UI ---------- */
+const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+function showDie(v){$('die').innerHTML=[...Array(9)].map((_,i)=>`<i style="opacity:${v&&PIPS[v].includes(i)?1:0}"></i>`).join('')}
+function toast(t){const e=$('toast');e.innerHTML=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1700*spd())}
+function log(t){G.log.unshift(t);G.log=G.log.slice(0,40);$('log').innerHTML=G.log.map(x=>`<div>${x}</div>`).join('')}
+const nm=si=>`<b style="color:${SEATS[si].c}">${SEATS[si].n}</b>`;
+const spd=()=>G?+G.cfg.spd:1;
+const wait=ms=>new Promise(r=>setTimeout(r,ms*spd()));
+const myTurn=()=>G&&!G.over&&G.turn>=0&&G.seats[G.turn].type==='human';
+let AC=null;function ac(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();return AC}catch(e){return null}}
+function tone(f,d=.12,v=.08,type='sine',at=0){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,c.currentTime+at);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+at+d);o.connect(g).connect(c.destination);o.start(c.currentTime+at);o.stop(c.currentTime+at+d+.02)}
+const SND={step:()=>tone(600,.05,.04,'triangle'),roll:()=>{for(let i=0;i<5;i++)tone(200+Math.random()*300,.04,.05,'square',i*.06)},head:()=>[880,660,990].forEach((f,i)=>tone(f,.15,.08,'square',i*.06)),cut:()=>tone(420,.15,.08,'sawtooth'),hiss:()=>{for(let i=0;i<6;i++)tone(2000+Math.random()*1500,.05,.02,'sawtooth',i*.03)},bite:()=>{tone(140,.3,.13,'sawtooth')},win:()=>[523,659,784,1046,784,1046].forEach((f,i)=>tone(f,.3,.09,'triangle',i*.14))};
+function updateSide(){
+  $('score').innerHTML=G.seats.map((s,si)=>s.type==='off'?'':`<div class="p${si===G.turn?' act':''}" style="border-color:${SEATS[si].c}"><b>${SEATS[si].n}</b> ${s.type==='cpu'?'🤖':'🙂'} · <b>${s.score}</b> pts<br><span style="font-size:11px;color:var(--muted)">bitten ${s.bitten}×</span></div>`).join('');
+  $('info').textContent=`${FIELDS[FIELD].n} · Round ${G.round} of ${ROUNDS} · Serpents: ${G.snakes.length}, segments: ${segCount(G)}.${[...TER.values()].some(t=>t==='F'||t==='f')?' 🔥 burns on '+(G.round%2?'bright':'dark')+' embers this round.':''}`;
+  if(G.over)return;
+  if(G.turn>=0)$('who').innerHTML=`${nm(G.turn)}<small>${myTurn()?'your turn':'computer'}</small>`;
+}
+async function nextTurn(){
+  const order=active(G);let idx=order.indexOf(G.turn);
+  if(G.turn>=0&&idx===order.length-1){await serpentRound();if(G.over)return;G.round++;if(G.round>ROUNDS){finish('25 rounds have passed.');return}afterRound()}
+  idx=(idx+1)%order.length;G.turn=order[idx];G.die=0;MOV=[];sel=-1;showDie(0);
+  const human=myTurn();$('rollBtn').disabled=!human;$('rollBtn').textContent=human?`Roll (${SEATS[G.turn].n})`:'Computer is playing…';
+  $('hint').textContent=human?'Roll, then tap a warrior and a box. Red box = head strike, orange = body cut.':'';
+  updateSide();draw();store.set('sp_game',G);
+  if(!human)setTimeout(doRoll,420*spd());
+}
+async function serpentRound(){
+  if(!G.snakes.length)return;
+  SND.hiss();
+  for(let step=0;step<SNAKE_STEPS;step++){const ev=snakeStep(G);draw();
+    ev.forEach(([si,wi,o])=>{SND.bite();toast(`🐍 ${SEATS[o].n}'s serpent bites ${SEATS[si].n}!`);log(`🐍 ${nm(o)}'s serpent bites ${nm(si)}'s warrior ${wi+1}: back to its corner. ${nm(si)} −1, ${nm(o)} +1${GROW?', and the serpent grows':''}.`)});
+    await wait(320)}
+  updateSide();
+}
+function afterRound(){const ev=scorch(G);ev.forEach(([si,wi])=>{SND.bite();log(`🔥 The fire flares under ${nm(si)}'s warrior ${wi+1}: back to its corner.`)});if(ev.length)toast('🔥 The fire flares!');draw()}
+async function doRoll(){
+  if(busy||G.over)return;busy=true;$('rollBtn').disabled=true;
+  SND.roll();const d=$('die');d.classList.remove('roll');void d.offsetWidth;d.classList.add('roll');
+  for(let i=0;i<5;i++){showDie(1+Math.floor(Math.random()*6));await wait(65)}
+  G.die=1+Math.floor(Math.random()*6);showDie(G.die);await wait(160);
+  MOV=movesFor(G,G.turn,G.die);busy=false;
+  if(!MOV.length){log(`${nm(G.turn)} rolled ${G.die}: no move.`);await wait(450);nextTurn();return}
+  if(!myTurn()){const m=aiPick(G,G.turn,MOV);await wait(180);await doMove(m);return}
+  draw();$('hint').textContent=`You rolled ${G.die}. Tap a glowing warrior.`;
+}
+function tapAt(x,y){
+  if(!myTurn()||busy||!MOV.length)return;
+  const c=Math.floor((x-OFF)/CELL),r=Math.floor((y-OFF)/CELL);if(r<0||r>=S||c<0||c>=S)return;const cell=id(r,c);
+  const wi=G.seats[G.turn].w.indexOf(cell);
+  if(sel>=0){const m=MOV.find(m=>m.wi===sel&&m.to===cell);if(m&&(wi<0||wi===sel)){if(wi===sel&&!m.strike){}else{doMove(m);return}}}
+  if(wi>=0&&MOV.some(m=>m.wi===wi)){sel=wi;SND.step();$('hint').textContent='Now tap a box. Tap the same warrior again to strike without moving.';drawPieces()}
+}
+async function doMove(m){
+  busy=true;const seat=G.turn,w=G.seats[seat].w;sel=-1;MOV=[];
+  for(const p of m.path){w[m.wi]=p;drawPieces();SND.step();await wait(100)}
+  w[m.wi]=m.to;draw();
+  let msg=`${nm(seat)} rolled ${G.die}: warrior ${m.wi+1} moves.`;
+  const st=strikeAt(G,m.to,snakeAt(G),seat);
+  if(st){const kind=applyStrike(G,seat,st);if(kind==='head'){SND.head();toast('⚔️ Head strike! +3');msg+=' ⚔️ Strikes the serpent\'s head (+3)!'}else{SND.cut();toast('🗡️ Cut! +1 — the serpent splits');msg+=' 🗡️ Cuts the body (+1); the serpent splits!'}}
+  log(msg);draw();updateSide();
+  if(!G.snakes.length){finish('Every serpent is destroyed!');busy=false;return}
+  await wait(220);busy=false;nextTurn();
+}
+function finish(why){
+  G.over=true;const order=active(G).sort((a,b)=>G.seats[b].score-G.seats[a].score);const top=G.seats[order[0]].score;const winners=order.filter(i=>G.seats[i].score===top);
+  SND.win();log(`🏆 ${why} ${winners.map(nm).join(' and ')} win${winners.length>1?'':'s'} with ${top} points.`);toast(`🏆 ${winners.map(i=>SEATS[i].n).join(' & ')} win${winners.length>1?'':'s'}!`);
+  updateSide();$('who').innerHTML=`🏆 ${winners.map(nm).join(' & ')} win${winners.length>1?'':'s'}<small>${why}</small>`;$('rollBtn').disabled=true;$('rollBtn').textContent='Battle over';
+  $('hint').innerHTML='<button class="big" onclick="openSetup()">Play again</button>';window.__result={winners,round:G.round,scores:G.seats.map(s=>s.score)};draw();
+}
+
+/* ---------- setup ---------- */
+function openSetup(){let c=store.get('sp_cfg4');if(!c||!c.seats||c.seats.length!==4)c={seats:['human','cpu','cpu','cpu'],ai:'hard',spd:'1',field:0};
+  $('seatRows').innerHTML=SEATS.map((p,i)=>`<div class="seatRow"><div class="sw" style="background:${p.c}"></div><span>${p.n}</span><select data-i="${i}"><option value="human">Human</option><option value="cpu">Computer</option><option value="off">Empty</option></select></div>`).join('');
+  $('seatRows').querySelectorAll('select').forEach(s=>s.value=c.seats[+s.dataset.i]);$('optAI').value=c.ai;$('optSpd').value=c.spd;$('optField').value=String(c.field||0);$('setup').hidden=false}
+function start(cfg){const on=cfg.seats.map((t,i)=>i).filter(i=>cfg.seats[i]!=='off');
+  if(on.length===2&&(on[1]-on[0])!==2){const opp=(on[0]+2)%4;cfg.seats[opp]=cfg.seats[on[1]];cfg.seats[on[1]]='off';setTimeout(()=>toast(`Two armies sit in opposite corners: ${SEATS[on[0]].n} and ${SEATS[opp].n}.`),300)}
+  SNAKE_STEPS=2;GROW=on.length<=2;store.set('sp_cfg4',cfg);G=newGame(cfg);$('setup').hidden=true;$('log').innerHTML='';$('hint').textContent='';window.__result=null;drawBoard();log(`${FIELDS[FIELD].n}: every army has its own serpent, in its own colour. After each round every serpent hunts the nearest warrior of the other armies.`);nextTurn()}
+$('startBtn').onclick=()=>{const seats=[...$('seatRows').querySelectorAll('select')].map(s=>s.value);if(seats.filter(s=>s!=='off').length<2){toast('Seat at least two armies.');return}ac();start({seats,ai:$('optAI').value,spd:$('optSpd').value,field:+$('optField').value})};
+$('rollBtn').onclick=()=>{ac();doRoll()};
+$('newBtn').onclick=openSetup;$('rulesBtn').onclick=$('rulesBtn2').onclick=()=>{$('rules').hidden=false};
+window.__start=start;window.__G=()=>G;window.__mov=()=>MOV;window.__cellXY=i=>{const[r,c]=rc(i);return[X(c),Y(r)]};
+G=newGame({seats:['human','cpu','cpu','cpu'],ai:'hard',spd:'1',field:0});drawBoard();draw();updateSide();showDie(0);openSetup();
+</script>
+</body>
+</html>

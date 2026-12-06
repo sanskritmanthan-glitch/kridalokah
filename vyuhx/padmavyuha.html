@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>VyuhX · Padmavyūha · पद्मव्यूहः — the turning lotus</title>
+<style>
+:root{--ink:#fff3f6;--gold:#f2c14e;--muted:#e3c3cf;--panel:#2c1420}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(circle at 50% 0,#5a2440,#13060c 72%);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;gap:8px}
+h1{font-size:18px;margin:0}
+h1 small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.brand{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.5px;color:#1b1026;background:linear-gradient(90deg,#f7d36b,#ffb347);border-radius:6px;padding:2px 7px;margin-bottom:3px}.brand i{font-style:normal;font-weight:600;color:#3b2000}
+.hb{background:#3d1c2c;color:var(--ink);border:1px solid #6b3550;border-radius:10px;padding:7px 10px;font-size:13px;cursor:pointer}
+main{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:0 8px 16px}
+#boardWrap{width:min(100%,640px)}
+svg#B{width:100%;height:auto;display:block;touch-action:manipulation}
+#side{width:min(100%,360px);display:flex;flex-direction:column;gap:8px}
+.card{background:var(--panel);border:1px solid #5a2b42;border-radius:14px;padding:10px}
+#turnRow{display:flex;align-items:center;gap:12px}
+#who{flex:1;font-size:15px}
+#who small{display:block;color:var(--muted);font-size:12px}
+#die{width:58px;height:58px;border-radius:13px;background:linear-gradient(145deg,#fff,#e8dccb);box-shadow:0 5px 0 #a78f73,0 8px 16px #0008;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:8px}
+#die i{width:11px;height:11px;border-radius:50%;background:#2b1636;margin:auto;opacity:0}
+#die.roll{animation:rl .5s ease-out}
+@keyframes rl{40%{transform:rotate(220deg) scale(1.15) translateY(-8px)}100%{transform:rotate(360deg)}}
+.btnRow{display:flex;gap:8px;margin-top:8px}
+.btnRow button{flex:1}
+#rollBtn,#undoRot{font-size:17px;font-weight:700;padding:12px;border-radius:12px;border:0;cursor:pointer}
+#rollBtn{background:linear-gradient(180deg,#f7d36b,#e0a526);color:#3b2000;box-shadow:0 4px 0 #9c6b10}
+#undoRot{background:#3d1c2c;color:var(--ink);border:1px solid #6b3550;flex:.6}
+button:disabled{filter:grayscale(.8) brightness(.7)}
+#hint{font-size:13px;color:var(--muted);margin-top:6px}
+#score{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:13px}
+#score .p{border-radius:8px;padding:6px;background:#1c0b13;border-left:5px solid}
+#score .p.act{outline:2px solid var(--gold)}
+#log{font-size:13px;line-height:1.45;max-height:150px;overflow:auto}
+#log div{border-bottom:1px dashed #5a2b42;padding:2px 0}
+.modal{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;z-index:20;padding:12px}
+.modal[hidden]{display:none}
+.box{background:#2c1420;border:1px solid #6b3550;border-radius:16px;max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:16px}
+.box h2{margin:0 0 8px;font-size:20px}
+.box h3{margin:14px 0 4px;font-size:15px;color:var(--gold)}
+.box p,.box li{font-size:14px;line-height:1.5}
+.box ul,.box ol{padding-left:18px;margin:4px 0}
+.seatRow{display:flex;align-items:center;gap:8px;margin:6px 0}
+.sw{width:22px;height:22px;border-radius:50%;border:2px solid #fff}
+.seatRow span{flex:1;font-size:14px}
+select{background:#1c0b13;color:var(--ink);border:1px solid #6b3550;border-radius:8px;padding:6px;font-size:14px}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:14px}
+.big{width:100%;margin-top:12px;font-size:17px;font-weight:700;padding:12px;border-radius:12px;border:0;background:linear-gradient(180deg,#f7d36b,#e0a526);color:#3b2000;cursor:pointer}
+.sec{background:#3d1c2c;color:var(--ink);border:1px solid #6b3550}
+#toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#f2c14e;color:#2b1600;font-weight:700;padding:8px 14px;border-radius:20px;z-index:30;opacity:0;transition:opacity .3s;pointer-events:none;font-size:14px;text-align:center;max-width:92vw}
+#toast.on{opacity:1}
+.tgt{animation:pu 1s infinite}
+@keyframes pu{50%{opacity:.35}}
+.tile{cursor:pointer}
+.chan{transition:transform .25s ease}
+</style>
+<link rel="manifest" href="/vyuhx/manifest.webmanifest">
+<link rel="icon" href="/vyuhx/icon-192.png">
+<link rel="apple-touch-icon" href="/vyuhx/icon-192.png">
+<script src="/vyuhx/app.js" defer></script>
+</head>
+<body>
+<header>
+  <h1><span class="brand">VyuhX <i>· Break the ancient formations · व्यूहभेदी भव</i></span><br>पद्मव्यूहः · Padmavyūha<small>turn a petal, open a path · reach the lotus heart</small></h1>
+  <div style="display:flex;gap:6px"><a class="hb" href="/vyuhx/" target="_blank" rel="noopener" style="text-decoration:none">VyuhX ☰</a><button class="hb" id="rulesBtn">Rules</button><button class="hb" id="newBtn">New game</button></div>
+</header>
+<main>
+  <div id="boardWrap"><svg id="B" viewBox="0 0 700 700"></svg></div>
+  <div id="side">
+    <div class="card">
+      <div id="turnRow"><div id="who">—</div><div id="die"></div></div>
+      <div class="btnRow"><button id="undoRot">↶ Undo turn</button><button id="rollBtn">Roll</button></div>
+      <div id="hint"></div>
+    </div>
+    <div class="card"><div id="score"></div></div>
+    <div class="card"><div id="log"></div></div>
+  </div>
+</main>
+
+<div class="modal" id="setup" hidden><div class="box">
+  <h2>New battle</h2>
+  <p style="margin:0 0 6px;color:var(--muted)">Two to four armies, three warriors each, at the four gates of the lotus. Choose one of ten lotuses.</p>
+  <div id="seatRows"></div>
+  <div class="opts">
+    <label>Lotus <select id="optLotus"></select></label>
+    <label>Computer <select id="optAI"><option value="easy">Easy</option><option value="hard" selected>Hard</option></select></label>
+    <label>Speed <select id="optSpd"><option value="1">Normal</option><option value="0.5">Fast</option><option value="0.15">Very fast</option></select></label>
+  </div>
+  <button class="big" id="startBtn">Start</button>
+  <button class="big sec" id="rulesBtn2">Read the rules</button>
+</div></div>
+
+<div class="modal" id="rules" hidden><div class="box">
+  <h2>How Padmavyūha is played</h2>
+  <p>The army stands as a lotus: rings of petals around the golden heart (<b>Karṇikā</b>). Each petal carries paths, and petals can be <b>turned</b>. Turning one opens a way for you, but it may open one for your rival too. Bring all three of your warriors into the heart first to win.</p>
+  <h3>Your turn</h3>
+  <ol>
+   <li><b>Turn one petal (optional).</b> Tap any petal to turn its paths a quarter turn; tap again to keep turning. You may not turn the petal the previous player turned (🔒). Warriors on a turned petal stay on it.</li>
+   <li><b>Roll the die</b> and move one warrior <b>up to</b> that many petals, but only along joined paths: both petals must have a path meeting at their shared edge.</li>
+   <li>A warrior in camp enters onto the outer petal at its gate, if that petal has a path pointing out to the gate. Entering counts as the first step.</li>
+  </ol>
+  <h3>Meeting others</h3>
+  <ul>
+   <li>You may pass through other warriors. Ending on an enemy sends it back to its camp. You may not end on your own warrior.</li>
+   <li>Entering the heart needs an <b>exact</b> count. The heart is safe, and a warrior that reaches it stays there.</li>
+  </ul>
+  <h3>🪷 The ten lotuses</h3>
+  <ol>
+   <li><b>The bud</b>: 3 rings of 8 petals.</li>
+   <li><b>The open lotus</b>: 4 rings of 8.</li>
+   <li><b>Stone petals</b> 🪨: grey petals can never be turned.</li>
+   <li><b>Thorny stems</b> 🌵: a warrior that <b>ends</b> on thorns goes back to its camp (passing through is safe).</li>
+   <li><b>Nectar and thorns</b> 🍯: ending on nectar gives one more roll (no petal turn).</li>
+   <li><b>The whirling heart</b> ↻: the ring with the blue dashed edge turns one petal by itself at the end of every round, carrying its warriors.</li>
+   <li><b>Twin whirlpools</b>: two rings turn in opposite directions.</li>
+   <li><b>Twelve petals</b>: 4 rings of 12.</li>
+   <li><b>The deep lotus</b>: 5 rings of 12.</li>
+   <li><b>Brahmā's lotus</b>: 5 rings of 12 with stones, thorns, nectar and two whirlpools.</li>
+  </ol>
+  <h3>Winning</h3>
+  <p>The first army with <b>all three warriors</b> in the Karṇikā wins.</p>
+  <h3>🖨️ On paper</h3>
+  <p>Print the 32 petal tiles on card and lay them in the lotus frame. Turning a petal means turning its tile by hand. No other moving parts.</p>
+  <button class="big" onclick="document.getElementById('rules').hidden=true">Got it</button>
+</div></div>
+<div id="toast"></div>
+
+<script>
+'use strict';
+/* rings: 0 = outer, 2 = inner. sides: 0 in, 1 cw, 2 out, 3 ccw. tile.m = bitmask of open sides */
+let RINGS=4,SECT=8,AS=45,RAD=[[258,316],[196,252],[134,190],[70,128]];const C=350,CORE=64,NW=3;
+/* ---------- the ten lotuses: stones cannot be turned, thorns send a warrior back to camp, nectar gives another roll, whirling rings turn by themselves each round ---------- */
+// feature places are given per quarter as [ring, sector offset from that army's gate] and repeated for all four armies
+const LOTUS=[
+ {n:'The bud',hi:'कलिका',r:3,s:8},
+ {n:'The open lotus',hi:'विकसित पद्म',r:4,s:8},
+ {n:'Stone petals',hi:'शिलादल',r:4,s:8,stone:[[1,1],[2,0]]},
+ {n:'Thorny stems',hi:'कण्टकनाल',r:4,s:8,thorn:[[1,1],[3,1]]},
+ {n:'Nectar and thorns',hi:'मधु और कण्टक',r:4,s:8,nectar:[[1,0],[2,1]],thorn:[[3,0]]},
+ {n:'The whirling heart',hi:'भ्रमत् कर्णिका',r:4,s:8,whirl:[[3,1]]},
+ {n:'Twin whirlpools',hi:'युगल आवर्त',r:4,s:8,whirl:[[1,1],[2,-1]],stone:[[3,1]]},
+ {n:'Twelve petals',hi:'द्वादशदल',r:4,s:12,stone:[[1,1]],nectar:[[2,2]],thorn:[[3,1]]},
+ {n:'The deep lotus',hi:'गम्भीर पद्म',r:5,s:12,thorn:[[1,1],[3,2]],whirl:[[4,-1]],nectar:[[2,0]]},
+ {n:'Brahmā\'s lotus',hi:'ब्रह्मपद्म',r:5,s:12,stone:[[2,0]],thorn:[[1,2],[3,1]],nectar:[[4,1]],whirl:[[1,1],[3,-1]]}
+];
+let LI=0,STONE=new Set(),THORN=new Set(),NECTAR=new Set(),WHIRL=[];
+function setLotus(li){LI=li;const L=LOTUS[li];RINGS=L.r;SECT=L.s;AS=360/SECT;const w=(316-70)/RINGS;RAD=[...Array(RINGS)].map((_,k)=>[Math.round(316-(k+1)*w+4),Math.round(316-k*w)]);
+  SEATS.forEach((p,si)=>p.gate=si*SECT/4);
+  const spread=list=>{const S=new Set();(list||[]).forEach(([k,o])=>[0,1,2,3].forEach(si=>S.add(tid(k,SEATS[si].gate+o))));return S};
+  STONE=spread(L.stone);THORN=spread(L.thorn);NECTAR=spread(L.nectar);WHIRL=(L.whirl||[]).slice();}
+const SEATS=[{c:'#e53935',n:'Red',gate:0},{c:'#1e78d8',n:'Blue',gate:2},{c:'#2e9d48',n:'Green',gate:4},{c:'#d49a00',n:'Gold',gate:6}];
+const TYPES=[0b0101,0b1010,0b0011,0b0110,0b1100,0b1001,0b0111,0b1011,0b1101,0b1110]; // straights, corners, tees
+const tid=(k,s)=>k*SECT+((s%SECT)+SECT)%SECT;
+const rot=m=>((m<<1)|(m>>3))&15; // in->cw->out->ccw
+const has=(m,side)=>!!(m&(1<<side));
+const CORE_ID=99;
+function neighbors(tiles,t){ // t: tile id -> list of connected nodes (tile ids or CORE_ID)
+  const k=Math.floor(t/SECT),s=t%SECT,m=tiles[t],out=[];
+  if(has(m,0)){if(k===RINGS-1)out.push(CORE_ID);else{const n=tid(k+1,s);if(has(tiles[n],2))out.push(n)}}
+  if(has(m,2)&&k>0){const n=tid(k-1,s);if(has(tiles[n],0))out.push(n)}
+  if(has(m,1)){const n=tid(k,s+1);if(has(tiles[n],3))out.push(n)}
+  if(has(m,3)){const n=tid(k,s-1);if(has(tiles[n],1))out.push(n)}
+  return out;
+}
+function gateTile(seat){return tid(0,SEATS[seat].gate)}
+function canEnter(tiles,seat){return has(tiles[gateTile(seat)],2)}
+
+/* ---------- state ---------- */
+const $=x=>document.getElementById(x);
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let G=null,busy=false,sel=-1,MOV=[],phase='rotate',turnStart=null;
+function newGame(cfg){
+  setLotus(cfg.lotus||0);const tiles=[];for(let i=0;i<RINGS*SECT;i++){let m=TYPES[Math.floor(Math.random()*TYPES.length)];const r=Math.floor(Math.random()*4);for(let j=0;j<r;j++)m=rot(m);tiles.push(m)}
+  return{cfg,tiles,seats:cfg.seats.map(t=>({type:t,w:t==='off'?[]:Array(NW).fill(-1)})),turn:-1,lock:-1,rotated:-1,die:0,over:false,log:[],round:1,bonus:false};
+}
+const active=g=>g.seats.map((s,i)=>i).filter(i=>g.seats[i].type!=='off');
+function occ(g){const o=new Map();g.seats.forEach((s,si)=>s.w.forEach((p,wi)=>{if(p>=0&&p!==CORE_ID)o.set(p,[si,wi])}));return o}
+function movesFor(g,seat,n){
+  const o=occ(g),out=[];let campDone=false;
+  g.seats[seat].w.forEach((p,wi)=>{
+    if(p===CORE_ID)return;
+    let start=p,left=n,pre=[];
+    if(p<0){if(campDone)return;campDone=true;if(!canEnter(g.tiles,seat))return;start=gateTile(seat);left=n-1;pre=[start];
+      const oc=o.get(start);if(!(oc&&oc[0]===seat))addEnd(start,pre)}
+    const dist=new Map([[start,0]]),prev=new Map(),q=[start];
+    while(q.length){const u=q.shift();if(dist.get(u)>=left||u===CORE_ID)continue;for(const v of neighbors(g.tiles,u)){if(dist.has(v))continue;dist.set(v,dist.get(u)+1);prev.set(v,u);q.push(v)}}
+    dist.forEach((d,to)=>{if(d===0)return;if(to===CORE_ID&&d!==left)return;const path=[];let x=to;while(x!==start){path.unshift(x);x=prev.get(x)}addEnd(to,pre.concat(path))});
+    function addEnd(to,path){const oc=o.get(to);if(oc&&oc[0]===seat)return;if(out.some(m=>m.wi===wi&&m.to===to))return;out.push({wi,to,path,cap:oc&&oc[0]!==seat?oc:null})}
+  });
+  return out;
+}
+function apply(g,seat,m){g.seats[seat].w[m.wi]=THORN.has(m.to)?-1:m.to;if(m.cap)g.seats[m.cap[0]].w[m.cap[1]]=-1}
+// whirling rings turn one petal-step by themselves at the end of every round, carrying the warriors on them
+function whirl(g){WHIRL.forEach(([k,d])=>{const old=g.tiles.slice();for(let s=0;s<SECT;s++)g.tiles[tid(k,s+d)]=old[tid(k,s)];g.seats.forEach(st=>st.w.forEach((p,wi)=>{if(p>=0&&p!==CORE_ID&&Math.floor(p/SECT)===k)st.w[wi]=tid(k,p%SECT+d)}))});if(WHIRL.length){g.lock=-1}}
+
+/* ---------- AI ---------- */
+function distToCore(tiles,from,seat){ // shortest steps ignoring rolls; from -1 = camp
+  let start=from,base=0;if(from===CORE_ID)return 0;
+  if(from<0){if(!canEnter(tiles,seat))return 30;start=gateTile(seat);base=1}
+  const d=new Map([[start,0]]),q=[start];
+  while(q.length){const u=q.shift();if(u===CORE_ID)return base+d.get(u);for(const v of neighbors(tiles,u)){if(d.has(v))continue;d.set(v,d.get(u)+1);q.push(v)}}
+  // not connected: use ring depth as rough fallback
+  return base+(from<0?16:12-Math.floor(start/SECT)*2);
+}
+function evalG(g,seat){let v=0;g.seats.forEach((s,si)=>{if(s.type==='off')return;let x=0;s.w.forEach(p=>{x+=p===CORE_ID?-0:-distToCore(g.tiles,p,si)});x+=s.w.filter(p=>p===CORE_ID).length*12;v+=si===seat?x:x*-0.45});return v}
+const cloneG=g=>({tiles:g.tiles.slice(),seats:g.seats.map(s=>({type:s.type,w:s.w.slice()}))});
+function bestMoveVal(g,seat,n){const ms=movesFor(g,seat,n);if(!ms.length)return{v:evalG(g,seat),m:null};let b=null,bv=-1e9;for(const m of ms){const c=cloneG(g);apply(c,seat,m);let v=evalG(c,seat);if(m.cap)v+=4;if(m.to===CORE_ID)v+=6;if(NECTAR.has(m.to))v+=3;if(c.seats[seat].w.every(p=>p===CORE_ID))v+=1e5;if(v>bv){bv=v;b=m}}return{v:bv,m:b}}
+function aiRotation(g,seat){
+  if(g.cfg.ai==='easy'&&Math.random()<.5)return null;
+  let best=null,bv=-1e9;
+  let cands=[null];for(let t=0;t<RINGS*SECT;t++){if(t===g.lock||STONE.has(t))continue;for(let r=1;r<=3;r++)cands.push([t,r])}
+  if(g.bonus)cands=[null];if(cands.length>110){const keep=[null];while(keep.length<110)keep.push(cands[1+Math.floor(Math.random()*(cands.length-1))]);cands=keep}
+  for(const c of cands){const h=cloneG(g);if(c){let m=h.tiles[c[0]];for(let i=0;i<c[1];i++)m=rot(m);h.tiles[c[0]]=m}
+    let tot=0;for(let d=1;d<=6;d++)tot+=bestMoveVal(h,seat,d).v;tot/=6;tot+=Math.random()*.05;
+    if(tot>bv){bv=tot;best=c}}
+  return best;
+}
+
+/* ---------- drawing ---------- */
+const P=(r,a)=>[C+r*Math.cos((a-90)*Math.PI/180),C+r*Math.sin((a-90)*Math.PI/180)];
+function tileCenter(t){const k=Math.floor(t/SECT),s=t%SECT;return P((RAD[k][0]+RAD[k][1])/2,s*AS)}
+function sideMid(t,side){const k=Math.floor(t/SECT),s=t%SECT,[r0,r1]=RAD[k],a=s*AS;return side===0?P(r0,a):side===2?P(r1,a):side===1?P((r0+r1)/2,a+AS/2):P((r0+r1)/2,a-AS/2)}
+function petalPath(t){const k=Math.floor(t/SECT),s=t%SECT,[r0,r1]=RAD[k],a0=s*AS-AS/2+1.2,a1=s*AS+AS/2-1.2;const[x0,y0]=P(r0+2,a0),[x1,y1]=P(r1-2,a0),[x2,y2]=P(r1-2,a1),[x3,y3]=P(r0+2,a1);const[tx,ty]=P(r1+10,s*AS);
+  return`M${x0} ${y0} L${x1} ${y1} Q ${tx} ${ty} ${x2} ${y2} L${x3} ${y3} A ${r0+2} ${r0+2} 0 0 0 ${x0} ${y0}Z`}
+function drawBoard(){
+  let s=`<defs><radialGradient id="gP0" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#ffd1e0"/><stop offset="1" stop-color="#e86b97"/></radialGradient>
+   <radialGradient id="gP1" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#ffe1ea"/><stop offset="1" stop-color="#f08aaf"/></radialGradient>
+   <radialGradient id="gP2" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#fff0f4"/><stop offset="1" stop-color="#f6a8c4"/></radialGradient><radialGradient id="gP3" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#fff7fa"/><stop offset="1" stop-color="#f9c3d6"/></radialGradient>
+   <radialGradient id="gC" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#fff6b0"/><stop offset="1" stop-color="#d4900c"/></radialGradient>
+   <filter id="sh"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity=".45"/></filter></defs>
+   <rect width="700" height="700" rx="26" fill="#123b3a"/><circle cx="${C}" cy="${C}" r="335" fill="#0e5a50" opacity=".6"/>`;
+  for(let i=0;i<6;i++){const[a,b]=P(330,i*60+15);s+=`<ellipse cx="${a}" cy="${b}" rx="26" ry="14" fill="#1f7a4a" opacity=".55" transform="rotate(${i*60+15} ${a} ${b})"/>`}
+  s+=`<g id="tiles"></g><circle cx="${C}" cy="${C}" r="${CORE}" fill="url(#gC)" stroke="#7a4b06" stroke-width="3" filter="url(#sh)"/>`;
+  for(let i=0;i<12;i++){const[a,b]=P(i%2?20:42,i*30);s+=`<circle cx="${a}" cy="${b}" r="6" fill="#9a6206" opacity=".55"/>`}
+  s+=`<text x="${C}" y="${C+6}" text-anchor="middle" font-size="16" font-weight="800" fill="#5a3200" opacity=".7">कर्णिका</text>`;
+  SEATS.forEach((p,si)=>{const on=G&&G.seats[si].type!=='off';const[a,b]=P(330,p.gate*AS);s+=`<g opacity="${on?1:.25}"><circle cx="${a}" cy="${b}" r="17" fill="#0b2a26" stroke="${p.c}" stroke-width="4"/><text x="${a}" y="${b+6}" text-anchor="middle" font-size="16" fill="${p.c}">★</text></g>`});
+  s+=`<g id="hl"></g><g id="pcs"></g>`;
+  $('B').innerHTML=s;
+  $('B').onclick=e=>{const pt=$('B').createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform($('B').getScreenCTM().inverse());tapAt(q.x,q.y)};
+}
+function drawTiles(){
+  let h='';
+  for(let t=0;t<RINGS*SECT;t++){const k=Math.floor(t/SECT),m=G.tiles[t],[cx,cy]=tileCenter(t);
+    h+=`<path d="${petalPath(t)}" fill="${STONE.has(t)?'#9a948c':`url(#gP${Math.min(k,3)})`}" stroke="${t===G.rotated?'#f2c14e':STONE.has(t)?'#4a4540':'#8c2f55'}" stroke-width="${t===G.rotated?4:STONE.has(t)?3:1.5}"/>`;
+    for(let sd=0;sd<4;sd++)if(has(m,sd)){const[x,y]=sideMid(t,sd);h+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#fffaf0" stroke-width="13" stroke-linecap="round"/><line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#b8406f" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round" opacity=".6"/>`}
+    h+=`<circle cx="${cx}" cy="${cy}" r="8" fill="#fffaf0"/>`;
+    if(t===G.lock)h+=`<text x="${cx+16}" y="${cy-12}" font-size="14">🔒</text>`;
+    if(THORN.has(t))h+=`<text x="${cx-22}" y="${cy-8}" font-size="15">🌵</text>`;if(NECTAR.has(t))h+=`<text x="${cx-22}" y="${cy-8}" font-size="15">🍯</text>`;if(STONE.has(t))h+=`<text x="${cx+12}" y="${cy+18}" font-size="13">🪨</text>`;
+  }
+  WHIRL.forEach(([k,d])=>{const r=(RAD[k][0]+RAD[k][1])/2;h+=`<circle cx="${C}" cy="${C}" r="${RAD[k][1]+1}" fill="none" stroke="#2ad1ff" stroke-width="3" stroke-dasharray="10 7" opacity=".9"/>`;[AS/2,180+AS/2].forEach(an=>{const[x,y]=P(r,an);h+=`<circle cx="${x}" cy="${y}" r="13" fill="#0b6b8a" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">${d>0?'↻':'↺'}</text>`})});
+  {
+  }
+  $('tiles').innerHTML=h;
+}
+function pieceXY(si,wi,p){
+  if(p===CORE_ID){const[a,b]=P(34,SEATS[si].gate*AS+(wi-1)*24);return[a,b]}
+  if(p<0){const g=SEATS[si].gate*AS,[a,b]=P(334,g+(wi-1)*8.5);return[a,b]}
+  const[cx,cy]=tileCenter(p);const o=occ(G);return[cx,cy];
+}
+function drawPieces(){
+  let h='';const at=new Map();
+  G.seats.forEach((s,si)=>s.w.forEach((p,wi)=>{if(p>=0&&p!==CORE_ID){at.set(p,(at.get(p)||0)+1)}}));
+  const seen=new Map();
+  G.seats.forEach((s,si)=>s.w.forEach((p,wi)=>{let[x,y]=pieceXY(si,wi,p);
+    if(p>=0&&p!==CORE_ID&&at.get(p)>1){const j=seen.get(p)||0;seen.set(p,j+1);x+=j?10:-10}
+    const col=SEATS[si].c,can=si===G.turn&&myTurn()&&phase==='move'&&MOV.some(m=>m.wi===wi);
+    h+=`<g>${can?`<circle class="tgt" cx="${x}" cy="${y}" r="21" fill="none" stroke="#fff" stroke-width="3"/>`:''}${sel===wi&&si===G.turn?`<circle cx="${x}" cy="${y}" r="21" fill="none" stroke="#f2c14e" stroke-width="5"/>`:''}
+     <circle cx="${x}" cy="${y+3}" r="14" fill="#0007"/><circle cx="${x}" cy="${y}" r="14" fill="${col}" stroke="#fff" stroke-width="3"/><circle cx="${x-4}" cy="${y-5}" r="4" fill="#fff" opacity=".5"/></g>`}));
+  $('pcs').innerHTML=h;
+  let hl='';
+  if(sel>=0&&phase==='move')MOV.filter(m=>m.wi===sel).forEach(m=>{const[x,y]=m.to===CORE_ID?[C,C+40]:tileCenter(m.to);hl+=`<circle class="tgt" cx="${x}" cy="${y}" r="13" fill="${m.cap?'#ff4d40':m.to===CORE_ID?'#ffd23f':THORN.has(m.to)?'#8a5a2b':NECTAR.has(m.to)?'#ffb300':'#7dff9a'}" stroke="#fff" stroke-width="2"/>`});
+  $('hl').innerHTML=hl;
+}
+function draw(){drawTiles();drawPieces()}
+
+/* ---------- UI ---------- */
+const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+function showDie(v){$('die').innerHTML=[...Array(9)].map((_,i)=>`<i style="opacity:${v&&PIPS[v].includes(i)?1:0}"></i>`).join('')}
+function toast(t){const e=$('toast');e.innerHTML=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1700*spd())}
+function log(t){G.log.unshift(t);G.log=G.log.slice(0,40);$('log').innerHTML=G.log.map(x=>`<div>${x}</div>`).join('')}
+const nm=si=>`<b style="color:${SEATS[si].c}">${SEATS[si].n}</b>`;
+const spd=()=>G?+G.cfg.spd:1;
+const wait=ms=>new Promise(r=>setTimeout(r,ms*spd()));
+const myTurn=()=>G&&!G.over&&G.turn>=0&&G.seats[G.turn].type==='human';
+let AC=null;function ac(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();return AC}catch(e){return null}}
+function tone(f,d=.12,v=.08,type='sine',at=0){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,c.currentTime+at);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+at+d);o.connect(g).connect(c.destination);o.start(c.currentTime+at);o.stop(c.currentTime+at+d+.02)}
+const SND={turn:()=>tone(520,.1,.05,'triangle'),step:()=>tone(640,.05,.04,'triangle'),roll:()=>{for(let i=0;i<5;i++)tone(200+Math.random()*300,.04,.05,'square',i*.06)},cap:()=>tone(150,.25,.12,'sawtooth'),core:()=>[523,659,784].forEach((f,i)=>tone(f,.2,.08,'triangle',i*.09)),win:()=>[523,659,784,1046,784,1046].forEach((f,i)=>tone(f,.3,.09,'triangle',i*.14))};
+function updateSide(){
+  $('score').innerHTML=G.seats.map((s,si)=>s.type==='off'?'':`<div class="p${si===G.turn?' act':''}" style="border-color:${SEATS[si].c}"><b>${SEATS[si].n}</b> ${s.type==='cpu'?'🤖':'🙂'}<br>in the heart: <b>${s.w.filter(p=>p===CORE_ID).length}</b>/${NW}<br><span style="font-size:11px;color:var(--muted)">steps to heart: ${s.w.filter(p=>p!==CORE_ID).map(p=>{const d=distToCore(G.tiles,p,si);return d>=10?'blocked':d}).join(', ')||'—'}</span></div>`).join('');
+  if(G.over)return;
+  if(G.turn>=0)$('who').innerHTML=`${nm(G.turn)}<small>${myTurn()?(phase==='rotate'?'Turn a petal (optional), then Roll':'Tap a warrior, then a glowing petal'):'computer'}</small>`;
+  $('undoRot').disabled=!(myTurn()&&phase==='rotate'&&G.rotated>=0);
+}
+function nextTurn(){
+  const order=active(G);let idx=order.indexOf(G.turn);if(idx===order.length-1){G.round++;if(WHIRL.length&&G.turn>=0){whirl(G);log('🌀 The whirling ring'+(WHIRL.length>1?'s turn':' turns')+' by itself, carrying the warriors on it.');toast('🌀 The lotus whirls!')}}
+  G.bonus=false;
+  idx=(idx+1)%order.length;G.turn=order[idx];G.die=0;MOV=[];sel=-1;phase='rotate';G.rotated=-1;turnStart=G.tiles.slice();showDie(0);
+  const human=myTurn();$('rollBtn').disabled=!human;$('rollBtn').textContent=human?'Roll':'Computer…';
+  $('hint').textContent=human?'Tap a petal to turn it a quarter (tap again to keep turning). Then Roll.':'';
+  draw();updateSide();store.set('pd_game',G);
+  if(!human)setTimeout(cpuTurn,450*spd());
+}
+async function cpuTurn(){
+  const r=aiRotation(G,G.turn);
+  if(r){G.rotated=r[0];for(let i=0;i<r[1];i++){G.tiles[r[0]]=rot(G.tiles[r[0]]);SND.turn();draw();await wait(220)}log(`${nm(G.turn)} turns a petal.`)}
+  await doRoll();
+}
+function tapAt(x,y){
+  if(!myTurn()||busy)return;
+  const dx=x-C,dy=y-C,r=Math.hypot(dx,dy);let a=(Math.atan2(dy,dx)*180/Math.PI+90+360)%360;
+  if(phase==='rotate'){
+    let k=-1;RAD.forEach(([r0,r1],i)=>{if(r>=r0&&r<=r1+6)k=i});if(k<0)return;
+    const s=Math.round(a/AS)%SECT,t=tid(k,s);
+    if(t===G.lock){toast('🔒 The previous player turned that petal.');return}
+    if(STONE.has(t)){toast('🪨 A stone petal cannot be turned.');return}
+    if(G.bonus){toast('🍯 Nectar roll: just Roll, no petal turn.');return}
+    if(G.rotated>=0&&G.rotated!==t){G.tiles[G.rotated]=turnStart[G.rotated]} // only one petal per turn
+    G.rotated=t;G.tiles[t]=rot(G.tiles[t]);if(G.tiles[t]===turnStart[t])G.rotated=-1;
+    SND.turn();draw();updateSide();return;
+  }
+  if(phase==='move'){
+    // tap own warrior?
+    let hitW=-1;G.seats[G.turn].w.forEach((p,wi)=>{const[px,py]=pieceXY(G.turn,wi,p);if(Math.hypot(px-x,py-y)<22&&MOV.some(m=>m.wi===wi))hitW=wi});
+    if(sel>=0){let target=-2;if(r<CORE)target=CORE_ID;else{let k=-1;RAD.forEach(([r0,r1],i)=>{if(r>=r0&&r<=r1)k=i});if(k>=0)target=tid(k,Math.round(a/AS)%SECT)}
+      const m=MOV.find(m=>m.wi===sel&&m.to===target);if(m&&(hitW<0||hitW===sel&&false)){doMove(m);return}if(m&&hitW>=0&&G.seats[G.turn].w[hitW]!==target){doMove(m);return}if(m){doMove(m);return}}
+    if(hitW>=0){sel=hitW;SND.step();$('hint').textContent='Tap a glowing petal (gold = the heart, red = capture).';drawPieces()}
+  }
+}
+$('undoRot').onclick=()=>{if(!myTurn()||phase!=='rotate')return;G.tiles=turnStart.slice();G.rotated=-1;draw();updateSide()};
+async function doRoll(){
+  if(busy||G.over)return;busy=true;$('rollBtn').disabled=true;phase='rolling';
+  if(G.rotated>=0)log(myTurn()?`${nm(G.turn)} turns a petal.`:'');
+  SND.roll();const d=$('die');d.classList.remove('roll');void d.offsetWidth;d.classList.add('roll');
+  for(let i=0;i<5;i++){showDie(1+Math.floor(Math.random()*6));await wait(65)}
+  G.die=1+Math.floor(Math.random()*6);showDie(G.die);await wait(160);
+  G.lock=G.rotated;MOV=movesFor(G,G.turn,G.die);phase='move';busy=false;draw();updateSide();
+  if(!MOV.length){log(`${nm(G.turn)} rolled ${G.die}: no open path.`);await wait(500);nextTurn();return}
+  if(!myTurn()){const b=bestMoveVal(G,G.turn,G.die);const m=G.cfg.ai==='easy'&&Math.random()<.4?MOV[Math.floor(Math.random()*MOV.length)]:(b.m||MOV[0]);await wait(180);await doMove(m);return}
+  if(G.seats[G.turn].w.filter(p=>p!==CORE_ID).length===1||new Set(MOV.map(m=>m.wi)).size===1){sel=MOV[0].wi;drawPieces()}
+  $('hint').textContent=`You rolled ${G.die}. ${sel>=0?'Tap a glowing petal.':'Tap a glowing warrior.'}`;
+}
+async function doMove(m){
+  busy=true;const seat=G.turn,w=G.seats[seat].w;sel=-1;MOV=[];const from=w[m.wi];
+  for(const p of m.path){w[m.wi]=p;drawPieces();SND.step();await wait(130)}
+  apply(G,seat,m);draw();
+  let msg=`${nm(seat)} rolled ${G.die}: warrior ${m.wi+1} ${from<0?'enters the lotus':'moves'}${m.to===CORE_ID?' into the heart! 🌸':'.'}`;
+  if(m.cap){SND.cap();msg+=` Captures ${nm(m.cap[0])}'s warrior!`;toast('⚔️ Capture!')}
+  if(m.to===CORE_ID){SND.core();toast('🌸 Into the Karṇikā!')}
+  log(msg);updateSide();
+  if(w.every(p=>p===CORE_ID)){G.over=true;SND.win();toast(`🏆 ${SEATS[seat].n} wins!`);log(`🏆 ${nm(seat)} brings all three warriors into the lotus heart and wins!`);$('who').innerHTML=`🏆 ${nm(seat)} wins!`;$('rollBtn').disabled=true;$('hint').innerHTML='<button class="big" onclick="openSetup()">Play again</button>';window.__result={winner:seat,round:G.round};busy=false;return}
+  if(THORN.has(m.to)){SND.cap();toast('🌵 Thorns! Back to camp.');log(`🌵 ${nm(seat)}'s warrior lands on thorns and goes back to camp.`)}
+  if(NECTAR.has(m.to)&&!G.bonus&&!w.every(p=>p===CORE_ID)){toast('🍯 Nectar! Roll again.');log(`🍯 ${nm(seat)} drinks nectar and rolls again.`);await wait(300);busy=false;bonusRoll();return}
+  await wait(220);busy=false;nextTurn();
+}
+function bonusRoll(){G.bonus=true;G.die=0;MOV=[];sel=-1;phase='rotate';G.rotated=-1;turnStart=G.tiles.slice();showDie(0);const human=myTurn();$('rollBtn').disabled=!human;$('rollBtn').textContent=human?'Roll again 🍯':'Computer…';$('hint').textContent=human?'Nectar: roll again (no petal turn).':'';draw();updateSide();if(!human)setTimeout(()=>doRoll(),450*spd())}
+
+/* ---------- setup ---------- */
+function openSetup(){let c=store.get('pd_cfg4');if(!c||!c.seats||c.seats.length!==4)c={seats:['human','cpu','cpu','cpu'],ai:'hard',spd:'1',lotus:0};
+  $('seatRows').innerHTML=SEATS.map((p,i)=>`<div class="seatRow"><div class="sw" style="background:${p.c}"></div><span>${p.n}</span><select data-i="${i}"><option value="human">Human</option><option value="cpu">Computer</option><option value="off">Empty</option></select></div>`).join('');
+  $('seatRows').querySelectorAll('select').forEach(s=>s.value=c.seats[+s.dataset.i]);$('optAI').value=c.ai;$('optSpd').value=c.spd;$('optLotus').innerHTML=LOTUS.map((L,i)=>`<option value="${i}">${i+1} · ${L.n}</option>`).join('');$('optLotus').value=String(c.lotus||0);$('setup').hidden=false}
+function start(cfg){store.set('pd_cfg4',cfg);G=newGame(cfg);$('setup').hidden=true;$('log').innerHTML='';window.__result=null;drawBoard();log(`${LI+1} · ${LOTUS[LI].n}: the lotus formation opens. Turn the petals to find your way to the heart.`);nextTurn()}
+$('startBtn').onclick=()=>{const seats=[...$('seatRows').querySelectorAll('select')].map(s=>s.value);if(seats.filter(s=>s!=='off').length<1){toast('Seat at least one army.');return}ac();start({seats,ai:$('optAI').value,spd:$('optSpd').value,lotus:+$('optLotus').value})};
+$('rollBtn').onclick=()=>{ac();if(myTurn()&&phase==='rotate')doRoll()};
+$('newBtn').onclick=openSetup;$('rulesBtn').onclick=$('rulesBtn2').onclick=()=>{$('rules').hidden=false};
+window.__start=start;window.__G=()=>G;window.__mov=()=>MOV;window.__phase=()=>phase;window.__tc=t=>t===CORE_ID?[C,C+40]:tileCenter(t);window.__pxy=pieceXY;
+G=newGame({seats:['human','cpu','cpu','cpu'],ai:'hard',spd:'1',lotus:0});drawBoard();draw();updateSide();showDie(0);openSetup();
+</script>
+</body>
+</html>

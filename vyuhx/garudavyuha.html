@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>VyuhX · Garuḍavyūha · गरुडव्यूहः — the eagle flight</title>
+<style>
+:root{--ink:#f2f7ff;--gold:#f2c14e;--muted:#b8c9e6;--panel:#14233e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(circle at 50% 0,#2c5a8f,#08111f 72%);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;gap:8px}
+h1{font-size:18px;margin:0}
+h1 small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.brand{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.5px;color:#1b1026;background:linear-gradient(90deg,#f7d36b,#ffb347);border-radius:6px;padding:2px 7px;margin-bottom:3px}.brand i{font-style:normal;font-weight:600;color:#3b2000}
+.hb{background:#1f3558;color:var(--ink);border:1px solid #35588d;border-radius:10px;padding:7px 10px;font-size:13px;cursor:pointer}
+main{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:0 8px 16px}
+#boardWrap{width:min(100%,600px)}
+svg#B{width:100%;height:auto;display:block;touch-action:manipulation}
+#side{width:min(100%,360px);display:flex;flex-direction:column;gap:8px}
+.card{background:var(--panel);border:1px solid #2c4a77;border-radius:14px;padding:10px}
+#who{font-size:15px}
+#who small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+#score{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px}
+#score .p{border-radius:8px;padding:6px;background:#0c1730;border-left:5px solid}
+#score .p.act{outline:2px solid var(--gold)}
+#log{font-size:13px;line-height:1.45;max-height:150px;overflow:auto}
+#log div{border-bottom:1px dashed #2c4a77;padding:2px 0}
+.modal{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;z-index:20;padding:12px}
+.modal[hidden]{display:none}
+.box{background:#14233e;border:1px solid #35588d;border-radius:16px;max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:16px}
+.box h2{margin:0 0 8px;font-size:20px}
+.box h3{margin:14px 0 4px;font-size:15px;color:var(--gold)}
+.box p,.box li{font-size:14px;line-height:1.5}
+.box ul{padding-left:18px;margin:4px 0}
+.seatRow{display:flex;align-items:center;gap:8px;margin:6px 0}
+.sw{width:22px;height:22px;border-radius:50%;border:2px solid #fff}
+.seatRow span{flex:1;font-size:14px}
+select{background:#0c1730;color:var(--ink);border:1px solid #35588d;border-radius:8px;padding:6px;font-size:14px}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:14px}
+.big{width:100%;margin-top:12px;font-size:17px;font-weight:700;padding:12px;border-radius:12px;border:0;background:linear-gradient(180deg,#f7d36b,#e0a526);color:#3b2000;cursor:pointer}
+.sec{background:#1f3558;color:var(--ink);border:1px solid #35588d}
+#toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#f2c14e;color:#2b1600;font-weight:700;padding:8px 14px;border-radius:20px;z-index:30;opacity:0;transition:opacity .3s;pointer-events:none;font-size:14px;text-align:center;max-width:92vw}
+#toast.on{opacity:1}
+.opt{cursor:pointer}
+.pulse{animation:pu 1s infinite}
+@keyframes pu{50%{opacity:.45}}
+</style>
+<link rel="manifest" href="/vyuhx/manifest.webmanifest">
+<link rel="icon" href="/vyuhx/icon-192.png">
+<link rel="apple-touch-icon" href="/vyuhx/icon-192.png">
+<script src="/vyuhx/app.js" defer></script>
+</head>
+<body>
+<header>
+  <h1><span class="brand">VyuhX <i>· Break the ancient formations · व्यूहभेदी भव</i></span><br>गरुडव्यूहः · Garuḍavyūha<small>fly a lap of the eagle formation · no dice, pure skill</small></h1>
+  <div style="display:flex;gap:6px"><a class="hb" href="/vyuhx/" target="_blank" rel="noopener" style="text-decoration:none">VyuhX ☰</a><button class="hb" id="rulesBtn">Rules</button><button class="hb" id="newBtn">New game</button></div>
+</header>
+<main>
+  <div id="boardWrap"><svg id="B" viewBox="0 0 600 800"></svg></div>
+  <div id="side">
+    <div class="card"><div id="who">—</div></div>
+    <div class="card"><div id="score"></div></div>
+    <div class="card"><div id="log"></div></div>
+  </div>
+</main>
+
+<div class="modal" id="setup" hidden><div class="box">
+  <h2>New flight</h2>
+  <p style="margin:0 0 6px;color:var(--muted)">Two to four Garuḍas race one lap around the eagle formation.</p>
+  <div id="seatRows"></div>
+  <div class="opts">
+    <label>Computer <select id="optAI"><option value="easy">Easy</option><option value="hard" selected>Hard</option></select></label>
+    <label>Speed <select id="optSpd"><option value="1">Normal</option><option value="0.5">Fast</option><option value="0.15">Very fast</option></select></label>
+  </div>
+  <button class="big" id="startBtn">Start</button>
+  <button class="big sec" id="rulesBtn2">Read the rules</button>
+</div></div>
+
+<div class="modal" id="rules" hidden><div class="box">
+  <h2>How Garuḍavyūha is played</h2>
+  <p>The army is drawn up as Garuḍa, wings spread. You fly your own Garuḍa once round the whole formation, clockwise: past the <b>right wing</b>, the <b>tail</b>, the <b>left wing</b>, and home across the <b>beak line</b>. There are no dice. A Garuḍa in flight keeps its speed, so the skill is in when to speed up and when to brake.</p>
+  <h3>Flying</h3>
+  <ul>
+   <li>Your Garuḍa has a <b>speed</b>: how far it moved last turn, across and down.</li>
+   <li>Each turn it flies the same move again, but you may change it by <b>one step</b> in each direction: faster or slower, left or right. That gives up to 9 choices, shown as dots. Tap one.</li>
+   <li>So you cannot stop suddenly. A fast Garuḍa needs room to brake before a turn.</li>
+  </ul>
+  <h3>Crashes</h3>
+  <ul>
+   <li>If your flight line leaves the sky lane (into the formation or past the edge), you <b>crash</b>: you stop at the last clear point, your speed drops to zero, and you lose your next turn. Red dots warn you.</li>
+   <li>You may not end a move on another Garuḍa's point, but you may fly past it.</li>
+  </ul>
+  <h3>Winning</h3>
+  <ul>
+   <li>Pass the gates in order: right wing (1), tail (2), left wing (3), then cross the beak line (🏁). The first home wins; the others race on for places.</li>
+  </ul>
+  <h3>🖨️ On paper</h3>
+  <p>This is the old pencil race game, played on the eagle-shaped grid: each player draws their path as joined lines from dot to dot. Each new line is the previous line repeated, with the end moved by at most one dot in any direction.</p>
+  <button class="big" onclick="document.getElementById('rules').hidden=true">Got it</button>
+</div></div>
+<div id="toast"></div>
+
+<script>
+'use strict';
+const W=24,H=32,U=25; // grid points 0..W, 0..H ; px per unit
+const OUTER=[[12,0.4],[15.5,3.2],[23.6,6.5],[23.6,14.5],[17.6,16],[17,23],[20,31.6],[4,31.6],[7,23],[6.4,16],[0.4,14.5],[0.4,6.5],[8.5,3.2]];
+const INNER=[[12,5.8],[13.1,7.2],[13.4,8.4],[16,7.6],[18.2,7.2],[17.6,8.6],[18.4,9.4],[15.2,10.8],[13.4,12.2],[13,19],[14.8,25.2],[12,24.2],[9.2,25.2],[11,19],[10.6,12.2],[8.8,10.8],[5.6,9.4],[6.4,8.6],[5.8,7.2],[8,7.6],[10.6,8.4],[10.9,7.2]];
+const GATES=[ // ordered: 1 right wing, 2 tail, 3 left wing, 0 beak (finish)
+ {n:'right wing',a:[14,10.5],b:[24,10.5]},
+ {n:'tail',a:[12,23.8],b:[12,32]},
+ {n:'left wing',a:[0,10.5],b:[10,10.5]},
+ {n:'beak',a:[12,0],b:[12,6.4]}];
+const SEATS=[{c:'#ff5a4f',n:'Red'},{c:'#ffd23f',n:'Gold'},{c:'#4fd1ff',n:'Sky'},{c:'#b98cff',n:'Violet'}];
+const START=[[13,3],[13,5],[15,4],[15,6]];
+function inPoly(x,y,P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[xi,yi]=P[i],[xj,yj]=P[j];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c}return c}
+const freeXY=(x,y)=>inPoly(x,y,OUTER)&&!inPoly(x,y,INNER);
+const FREE=[];for(let y=0;y<=H;y++)for(let x=0;x<=W;x++)if(freeXY(x,y))FREE.push([x,y]);
+const isFree=(x,y)=>x>=0&&y>=0&&x<=W&&y<=H&&FREEG[y*(W+1)+x];
+const FREEG=new Uint8Array((W+1)*(H+1));FREE.forEach(([x,y])=>FREEG[y*(W+1)+x]=1);
+function segClear(x0,y0,x1,y1){ // returns last clear integer point along the line or null if fully clear
+  const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0))*4||1;let last=[x0,y0];
+  for(let k=1;k<=n;k++){const t=k/n,x=x0+(x1-x0)*t,y=y0+(y1-y0)*t;if(!freeXY(x,y))return{ok:false,last};const rx=Math.round(x),ry=Math.round(y);if(Math.abs(rx-x)<.13&&Math.abs(ry-y)<.13&&isFree(rx,ry))last=[rx,ry]}
+  return{ok:isFree(x1,y1),last:isFree(x1,y1)?[x1,y1]:last};
+}
+function cross(p,q,a,b){const d=(u,v,w)=>(v[0]-u[0])*(w[1]-u[1])-(v[1]-u[1])*(w[0]-u[0]);const d1=d(a,b,p),d2=d(a,b,q),d3=d(p,q,a),d4=d(p,q,b);return((d1>0&&d2<0)||(d1<0&&d2>0))&&((d3>0&&d4<0)||(d3<0&&d4>0))||(d2===0&&onSeg(a,b,q))}
+function onSeg(a,b,q){return Math.min(a[0],b[0])-1e-9<=q[0]&&q[0]<=Math.max(a[0],b[0])+1e-9&&Math.min(a[1],b[1])-1e-9<=q[1]&&q[1]<=Math.max(a[1],b[1])+1e-9}
+// distance fields to each gate (8-neighbour BFS over free points)
+const DF=GATES.map(g=>{const d=new Float32Array((W+1)*(H+1)).fill(1e9);const q=[];
+  FREE.forEach(([x,y])=>{const near=Math.abs((g.a[1]===g.b[1])?(y-g.a[1]):(x-g.a[0]))<=.5&&onSeg(g.a,g.b,[g.a[1]===g.b[1]?x:g.a[0],g.a[1]===g.b[1]?g.a[1]:y]);if(near){d[y*(W+1)+x]=0;q.push([x,y])}});
+  for(let h=0;h<q.length;h++){const[x,y]=q[h],dv=d[y*(W+1)+x];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const nx=x+dx,ny=y+dy;if(!isFree(nx,ny))continue;const w=dx&&dy?1.41:1;if(d[ny*(W+1)+nx]>dv+w){d[ny*(W+1)+nx]=dv+w;q.push([nx,ny])}}}
+  return d});
+
+/* ---------- state ---------- */
+const $=id=>document.getElementById(id);
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let G=null,busy=false,OPTS=[];
+function newGame(cfg){let k=0;return{cfg,birds:cfg.seats.map((t,i)=>t==='off'?null:{type:t,x:START[k][0],y:START[k++][1],vx:0,vy:0,gate:0,stun:false,trail:[],place:0,moves:0}),turn:-1,over:false,log:[],places:0,round:1}}
+const active=g=>g.birds.map((b,i)=>i).filter(i=>g.birds[i]&&!g.birds[i].place);
+function options(g,i){
+  const b=g.birds[i],out=[];
+  for(let ay=-1;ay<=1;ay++)for(let ax=-1;ax<=1;ax++){
+    const vx=b.vx+ax,vy=b.vy+ay,tx=b.x+vx,ty=b.y+vy;
+    if(!vx&&!vy&&(b.vx||b.vy)){} // hovering is allowed only by braking to zero
+    const occ=g.birds.some((o,j)=>o&&j!==i&&!o.place&&o.x===tx&&o.y===ty);
+    if(occ)continue;
+    const s=segClear(b.x,b.y,tx,ty);
+    out.push({ax,ay,vx,vy,tx,ty,crash:!s.ok,last:s.last});
+  }
+  return out;
+}
+function advance(b,o){ // returns gates crossed etc. (mutates b)
+  const from=[b.x,b.y];let to,crashed=false;
+  if(o.crash){to=o.last;b.vx=0;b.vy=0;crashed=true;b.stun=true}else{to=[o.tx,o.ty];b.vx=o.vx;b.vy=o.vy}
+  let passed=[];
+  while(b.gate<4){const g=GATES[b.gate];if(cross(from,to,g.a,g.b)){passed.push(b.gate);b.gate++}else break}
+  b.trail.push([from,to]);if(b.trail.length>6)b.trail.shift();
+  b.x=to[0];b.y=to[1];b.moves++;
+  return{crashed,passed};
+}
+
+/* ---------- AI: depth-limited search on own motion ---------- */
+function progress(b){if(b.gate>=4)return 1e6;return b.gate*1000-DF[b.gate][b.y*(W+1)+b.x]}
+function aiPick(g,i){
+  const b=g.birds[i],opts=options(g,i);
+  if(!opts.length)return null;
+  const depth=g.cfg.ai==='easy'?1:3;
+  const sim=(s,d)=>{ // s: {x,y,vx,vy,gate}
+    if(d===0||s.gate>=4)return progress(s)+(s.gate>=4?0:Math.hypot(s.vx,s.vy)*2);
+    let best=-1e9;
+    for(let ay=-1;ay<=1;ay++)for(let ax=-1;ax<=1;ax++){const vx=s.vx+ax,vy=s.vy+ay,tx=s.x+vx,ty=s.y+vy;const c=segClear(s.x,s.y,tx,ty);if(!c.ok)continue;
+      const n={x:tx,y:ty,vx,vy,gate:s.gate};while(n.gate<4&&cross([s.x,s.y],[tx,ty],GATES[n.gate].a,GATES[n.gate].b))n.gate++;
+      best=Math.max(best,sim(n,d-1))}
+    return best===-1e9?progress(s)-400:best;
+  };
+  let pick=null,bv=-1e9;
+  for(const o of opts){
+    let v;
+    if(o.crash)v=progress({...b,x:o.last[0],y:o.last[1]})-600;
+    else{const n={x:o.tx,y:o.ty,vx:o.vx,vy:o.vy,gate:b.gate};while(n.gate<4&&cross([b.x,b.y],[o.tx,o.ty],GATES[n.gate].a,GATES[n.gate].b))n.gate++;v=sim(n,depth-1)}
+    if(g.cfg.ai==='easy')v+=Math.random()*60;else v+=Math.random();
+    if(v>bv){bv=v;pick=o}
+  }
+  return pick;
+}
+
+/* ---------- drawing ---------- */
+const PX=x=>x*U,PY=y=>y*U;
+function polyD(P){return'M'+P.map(([x,y])=>`${PX(x)} ${PY(y)}`).join(' L')+'Z'}
+function drawBoard(){
+  let s=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d7cc9"/><stop offset="1" stop-color="#15335f"/></linearGradient>
+   <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffcf5a"/><stop offset="1" stop-color="#b8650f"/></linearGradient>
+   <filter id="sh"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity=".45"/></filter></defs>
+   <rect width="600" height="800" rx="26" fill="#0b1930"/>
+   <path d="${polyD(OUTER)}" fill="url(#sky)" stroke="#8fc1ff" stroke-width="3"/>
+   ${GATES.map((g,k)=>`<line x1="${PX(g.a[0])}" y1="${PY(g.a[1])}" x2="${PX(g.b[0])}" y2="${PY(g.b[1])}" stroke="${k===3?'#fff':'#ffd23f'}" stroke-width="4" stroke-dasharray="8 6"/>`).join('')}
+   <path d="${polyD(INNER)}" fill="url(#gold)" stroke="#7a3b06" stroke-width="3" filter="url(#sh)"/>`;
+  // feather strokes on the formation
+  for(let k=0;k<5;k++){s+=`<path d="M${PX(13)} ${PY(9.6)} L${PX(17.6-k*.9)} ${PY(8.2+k*.45)}" stroke="#7a3b06" stroke-width="2" opacity=".45"/><path d="M${PX(11)} ${PY(9.6)} L${PX(6.4+k*.9)} ${PY(8.2+k*.45)}" stroke="#7a3b06" stroke-width="2" opacity=".45"/>`}
+  for(let k=0;k<4;k++){s+=`<path d="M${PX(12)} ${PY(20)} L${PX(9.8+k*1.45)} ${PY(24.6)}" stroke="#7a3b06" stroke-width="2" opacity=".4"/>`}
+  s+=`<circle cx="${PX(11.55)}" cy="${PY(7.3)}" r="3.5" fill="#fff"/><circle cx="${PX(12.45)}" cy="${PY(7.3)}" r="3.5" fill="#fff"/><path d="M${PX(11.6)} ${PY(6.2)} L${PX(12)} ${PY(5.1)} L${PX(12.4)} ${PY(6.2)}Z" fill="#d9480f"/>
+   <text x="${PX(12)}" y="${PY(17)}" text-anchor="middle" font-size="22" font-weight="800" fill="#5a2a00" opacity=".7">गरुडः</text>`;
+  // gates
+  GATES.forEach((g,k)=>{
+    const mx=(g.a[0]+g.b[0])/2,my=(g.a[1]+g.b[1])/2;s+=`<circle cx="${PX(mx)}" cy="${PY(my)}" r="13" fill="#0b1930" stroke="${k===3?'#fff':'#ffd23f'}" stroke-width="2"/><text x="${PX(mx)}" y="${PY(my)+5}" text-anchor="middle" font-size="13" font-weight="800" fill="${k===3?'#fff':'#ffd23f'}">${k===3?'🏁':k+1}</text>`});
+  // direction arrows
+  [[18,2.5,0],[22,19,90],[12,29,180],[2,19,270]].forEach(([x,y,r])=>{s+=`<path d="M-10 -6 L4 0 L-10 6" stroke="#cfe6ff" stroke-width="3" fill="none" opacity=".7" transform="translate(${PX(x)} ${PY(y)}) rotate(${r})"/>`});
+  // dots
+  FREE.forEach(([x,y])=>{s+=`<circle cx="${PX(x)}" cy="${PY(y)}" r="2.2" fill="#cfe6ff" opacity=".55"/>`});
+  s+=`<g id="trails"></g><g id="birds"></g><g id="opts"></g>`;
+  $('B').innerHTML=s;
+}
+function birdSVG(b,i){const c=SEATS[i].c,x=PX(b.x),y=PY(b.y);const a=(b.vx||b.vy)?Math.atan2(b.vy,b.vx)*180/Math.PI:-90;
+  return`<g transform="translate(${x} ${y}) rotate(${a})" filter="url(#sh)"><path d="M14 0 L-8 -12 L-3 0 L-8 12 Z" fill="${c}" stroke="#fff" stroke-width="2.5"/><circle r="3" cx="5" fill="#fff"/></g>${b.stun?`<text x="${x}" y="${y-16}" text-anchor="middle" font-size="14">💫</text>`:''}`}
+function draw(){
+  let t='',bd='';
+  G.birds.forEach((b,i)=>{if(!b)return;b.trail.forEach(([p,q],k)=>{t+=`<line x1="${PX(p[0])}" y1="${PY(p[1])}" x2="${PX(q[0])}" y2="${PY(q[1])}" stroke="${SEATS[i].c}" stroke-width="3" opacity="${.2+k*.12}" stroke-linecap="round"/>`});bd+=birdSVG(b,i)});
+  $('trails').innerHTML=t;$('birds').innerHTML=bd;
+  let o='';
+  if(OPTS.length&&myTurn()){const b=G.birds[G.turn];const gx=b.x+b.vx,gy=b.y+b.vy;
+    o+=`<rect x="${PX(gx-1)-6}" y="${PY(gy-1)-6}" width="${2*U+12}" height="${2*U+12}" rx="8" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 4" opacity=".6"/>`;
+    OPTS.forEach((p,k)=>{o+=`<line x1="${PX(b.x)}" y1="${PY(b.y)}" x2="${PX(p.tx)}" y2="${PY(p.ty)}" stroke="${p.crash?'#ff5a4f':'#7dff9a'}" stroke-width="1.5" opacity=".35"/>
+      <g class="opt" data-k="${k}"><circle cx="${PX(p.tx)}" cy="${PY(p.ty)}" r="12" fill="transparent"/><circle class="pulse" cx="${PX(p.tx)}" cy="${PY(p.ty)}" r="8" fill="${p.crash?'#ff5a4f':'#7dff9a'}" stroke="#fff" stroke-width="2"/></g>`});}
+  $('opts').innerHTML=o;
+  $('opts').onclick=e=>{const g=e.target.closest('.opt');if(!g||busy||!myTurn())return;fly(OPTS[+g.dataset.k])};
+}
+
+/* ---------- UI ---------- */
+function toast(t){const e=$('toast');e.innerHTML=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1700*spd())}
+function log(t){G.log.unshift(t);G.log=G.log.slice(0,40);$('log').innerHTML=G.log.map(x=>`<div>${x}</div>`).join('')}
+const nm=i=>`<b style="color:${SEATS[i].c}">${SEATS[i].n}</b>`;
+const spd=()=>G?+G.cfg.spd:1;
+const wait=ms=>new Promise(r=>setTimeout(r,ms*spd()));
+const myTurn=()=>G&&!G.over&&G.turn>=0&&G.birds[G.turn]&&G.birds[G.turn].type==='human';
+let AC=null;function ac(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();return AC}catch(e){return null}}
+function tone(f,d=.12,v=.08,type='sine',at=0){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,c.currentTime+at);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+at+d);o.connect(g).connect(c.destination);o.start(c.currentTime+at);o.stop(c.currentTime+at+d+.02)}
+const SND={whoosh:s=>{tone(300+s*60,.18,.05,'triangle')},crash:()=>{tone(120,.35,.14,'sawtooth');tone(80,.4,.1,'square',.05)},gate:()=>[660,880].forEach((f,i)=>tone(f,.15,.07,'sine',i*.08)),win:()=>[523,659,784,1046,784,1046].forEach((f,i)=>tone(f,.3,.09,'triangle',i*.14))};
+function updateSide(){
+  $('score').innerHTML=G.birds.map((b,i)=>!b?'':`<div class="p${i===G.turn?' act':''}" style="border-color:${SEATS[i].c}"><b>${SEATS[i].n}</b> ${b.type==='cpu'?'🤖':'🙂'}${b.place?` · <b>#${b.place}</b>`:''}<br>${b.place?'home':b.gate<3?`next: gate ${b.gate+1} (${GATES[b.gate].n})`:'next: 🏁 beak line'}<br>speed ${Math.round(Math.hypot(b.vx,b.vy)*10)/10}${b.stun?' · 💫 stunned':''}</div>`).join('');
+  if(G.over){$('who').innerHTML='🏁 The flight is over.';return}
+  if(G.turn>=0)$('who').innerHTML=`${nm(G.turn)} to fly<small>${myTurn()?'Tap a green dot. Red = crash. The dashed box shows where your speed carries you.':'computer flying…'}</small>`;
+}
+function nextTurn(){
+  const order=G.birds.map((b,i)=>i).filter(i=>G.birds[i]&&!G.birds[i].place);
+  if(order.length===0||(G.places>0&&order.length<=0)){finish();return}
+  let idx=order.findIndex(i=>i>G.turn);if(idx<0){idx=0;G.round++}
+  G.turn=order[idx];const b=G.birds[G.turn];
+  if(b.stun){b.stun=false;log(`${nm(G.turn)} recovers from the crash and misses this turn.`);updateSide();draw();setTimeout(nextTurn,400*spd());return}
+  OPTS=options(G,G.turn);
+  if(!OPTS.length){log(`${nm(G.turn)} is boxed in and holds position.`);setTimeout(nextTurn,400*spd());return}
+  updateSide();draw();store.set('gv_game',G);
+  if(!myTurn())setTimeout(()=>{const o=aiPick(G,G.turn);fly(o)},350*spd());
+}
+async function fly(o){
+  if(!o||busy)return;busy=true;OPTS=[];draw();
+  const i=G.turn,b=G.birds[i],from=[b.x,b.y];
+  const r=advance(b,o);
+  // animate glide
+  const steps=8;for(let k=1;k<=steps;k++){const t=k/steps;const x=from[0]+(b.x-from[0])*t,y=from[1]+(b.y-from[1])*t;const save=[b.x,b.y];b.x=x;b.y=y;draw();b.x=save[0];b.y=save[1];await wait(28)}
+  draw();
+  if(r.crashed){SND.crash();toast(`💥 ${SEATS[i].n} crashes!`);log(`💥 ${nm(i)} crashes into the formation and loses a turn.`)}
+  else SND.whoosh(Math.hypot(b.vx,b.vy));
+  r.passed.forEach(k=>{SND.gate();if(k<3)log(`${nm(i)} passes gate ${k+1} (${GATES[k].n}).`)});
+  if(b.gate>=4&&!b.place){b.place=++G.places;SND.win();toast(`🏁 ${SEATS[i].n} finishes #${b.place}!`);log(`🏁 ${nm(i)} crosses the beak line: place #${b.place} in ${b.moves} moves.`);
+    if(G.places===1)window.__first={winner:i,moves:b.moves,round:G.round}}
+  busy=false;updateSide();
+  const left=G.birds.filter(x=>x&&!x.place).length;
+  if(left<=1&&G.birds.filter(Boolean).length>1){G.birds.forEach((x,k)=>{if(x&&!x.place)x.place=++G.places});finish();return}
+  if(left===0){finish();return}
+  await wait(150);nextTurn();
+}
+function finish(){G.over=true;updateSide();const order=G.birds.map((b,i)=>b?[i,b.place]:null).filter(Boolean).sort((a,b)=>a[1]-b[1]);
+  $('who').innerHTML=`🏁 Flight over<br>${order.map(([i,p])=>`#${p} ${nm(i)}`).join('<br>')}<button class="big" onclick="openSetup()">Fly again</button>`;window.__result={order,round:G.round}}
+
+/* ---------- setup ---------- */
+function openSetup(){let c=store.get('gv_cfg');if(!c||!c.seats||c.seats.length!==4)c={seats:['human','cpu','cpu','off'],ai:'hard',spd:'1'};
+  $('seatRows').innerHTML=SEATS.map((p,i)=>`<div class="seatRow"><div class="sw" style="background:${p.c}"></div><span>${p.n}</span><select data-i="${i}"><option value="human">Human</option><option value="cpu">Computer</option><option value="off">Empty</option></select></div>`).join('');
+  $('seatRows').querySelectorAll('select').forEach(s=>s.value=c.seats[+s.dataset.i]);$('optAI').value=c.ai;$('optSpd').value=c.spd;$('setup').hidden=false}
+function start(cfg){store.set('gv_cfg',cfg);G=newGame(cfg);$('setup').hidden=true;$('log').innerHTML='';window.__result=null;window.__first=null;drawBoard();log('The Garuḍas take wing at the beak. Fly clockwise: right wing, tail, left wing, home.');G.turn=-1;nextTurn()}
+$('startBtn').onclick=()=>{const seats=[...$('seatRows').querySelectorAll('select')].map(s=>s.value);if(seats.filter(s=>s!=='off').length<1){toast('Seat at least one Garuḍa.');return}ac();start({seats,ai:$('optAI').value,spd:$('optSpd').value})};
+$('newBtn').onclick=openSetup;$('rulesBtn').onclick=$('rulesBtn2').onclick=()=>{$('rules').hidden=false};
+window.__start=start;window.__G=()=>G;window.__opts=()=>OPTS;
+G=newGame({seats:['human','cpu','cpu','off'],ai:'hard',spd:'1'});drawBoard();draw();updateSide();openSetup();
+</script>
+</body>
+</html>

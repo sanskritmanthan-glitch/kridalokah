@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="sa"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>शब्दक्रीडा · उत्तरकुञ्जिका (answer key) · Sanskrit Manthan</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="https://sanskritmanthan.in/cv/author.jpg">
+<script src="/kbar.js?v=1" defer></script>
+<style>
+:root{--bg:#fbf6ec;--ink:#2b1d0e;--mut:#7a6650;--acc:#b5531c;--line:#d9c7a8;--ok:#2f7d4f}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Devanagari","Mangal","Nirmala UI",system-ui,sans-serif}
+#app{max-width:820px;margin:0 auto;padding:12px 14px 40px}
+h1{color:var(--acc);margin:8px 0 2px;font-size:28px;text-align:center}.sub{text-align:center;color:var(--mut);font-size:14px;margin:0 0 10px}
+.seg{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}.seg button{flex:1;padding:9px 6px;border:1.5px solid var(--line);background:#fff;border-radius:10px;font:inherit;font-size:16px;color:var(--ink)}.seg button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+h2{color:var(--acc);font-size:18px;margin:22px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.ep{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}
+.ep h3{margin:0 0 6px;font-size:16px}.story{line-height:1.8;font-size:15.5px}.story b{color:var(--ok)}.en{color:var(--mut);font-size:13.5px;line-height:1.5;margin:4px 0 8px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}td{border-top:1px solid #eee;padding:5px 4px;vertical-align:top}td.a{font-weight:700;white-space:nowrap;width:1%}tr.th td.a{color:#a0700a}tr.link td{color:var(--mut)}
+.note{font-size:12.5px;color:var(--mut)}.pf{color:var(--mut);font-size:13px}
+@media print{.seg{display:none}.ep{break-inside:avoid}}
+</style></head><body><div id="app"><p class="sub">शब्दकोशः आनीयते…</p></div>
+<script>
+const NAMES = { kr: "रामायणम्", km: "महाभारतम्", kt: "तर्कसङ्ग्रहः" };
+let K = null, cur = "kr";
+try { cur = location.hash.slice(1) in NAMES ? location.hash.slice(1) : "kr"; } catch (e) {}
+function draw() {
+  const list = K[cur]; let lastK = "", h = "";
+  list.forEach((p, i) => {
+    if (p.k !== lastK) { h += `<h2>${(lastK = p.k)}</h2>`; }
+    const story = p.story.replace(/\{([^}]+)\}/g, (_, a) => `<b>${a}</b>`);
+    const rows = p.w.map((w) => `<tr class="${w.th ? "th" : "link"}"><td class="a">${w.th ? "★ " : ""}${w.w.replace(/\|/g, "")}</td><td>${w.sa}${w.en ? ` <span class="note">— ${w.en}</span>` : ""}</td></tr>`).join("");
+    const given = (p.x || []).length ? `<p class="pf">Shown already filled in the story (not in this grid): ${p.x.join(", ")}</p>` : "";
+    h += `<div class="ep"><h3>${i + 1}. ${p.t}</h3><div class="story">${story}</div><p class="en">${p.story_en}</p><table>${rows}</table>${given}</div>`;
+  });
+  document.getElementById("app").innerHTML = `<h1>उत्तरकुञ्जिका</h1><p class="sub">Answer key for कथाजालम् — for review. ★ = story word (checked against the critical edition); plain = Amarakośa linking word.</p>
+    <div class="seg">${Object.keys(NAMES).map((k) => `<button data-k="${k}" class="${k === cur ? "on" : ""}">${NAMES[k]} (${K[k].length})</button>`).join("")}</div>${h}`;
+  document.querySelectorAll("[data-k]").forEach((b) => (b.onclick = () => { cur = b.dataset.k; try { history.replaceState(null, "", "#" + cur); } catch (e) {} draw(); window.scrollTo(0, 0); }));
+}
+fetch("/shabdakrida-katha.json?v=2").then((r) => r.json()).then((d) => { K = d; draw(); })
+  .catch(() => { document.getElementById("app").innerHTML = "<p>Could not load. Please refresh.</p>"; });
+</script>
+</body></html>

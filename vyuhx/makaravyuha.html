@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>VyuhX · Makaravyūha · मकरव्यूहः — the crocodile formation</title>
+<style>
+:root{--ink:#f3f7ef;--gold:#f2c14e;--muted:#b9d3c4;--panel:#132a24}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(circle at 50% 0,#1f4a3f,#07150f 70%);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;gap:8px}
+h1{font-size:18px;margin:0}
+h1 small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.hb{background:#1d3b33;color:var(--ink);border:1px solid #2f5d50;border-radius:10px;padding:7px 10px;font-size:13px;cursor:pointer}
+main{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:0 8px 16px}
+#boardWrap{width:min(100%,560px)}
+svg#B{width:100%;height:auto;display:block;touch-action:manipulation}
+#side{width:min(100%,360px);display:flex;flex-direction:column;gap:8px}
+.card{background:var(--panel);border:1px solid #2b5247;border-radius:14px;padding:10px}
+#turnRow{display:flex;align-items:center;gap:10px}
+#who{flex:1;font-size:15px}
+.die{width:54px;height:54px;border-radius:12px;background:linear-gradient(145deg,#fff,#e5dccb);box-shadow:0 5px 0 #a39070,0 8px 14px #0008;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:7px;transition:opacity .2s}
+.die i{width:10px;height:10px;border-radius:50%;background:#1a2b24;margin:auto;opacity:0}
+.die.used{opacity:.3}
+.die.roll{animation:rl .5s ease-out}
+@keyframes rl{0%{transform:rotate(0)}40%{transform:rotate(220deg) scale(1.15) translateY(-8px)}100%{transform:rotate(360deg)}}
+#rollBtn{width:100%;margin-top:8px;font-size:18px;font-weight:700;padding:12px;border-radius:12px;border:0;background:linear-gradient(180deg,#f7d36b,#e0a526);color:#3b2000;cursor:pointer;box-shadow:0 4px 0 #9c6b10}
+#rollBtn:disabled{filter:grayscale(.8) brightness(.7);cursor:default}
+#moves{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+#moves button{text-align:left;padding:9px 10px;border-radius:10px;border:2px solid #3e6e60;background:#1d3b33;color:var(--ink);font-size:14px;cursor:pointer}
+#moves button.hold{border-style:dashed;color:var(--muted)}
+#log{font-size:13px;line-height:1.45;max-height:150px;overflow:auto}
+#log div{border-bottom:1px dashed #2b5247;padding:2px 0}
+#score{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:12px}
+#score .p{border-radius:8px;padding:5px 6px;background:#0d1f1a;border-left:5px solid}
+#score .p.act{outline:2px solid var(--gold)}
+#jawInfo{font-size:13px;margin-top:6px}
+.modal{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;z-index:20;padding:12px}
+.modal[hidden]{display:none}
+.box{background:#132a24;border:1px solid #3e6e60;border-radius:16px;max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:16px}
+.box h2{margin:0 0 8px;font-size:20px}
+.box h3{margin:14px 0 4px;font-size:15px;color:var(--gold)}
+.box p,.box li{font-size:14px;line-height:1.5}
+.box ul,.box ol{padding-left:18px;margin:4px 0}
+.seatRow{display:flex;align-items:center;gap:8px;margin:6px 0}
+.sw{width:22px;height:22px;border-radius:50%;border:2px solid #fff}
+.seatRow span{flex:1;font-size:14px}
+select{background:#0b1a16;color:var(--ink);border:1px solid #3e6e60;border-radius:8px;padding:6px;font-size:14px}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:14px}
+.big{width:100%;margin-top:12px;font-size:17px;font-weight:700;padding:12px;border-radius:12px;border:0;background:linear-gradient(180deg,#f7d36b,#e0a526);color:#3b2000;cursor:pointer}
+.sec{background:#1d3b33;color:var(--ink);border:1px solid #3e6e60}
+#toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#f2c14e;color:#2b1600;font-weight:700;padding:8px 14px;border-radius:20px;z-index:30;opacity:0;transition:opacity .3s;pointer-events:none;font-size:14px;text-align:center;max-width:92vw}
+#toast.on{opacity:1}
+.tok{cursor:pointer}
+.halo{pointer-events:none;animation:pu 1s infinite}
+@keyframes pu{0%,100%{stroke-opacity:1}50%{stroke-opacity:.2}}
+#jawL,#jawR{transition:transform .35s cubic-bezier(.5,0,.6,1.4)}
+.danger{animation:dg .6s infinite}
+@keyframes dg{50%{opacity:.35}}
+.brand{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.5px;color:#1b1026;background:linear-gradient(90deg,#f7d36b,#ffb347);border-radius:6px;padding:2px 7px;margin-bottom:3px}.brand i{font-style:normal;font-weight:600;color:#3b2000}
+</style>
+<link rel="manifest" href="/vyuhx/manifest.webmanifest">
+<link rel="icon" href="/vyuhx/icon-192.png">
+<link rel="apple-touch-icon" href="/vyuhx/icon-192.png">
+<script src="/vyuhx/app.js" defer></script>
+</head>
+<body>
+<header>
+  <h1><span class="brand">VyuhX <i>· Break the ancient formations · व्यूहभेदी भव</i></span><br>मकरव्यूहः · Makaravyūha<small>run the crocodile's back · beat the snapping jaws · seize the jewel</small></h1>
+  <div style="display:flex;gap:6px"><a class="hb" href="/vyuhx/" target="_blank" rel="noopener" style="text-decoration:none">VyuhX ☰</a><button class="hb" id="rulesBtn">Rules</button><button class="hb" id="newBtn">New game</button></div>
+</header>
+<main>
+  <div id="boardWrap"><svg id="B" viewBox="0 0 560 1130"></svg></div>
+  <div id="side">
+    <div class="card">
+      <div id="turnRow"><div id="who">—</div><div class="die" id="d0"></div><div class="die" id="d1"></div></div>
+      <button id="rollBtn">Roll</button>
+      <div id="moves"></div>
+    </div>
+    <div class="card"><div id="score"></div><div id="jawInfo"></div></div>
+    <div class="card"><div id="log"></div></div>
+  </div>
+</main>
+
+<div class="modal" id="setup" hidden><div class="box">
+  <h2>New battle</h2>
+  <p style="margin:0 0 6px;color:var(--muted)">Two to four armies, three warriors each.</p>
+  <div id="seatRows"></div>
+  <div class="opts">
+    <label>Computer <select id="optAI"><option value="easy">Easy</option><option value="hard" selected>Hard</option></select></label>
+    <label>Speed <select id="optSpd"><option value="1">Normal</option><option value="0.5">Fast</option><option value="0.15">Very fast</option></select></label>
+  </div>
+  <button class="big" id="startBtn">Start</button>
+  <button class="big sec" id="resumeBtn" hidden>Resume saved game</button>
+  <button class="big sec" id="rulesBtn2">Read the rules</button>
+</div></div>
+
+<div class="modal" id="rules" hidden><div class="box">
+  <h2>How Makaravyūha is played</h2>
+  <p>The army is drawn up as a giant crocodile. Your warriors climb on at the tail, run along its back, slip between the jaws and seize the <b>Makara-maṇi</b>, the jewel at the tip of its snout. The first army to bring all <b>3 warriors</b> to the jewel wins.</p>
+  <h3>The track</h3>
+  <ul>
+   <li><b>Tail</b>: boxes 1–5 (orange ring). <b>Back</b>: boxes 6–43. <b>Jaws</b>: boxes 44–49 (red ring). Then the <b>Maṇi</b> at 50.</li>
+   <li>The four <b>legs</b> (🛡 boxes 10, 19, 28, 37) are safe: nobody can be captured there.</li>
+   <li>The Maṇi needs an <b>exact</b> count. You cannot overshoot it.</li>
+  </ul>
+  <h3>Two dice</h3>
+  <ul>
+   <li>Each turn you roll two dice and use each die separately: two warriors, or both dice on one warrior one after the other.</li>
+   <li>A die showing <b>1 or 6</b> brings a warrior from camp onto box 1.</li>
+   <li>You may <b>hold</b>: leave a die unused if moving would be unwise (for example, stepping into jaws about to snap).</li>
+  </ul>
+  <h3>⏳ The jaws (every turn)</h3>
+  <ol>
+   <li>The number on the crocodile's head is the <b>jaw count</b>, in rounds. At the end of every round (when the last army has finished its turn, extra turns included) it drops by 1.</li>
+   <li>When it reaches <b>0 the jaws snap</b>: every warrior on boxes 44–49 goes back to camp, whatever its colour.</li>
+   <li>The jaws open again at once with a new count of <b>2 to 5 rounds</b>, rolled with a die (1–2 → 2, 3–4 → 3, 5 → 4, 6 → 5) and shown on the head. A new game starts at 4.</li>
+  </ol>
+  <h3>🐊 The tail (on doubles)</h3>
+  <ul>
+   <li>When anyone rolls a <b>double</b>, after their move the tail lashes: every warrior on boxes 1–5 goes back to camp, the roller's own included.</li>
+   <li>A double also gives an extra turn.</li>
+  </ul>
+  <h3>Fighting</h3>
+  <ul>
+   <li>Land on a single enemy warrior (not on a leg) and it goes back to camp. You get an extra turn.</li>
+   <li>Two warriors of one army on the same box form a <b>block</b> (square outline). No enemy may land on it (they may jump over it). The jaws and tail still take it.</li>
+  </ul>
+  <h3>🖨️ On a printed board</h3>
+  <p>Use two dice, 3 pawns per army and a counter (or a third die) on the head for the jaw count. Start it at 4. The last player turns it down by one at the end of each round. When it reaches 0, clear boxes 44–49, then roll one die for the new count: 1–2 → 2, 3–4 → 3, 5 → 4, 6 → 5.</p>
+  <button class="big" onclick="document.getElementById('rules').hidden=true">Got it</button>
+</div></div>
+<div id="toast"></div>
+
+<script>
+'use strict';
+const BODY=43,J0=44,J1=49,MANI=50,LEGS=[10,19,28,37],TAIL=5,NW=3;
+const SEATS=[{c:'#e53935',n:'Red'},{c:'#e09b00',n:'Gold'},{c:'#1e78d8',n:'Blue'},{c:'#8e3bc4',n:'Violet'}];
+const CAMP=[[70,1084],[210,1084],[350,1084],[490,1084]];
+const BODY_D='M280 985 C 110 975 70 870 160 805 C 250 740 480 745 480 625 C 480 505 105 545 105 435 C 105 365 280 385 280 335';
+const isSafe=q=>LEGS.includes(q);
+const inJaw=q=>q>=J0&&q<=J1;
+const $=id=>document.getElementById(id);
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let G=null,busy=false,CELLS=[];
+
+/* ---------- geometry ---------- */
+function computeCells(){
+  const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',BODY_D);
+  const tmp=document.createElementNS('http://www.w3.org/2000/svg','svg');tmp.style.position='absolute';tmp.style.visibility='hidden';tmp.appendChild(p);document.body.appendChild(tmp);
+  const L=p.getTotalLength();CELLS=[null];
+  for(let i=1;i<=BODY;i++){const q=p.getPointAtLength(L*(i-.5)/BODY);const a=p.getPointAtLength(Math.max(0,L*(i-.5)/BODY-2)),b=p.getPointAtLength(Math.min(L,L*(i-.5)/BODY+2));CELLS.push({x:q.x,y:q.y,ang:Math.atan2(b.y-a.y,b.x-a.x),t:(i-.5)/BODY})}
+  for(let j=0;j<6;j++)CELLS.push({x:280,y:300-j*34,ang:-Math.PI/2,t:1});
+  CELLS.push({x:280,y:84,ang:-Math.PI/2,t:1});
+  const samples=[];for(let s=0;s<=220;s++){const q=p.getPointAtLength(L*s/220);samples.push([q.x,q.y,s/220])}
+  tmp.remove();return samples;
+}
+const bodyR=t=>t<.04?8+t*200:t<.32?16+(t-.04)/.28*44:t<.88?60:60-(t-.88)/.12*12;
+
+/* ---------- state ---------- */
+function newGame(cfg){
+  const n=cfg.seats.filter(s=>s!=='off').length;
+  return{cfg,np:n,seats:cfg.seats.map(t=>({type:t,tok:t==='off'?[]:[-1,-1,-1]})),turn:-1,dice:[0,0],used:[true,true],jaw:4,dbl:false,cap:false,over:false,log:[],winner:-1};
+}
+const active=g=>g.seats.map((s,i)=>i).filter(i=>g.seats[i].type!=='off');
+const blockOwner=(g,q)=>{if(q<1||q>=MANI)return -1;for(let si=0;si<g.seats.length;si++)if(g.seats[si].tok.filter(p=>p===q).length>=2)return si;return -1};
+
+/* ---------- moves ---------- */
+function tryMove(g,seat,ti,d){ // returns {to,victims} or null
+  const p=g.seats[seat].tok[ti];
+  if(p===MANI)return null;
+  let q;
+  if(p===-1){if(d!==1&&d!==6)return null;q=1}
+  else{q=p+d;if(q>MANI)return null}
+  if(p===-1){const b=blockOwner(g,1);if(b>=0&&b!==seat)return null}
+  const v=[];
+  if(q!==MANI&&!isSafe(q))g.seats.forEach((s,si)=>{if(si===seat)return;s.tok.forEach((x,xi)=>{if(x===q)v.push([si,xi])})});
+  if(v.length>1)return null;
+  return{to:q,victims:v};
+}
+function legal(g,seat){
+  const out=[];const seen=new Set();
+  [0,1].forEach(di=>{if(g.used[di])return;const d=g.dice[di];
+    g.seats[seat].tok.forEach((p,ti)=>{const key=d+'_'+p;if(seen.has(key))return;const r=tryMove(g,seat,ti,d);if(r){seen.add(key);out.push({di,d,ti,from:p,...r})}})});
+  return out;
+}
+function apply(g,seat,m){
+  g.seats[seat].tok[m.ti]=m.to;g.used[m.di]=true;
+  m.victims.forEach(([si,xi])=>{g.seats[si].tok[xi]=-1;g.cap=true});
+}
+function endTurnEffects(g,tick){ // returns events
+  const ev={lash:[],snap:[],newJaw:0};
+  if(g.dbl)g.seats.forEach((s,si)=>s.tok.forEach((p,ti)=>{if(p>=1&&p<=TAIL){s.tok[ti]=-1;ev.lash.push([si,ti])}}));
+  if(tick)g.jaw--;
+  if(g.jaw<=0){g.seats.forEach((s,si)=>s.tok.forEach((p,ti)=>{if(inJaw(p)){s.tok[ti]=-1;ev.snap.push([si,ti])}}));
+    const r=1+Math.floor(Math.random()*6);g.jaw=r<=2?2:r<=4?3:r===5?4:5;ev.newJaw=g.jaw}
+  return ev;
+}
+const clone=g=>({np:g.np,seats:g.seats.map(s=>({type:s.type,tok:s.tok.slice()})),dice:g.dice.slice(),used:g.used.slice(),jaw:g.jaw,dbl:g.dbl,cap:false});
+
+/* ---------- AI ---------- */
+function val(p){return p===-1?0:p===MANI?120:10+p*2.2}
+function evalState(g,seat){
+  const P=g.np;let s=0;
+  g.seats.forEach((S,si)=>{if(S.type==='off')return;
+    let v=0;S.tok.forEach(p=>{
+      let x=val(p);
+      if(p>=1&&p<MANI){
+        let risk=0;
+        if(!isSafe(p)&&blockOwner(g,p)!==si)g.seats.forEach((E,ei)=>{if(ei===si)return;E.tok.forEach(e=>{if(e===-1&&p===1)risk+=.3;else if(e>=1&&e<p){const d=p-e;if(d<=6)risk+=.32;else if(d<=12)risk+=.08}})});
+        if(p<=TAIL)risk+=.15;
+        if(inJaw(p)){ // snaps before this army moves again?
+          if(g.jaw<=1)risk+=1;else if(g.jaw===2)risk+=.25;
+        }
+        x-=Math.min(1,risk)*val(p)*.85;
+      }
+      v+=x});
+    s+=si===seat?v:-v*.55;
+  });
+  return s;
+}
+function aiPlan(g,seat){
+  // try all sequences of up to two sub-moves (with holds), pick best end state after end-of-turn effects (jaw tick only, no randomness)
+  let best={score:-1e9,seq:[]};
+  const last=active(G).slice(-1)[0]===seat;
+  const consider=(h,seq)=>{const c=clone(h);if(last&&!h.dbl&&!h.cap)c.jaw--;if(c.jaw<=0){c.seats.forEach(s=>s.tok.forEach((p,i)=>{if(inJaw(p))s.tok[i]=-1}));c.jaw=3}
+    if(h.dbl)c.seats.forEach(s=>s.tok.forEach((p,i)=>{if(p>=1&&p<=TAIL)s.tok[i]=-1}));
+    let sc=evalState(c,seat)+(h.cap?25:0)+Math.random()*2;
+    if(c.seats[seat].tok.every(p=>p===MANI))sc+=1e6;
+    if(sc>best.score)best={score:sc,seq};};
+  const m1=legal(g,seat);consider(g,[]);
+  m1.forEach(a=>{const g1=clone(g);apply(g1,seat,a);consider(g1,[a]);
+    legal(g1,seat).forEach(b=>{const g2=clone(g1);g2.cap=g1.cap;apply(g2,seat,b);consider(g2,[a,b])})});
+  if(G.cfg.ai==='easy'&&Math.random()<.45&&m1.length){const a=m1[Math.floor(Math.random()*m1.length)];return[a]}
+  return best.seq;
+}
+
+/* ---------- drawing ---------- */
+let SAMPLES=[];
+function drawBoard(){
+  const on=si=>G&&G.seats[si].type!=='off';
+  let s=`<defs>
+   <linearGradient id="gHide" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f9a5c"/><stop offset="1" stop-color="#2b6b3e"/></linearGradient>
+   <radialGradient id="gMani" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#7ef0ff"/><stop offset="1" stop-color="#0a6fa8"/></radialGradient>
+   <filter id="sh"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity=".45"/></filter>
+   <pattern id="water" width="60" height="30" patternUnits="userSpaceOnUse"><path d="M0 15 Q15 5 30 15 T60 15" fill="none" stroke="#2f6f8a" stroke-width="2" opacity=".35"/></pattern>
+  </defs>
+  <rect x="0" y="0" width="560" height="1130" rx="26" fill="#123e4f"/><rect x="0" y="0" width="560" height="1130" rx="26" fill="url(#water)"/><path d="M20 1034 H540" stroke="#cfe3c0" stroke-width="2" stroke-dasharray="6 6" opacity=".4"/><text x="420" y="1024" text-anchor="middle" font-size="13" fill="#cfe3c0" opacity=".8">शिबिराणि · camps ↓ enter at box 1</text>`;
+  // legs
+  LEGS.forEach((q,k)=>{const c=CELLS[q],side=k%2?1:-1,nx=-Math.sin(c.ang)*side,ny=Math.cos(c.ang)*side;
+    const x1=c.x+nx*48,y1=c.y+ny*48,x2=c.x+nx*95+Math.cos(c.ang)*-18,y2=c.y+ny*95+Math.sin(c.ang)*-18;
+    s+=`<path d="M${c.x} ${c.y} L${x1} ${y1} L${x2} ${y2}" stroke="#2b6b3e" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+    for(let f=-1;f<=1;f++){const ax=Math.cos(c.ang)*f*9,ay=Math.sin(c.ang)*f*9;s+=`<line x1="${x2+ax}" y1="${y2+ay}" x2="${x2+ax+nx*20+ax*.6}" y2="${y2+ay+ny*20+ay*.6}" stroke="#e8e0c0" stroke-width="5" stroke-linecap="round"/>`}
+  });
+  // body from overlapping discs
+  SAMPLES.forEach(([x,y,t])=>{s+=`<circle cx="${x}" cy="${y}" r="${bodyR(t)}" fill="url(#gHide)"/>`});
+  // dorsal ridge scutes
+  SAMPLES.forEach(([x,y,t],k)=>{if(k%5||t<.05)return;const r=bodyR(t)*.55;s+=`<path d="M${x-r} ${y} Q ${x} ${y-r*.5} ${x+r} ${y}" stroke="#1d4e2c" stroke-width="3" fill="none" opacity=".5"/>`});
+  // head base + eyes
+  s+=`<ellipse cx="280" cy="345" rx="70" ry="48" fill="#3f8a4f"/><circle cx="238" cy="342" r="13" fill="#f4e46a" stroke="#1d4e2c" stroke-width="3"/><circle cx="322" cy="342" r="13" fill="#f4e46a" stroke="#1d4e2c" stroke-width="3"/><ellipse cx="238" cy="342" rx="3" ry="9" fill="#111"/><ellipse cx="322" cy="342" rx="3" ry="9" fill="#111"/>`;
+  // mouth floor (tongue) under the jaws
+  s+=`<path d="M246 315 L314 315 L300 104 L260 104 Z" fill="#c2444f"/>`;
+  // camps
+  SEATS.forEach((c,si)=>{const[x,y]=CAMP[si];s+=`<g opacity="${on(si)?1:.2}"><circle cx="${x}" cy="${y}" r="44" fill="#0b2a22" stroke="${c.c}" stroke-width="4" filter="url(#sh)"/>${[0,1,2].map(ti=>{const[a,b]=campXY(si,ti);return`<circle cx="${a}" cy="${b}" r="14" fill="none" stroke="${c.c}" stroke-width="1.5" stroke-dasharray="3 2"/>`}).join('')}</g>`});
+  // cells
+  for(let q=1;q<=J1;q++){const c=CELLS[q];
+    let stroke='#7a6a3a',fill='#f6efd8',sw=1.6;
+    if(q<=TAIL){stroke='#e07b20';sw=3}
+    if(inJaw(q)){stroke='#c62828';sw=3;fill='#ffe9e6'}
+    s+=`<circle cx="${c.x}" cy="${c.y}" r="11.5" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" class="${inJaw(q)?'jc':''}"/>`;
+    if(isSafe(q))s+=`<path d="M${c.x} ${c.y-8} l6 2.5 v4 c0 4.5 -3 7 -6 8.5 c-3 -1.5 -6 -4 -6 -8.5 v-4z" fill="#8fb0d6" stroke="#3d5f86" stroke-width="1.3"/>`;
+    else if(q%5===0||q===1||q===J0)s+=`<text x="${c.x}" y="${c.y+4}" text-anchor="middle" font-size="10" fill="#6d5a2a">${q}</text>`;
+  }
+  // jaws (drawn above the jaw cells, swung open)
+  const teeth=side=>{let t='';for(let k=0;k<9;k++){const y=-22-k*25;t+=`<path d="M${side*2} ${y} l${-side*13} 6 l${side*13} 6z" fill="#fffbe8"/>`}return t};
+  s+=`<g id="jawL" style="transform-origin:230px 330px"><g transform="translate(278 330)"><path d="M-52 8 Q -64 -130 -26 -238 Q -12 -258 2 -250 L 2 8 Z" fill="#3f8a4f" stroke="#1d4e2c" stroke-width="3"/>${teeth(1)}</g></g>`;
+  s+=`<g id="jawR" style="transform-origin:330px 330px"><g transform="translate(282 330)"><path d="M52 8 Q 64 -130 26 -238 Q 12 -258 -2 -250 L -2 8 Z" fill="#478f55" stroke="#1d4e2c" stroke-width="3"/>${teeth(-1)}</g></g>`;
+  // mani
+  const m=CELLS[MANI];
+  s+=`<g filter="url(#sh)"><circle cx="${m.x}" cy="${m.y}" r="30" fill="#ffe27a" opacity=".35"/><path d="M${m.x} ${m.y-22} L${m.x+19} ${m.y-4} L${m.x} ${m.y+22} L${m.x-19} ${m.y-4}Z" fill="url(#gMani)" stroke="#fff" stroke-width="2"/></g>
+   <text x="${m.x}" y="${m.y-34}" text-anchor="middle" font-size="15" font-weight="700" fill="#ffe7a3">मकरमणिः</text>`;
+  // jaw counter on the head
+  s+=`<g id="jawCount"></g><g id="toks"></g>`;
+  $('B').innerHTML=s;
+  setJaws(true);updJaw();
+}
+function setJaws(open){$('jawL').style.transform=open?'rotate(-26deg)':'rotate(0deg)';$('jawR').style.transform=open?'rotate(26deg)':'rotate(0deg)'}
+function updJaw(){
+  const c=G.jaw,warn=c<=1?'#ff3b30':c===2?'#ffb300':'#7dd87d';
+  $('jawCount').innerHTML=`<circle cx="280" cy="390" r="24" fill="#0b2a22" stroke="${warn}" stroke-width="4" class="${c<=1?'danger':''}"/><text x="280" y="398" text-anchor="middle" font-size="22" font-weight="800" fill="${warn}">${c}</text>`;
+  document.querySelectorAll('.jc').forEach(e=>e.classList.toggle('danger',c<=1));
+  $('jawInfo').innerHTML=`⏳ Jaws snap in <b style="color:${warn}">${c}</b> round${c>1?'s':''}${c<=1?' (at the end of this round!)':''}`;
+}
+function campXY(si,ti){const[x,y]=CAMP[si];const a=-90+ti*120;return[x+20*Math.cos(a*Math.PI/180),y+20*Math.sin(a*Math.PI/180)]}
+function drawTokens(hl){
+  hl=hl||new Map();let h='';const groups={};
+  G.seats.forEach((s,si)=>s.tok.forEach((p,ti)=>{if(p>=1){(groups[p]=groups[p]||[]).push([si,ti])}}));
+  const items=[];
+  G.seats.forEach((s,si)=>s.tok.forEach((p,ti)=>{
+    let x,y,r=11;
+    if(p===-1)[x,y]=campXY(si,ti);
+    else{const c=CELLS[p];x=c.x;y=c.y;const g=groups[p];
+      if(p===MANI){const j=g.findIndex(e=>e[0]===si&&e[1]===ti),a=j*2*Math.PI/Math.max(1,g.length);x+=24*Math.cos(a)*(g.length>1);y+=24*Math.sin(a)*(g.length>1)+(g.length>1?0:0);r=9}
+      else if(g.length>1){const j=g.findIndex(e=>e[0]===si&&e[1]===ti),off=(j-(g.length-1)/2)*10,nx=-Math.sin(c.ang),ny=Math.cos(c.ang);x+=nx*off;y+=ny*off;r=10}}
+    const can=hl.has(si+'_'+ti),c=SEATS[si].c;
+    items.push({can,h:`<g class="tok" data-k="${si}_${ti}">${can?`<circle class="halo" cx="${x}" cy="${y}" r="${r+7}" fill="none" stroke="#fff" stroke-width="4"/>`:''}<circle cx="${x}" cy="${y+2.5}" r="${r}" fill="#0006"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="#fff" stroke-width="2.5"/><circle cx="${x-r*.3}" cy="${y-r*.35}" r="${r*.3}" fill="#fff" opacity=".55"/><text x="${x}" y="${y+r*.38}" text-anchor="middle" font-size="${r}" font-weight="700" fill="#fff">${ti+1}</text>${can?`<circle cx="${x}" cy="${y}" r="${p===-1?16:22}" fill="transparent"/>`:''}</g>`});
+  }));
+  items.sort((a,b)=>a.can-b.can).forEach(o=>h+=o.h);
+  for(let q=1;q<MANI;q++){const b=blockOwner(G,q);if(b>=0){const c=CELLS[q];h+=`<rect x="${c.x-19}" y="${c.y-19}" width="38" height="38" rx="7" fill="none" stroke="${SEATS[b].c}" stroke-width="4" pointer-events="none"/>`}}
+  $('toks').innerHTML=h;
+}
+
+/* ---------- UI ---------- */
+const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+function showDice(){[0,1].forEach(i=>{const v=G.dice[i];$('d'+i).innerHTML=[...Array(9)].map((_,k)=>`<i style="opacity:${v&&PIPS[v].includes(k)?1:0}"></i>`).join('');$('d'+i).classList.toggle('used',!!v&&G.used[i])})}
+function toast(t){const e=$('toast');e.innerHTML=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1700*spd())}
+function log(t){G.log.unshift(t);G.log=G.log.slice(0,40);$('log').innerHTML=G.log.map(x=>`<div>${x}</div>`).join('')}
+const nm=si=>`<b style="color:${SEATS[si].c}">${SEATS[si].n}</b>`;
+const spd=()=>G?+G.cfg.spd:1;
+const wait=ms=>new Promise(r=>setTimeout(r,ms*spd()));
+const pn=p=>p===-1?'camp':p===MANI?'Maṇi':inJaw(p)?`jaws ${p-J0+1}/6`:p<=TAIL?`tail ${p}`:`box ${p}`;
+function updateSide(){
+  $('score').innerHTML=G.seats.map((s,si)=>s.type==='off'?'':`<div class="p${si===G.turn?' act':''}" style="border-color:${SEATS[si].c}"><b>${SEATS[si].n}</b> ${s.type==='cpu'?'🤖':'🙂'}<br>jewel ${s.tok.filter(p=>p===MANI).length}/3 · ${s.tok.map(pn).join(', ')}</div>`).join('');
+  if(G.turn>=0)$('who').innerHTML=G.over?'Battle over':`${nm(G.turn)}<br><span style="font-size:12px;color:var(--muted)">${G.seats[G.turn].type==='human'?'your turn':'computer'}</span>`;
+  updJaw();
+}
+let AC=null;function ac(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();return AC}catch(e){return null}}
+function tone(f,d=.12,v=.08,type='sine',at=0){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,c.currentTime+at);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+at+d);o.connect(g).connect(c.destination);o.start(c.currentTime+at);o.stop(c.currentTime+at+d+.02)}
+const SND={step:()=>tone(620,.05,.04,'triangle'),roll:()=>{for(let i=0;i<5;i++)tone(200+Math.random()*300,.04,.05,'square',i*.06)},
+ snap:()=>{tone(90,.35,.18,'sawtooth');tone(60,.4,.15,'square',.05)},lash:()=>{for(let i=0;i<6;i++)tone(900-i*120,.06,.06,'sawtooth',i*.04)},
+ cap:()=>{tone(150,.25,.12,'sawtooth')},mani:()=>[523,659,784,1046].forEach((f,i)=>tone(f,.25,.08,'triangle',i*.1)),
+ win:()=>[523,659,784,1046,784,1046].forEach((f,i)=>tone(f,.3,.09,'triangle',i*.14))};
+
+/* ---------- flow ---------- */
+function save(){if(G&&!G.over)store.set('mk_game',G);else store.del('mk_game')}
+function nextTurn(){
+  const order=active(G);let idx=order.indexOf(G.turn);idx=(idx+1)%order.length;G.turn=order[idx];
+  beginTurn();
+}
+function beginTurn(){
+  if(G.over)return;
+  G.dice=[0,0];G.used=[true,true];G.cap=false;G.dbl=false;showDice();
+  $('moves').innerHTML='';
+  const human=G.seats[G.turn].type==='human';
+  $('rollBtn').disabled=!human;$('rollBtn').textContent=human?`Roll (${SEATS[G.turn].n})`:'Computer is playing…';
+  updateSide();drawTokens();save();
+  if(!human)setTimeout(doRoll,500*spd());
+}
+async function doRoll(){
+  if(busy||G.over)return;busy=true;$('rollBtn').disabled=true;
+  SND.roll();['d0','d1'].forEach(id=>{const d=$(id);d.classList.remove('roll');void d.offsetWidth;d.classList.add('roll')});
+  for(let i=0;i<5;i++){G.dice=[1+Math.floor(Math.random()*6),1+Math.floor(Math.random()*6)];G.used=[false,false];showDice();await wait(70)}
+  G.dice=[1+Math.floor(Math.random()*6),1+Math.floor(Math.random()*6)];G.used=[false,false];G.dbl=G.dice[0]===G.dice[1];showDice();
+  log(`${nm(G.turn)} rolled ${G.dice[0]} and ${G.dice[1]}${G.dbl?' (double!)':''}.`);
+  await wait(250);busy=false;
+  if(G.seats[G.turn].type==='cpu'){const plan=aiPlan(G,G.turn);for(const m of plan){const r=legal(G,G.turn).find(x=>x.ti===m.ti&&x.d===m.d);if(r)await doMove(r)}await endTurn();return}
+  humanStep();
+}
+function humanStep(){
+  const ms=legal(G,G.turn);
+  if(!ms.length){if(G.used.some(u=>!u))log(`${nm(G.turn)} has no move for the remaining die.`);endTurn();return}
+  const hl=new Map();ms.forEach(m=>{const k=G.turn+'_'+m.ti;if(!hl.has(k)||hl.get(k).d<m.d)hl.set(k,m)});
+  drawTokens(hl);
+  const tag=m=>(m.to===MANI?' 💎':'')+(m.victims.length?' ⚔️ capture':'')+(isSafe(m.to)?' 🛡':'')+(inJaw(m.to)&&G.jaw<=1?' ⚠️ jaws snap this round':'')+(m.to<=TAIL?' (tail)':'');
+  $('moves').innerHTML=ms.map((m,j)=>`<button data-j="${j}" style="border-color:${SEATS[G.turn].c}">🎲${m.d} · Warrior ${m.ti+1}: ${pn(m.from)} → ${pn(m.to)}${tag(m)}</button>`).join('')+`<button class="hold" id="holdBtn">✋ Hold: don't use ${G.used.filter(u=>!u).length>1?'these dice':'this die'}</button>`;
+  const pick=async m=>{$('moves').innerHTML='';$('toks').onclick=null;await doMove(m);if(G.over)return;if(G.used.every(u=>u)){await endTurn();return}humanStep()};
+  $('moves').querySelectorAll('button[data-j]').forEach(b=>b.onclick=()=>pick(ms[+b.dataset.j]));
+  $('holdBtn').onclick=()=>{$('moves').innerHTML='';$('toks').onclick=null;log(`${nm(G.turn)} holds.`);endTurn()};
+  $('toks').onclick=e=>{const g=e.target.closest('.tok');if(!g)return;const m=hl.get(g.dataset.k);if(m)pick(m)};
+}
+async function doMove(m){
+  busy=true;const seat=G.turn;const t=G.seats[seat].tok;
+  const from=t[m.ti];
+  if(from===-1){t[m.ti]=1;drawTokens();SND.step();await wait(150)}
+  else for(let c=from+1;c<=m.to;c++){t[m.ti]=c;drawTokens();SND.step();await wait(110)}
+  t[m.ti]=from;apply(G,seat,m);showDice();drawTokens();
+  let msg=`${nm(seat)} warrior ${m.ti+1}: ${pn(from)} → ${pn(m.to)}.`;
+  if(m.victims.length){G.st=G.st||{};G.st.cap=(G.st.cap||0)+1;SND.cap();const[si]=m.victims[0];msg+=` Captures ${nm(si)}! Extra turn.`;toast('⚔️ Capture!')}
+  if(m.to===MANI){SND.mani();msg+=' Seizes the jewel! 💎';toast(`💎 ${SEATS[seat].n} reaches the Makara-maṇi!`)}
+  log(msg);updateSide();
+  if(G.seats[seat].tok.every(p=>p===MANI)){G.over=true;G.winner=seat;SND.win();toast(`🎉 ${SEATS[seat].n} wins!`);log(`🏆 ${nm(seat)} has brought all three warriors to the jewel and wins!`);finish();busy=false;return}
+  await wait(200);busy=false;
+}
+async function endTurn(){
+  if(G.over)return;
+  G.turns=(G.turns||0)+1;const seat=G.turn,extra=G.dbl||G.cap,isLast=active(G).slice(-1)[0]===seat,ev=endTurnEffects(G,isLast&&!extra);
+  G.st=G.st||{};G.st.lash=(G.st.lash||0)+ev.lash.length;G.st.snap=(G.st.snap||0)+ev.snap.length;G.st.hold=G.st.hold||0;
+  if(ev.lash.length||G.dbl){SND.lash();if(ev.lash.length){log(`🐊 The tail lashes! ${ev.lash.map(([si])=>nm(si)).join(', ')} knocked back to camp.`);toast('🐊 Tail lash!')}else log('🐊 The tail lashes… nobody on the tail.')}
+  if(ev.newJaw){setJaws(false);SND.snap();await wait(420);
+    log(ev.snap.length?`🦷 SNAP! The jaws close on ${ev.snap.map(([si])=>nm(si)).join(', ')}: back to camp.`:'🦷 SNAP! The jaws close on empty air.');toast(ev.snap.length?'🦷 SNAP! Swallowed!':'🦷 SNAP!');
+    drawTokens();await wait(500);setJaws(true);log(`The jaws open again: ${ev.newJaw} rounds to the next snap.`)}
+  drawTokens();updateSide();save();
+  if(G.dbl||G.cap){log(`${nm(seat)} plays again.`);await wait(400);beginTurn();return}
+  await wait(300);nextTurn();
+}
+function finish(){
+  G.over=true;updateSide();save();$('rollBtn').disabled=true;$('rollBtn').textContent='Battle over';
+  $('moves').innerHTML=`<button class="big" onclick="openSetup()">Play again</button>`;
+  window.__result={winner:G.winner,turns:G.turns||0};
+}
+
+/* ---------- setup ---------- */
+function openSetup(){
+  let saved=store.get('mk_cfg');if(!saved||!saved.seats||saved.seats.length!==4)saved={seats:['human','cpu','cpu','off'],ai:'hard',spd:'1'};
+  $('seatRows').innerHTML=SEATS.map((c,i)=>`<div class="seatRow"><div class="sw" style="background:${c.c}"></div><span>${c.n}</span><select data-i="${i}"><option value="human">Human</option><option value="cpu">Computer</option><option value="off">Empty</option></select></div>`).join('');
+  $('seatRows').querySelectorAll('select').forEach(s=>s.value=saved.seats[+s.dataset.i]);
+  $('optAI').value=saved.ai;$('optSpd').value=saved.spd;
+  $('resumeBtn').hidden=!store.get('mk_game');$('setup').hidden=false;
+}
+function start(cfg){store.set('mk_cfg',cfg);G=newGame(cfg);$('setup').hidden=true;$('log').innerHTML='';drawBoard();log('The crocodile formation is drawn up. Roll a 1 or 6 to climb onto its tail.');nextTurn()}
+$('startBtn').onclick=()=>{const seats=[...$('seatRows').querySelectorAll('select')].map(s=>s.value);if(seats.filter(s=>s!=='off').length<2){toast('Seat at least two armies.');return}start({seats,ai:$('optAI').value,spd:$('optSpd').value})};
+$('resumeBtn').onclick=()=>{const g=store.get('mk_game');if(!g)return;G=g;$('setup').hidden=true;drawBoard();$('log').innerHTML=G.log.map(x=>`<div>${x}</div>`).join('');busy=false;beginTurn()};
+$('rollBtn').onclick=()=>{ac();doRoll()};
+$('newBtn').onclick=openSetup;
+$('rulesBtn').onclick=$('rulesBtn2').onclick=()=>{$('rules').hidden=false};
+// count turns for testing
+const _nt=nextTurn;
+window.__start=start;window.__G=()=>G;
+SAMPLES=computeCells();
+G=newGame({seats:['human','cpu','cpu','off'],ai:'hard',spd:'1'});drawBoard();drawTokens();updateSide();showDice();
+openSetup();
+</script>
+</body>
+</html>
