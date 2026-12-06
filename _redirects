@@ -10,3 +10,5 @@
 /car /car-park 301
 /vimana-forms.html /airport-forms.html 301
 /nauka-forms.html /seaport-forms.html 301
+/lakshya-vedha/* /lakshya-bheda/:splat 301
+/lakshya-vedha /lakshya-bheda/ 301

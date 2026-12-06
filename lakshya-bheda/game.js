@@ -1,12 +1,12 @@
 "use strict";
-// Lakṣya-vedha — loose the arrow when the form that fits the herald's call faces the archer.
+// Lakṣya-bheda — loose the arrow when the form that fits the herald's call faces the archer.
 (() => {
   const $ = id => document.getElementById(id);
   const LEVELS = LV_DATA.levels, STAGES = LV_DATA.stages, LN = LV_DATA.ln;
   const PUN = ["प्रथमपुरुषः", "मध्यमपुरुषः", "उत्तमपुरुषः"], VAN = ["एकवचनम्", "द्विवचनम्", "बहुवचनम्"], PDN = ["परस्मैपदम्", "आत्मनेपदम्"];
   const PUS = ["प्रथम", "मध्यम", "उत्तम"], VAS = ["एक", "द्वि", "बहु"];
   const KEYIX = { l: 3, p: 4, v: 5, pd: 6 };
-  const PRAISE = ["साधु!", "उत्तमम्!", "लक्ष्यवेधः!", "शोभनम्!", "कुशलः!"];
+  const PRAISE = ["साधु!", "उत्तमम्!", "लक्ष्यभेदः!", "शोभनम्!", "कुशलः!"];
   const RAGAS = ["bhupali", "yaman", "durga", "malkauns", "hamsadhvani"];
   const N = 8, FLIGHT = .3;
   const store = {

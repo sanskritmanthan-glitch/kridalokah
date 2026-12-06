@@ -4,7 +4,7 @@
 (() => {
   const $ = id => document.getElementById(id);
   const LEVELS = SA_DATA.levels, STAGES = SA_DATA.stages, N = SA.N;
-  const PRAISE = ["साधु!", "उत्तमम्!", "शोभनम्!", "सम्यक्!", "लक्ष्यवेधः!"];
+  const PRAISE = ["साधु!", "उत्तमम्!", "शोभनम्!", "सम्यक्!", "लक्ष्यभेदः!"];
   const IT = { "1.3.9": "तस्य लोपः", "1.3.2": "उपदेशेऽजनुनासिक इत्", "1.3.3": "हलन्त्यम्" };
   const ROT = { r: 0, l: 180, d: 90, u: -90 }, TROT = { r: 0, l: 180, d: 180, u: 0 };
   const store = {
