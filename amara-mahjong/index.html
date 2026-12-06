@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Amara Mahjong · Krīḍālokaḥ · Sanskrit Manthan</title>
+<meta name="description" content="Mahjong solitaire with the Amarakośa: match two synonyms from the same group (सिंहः + केसरी, गजः + कुञ्जरः) in a palace garden. 40 levels, 20 groups, every word from the Amarakośa.">
+<link rel="preload" href="art/scene-wide.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="../shared/music.js"></script>
+<script defer src="levels.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<main id="app">
+  <header class="bar">
+    <a class="brand" href="/"><i aria-hidden="true"></i> KRĪḌĀLOKAḤ <span>/</span> AMARA MAHJONG</a>
+    <div class="actions">
+      <button id="sound" aria-pressed="true">Sound on</button>
+      <button id="home" hidden>Levels</button>
+    </div>
+  </header>
+
+  <section id="intro" class="screen">
+    <div class="intro-copy">
+      <p class="kicker">THE GARDEN OF SYNONYMS · <b lang="sa">अमरयुग्मम्</b></p>
+      <h1>Amara Mahjong</h1>
+      <p class="lead">Tiles lie stacked in a palace garden, each carrying one word of the Amarakośa. Take them away in pairs, but only two names of the same thing: <b lang="sa">सिंहः + केसरी</b>, <b lang="sa">गजः + कुञ्जरः</b>, <b lang="sa">सूर्यः + दिवाकरः</b>. Clear the garden and every word goes into your own Amarakośa.</p>
+      <div class="cta">
+        <button id="play" class="primary">Play</button>
+        <button id="test" class="ghost">Test yourself · 3 min</button>
+        <button id="book-intro" class="ghost">My Amarakośa</button>
+        <button id="how" class="ghost">How to play</button>
+      </div>
+      <p id="progress" class="muted"></p>
+    </div>
+    <div id="map" class="map" aria-label="Levels"></div>
+    <footer class="credit">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with Claude (Anthropic) · Words from the Amarakośa of Amarasiṃha, as arranged in the Amarakośa picture pages of sanskritmanthan.in · Font: Noto Sans Devanagari (SIL OFL)</footer>
+  </section>
+
+  <section id="help" class="screen" hidden>
+    <div class="card">
+      <h2>How to play</h2>
+      <ol>
+        <li>Every tile carries one word. Two tiles make a pair when they are <b>two different names of the same thing</b> in the Amarakośa: <b lang="sa">हस्ती</b> and <b lang="sa">द्विपः</b> are both the elephant.</li>
+        <li>Only <b>free</b> tiles can be taken: nothing lies on top, and the left or the right side is open. Held tiles look darker.</li>
+        <li>Tap one free tile, then its partner. A wrong pair is explained, and from stage 2 it costs a heart.</li>
+        <li><b>Hint</b> lights up a pair you can take. <b>Shuffle</b> deals the remaining tiles again; when no pair is left the game shuffles for you, while shuffles last.</li>
+        <li>In the last stage an <b>oil lamp</b> burns down. Every pair adds a little oil.</li>
+        <li>Each pair you find goes into <b>My Amarakośa</b>, with its group (varga) and a link to its picture scene.</li>
+      </ol>
+      <button id="help-close" class="primary">Back</button>
+    </div>
+  </section>
+
+  <section id="play-screen" class="screen" hidden>
+    <div class="hud">
+      <div><small id="h-level"></small><b id="h-stage" lang="sa"></b></div>
+      <div><small>TILES LEFT</small><b id="h-left"></b></div>
+      <div><small>HEARTS</small><b id="h-hearts"></b></div>
+      <div id="lampbox" hidden><small>LAMP</small><span class="lamp"><i id="lamp"></i></span></div>
+    </div>
+    <div class="arena">
+      <div id="board" class="board" aria-label="Garden of tiles"><div id="tiles"></div></div>
+      <aside class="side">
+        <div id="legend" class="legend" lang="sa" aria-label="Groups in this level"></div>
+        <div class="btns">
+          <button id="hint" class="ghost">Hint <span id="hint-n"></span></button>
+          <button id="shuffle" class="ghost">Shuffle <span id="shuf-n"></span></button>
+          <button id="book" class="ghost">My Amarakośa</button>
+          <button id="pause" class="ghost">Pause</button>
+        </div>
+        <p id="toast" class="toast" aria-live="polite"></p>
+      </aside>
+    </div>
+    <div id="praise" class="praise" lang="sa"></div>
+  </section>
+
+  <div id="bookview" class="overlay" hidden>
+    <div class="bookframe">
+      <h2><span lang="sa">मम अमरकोशः</span> · My Amarakośa</h2>
+      <p class="muted" id="book-sum"></p>
+      <div id="book-list" class="book-list" lang="sa"></div>
+      <button id="book-close" class="primary">Close</button>
+    </div>
+  </div>
+
+  <div id="tut" class="tut" hidden>
+    <div class="tut-card"><p id="tut-text"></p><button id="tut-ok" class="primary">Got it</button></div>
+  </div>
+
+  <div id="end" class="overlay" hidden>
+    <div class="card end-card">
+      <p id="end-tag" class="kicker"></p>
+      <h2 id="end-title"></h2>
+      <p id="end-stars" class="stars"></p>
+      <p id="end-copy"></p>
+      <ul id="end-list" class="mistakes"></ul>
+      <div class="cta"><button id="end-next" class="primary"></button><button id="end-retry" class="ghost">Play again</button><button id="end-map" class="ghost">Levels</button></div>
+    </div>
+  </div>
+</main>
+</body>
+</html>
