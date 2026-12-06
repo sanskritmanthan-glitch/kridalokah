@@ -95,6 +95,31 @@ h1 small{display:block;font-family:Inter;font-size:11px;color:var(--mut);font-we
 .fbh{font:800 20px "Noto Serif Devanagari";text-align:center;margin:34px 0 0;color:var(--acc)}
 .fbwrap{--line:#323a7a;--card:#171c4c;--paper:#10143a;--ink:#eef0ff;--muted:#a9aed6;--saffron:#7b3fe0;color:var(--ink);user-select:text}
 .help{font-size:11.5px;color:var(--mut);text-align:center;margin-top:18px;line-height:1.5}
+
+/* ---- painted workshop (art kit) ---- */
+:root{--bg:#2a1608;--ink:#fff4e2;--mut:#e9cfa8;--chip:#3a220ecc;--acc:#ffcf6e}
+body{background:#2a1608 url(/rv-art/scene-wide.webp) center/cover fixed}
+@media (orientation:portrait){body{background-image:url(/rv-art/scene-tall.webp)}}
+.wrap{background:linear-gradient(#1e0f06d9,#1e0f06a6 30%,#1e0f0626 70%,#0000);border-radius:0 0 22px 22px}
+.toggle,.lv,.btn,.task,.grp{border-color:#ffd38244}
+.toggle button.on{background:#7a4a1c}
+.lv{background:#3a220ee6;border-color:#ffd38244}
+.lv.on{background:linear-gradient(135deg,#e7a43a,#b4531f);color:#2a1606}
+.task{background:#1e0f06e0;color:#ffe9c8;border:1px solid #ffd38233}
+.btn{background:#5a3412}
+.tube{border:0;border-radius:0;background:url(/rv-art/tube.webp) center/100% 100% no-repeat;padding:0 0 13% 0;filter:drop-shadow(0 8px 10px #0009)}
+.tube::before{display:none}
+.tube.sel{filter:drop-shadow(0 0 10px #ffe27a)}
+.tube.solved{box-shadow:none;filter:drop-shadow(0 0 12px var(--c)) drop-shadow(0 8px 10px #0009)}
+.lab{color:#ffe7c2;background:#1e0f06cc;border-radius:8px;padding:2px 6px}
+.st-coin .coin{background:url(/rv-art/coin-gold.webp) center/100% 100% no-repeat;box-shadow:0 3px 5px rgba(0,0,0,.45);color:#5a3500;text-shadow:0 1px 0 #fff3c4}
+.st-ball .coin{background:url(/rv-art/coin.webp) center/100% 100% no-repeat;box-shadow:0 3px 5px rgba(0,0,0,.45);color:#4a1f06;text-shadow:0 1px 0 #ffd9b8}
+.toast{background:#2a1608f2;border-color:#ffd38266}
+.card{background:#24140af2!important;border:1px solid #ffd38244}
+.info{color:#ffe7a6;text-shadow:0 1px 3px #000}
+.btn.pri{background:linear-gradient(#ffcf6e,#e7a43a);color:#2a1606}
+.help{background:#1e0f06d9;color:#f3dcb8;border-radius:12px;padding:8px 12px}
+.fbwrap{--line:#7a4a1c;--card:#24140a;--paper:#1e0f06;--saffron:#e7a43a}
 </style>
 </head>
 <body class="st-coin">
