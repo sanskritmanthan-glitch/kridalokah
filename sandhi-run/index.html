@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b2328">
+<html lang="en"><head><meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b2328">
 <title>Sandhi Run · Krīḍālokaḥ · Sanskrit Manthan</title>
 <meta name="description" content="Run the temple causeway and join Sanskrit vowels by Pāṇini's rules: guṇa, vṛddhi, savarṇa-dīrgha, yaṇ, ayādi, pūrvarūpa and pararūpa. Five painted worlds of Pāṇinian sandhi.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23133637'/%3E%3Cpath d='m32 6 18 26-18 26L14 32z' fill='none' stroke='%23ffc775' stroke-width='4'/%3E%3C/svg%3E">
@@ -7,7 +8,7 @@
 <script defer src="../shared/music.js"></script><script defer src="worlds.js"></script><script defer src="course.js"></script><script defer src="scene.js"></script><script defer src="game.js"></script></head>
 <body><main id="stage" aria-label="Sandhi Run game"><canvas id="world" aria-label="Three-lane causeway"></canvas><div id="praise" lang="sa" aria-live="polite"></div>
 <div id="film"></div>
-<header><div class="wordmark"><i aria-hidden="true"></i> KRĪḌĀLOKAḤ <span>/</span> SANDHI RUN</div><div class="top-actions"><button id="sound" aria-pressed="false">Sound off</button><button id="pause" hidden>Pause</button></div></header>
+<header><a class="wordmark" href="/" style="color:inherit;text-decoration:none"><i aria-hidden="true"></i> KRĪḌĀLOKAḤ <span>/</span> SANDHI RUN</a><div class="top-actions"><button id="sound" aria-pressed="false">Sound off</button><button id="pause" hidden>Pause</button></div></header>
 <div id="hud" hidden><div class="stat"><small>CAUSEWAY</small><b id="distance">0 m</b></div><div class="stat"><small>SEALS</small><b id="seals">0 / 7</b></div><div class="stat"><small>LIGHT</small><b id="lives">3 / 3</b></div><div class="meter"><i id="progress"></i></div></div>
 <section id="intro" class="front panel"><p class="kicker"><span></span> <i id="kicker-text"></i><b lang="sa" class="deva" id="kicker-sa"></b></p><h1>Sandhi <em>Run</em></h1><p class="front-copy" id="front-copy"></p><nav class="worlds" id="worlds" aria-label="Choose a world"></nav>
 <div class="front-actions"><button class="gold" id="start">Enter the causeway</button><button class="glass" id="resume" hidden></button><button class="glass" id="instructions">How to play</button></div><p class="record" id="best"></p></section>

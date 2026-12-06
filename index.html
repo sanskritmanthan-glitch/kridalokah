@@ -1,108 +1,228 @@
 <!DOCTYPE html>
-<html lang="sa">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>क्रीडालोकः · Krīḍālokaḥ · Sanskrit Manthan games</title>
-<meta name="description" content="क्रीडालोकः — the games of Sanskrit Manthan: VyuhX strategy games, Pāṇinian grammar games (व्याकरण-सङ्गमः, रूपविन्यासः) and more.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>क्रीडालोकः · Krīḍālokaḥ · Sanskrit grammar games</title>
+<meta name="description" content="Krīḍālokaḥ, the world of play: painted Sanskrit grammar games. Sandhi Run, Vibhakti Blocks, Sūtra Arrows and more, every move a real Pāṇinian form.">
+<meta name="theme-color" content="#0b0d26">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;800&family=Noto+Serif+Devanagari:wght@600;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/sandhi-run/art/title.webp">
 <style>
-:root{--bg:#0d1030;--ink:#eef0ff;--muted:#a9aed6;--card:#171c4c;--line:#323a7a;--gold:#ffc93c}
+:root{--bg:#0b0d26;--ink:#f2f0ff;--muted:#aab0d8;--card:#151a44;--line:#2c3474;--gold:#ffc93c;--saffron:#ff9f45}
 *{box-sizing:border-box}
-body{margin:0;color:var(--ink);font-family:"Noto Sans Devanagari",system-ui,sans-serif;line-height:1.55;
- background:radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 72% 9%,#fff7 50%,transparent 51%),radial-gradient(1.5px 1.5px at 88% 42%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 30% 66%,#fff5 50%,transparent 51%),radial-gradient(circle at 80% 100%,#2a1d5c 0,transparent 55%),radial-gradient(circle at 0 0,#1b2a6b 0,transparent 50%),var(--bg);min-height:100vh}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:"Noto Sans Devanagari",system-ui,sans-serif;line-height:1.55;background:radial-gradient(circle at 85% 0,#2a1d5c 0,transparent 45%),radial-gradient(circle at 0 40%,#13245e 0,transparent 45%),var(--bg);min-height:100vh}
 a{color:var(--gold)}
-.top{display:flex;align-items:center;gap:10px;max-width:980px;margin:0 auto;padding:10px 16px}
-.top a{text-decoration:none;font-size:14px;border:1px solid var(--line);border-radius:20px;padding:4px 12px;color:var(--ink);background:#1c2150}
-.wrap{max-width:980px;margin:0 auto;padding:0 16px 40px}
-.hero{text-align:center;padding:26px 0 8px}
-.hero h1{font-family:"Noto Serif Devanagari",serif;font-size:clamp(38px,8vw,60px);margin:0;line-height:1.55;padding:.12em .1em .04em;background:linear-gradient(90deg,#ffd76b,#ff9f6b,#c77dff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero .en{letter-spacing:2px;text-transform:uppercase;font-size:12px;color:var(--muted);margin-top:4px}
-.verse{font-family:"Noto Serif Devanagari",serif;font-size:clamp(16px,3.4vw,20px);margin:16px auto 2px;color:#ffe3a3}
-.vm{font-size:13px;color:var(--muted);max-width:640px;margin:0 auto}
-.review{max-width:640px;margin:16px auto 0;background:#1d2358;border:1px dashed #4a52b0;border-radius:12px;padding:8px 12px;font-size:13px;color:#cfd3f5;text-align:center}
-.review a{color:#ffd76b}
-h2{font-family:"Noto Serif Devanagari",serif;font-size:clamp(22px,4.5vw,28px);margin:34px 0 4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-h2 small{font-family:"Noto Sans Devanagari";font-size:13px;color:var(--muted);font-weight:400}
-.sec p.d{margin:0 0 12px;color:var(--muted);font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.card{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;transition:transform .15s,border-color .15s}
+[lang=sa],.dv{font-family:"Noto Serif Devanagari",serif}
+/* header */
+.top{position:sticky;top:0;z-index:30;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:#0b0d26cc;border-bottom:1px solid #ffffff12}
+.top .in{max-width:1180px;margin:0 auto;padding:8px 18px;display:flex;align-items:center;gap:18px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo i{width:30px;height:30px;border-radius:9px;background:conic-gradient(from 45deg,#ffd76b,#ff7a59,#c77dff,#59c3ff,#ffd76b);display:grid;place-items:center;font-style:normal;font-family:"Noto Serif Devanagari";font-weight:800;color:#120c2a;font-size:17px}
+.logo b{font-family:"Noto Serif Devanagari";font-size:20px;line-height:1.1}
+.logo small{display:block;font-size:10.5px;letter-spacing:.16em;color:var(--muted);font-family:system-ui}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{color:var(--ink);text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999px}
+.nav a:hover{background:#ffffff14}
+.nav a.out{border:1px solid var(--line)}
+@media (max-width:620px){.nav a:not(.out){display:none}.logo small{display:none}}
+/* hero slider */
+.hero{position:relative;max-width:1180px;margin:18px auto 0;padding:0 18px}
+.slides{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:16/7;min-height:340px;box-shadow:0 30px 70px #0009;border:1px solid #ffffff1a}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;background-size:cover;background-position:center;display:flex;align-items:flex-end}
+.slide.on{opacity:1}
+.slide::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#08091fe6 0,#08091f99 38%,#08091f00 70%),linear-gradient(0deg,#08091fcc 0,transparent 45%)}
+.slide .txt{position:relative;padding:clamp(18px,4vw,44px);max-width:560px}
+.slide .kick{font-size:12px;letter-spacing:.2em;color:var(--gold);font-weight:700;text-transform:uppercase}
+.slide h2{margin:4px 0 6px;font-size:clamp(30px,5vw,52px);line-height:1.15;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:800}
+.slide h2 span{display:block;font-family:"Noto Serif Devanagari";font-size:.5em;color:#ffe3a3;font-weight:600;line-height:1.6}
+.slide p{margin:0 0 16px;color:#e4e3f7;font-size:clamp(14px,1.7vw,16.5px)}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;border-radius:999px;padding:11px 22px;font-size:15px}
+.btn.play{background:linear-gradient(#ffd77a,#f0a53a);color:#2a1606;box-shadow:0 8px 22px #0007}
+.btn.play::before{content:"▶";font-size:12px}
+.btn.ghost{color:var(--ink);border:1px solid #ffffff44;background:#ffffff10}
+.dots{position:absolute;right:34px;bottom:18px;display:flex;gap:8px}
+.dots button{width:10px;height:10px;border-radius:50%;border:0;background:#ffffff55;cursor:pointer;padding:0}
+.dots button.on{background:var(--gold);width:26px;border-radius:6px}
+@media (max-width:700px){.slides{aspect-ratio:auto;height:440px}.slide::before{background:linear-gradient(0deg,#08091ff0 0,#08091fb0 55%,#08091f33 100%)}.dots{right:auto;left:50%;transform:translateX(-50%);bottom:12px}}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 50px}
+/* continue */
+.cont{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:10px}
+.ci{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:#141942;border:1px solid var(--line);border-radius:16px;padding:10px}
+.ci img{width:58px;height:58px;border-radius:12px;object-fit:cover}
+.ci b{display:block;font-size:15px}
+.bar{height:7px;border-radius:5px;background:#ffffff18;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd76b,#ff8a4c)}
+.ci small{color:var(--muted);font-size:12px}
+/* section heads + tabs */
+h3.sec{font-family:"Noto Serif Devanagari";font-size:clamp(22px,3.6vw,30px);margin:38px 0 4px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+h3.sec small{font-family:system-ui;font-size:13px;color:var(--muted);font-weight:400;letter-spacing:.04em}
+.lead{color:var(--muted);margin:0 0 12px;font-size:14.5px;max-width:760px}
+.tabs{position:sticky;top:52px;z-index:20;display:flex;gap:6px;overflow-x:auto;padding:10px 0;margin:6px 0 4px;background:linear-gradient(var(--bg) 70%,transparent);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;font:inherit;font-size:14px;color:var(--ink);background:#151a44;border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;white-space:nowrap}
+.tabs button span{font-family:"Noto Serif Devanagari";margin-right:6px;color:#ffe3a3}
+.tabs button.on{background:var(--gold);color:#1d1404;border-color:var(--gold)}
+.tabs button.on span{color:#5a3a00}
+/* poster cards */
+.posters{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.poster{position:relative;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .18s,border-color .18s,box-shadow .18s}
+.poster:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 18px 40px #0008}
+.poster .art{aspect-ratio:16/9;background-size:cover;background-position:center;position:relative}
+.poster .art::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#151a44 0,transparent 45%)}
+.poster .badge{position:absolute;top:10px;left:10px;z-index:1;font-size:11px;font-weight:800;letter-spacing:.06em;background:var(--gold);color:#1d1404;border-radius:8px;padding:2px 8px}
+.poster .body{padding:4px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.poster b{font-family:"Noto Serif Devanagari";font-size:21px;line-height:1.35}
+.poster b small{display:block;font-family:system-ui;font-size:13px;color:var(--gold);font-weight:700;letter-spacing:.04em}
+.poster p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5;flex:1}
+.poster .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.poster .meta em{font-style:normal;font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:#cfd3f5}
+.poster.soon{pointer-events:none}
+.poster.soon .art{display:grid;place-items:center;font-family:"Noto Serif Devanagari";font-size:64px;font-weight:800;color:#ffffffd0;text-shadow:0 6px 24px #0008}
+.poster.soon .badge{background:#3c447f;color:#fff}
+.poster.soon p{opacity:.85}
+/* classic cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.card{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink);background:#121738;border:1px solid var(--line);border-radius:16px;padding:12px;transition:transform .15s,border-color .15s}
 .card:hover{transform:translateY(-2px);border-color:var(--gold)}
-.card .ic{flex:0 0 64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center}
-.card b{display:block;font-family:"Noto Serif Devanagari",serif;font-size:19px}
-.card span{display:block;font-size:13px;color:var(--muted);line-height:1.4}
-.card i{font-style:normal;font-size:11px;font-weight:700;color:#10133a;background:var(--gold);border-radius:8px;padding:1px 7px;margin-left:6px;vertical-align:2px}
-.card.soon{opacity:.55;pointer-events:none}
-.card.soon i{background:#5a62a8;color:#fff}
-.fbwrap{--line:#323a7a;--card:#171c4c;--paper:#10143a;--ink:#eef0ff;--muted:#a9aed6;--saffron:#7b3fe0;color:var(--ink)}
+.card .ic{flex:0 0 58px;height:58px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.card b{display:block;font-family:"Noto Serif Devanagari";font-size:18px}
+.card span{display:block;font-size:12.5px;color:var(--muted);line-height:1.4}
+.card .tag{display:inline-block;font-size:10.5px;color:#cfd3f5;border:1px dashed #4a52b0;border-radius:6px;padding:0 6px;margin-top:4px}
+.hide{display:none!important}
+.empty{color:var(--muted);font-size:14px;padding:6px 0}
+/* about */
+.about{margin-top:46px;display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
+.panel{background:#121738;border:1px solid var(--line);border-radius:20px;padding:20px}
+.verse{font-family:"Noto Serif Devanagari";font-size:clamp(17px,2.4vw,21px);color:#ffe3a3;line-height:1.8}
+.panel p{color:var(--muted);font-size:14px;margin:.4em 0}
+@media (max-width:800px){.about{grid-template-columns:1fr}}
 footer{text-align:center;color:var(--muted);font-size:12px;margin-top:30px}
 </style>
 </head>
 <body>
-<div class="top"><a href="https://sanskritmanthan.in/" target="_blank" rel="noopener">← sanskritmanthan.in</a><a href="https://sanskritmanthan.in/paninilokah/" target="_blank" rel="noopener">पाणिनिलोकः</a></div>
-<div class="wrap">
- <div class="hero">
-  <h1>क्रीडालोकः</h1>
-  <div class="en">Krīḍālokaḥ · the world of play</div>
-  <div class="verse">क्रीडया शिक्षते बालः क्रीडया वर्धते मतिः।<br>क्रीडालोके विहृत्यैव शास्त्रं स्वयमुपैति हि॥</div>
-  <div class="vm">Through play the child learns, through play the mind grows; wander in the world of play, and the śāstra comes to you by itself.</div>
-  <div class="review">These games are drafts for <b>peer review</b>. Please play them, then write to <a href="mailto:sanskritmanthan@gmail.com?subject=Kridalokah%20feedback">sanskritmanthan@gmail.com</a> with any error in forms, rules or play.</div>
- </div>
+<header class="top"><div class="in">
+  <a class="logo" href="/"><i>क्री</i><span><b>क्रीडालोकः</b><small>KRĪḌĀLOKAḤ · THE WORLD OF PLAY</small></span></a>
+  <nav class="nav"><a href="#games">Games</a><a href="#workshop">Coming soon</a><a href="#about">About</a><a class="out" href="https://sanskritmanthan.in/" target="_blank" rel="noopener">sanskritmanthan.in ↗</a></nav>
+</div></header>
 
- <section class="sec">
-  <h2>व्यूहX <small>VyuhX · strategy games</small></h2>
-  <p class="d">Battle formations of the Mahābhārata and the Arthaśāstra as board games: Cakravyūha, Makaravyūha, Padmavyūha and more.</p>
-  <div class="grid">
-   <a class="card" href="https://sanskritmanthan.in/vyuhx/" target="_blank" rel="noopener"><div class="ic" style="background:linear-gradient(135deg,#f7d36b,#ffb347)"><svg width="40" height="40" viewBox="0 0 40 40"><g fill="none" stroke="#3a2000" stroke-width="2.4"><circle cx="20" cy="20" r="16"/><circle cx="20" cy="20" r="10"/><circle cx="20" cy="20" r="4" fill="#3a2000"/></g></svg></div><div><b>व्यूहX</b><span>Vyūha strategy games — play against the computer or with friends, with a full guide.</span></div></a>
-  </div>
- </section>
+<section class="hero" aria-label="Featured games">
+  <div class="slides" id="slides"></div>
+  <div class="dots" id="dots"></div>
+</section>
 
- <section class="sec">
-  <h2>व्याकरणक्रीडाः <small>Grammar games · from पाणिनिलोकः</small></h2>
-  <p class="d">Play the forms of Pāṇinian grammar. Each game teaches a part of the Aṣṭādhyāyī; the lessons themselves are in पाणिनिलोकः.</p>
-  <div class="grid">
-   <a class="card" href="https://sanskritmanthan.in/paninilokah/krida.html" target="_blank" rel="noopener"><div class="ic" style="background:linear-gradient(135deg,#3fa7ff,#2ee6d6)"><svg width="44" height="40" viewBox="0 0 44 40"><g fill="#0d1030"><rect x="4" y="10" width="24" height="16" rx="3"/><rect x="28" y="14" width="12" height="12" rx="2"/><rect x="8" y="4" width="6" height="6"/></g><g fill="#fff"><circle cx="11" cy="30" r="4"/><circle cx="23" cy="30" r="4"/><circle cx="34" cy="30" r="4"/></g><rect x="0" y="35" width="44" height="2" fill="#0d1030"/></svg></div><div><b>व्याकरण-सङ्गमः</b><span>The Pāṇini trainset: junctions, points and sheds — route each word to its sūtra.</span></div></a>
+<main class="wrap">
+  <section id="continue-sec" class="hide">
+    <h3 class="sec">पुनरारभस्व <small>CONTINUE PLAYING</small></h3>
+    <div class="cont" id="continue"></div>
+  </section>
 
-   <a class="card" href="/rupavinyasa.html" target="_blank" rel="noopener"><div class="ic" style="background:linear-gradient(135deg,#4b3cc9,#7b3fe0)"><svg width="44" height="44" viewBox="0 0 44 44"><g fill="none" stroke="#dfe3ff" stroke-width="2"><path d="M7 6v28a5 5 0 0 0 10 0V6"/><path d="M27 6v28a5 5 0 0 0 10 0V6"/></g><g><circle cx="12" cy="33" r="4" fill="#ffc93c"/><circle cx="12" cy="24" r="4" fill="#ffc93c"/><circle cx="32" cy="33" r="4" fill="#ffc93c"/><circle cx="12" cy="15" r="4" fill="#ffc93c"/></g></svg></div><div><b>रूपविन्यासः<i>नूतनम्</i></b><span>Grammar ball sort: 24 levels — vacana, vibhakti, liṅga, lakāra, puruṣa, gaṇa, upasarga, kṛt, taddhita, sandhi, samāsa.</span></div></a>
+  <section id="games">
+    <h3 class="sec">क्रीडाः <small>THE GAMES</small></h3>
+    <p class="lead">Every move is a real Sanskrit form, checked against Pāṇini's sūtras. Pick a part of grammar, or play them all.</p>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="posters" id="flagship"></div>
+  </section>
 
-   <a class="card" href="/conveyor-belt.html" target="_blank" rel="noopener"><div class="ic" style="background:linear-gradient(135deg,#e05f5f,#ffb000)"><span style="font-size:30px">🧳</span></div><div><b>उद्गमभ्रमिः<i>नूतनम्</i></b><span>Arrivals hall: bags with verb forms ride the belt — hand each bag to the passenger holding its dhātu. 9 levels.</span></div></a>
+  <section id="workshop">
+    <h3 class="sec">निर्माणशाला <small>IN THE WORKSHOP · COMING SOON</small></h3>
+    <p class="lead">Being painted and built now, one game for each part of grammar.</p>
+    <div class="posters" id="soon"></div>
+  </section>
 
-   <a class="card" href="/airport.html" target="_blank" rel="noopener"><div class="ic" style="background:linear-gradient(135deg,#ffb000,#1f6fd1)"><svg width="44" height="44" viewBox="-30 -30 60 60"><path d="M0-28c3 0 4 4 4 9v8l22 12v5L4-1v14l7 6v4L0 20l-11 3v-4l7-6V-1l-22 7V1L-4-11v-8c0-5 1-9 4-9z" fill="#0d1030"/></svg></div><div><b>विमानपत्तनम्<i>नूतनम्</i></b><span>Airport check-in: read each passenger's verb form and issue the right gate and seat by dhātu, lakāra, puruṣa and vacana. 10 levels.</span></div></a>
+  <section id="classic">
+    <h3 class="sec">पुरातनक्रीडाः <small>CLASSIC GAMES · TO BE REPAINTED</small></h3>
+    <p class="lead">Our first games: the logic is complete; the paint and motion are coming.</p>
+    <div class="grid" id="classics"></div>
+    <p class="empty hide" id="none">No game in this group yet. More are in the workshop.</p>
+  </section>
 
-   <a class="card" href="/sutra-arrows/" target="_blank" rel="noopener"><div class="ic" style="background:#3a2414 url(/sutra-arrows/art/thumb.webp) center/cover"></div><div><b>सूत्रबाणाः · Sūtra Arrows<i>नूतनम्</i></b><span>Every arrow is one step of a real Pāṇinian derivation: loose them in the order the sūtras apply, from राम to रामेण, from भू to अभवत्. 46 levels: noun forms, लट्, other lakāras, kṛt forms and prefixed verbs.</span></div></a>
-   <a class="card" href="/vibhakti-blocks/" target="_blank" rel="noopener"><div class="ic" style="background:#2a1a0e url(/vibhakti-blocks/art/thumb.webp) center/cover"></div><div><b>विभक्ति-वापी · Vibhakti Blocks<i>नूतनम्</i></b><span>Drop noun forms into the row of their case, प्रथमा to सम्बोधनम्, and fill rows before the stepwell floods. 60 levels: a-, i-, u- and ṛ-stems, feminine and neuter, consonant stems and pronouns, plus a 2-minute test.</span></div></a>
-   <a class="card" href="/sandhi-run/" target="_blank" rel="noopener"><div class="ic" style="background:#10282c url(/sandhi-run/art/thumb.webp) center/cover"></div><div><b>सन्धि-धावनम् · Sandhi Run<i>नूतनम्</i></b><span>Run five painted worlds — temple, river ghāṭ, forest gurukula, Himālaya, royal library — joining sounds by Pāṇini’s sūtras. 63 levels: vowel, consonant and visarga sandhi, mixed practice, and joins from the Gītā, Rāmāyaṇa and Raghuvaṃśa.</span></div></a>
-   <a class="card" href="/sandhi2048.html" target="_blank" rel="noopener"><div class="ic" style="background:linear-gradient(135deg,#ff9f5a,#c77dff)"><span style="font:800 26px 'Noto Serif Devanagari';color:#0d1030">अ+इ</span></div><div><b>सन्धि-2048<i>नूतनम्</i></b><span>Slide vowel tiles and join them only by real vowel sandhi — dīrgha, guṇa, vṛddhi — to build औ.</span></div></a>
-   <a class="card" href="/varnamela.html" target="_blank" rel="noopener"><div class="ic" style="background:linear-gradient(135deg,#ff6b6b,#5aa9ff)"><span style="font:800 26px 'Noto Serif Devanagari';color:#0d1030">कखग</span></div><div><b>वर्णमेलनम्<i>नूतनम्</i></b><span>Match-three with the alphabet: line up letters of the same वर्ग. Five levels, the last without colours.</span></div></a>
-  </div>
- </section>
+  <section class="about" id="about">
+    <div class="panel">
+      <div class="verse">क्रीडया शिक्षते बालः क्रीडया वर्धते मतिः।<br>क्रीडालोके विहृत्यैव शास्त्रं स्वयमुपैति हि॥</div>
+      <p>Through play the child learns, through play the mind grows; wander in the world of play, and the śāstra comes to you by itself.</p>
+    </div>
+    <div class="panel">
+      <p><b style="color:var(--ink)">Drafts for peer review.</b> Please play, then write to <a href="mailto:sanskritmanthan@gmail.com?subject=Kridalokah%20feedback">sanskritmanthan@gmail.com</a> with any error in forms, rules or play.</p>
+      <p>Grammar from the vidyut-prakriyā Pāṇinian engine (MIT), as used in <a href="https://sanskritmanthan.in/paninilokah/" target="_blank" rel="noopener">Pāṇinilokaḥ</a>. Art painted with ChatGPT to our designs.</p>
+    </div>
+  </section>
+  <footer>Developed for jnanamanthan.in by Dr. Mantha Srinivasu with Claude (Anthropic) · क्रीडालोकः · kridalokah.in · a Sanskrit Manthan project</footer>
+</main>
 
- <section class="sec">
-  <h2>शब्दक्रीडाः <small>Word games</small></h2>
-  <p class="d">Word puzzles: a daily word to guess, hidden groups to find, and soon crosswords and citra-bandha puzzles.</p>
-  <div class="grid">
-   <a class="card" href="/padavid.html" target="_blank" rel="noopener"><div class="ic" style="background:linear-gradient(135deg,#3fae5a,#d4a72c)"><svg width="44" height="40" viewBox="0 0 44 40"><g font-family="serif" font-weight="800" font-size="13" text-anchor="middle"><rect x="1" y="12" width="13" height="16" rx="3" fill="#0d1030"/><rect x="15.5" y="12" width="13" height="16" rx="3" fill="#fff"/><rect x="30" y="12" width="13" height="16" rx="3" fill="#0d1030"/><text x="7.5" y="25" fill="#fff">प</text><text x="22" y="25" fill="#0d1030">द</text><text x="36.5" y="25" fill="#fff">म्</text></g></svg></div><div><b>पदविद्<i>नूतनम्</i></b><span>Guess the Sanskrit word in six tries — a new word every day, with akṣara, consonant and vowel clues.</span></div></a>
+<script>
+"use strict";
+const TABS=[["all","सर्वम्","All"],["sandhi","सन्धिः","Sandhi"],["nouns","सुबन्ताः","Nouns"],["verbs","तिङन्ताः","Verbs"],["prakriya","प्रक्रिया","Derivation"],["words","वर्णाः शब्दाः","Letters & words"],["verse","काव्यम्","Verse & sentence"],["strategy","व्यूहाः","Strategy"]];
+const FLAGSHIP=[
+ {href:"/sandhi-run/",art:"/sandhi-run/art/title.webp",thumb:"/sandhi-run/art/thumb.webp",sa:"सन्धि-धावनम्",en:"Sandhi Run",cat:["sandhi"],levels:"63 levels · 5 worlds",genre:"Runner",
+  desc:"Run through a temple, a river ghāṭ, a forest gurukula, the Himālaya and a royal library, casting each sound at the inscription that makes the right join.",
+  hero:"Run five painted worlds and join sounds by Pāṇini's sūtras: vowel, consonant and visarga sandhi, then joins from the Gītā and Rāmāyaṇa."},
+ {href:"/vibhakti-blocks/",art:"/vibhakti-blocks/art/title.webp",thumb:"/vibhakti-blocks/art/thumb.webp",sa:"विभक्ति-वापी",en:"Vibhakti Blocks",cat:["nouns"],levels:"60 levels · 8 stages",genre:"Block puzzle",
+  desc:"Drop noun forms into the row of their case, प्रथमा to सम्बोधनम्, and wash rows away before the stepwell floods.",
+  hero:"A block puzzle in an ancient stepwell: every block is a noun form, every row a vibhakti. From राम to the pronouns."},
+ {href:"/sutra-arrows/",art:"/sutra-arrows/art/title.webp",thumb:"/sutra-arrows/art/thumb.webp",sa:"सूत्रबाणाः",en:"Sūtra Arrows",cat:["prakriya","nouns","verbs"],levels:"46 levels · 5 stages",genre:"Arrow puzzle",
+  desc:"Every arrow is one step of a real derivation. Loose them in the order the sūtras apply, from राम to रामेण, from भू to अभवत्.",
+  hero:"Every arrow carries one step of a Pāṇinian derivation. Loose them in order and the word builds itself, sūtra by sūtra."}
+];
+const SOON=[
+ {sa:"वर्णसागरः",en:"Varṇa Saga",cat:["words"],glyph:"कखग",bg:"linear-gradient(135deg,#ff6f91,#ffc75f)",genre:"Match-3 saga",desc:"Match sweets carrying letters of one varga along a winding map: sthāna and prayatna, level by level."},
+ {sa:"रूप-डोकु",en:"Rūpa-doku",cat:["verbs","nouns"],glyph:"९×९",bg:"linear-gradient(135deg,#4facfe,#7f5af0)",genre:"Logic grid",desc:"Fill a puruṣa × vacana grid so that every row and column agrees: paradigms as Sudoku."},
+ {sa:"तीर्थयात्रा",en:"Tīrtha Yātrā",cat:["sandhi","nouns","verbs","words"],glyph:"⚀⚄",bg:"linear-gradient(135deg,#f6d365,#fda085)",genre:"Dice journey",desc:"Roll the dice round a painted map of India's tīrthas by cart, train, ship and plane; every square is a grammar challenge."},
+ {sa:"प्रत्ययशिल्पम्",en:"Pratyaya Craft",cat:["prakriya","words"],glyph:"+त्वा",bg:"linear-gradient(135deg,#43e97b,#38f9d7)",genre:"Merge",desc:"Merge dhātus and pratyayas into new words (kṛt and taddhita) to fill a collection book."},
+ {sa:"अमरयुग्मम्",en:"Amara Mahjong",cat:["words"],glyph:"अमर",bg:"linear-gradient(135deg,#a18cd1,#fbc2eb)",genre:"Tile pairs",desc:"Pair tiles that name the same thing, layer by layer, from the Amarakośa."},
+ {sa:"शब्दचक्रम्",en:"Śabda Wheel",cat:["words"],glyph:"☸",bg:"linear-gradient(135deg,#f093fb,#f5576c)",genre:"Word connect",desc:"Swipe letters round a wheel to make real Sanskrit words that fill a crossword."},
+ {sa:"धातुदुर्गम्",en:"Dhātu Fort",cat:["verbs"],glyph:"दुर्ग",bg:"linear-gradient(135deg,#ff9a44,#c0392b)",genre:"Tower defence",desc:"Towers accept one lakāra or puruṣa each; wrong verb forms break through the walls."},
+ {sa:"कारकमोक्षः",en:"Kāraka Escape",cat:["verse"],glyph:"🗝",bg:"linear-gradient(135deg,#30cfd0,#330867)",genre:"Escape room",desc:"Rooms open only when every word of the sentence stands in its kāraka role."}
+];
+const CLASSICS=[{"href": "https://sanskritmanthan.in/vyuhx/", "ic": "<div class=\"ic\" style=\"background:linear-gradient(135deg,#f7d36b,#ffb347)\"><svg width=\"40\" height=\"40\" viewBox=\"0 0 40 40\"><g fill=\"none\" stroke=\"#3a2000\" stroke-width=\"2.4\"><circle cx=\"20\" cy=\"20\" r=\"16\"/><circle cx=\"20\" cy=\"20\" r=\"10\"/><circle cx=\"20\" cy=\"20\" r=\"4\" fill=\"#3a2000\"/></g></svg></div>", "title": "व्यूहX", "desc": "Vyūha strategy games — play against the computer or with friends, with a full guide.", "cat": ["strategy"], "note": "on sanskritmanthan.in"}, {"href": "https://sanskritmanthan.in/paninilokah/krida.html", "ic": "<div class=\"ic\" style=\"background:linear-gradient(135deg,#3fa7ff,#2ee6d6)\"><svg width=\"44\" height=\"40\" viewBox=\"0 0 44 40\"><g fill=\"#0d1030\"><rect x=\"4\" y=\"10\" width=\"24\" height=\"16\" rx=\"3\"/><rect x=\"28\" y=\"14\" width=\"12\" height=\"12\" rx=\"2\"/><rect x=\"8\" y=\"4\" width=\"6\" height=\"6\"/></g><g fill=\"#fff\"><circle cx=\"11\" cy=\"30\" r=\"4\"/><circle cx=\"23\" cy=\"30\" r=\"4\"/><circle cx=\"34\" cy=\"30\" r=\"4\"/></g><rect x=\"0\" y=\"35\" width=\"44\" height=\"2\" fill=\"#0d1030\"/></svg></div>", "title": "व्याकरण-सङ्गमः", "desc": "The Pāṇini trainset: junctions, points and sheds — route each word to its sūtra.", "cat": ["prakriya"], "note": "on sanskritmanthan.in"}, {"href": "/airport.html", "ic": "<div class=\"ic\" style=\"background:linear-gradient(135deg,#ffb000,#1f6fd1)\"><svg width=\"44\" height=\"44\" viewBox=\"-30 -30 60 60\"><path d=\"M0-28c3 0 4 4 4 9v8l22 12v5L4-1v14l7 6v4L0 20l-11 3v-4l7-6V-1l-22 7V1L-4-11v-8c0-5 1-9 4-9z\" fill=\"#0d1030\"/></svg></div>", "title": "विमानपत्तनम्", "desc": "Airport check-in: read each passenger's verb form and issue the right gate and seat by dhātu, lakāra, puruṣa and vacana. 10 levels.", "cat": ["verbs"], "note": "repaint next"}, {"href": "/conveyor-belt.html", "ic": "<div class=\"ic\" style=\"background:linear-gradient(135deg,#e05f5f,#ffb000)\"><span style=\"font-size:30px\">🧳</span></div>", "title": "उद्गमभ्रमिः", "desc": "Arrivals hall: bags with verb forms ride the belt — hand each bag to the passenger holding its dhātu. 9 levels.", "cat": ["verbs"], "note": "repaint next"}, {"href": "/rupavinyasa.html", "ic": "<div class=\"ic\" style=\"background:linear-gradient(135deg,#4b3cc9,#7b3fe0)\"><svg width=\"44\" height=\"44\" viewBox=\"0 0 44 44\"><g fill=\"none\" stroke=\"#dfe3ff\" stroke-width=\"2\"><path d=\"M7 6v28a5 5 0 0 0 10 0V6\"/><path d=\"M27 6v28a5 5 0 0 0 10 0V6\"/></g><g><circle cx=\"12\" cy=\"33\" r=\"4\" fill=\"#ffc93c\"/><circle cx=\"12\" cy=\"24\" r=\"4\" fill=\"#ffc93c\"/><circle cx=\"32\" cy=\"33\" r=\"4\" fill=\"#ffc93c\"/><circle cx=\"12\" cy=\"15\" r=\"4\" fill=\"#ffc93c\"/></g></svg></div>", "title": "रूपविन्यासः", "desc": "Grammar ball sort: 24 levels — vacana, vibhakti, liṅga, lakāra, puruṣa, gaṇa, upasarga, kṛt, taddhita, sandhi, samāsa.", "cat": ["nouns", "verbs"], "note": "repaint planned"}, {"href": "/sandhi2048.html", "ic": "<div class=\"ic\" style=\"background:linear-gradient(135deg,#ff9f5a,#c77dff)\"><span style=\"font:800 26px 'Noto Serif Devanagari';color:#0d1030\">अ+इ</span></div>", "title": "सन्धि-2048", "desc": "Slide vowel tiles and join them only by real vowel sandhi — dīrgha, guṇa, vṛddhi — to build औ.", "cat": ["sandhi"], "note": ""}, {"href": "/padavid.html", "ic": "<div class=\"ic\" style=\"background:linear-gradient(135deg,#3fae5a,#d4a72c)\"><svg width=\"44\" height=\"40\" viewBox=\"0 0 44 40\"><g font-family=\"serif\" font-weight=\"800\" font-size=\"13\" text-anchor=\"middle\"><rect x=\"1\" y=\"12\" width=\"13\" height=\"16\" rx=\"3\" fill=\"#0d1030\"/><rect x=\"15.5\" y=\"12\" width=\"13\" height=\"16\" rx=\"3\" fill=\"#fff\"/><rect x=\"30\" y=\"12\" width=\"13\" height=\"16\" rx=\"3\" fill=\"#0d1030\"/><text x=\"7.5\" y=\"25\" fill=\"#fff\">प</text><text x=\"22\" y=\"25\" fill=\"#0d1030\">द</text><text x=\"36.5\" y=\"25\" fill=\"#fff\">म्</text></g></svg></div>", "title": "पदविद्", "desc": "Guess the Sanskrit word in six tries — a new word every day, with akṣara, consonant and vowel clues.", "cat": ["words"], "note": ""}, {"href": "/varga.html", "ic": "<div class=\"ic\" style=\"background:linear-gradient(135deg,#e9c348,#c495f0)\"><span style=\"font:800 26px 'Noto Serif Devanagari';color:#0d1030\">४×४</span></div>", "title": "वर्गचतुष्टयम्", "desc": "Sixteen words, four hidden groups: Amarakośa synonyms, pratyayas, lakāras, epic characters, sandhi, samāsa.", "cat": ["words"], "note": ""}, {"href": "/varnamela.html", "ic": "<div class=\"ic\" style=\"background:linear-gradient(135deg,#ff6b6b,#5aa9ff)\"><span style=\"font:800 26px 'Noto Serif Devanagari';color:#0d1030\">कखग</span></div>", "title": "वर्णमेलनम्", "desc": "Match-three with the alphabet: line up letters of the same वर्ग. Five levels, the last without colours.", "cat": ["words"], "note": ""}, {"href": "/anvaya.html", "ic": "<div class=\"ic\" style=\"background:linear-gradient(135deg,#ffc93c,#ff9f6b)\"><span style=\"font:800 17px 'Noto Serif Devanagari';color:#0d1030\">अन्वयः</span></div>", "title": "अन्वय-क्रीडा", "desc": "Arrange the words of a famous verse in prose (anvaya) order — Gītā, Raghuvaṃśa, Kumārasambhava, Hitopadeśa.", "cat": ["verse"], "note": ""}, {"href": "/chandas.html", "ic": "<div class=\"ic\" style=\"background:linear-gradient(135deg,#7fb2f0,#7fcf7f)\"><span style=\"font:800 26px 'Noto Serif Devanagari';color:#0d1030\">।ऽ</span></div>", "title": "छन्दोमापनम्", "desc": "Mark laghu and guru, then name the metre — from anuṣṭubh to mandākrāntā, śārdūlavikrīḍita and sragdharā.", "cat": ["verse"], "note": ""}, {"href": "/turaga.html", "ic": "<div class=\"ic\" style=\"background:linear-gradient(135deg,#f1e2bf,#c9a46a)\"><span style=\"font:800 26px 'Noto Serif Devanagari';color:#0d1030\">♞</span></div>", "title": "तुरगबन्धः", "desc": "A verse hidden on a chessboard: read it by knight’s moves, as in the citra-kāvya turaga-bandha.", "cat": ["verse"], "note": ""}];
 
-   <a class="card" href="/varga.html" target="_blank" rel="noopener"><div class="ic" style="background:linear-gradient(135deg,#e9c348,#c495f0)"><span style="font:800 26px 'Noto Serif Devanagari';color:#0d1030">४×४</span></div><div><b>वर्गचतुष्टयम्<i>नूतनम्</i></b><span>Sixteen words, four hidden groups: Amarakośa synonyms, pratyayas, lakāras, epic characters, sandhi, samāsa.</span></div></a>
-   <div class="card soon"><div class="ic" style="background:#2b2f6e"><svg width="40" height="40" viewBox="0 0 40 40"><g fill="none" stroke="#dfe3ff" stroke-width="2"><rect x="4" y="4" width="32" height="32"/><path d="M15 4v32M26 4v32M4 15h32M4 26h32"/></g></svg></div><div><b>शब्दजालम्<i>शीघ्रम्</i></b><span>Crosswords and word builders — coming soon.</span></div></div>
-
-  </div>
- </section>
-
- <section class="sec">
-  <h2>काव्यक्रीडाः <small>Verse games</small></h2>
-  <p class="d">Play with the verses themselves: their prose order, their metre, and a citra-kāvya hidden in knight's moves.</p>
-  <div class="grid">
-   <a class="card" href="/anvaya.html" target="_blank" rel="noopener"><div class="ic" style="background:linear-gradient(135deg,#ffc93c,#ff9f6b)"><span style="font:800 17px 'Noto Serif Devanagari';color:#0d1030">अन्वयः</span></div><div><b>अन्वय-क्रीडा<i>नूतनम्</i></b><span>Arrange the words of a famous verse in prose (anvaya) order — Gītā, Raghuvaṃśa, Kumārasambhava, Hitopadeśa.</span></div></a>
-   <a class="card" href="/turaga.html" target="_blank" rel="noopener"><div class="ic" style="background:linear-gradient(135deg,#f1e2bf,#c9a46a)"><span style="font:800 26px 'Noto Serif Devanagari';color:#0d1030">♞</span></div><div><b>तुरगबन्धः<i>नूतनम्</i></b><span>A verse hidden on a chessboard: read it by knight’s moves, as in the citra-kāvya turaga-bandha.</span></div></a>
-   <a class="card" href="/chandas.html" target="_blank" rel="noopener"><div class="ic" style="background:linear-gradient(135deg,#7fb2f0,#7fcf7f)"><span style="font:800 26px 'Noto Serif Devanagari';color:#0d1030">।ऽ</span></div><div><b>छन्दोमापनम्<i>नूतनम्</i></b><span>Mark laghu and guru, then name the metre — from anuṣṭubh to mandākrāntā, śārdūlavikrīḍita and sragdharā.</span></div></a>
-  </div>
- </section>
-
- <div id="feedback"></div>
- <div class="fbwrap"><div data-fb data-topic="Krīḍālokaḥ games — peer review"></div></div>
- <footer>© क्रीडालोकः · kridalokah.in · a Sanskrit Manthan project (sanskritmanthan.in)</footer>
-</div>
+const $=id=>document.getElementById(id);
+function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
+// ---- hero ----
+let cur=0,timer=0;
+function hero(){
+  const s=$("slides"),d=$("dots");
+  FLAGSHIP.forEach((g,i)=>{
+    const el=document.createElement("div");el.className="slide"+(i?"":" on");el.style.backgroundImage=`url(${g.art})`;
+    el.innerHTML=`<div class="txt"><div class="kick">${g.genre} · ${g.levels}</div><h2>${g.en}<span>${g.sa}</span></h2><p>${g.hero}</p><a class="btn play" href="${g.href}">Play</a> <a class="btn ghost" href="#games">All games</a></div>`;
+    s.append(el);
+    const b=document.createElement("button");b.setAttribute("aria-label","Show "+g.en);if(!i)b.className="on";b.onclick=()=>{go(i);restart()};d.append(b);
+  });
+  restart();
+}
+function go(i){const sl=$("slides").children,dt=$("dots").children;sl[cur].classList.remove("on");dt[cur].classList.remove("on");cur=i;sl[cur].classList.add("on");dt[cur].classList.add("on")}
+function restart(){clearInterval(timer);timer=setInterval(()=>go((cur+1)%FLAGSHIP.length),6500)}
+// ---- continue playing ----
+function progress(){
+  const out=[];
+  let sr=0;for(let w=0;w<5;w++){const v=+ls("sandhi-run-level-"+w)||0;sr+=v}
+  if(ls("sandhi-run-last")!==null||sr)out.push([FLAGSHIP[0],Math.min(1,sr/63),`${sr} of 63 levels`]);
+  const vb=+ls("vb-unlocked")||0;if(vb||ls("vb-stars-0"))out.push([FLAGSHIP[1],vb/60,`Level ${vb+1} of 60`]);
+  const sa=+ls("sa-unlocked")||0;if(sa||ls("sa-stars-0"))out.push([FLAGSHIP[2],sa/46,`Level ${sa+1} of 46`]);
+  if(!out.length)return;
+  $("continue-sec").classList.remove("hide");
+  $("continue").innerHTML=out.map(([g,f,t])=>`<a class="ci" href="${g.href}"><img src="${g.thumb}" alt=""><div style="flex:1"><b>${g.en} <span class="dv" style="color:#ffe3a3;font-weight:600">${g.sa}</span></b><div class="bar"><i style="width:${Math.round(f*100)}%"></i></div><small>${t}</small></div></a>`).join("");
+}
+// ---- grids ----
+function render(tab){
+  const has=g=>tab==="all"||g.cat.includes(tab);
+  const f=FLAGSHIP.filter(has),s=SOON.filter(has),c=CLASSICS.filter(has);
+  $("flagship").innerHTML=f.map(g=>`<a class="poster" href="${g.href}"><div class="art" style="background-image:url(${g.art})"><span class="badge">PLAY · NEW</span></div><div class="body"><b><small>${g.en}</small>${g.sa}</b><p>${g.desc}</p><div class="meta"><em>${g.genre}</em><em>${g.levels}</em></div></div></a>`).join("")||`<p class="empty">The flagship game for this part of grammar is in the workshop below.</p>`;
+  $("soon").innerHTML=s.map(g=>`<div class="poster soon" aria-disabled="true"><div class="art" style="background:${g.bg}">${g.glyph}<span class="badge">COMING SOON</span></div><div class="body"><b><small>${g.en}</small>${g.sa}</b><p>${g.desc}</p><div class="meta"><em>${g.genre}</em></div></div></div>`).join("");
+  $("workshop").classList.toggle("hide",!s.length);
+  $("classics").innerHTML=c.map(g=>`<a class="card" href="${g.href}"${g.href.startsWith("http")?' target="_blank" rel="noopener"':""}>${g.ic}<div><b>${g.title}</b><span>${g.desc}</span>${g.note?`<span class="tag">${g.note}</span>`:""}</div></a>`).join("");
+  $("classic").classList.toggle("hide",!c.length);
+  $("none").classList.toggle("hide",!!(f.length||s.length||c.length));
+}
+function tabs(){
+  const t=$("tabs");
+  t.innerHTML=TABS.map(([k,sa,en],i)=>`<button role="tab" data-k="${k}" class="${i?"":"on"}" aria-selected="${!i}"><span>${sa}</span>${en}</button>`).join("");
+  t.onclick=e=>{const b=e.target.closest("button");if(!b)return;[...t.children].forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-selected",x===b)});render(b.dataset.k)};
+}
+hero();progress();tabs();render("all");
+</script>
 </body>
 </html>
