@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tīrtha Yātrā · Krīḍālokaḥ · Sanskrit Manthan</title>
+<meta name="description" content="A dice journey round India's tīrthas: roll, travel by cart, train, ship and plane, and answer a grammar challenge on every square. Revision of sandhi, nouns, verbs and derivation.">
+<link rel="preload" href="art/board.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="../shared/music.js"></script>
+<script defer src="levels.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<main id="app">
+  <header class="bar">
+    <a class="brand" href="/"><i aria-hidden="true"></i> KRĪḌĀLOKAḤ <span>/</span> TĪRTHA YĀTRĀ</a>
+    <div class="actions">
+      <button id="sound" aria-pressed="true">Sound on</button>
+      <button id="home" hidden>Journeys</button>
+    </div>
+  </header>
+
+  <section id="intro" class="screen">
+    <div class="intro-copy">
+      <p class="kicker">A PILGRIMAGE OF GRAMMAR · <b lang="sa">तीर्थयात्रा</b></p>
+      <h1>Tīrtha Yātrā</h1>
+      <p class="lead">Roll the dice and travel round India's tīrthas, from Kedāranātha to Rāmeśvaram, by cart, train, ship and plane. Every square asks a quick question on what you have learnt in the other games: sandhi, noun forms, verb forms and derivation. Reach each tīrtha, answer its challenge, and collect it.</p>
+      <div class="cta">
+        <button id="play" class="primary">Set out</button>
+        <button id="test" class="ghost">Test yourself · 3 min</button>
+        <button id="how" class="ghost">How to play</button>
+      </div>
+      <div class="practice"><span>Practise one topic:</span> <button data-topic="sandhi" class="chip">सन्धिः</button><button data-topic="nouns" class="chip">सुबन्ताः</button><button data-topic="verbs" class="chip">तिङन्ताः</button><button data-topic="prakriya" class="chip">प्रक्रिया</button></div>
+      <p id="progress" class="muted"></p>
+    </div>
+    <div id="map" class="map" aria-label="Journeys"></div>
+    <footer class="credit">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with Claude (Anthropic) · Questions from the checked data of Sandhi Run, Vibhakti Blocks, Sūtra Arrows and the vidyut-prakriyā engine (MIT) · Font: Noto Sans Devanagari (SIL OFL)</footer>
+  </section>
+
+  <section id="help" class="screen" hidden>
+    <div class="card">
+      <h2>How to play</h2>
+      <ol>
+        <li><b>Tap the die</b> to roll. Your vehicle travels that many squares round the board.</li>
+        <li>On every square a <b>question card</b> opens: a sandhi, a noun form, a verb form or a step of a derivation. A right answer earns puṇya; a wrong one costs you a roll, and the card shows the right answer and why.</li>
+        <li>The four corners are <b>tīrthas</b>. Your vehicle always stops at a tīrtha. Answer its challenge to collect it; if you miss, you stay and try again with your next roll.</li>
+        <li><b>✦ Puṇya squares</b> give an extra roll for a right answer. <b>Vehicle squares</b> carry you three squares further.</li>
+        <li>Collect all four tīrthas of a journey before your rolls run out. Each journey has three rounds, each harder than the last.</li>
+        <li>Journeys open in turn: north by cart, west by train, south by ship, east by plane, and last the four dhāms.</li>
+        <li><b>Practise one topic</b> gives endless questions of one kind; <b>Test yourself</b> mixes all four for three minutes.</li>
+      </ol>
+      <button id="help-close" class="primary">Back</button>
+    </div>
+  </section>
+
+  <section id="play-screen" class="screen" hidden>
+    <div class="arena">
+      <div id="board" class="board" aria-label="Pilgrimage board">
+        <div id="squares"></div>
+        <div id="corners"></div>
+        <img id="token" class="token" alt="Your vehicle" src="art/token-cart.webp">
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <p class="kicker" id="j-tag"></p>
+          <h2 id="j-name" lang="sa"></h2>
+          <div class="tirthas" id="tirthas"></div>
+          <div class="stats"><div><small>ROLLS LEFT</small><b id="rolls"></b></div><div><small>PUṆYA</small><b id="punya">0</b></div></div>
+        </div>
+        <button id="dice" class="dice" aria-label="Roll the die"><i id="die-face"></i><span>Tap to roll</span></button>
+        <p id="toast" class="toast" aria-live="polite"></p>
+        <div class="tray-actions"><button id="pause" class="ghost">Pause</button></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="practice-screen" class="screen" hidden>
+    <div class="practice-head"><p class="kicker" id="p-tag"></p><h2 id="p-title"></h2><p class="muted" id="p-stats"></p></div>
+    <div id="p-slot"></div>
+  </section>
+
+  <div id="qcard" class="overlay q" hidden>
+    <div class="qframe">
+      <p class="qkind" id="q-kind"></p>
+      <h3 id="q-text" lang="sa"></h3>
+      <p class="qsub" id="q-sub" lang="sa"></p>
+      <div class="qopts" id="q-opts" lang="sa"></div>
+      <p class="qwhy" id="q-why" lang="sa"></p>
+      <button id="q-next" class="primary" hidden>Continue</button>
+    </div>
+  </div>
+
+  <div id="tut" class="tut" hidden>
+    <div class="tut-card"><p id="tut-text"></p><button id="tut-ok" class="primary">Got it</button></div>
+  </div>
+
+  <div id="end" class="overlay" hidden>
+    <div class="card end-card">
+      <p id="end-tag" class="kicker"></p>
+      <h2 id="end-title"></h2>
+      <p id="end-stars" class="stars"></p>
+      <p id="end-copy"></p>
+      <div id="end-cards" class="end-cards"></div>
+      <ul id="end-list" class="mistakes"></ul>
+      <div class="cta"><button id="end-next" class="primary"></button><button id="end-retry" class="ghost">Play again</button><button id="end-map" class="ghost">Journeys</button></div>
+    </div>
+  </div>
+</main>
+</body>
+</html>
