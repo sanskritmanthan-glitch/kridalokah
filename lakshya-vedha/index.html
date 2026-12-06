@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lakṣya-vedha · Krīḍālokaḥ · Sanskrit Manthan</title>
+<meta name="description" content="An archery contest of verb forms: a target wheel turns faster and faster, each segment carrying a verb form. Loose the arrow when the form the herald calls faces you. 40 levels, every form from the Pāṇinian engine.">
+<link rel="preload" href="art/arena.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="../shared/music.js"></script>
+<script defer src="levels.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<main id="app">
+  <header class="bar">
+    <a class="brand" href="/"><i aria-hidden="true"></i> KRĪḌĀLOKAḤ <span>/</span> LAKṢYA-VEDHA</a>
+    <div class="actions">
+      <button id="sound" aria-pressed="true">Sound on</button>
+      <button id="home" hidden>Levels</button>
+    </div>
+  </header>
+
+  <section id="intro" class="screen">
+    <div class="intro-copy">
+      <p class="kicker">THE ARCHERY CONTEST · <b lang="sa">लक्ष्यवेधः</b></p>
+      <h1>Lakṣya-vedha</h1>
+      <p class="lead">In the royal arena a target wheel turns, each segment carrying a verb form. The herald calls: <b lang="sa">लृट्!</b> Wait until <b lang="sa">गमिष्यति</b> swings round to face you, and loose the arrow. The wheel turns faster with every hit.</p>
+      <div class="cta">
+        <button id="play" class="primary">Play</button>
+        <button id="test" class="ghost">Test yourself · 3 min</button>
+        <button id="how" class="ghost">How to play</button>
+      </div>
+      <p id="progress" class="muted"></p>
+    </div>
+    <div id="map" class="map" aria-label="Levels"></div>
+    <footer class="credit">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with Claude (Anthropic) · Every form from the vidyut-prakriyā engine (MIT) · Font: Noto Sans Devanagari (SIL OFL)</footer>
+  </section>
+
+  <section id="help" class="screen" hidden>
+    <div class="card">
+      <h2>How to play</h2>
+      <ol>
+        <li>The <b>herald</b> calls a category: a lakāra, a puruṣa, a vacana, a pada, or in the last stage one exact form.</li>
+        <li>Exactly one segment of the wheel carries a form that fits the call.</li>
+        <li>The segment facing you, at the bottom of the wheel, is marked. When the right form reaches it, <b>loose the arrow</b>: tap the arena, the Loose button, or press Space.</li>
+        <li>Every shot uses an arrow from the quiver. Hit the number of targets shown before the quiver is empty.</li>
+        <li>A miss tells you what the form you hit really is. The wheel turns faster with every hit.</li>
+      </ol>
+      <button id="help-close" class="primary">Back</button>
+    </div>
+  </section>
+
+  <section id="play-screen" class="screen" hidden>
+    <div class="hud">
+      <div><small id="h-level"></small><b id="h-stage" lang="sa"></b></div>
+      <div><small>HITS</small><b id="h-hits"></b></div>
+      <div><small>ARROWS</small><b id="h-arrows"></b></div>
+    </div>
+    <div class="arena">
+      <div id="field" class="field">
+        <div id="call" class="call" lang="sa"></div>
+        <div id="wheel" class="wheel"><img id="wheelimg" src="art/target-wheel.webp" alt=""><div id="labels" lang="sa"></div><i class="mark"></i></div>
+        <img id="arrowfly" class="arrowfly" src="art/arrow.webp" alt="" hidden>
+        <img id="fx" class="fx" alt="" hidden>
+        <img class="bow" src="art/bow.webp" alt="">
+        <img class="quiver" src="art/quiver.webp" alt="">
+      </div>
+      <aside class="side">
+        <button id="loose" class="primary loose">🏹 Loose</button>
+        <p id="toast" class="toast" aria-live="polite"></p>
+        <div class="btns"><button id="pause" class="ghost">Pause</button></div>
+      </aside>
+    </div>
+    <div id="praise" class="praise" lang="sa"></div>
+  </section>
+
+  <div id="tut" class="tut" hidden>
+    <div class="tut-card"><p id="tut-text"></p><button id="tut-ok" class="primary">Got it</button></div>
+  </div>
+
+  <div id="end" class="overlay" hidden>
+    <div class="card end-card">
+      <p id="end-tag" class="kicker"></p>
+      <h2 id="end-title"></h2>
+      <p id="end-stars" class="stars"></p>
+      <p id="end-copy"></p>
+      <ul id="end-list" class="mistakes" lang="sa"></ul>
+      <div class="cta"><button id="end-next" class="primary"></button><button id="end-retry" class="ghost">Play again</button><button id="end-map" class="ghost">Levels</button></div>
+    </div>
+  </div>
+</main>
+</body>
+</html>
