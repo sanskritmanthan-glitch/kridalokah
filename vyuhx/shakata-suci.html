@@ -41,6 +41,17 @@ svg#B{width:100%;height:auto;display:block;touch-action:manipulation}
 #toast.on{opacity:1}
 .tgt{animation:pu 1s infinite}
 @keyframes pu{50%{opacity:.35}}
+
+/* painted art kit (ChatGPT artwork) */
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:url(/vyuhx/art/shakata/wide.webp) center/cover;opacity:.22;pointer-events:none}
+@media (orientation:portrait){body:before{background-image:url(/vyuhx/art/shakata/tall.webp)}}
+#B{filter:drop-shadow(0 8px 22px #000a)}
+.spin{transform-box:fill-box;transform-origin:center;animation:sspin 2.4s linear infinite}@keyframes sspin{to{transform:rotate(360deg)}}
+.setHero{margin:-4px 0 10px;height:120px;border-radius:12px;background:url(/vyuhx/art/shakata/title.webp) center 45%/cover;box-shadow:inset 0 -24px 24px -8px #0008}
+.vxfoot{max-width:1100px;margin:14px auto 22px;padding:0 14px;color:var(--muted);font-size:12px;text-align:center;opacity:.85}
+.winRide{position:fixed;left:-40vw;bottom:8vh;width:min(38vw,360px);z-index:60;pointer-events:none;animation:ride 3.2s ease-in forwards}
+@keyframes ride{to{left:110vw}}
+@media (prefers-reduced-motion:reduce){.winRide,.spin{animation:none}.winRide{display:none}}
 </style>
 <link rel="manifest" href="/vyuhx/manifest.webmanifest">
 <link rel="icon" href="/vyuhx/icon-192.png">
@@ -63,9 +74,11 @@ svg#B{width:100%;height:auto;display:block;touch-action:manipulation}
     <div class="card"><div id="log"></div></div>
   </div>
 </main>
+<div class="vxfoot">VyuhX · Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI)</div>
 
 <div class="modal" id="rules" style="align-items:flex-start"><div class="box">
   <button class="big" style="margin:0 0 12px" onclick="document.getElementById('rules').hidden=true">▶ Begin · आरम्भ</button>
+  <div class="setHero"></div>
   <h2>The fourteenth day</h2>
   <p>Arjuna has sworn to slay Jayadratha before the sun sets, or enter the fire himself. Droṇa hides Jayadratha deep inside a <b>Śakaṭa</b> (cart) formation, at the tip of a <b>Sūcī</b> (needle), walled in on three sides. This is a solo puzzle campaign: every guard moves by fixed rules, so each level can be solved by thinking ahead.</p>
   <h3>Your turn (one action)</h3>
@@ -338,7 +351,7 @@ function act(a){
     if(adj){toast('⚔️ The mahārathī is beside you! Move away or shoot him.');log('⚔️ <b>The mahārathī draws up beside your chariot.</b> He strikes all four boxes around him next turn: drive away or shoot him.')}
     else if(p[0]!==o[0]||p[1]!==o[1])log('म The mahārathī turns his chariot towards you.')})}
   S=n;
-  if(n.result==='win'){OVER=true;SND.win();const left=LV.sun-n.t;const stars=left>=Math.ceil((LV.sun-LV.best)*0.6)+1?3:left>=2?2:1;
+  if(n.result==='win'){OVER=true;SND.win();rideChariot();const left=LV.sun-n.t;const stars=left>=Math.ceil((LV.sun-LV.best)*0.6)+1?3:left>=2?2:1;
     const st=store.get('ss_stars')||{};st[LI]=Math.max(st[LI]||0,stars);store.set('ss_stars',st);
     toast(`🏹 Jayadratha falls! ${'★'.repeat(stars)}`);log(`🏹 <b>The Gāṇḍīva sings. Jayadratha falls</b> with ${left} turn${left===1?'':'s'} of daylight left: ${'★'.repeat(stars)}${'☆'.repeat(3-stars)}.`);window.__won=(window.__won||0)+1;
     const nx=LI+1;if(nx<LEVELS.length){const was=LI;setTimeout(()=>{if(OVER&&LI===was&&S.result==='win'){loadLevel(nx);try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){}toast(`▶ Level ${nx+1}: ${LEVELS[nx].n}`)}},2800)}
@@ -350,37 +363,38 @@ function act(a){
 const CS=56,OX=18,OY=96;
 const X=c=>OX+c*CS+CS/2,Y=r=>OY+r*CS+CS/2;
 let ACTS=[];
+function rideChariot(){try{const i=new Image();i.src='/vyuhx/art/chakra/chariot.webp';i.className='winRide';i.alt='';document.body.append(i);setTimeout(()=>i.remove(),3400)}catch(e){}}
 function draw(){
   ACTS=OVER?[]:actions(S);
   const dz=danger(S);
-  let s=`<defs><radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6c0"/><stop offset="1" stop-color="#ff9a1f"/></radialGradient><filter id="sh"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity=".5"/></filter></defs>
+  let s=`<defs><radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6c0"/><stop offset="1" stop-color="#ff9a1f"/></radialGradient><filter id="sh"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity=".5"/></filter><pattern id="pSand" width="112" height="112" patternUnits="userSpaceOnUse"><image href="/vyuhx/art/shakata/sand.webp" width="112" height="112"/></pattern><pattern id="pWall" width="56" height="56" patternUnits="userSpaceOnUse"><image href="/vyuhx/art/shakata/wall.webp" width="56" height="56"/></pattern></defs>
    <rect width="540" height="720" rx="22" fill="#2b1c10"/>`;
   // sky & sun track
   const frac=Math.min(1,S.t/LV.sun),sx=40+frac*460,sy=70-Math.sin(frac*Math.PI)*48;
   s+=`<path d="M40 74 Q 270 -26 500 74" fill="none" stroke="#f2c14e" stroke-width="2" stroke-dasharray="4 6" opacity=".5"/><text x="34" y="90" font-size="11" fill="#dcc7a8">east</text><text x="476" y="90" font-size="11" fill="#dcc7a8">west</text>`;
-  s+=S.ecl>0?`<circle cx="${sx}" cy="${sy}" r="17" fill="#222"/><circle cx="${sx}" cy="${sy}" r="19" fill="none" stroke="#9ad0ff" stroke-width="3" stroke-dasharray="3 3"/>`:`<circle cx="${sx}" cy="${sy}" r="16" fill="url(#sun)" filter="url(#sh)"/>`;
+  s+=S.ecl>0?`<circle cx="${sx}" cy="${sy}" r="18" fill="#222"/><image href="/vyuhx/art/shakata/sudarshana.webp" x="${sx-24}" y="${sy-24}" width="48" height="48" class="spin"/>`:`<image href="/vyuhx/art/shakata/sun.webp" x="${sx-22}" y="${sy-22}" width="44" height="44"/>`;
   s+=`<text x="270" y="40" text-anchor="middle" font-size="14" fill="#fff6ea" font-weight="700">☀️ ${Math.max(0,LV.sun-S.t)} turn${LV.sun-S.t===1?'':'s'} of daylight · 🏹 ${S.arrows}${S.eclUsed?'':' · Sudarśana ready'}</text>`;
   for(let r=0;r<LV.H;r++)for(let c=0;c<LV.W;c++){const w=LV.g[r][c]==='#',x=OX+c*CS,y=OY+r*CS;
-    if(w){s+=`<rect x="${x+1}" y="${y+1}" width="${CS-2}" height="${CS-2}" rx="6" fill="#6b4a2a" stroke="#3b2612" stroke-width="2"/><path d="M${x+6} ${y+CS/2} H${x+CS-6} M${x+CS/2} ${y+6} V${y+CS/2}" stroke="#3b2612" stroke-width="2" opacity=".5"/>`}
-    else{const dzh=dz.has(r+','+c);s+=`<rect x="${x+2}" y="${y+2}" width="${CS-4}" height="${CS-4}" rx="8" fill="${dzh?'#9b2d22':'#c9a46a'}" opacity="${dzh?.95:.85}"/>`}
+    if(w){s+=`<rect x="${x+1}" y="${y+1}" width="${CS-2}" height="${CS-2}" rx="6" fill="url(#pWall)" stroke="#2a180a" stroke-width="2"/>`}
+    else{const dzh=dz.has(r+','+c);s+=`<rect x="${x+2}" y="${y+2}" width="${CS-4}" height="${CS-4}" rx="8" fill="url(#pSand)"/>${dzh?`<rect x="${x+2}" y="${y+2}" width="${CS-4}" height="${CS-4}" rx="8" fill="#b3261e" opacity=".72"/>`:''}`}
   }
   // Jayadratha
   const jOut=S.ecl>0,[jr,jc]=jOut?LV.O:LV.J;
-  s+=`<g filter="url(#sh)"><circle cx="${X(jc)}" cy="${Y(jr)}" r="22" fill="#5b2d82" stroke="#f2c14e" stroke-width="3"/><text x="${X(jc)}" y="${Y(jr)+7}" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">ज</text></g>`;
+  s+=`<g filter="url(#sh)"><image href="/vyuhx/art/shakata/jaya.webp" x="${X(jc)-24}" y="${Y(jr)-24}" width="48" height="48"/><circle cx="${X(jc)+15}" cy="${Y(jr)-15}" r="8.5" fill="#5b2d82" stroke="#fff" stroke-width="1.5"/><text x="${X(jc)+15}" y="${Y(jr)-11}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">ज</text></g>`;
   if(!jOut)s+=`<text x="${X(LV.O[1])}" y="${Y(LV.O[0])+5}" text-anchor="middle" font-size="11" fill="#5a3a12">needle</text>`;
   // enemies
   LV.en.forEach((e,i)=>{if(S.hp[i]<=0)return;const[r,c]=epos(S,i),x=X(c),y=Y(r);
-    if(e.t==='C'){s+=`<g filter="url(#sh)"><rect x="${x-22}" y="${y-20}" width="44" height="38" rx="10" fill="#3d1f5c" stroke="#ff6b6b" stroke-width="3"/><text x="${x}" y="${y+8}" text-anchor="middle" font-size="20" font-weight="800" fill="#ffd6d6">म</text><text x="${x+17}" y="${y-14}" font-size="12">⚔️</text></g>`;return}
+    if(e.t==='C'){s+=`<g filter="url(#sh)"><circle cx="${x}" cy="${y}" r="25" fill="none" stroke="#ff6b6b" stroke-width="3"/><image href="/vyuhx/art/shakata/maharathi.webp" x="${x-24}" y="${y-24}" width="48" height="48"/><circle cx="${x+15}" cy="${y-15}" r="8.5" fill="#7a1d2e" stroke="#fff" stroke-width="1.5"/><text x="${x+15}" y="${y-11}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">म</text></g>`;return}
     const f=DIRS[enemyFace(e,S.k)];
-    if(e.t==='E')s+=`<g filter="url(#sh)"><ellipse cx="${x}" cy="${y}" rx="25" ry="21" fill="#7d7f86" stroke="#2c2d31" stroke-width="3"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">ग</text>${S.hp[i]<2?'<text x="'+(x+16)+'" y="'+(y-14)+'" font-size="13">💢</text>':''}</g>`;
-    else s+=`<g filter="url(#sh)"><circle cx="${x}" cy="${y}" r="19" fill="${e.t==='R'?'#b3261e':'#d9480f'}" stroke="#fff" stroke-width="2.5"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">${e.t==='R'?'ध':'प'}</text><path d="M${x+f[1]*20} ${y+f[0]*20} l${f[1]*8-f[0]*6} ${f[0]*8+f[1]*6} M${x+f[1]*20} ${y+f[0]*20} l${f[1]*8+f[0]*6} ${f[0]*8-f[1]*6}" stroke="#fff" stroke-width="3"/></g>`;
+    if(e.t==='E')s+=`<g filter="url(#sh)"><image href="/vyuhx/art/shakata/elephant.webp" x="${x-24}" y="${y-24}" width="48" height="48"/><circle cx="${x+15}" cy="${y-15}" r="8.5" fill="#55585f" stroke="#fff" stroke-width="1.5"/><text x="${x+15}" y="${y-11}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">ग</text>${S.hp[i]<2?'<text x="'+(x+16)+'" y="'+(y-14)+'" font-size="13">💢</text>':''}</g>`;
+    else s+=`<g filter="url(#sh)"><image href="/vyuhx/art/shakata/${e.t==='R'?'archer':'foot'}.webp" x="${x-21}" y="${y-21}" width="42" height="42"/><circle cx="${x+15}" cy="${y-15}" r="8.5" fill="${e.t==='R'?'#5d6b1e':'#c2410c'}" stroke="#fff" stroke-width="1.5"/><text x="${x+15}" y="${y-11}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">${e.t==='R'?'ध':'प'}</text><path d="M${x+f[1]*20} ${y+f[0]*20} l${f[1]*8-f[0]*6} ${f[0]*8+f[1]*6} M${x+f[1]*20} ${y+f[0]*20} l${f[1]*8+f[0]*6} ${f[0]*8-f[1]*6}" stroke="#fff" stroke-width="3"/></g>`;
   });
   // options (shooting targets are drawn last, on top of the pieces)
   let TG='';
   ACTS.forEach((a,k)=>{if(a.k==='move'){const[r,c]=a.to;s+=`<circle class="tgt opt" data-k="${k}" cx="${X(c)}" cy="${Y(r)}" r="10" fill="#7dff9a" stroke="#1d5a2a" stroke-width="2"/>`}
     if(a.k==='shoot'||a.k==='shootJ'){const[r,c]=a.at;TG+=`<g class="tgs"><circle cx="${X(c)}" cy="${Y(r)}" r="28" fill="none" stroke="#fff" stroke-width="9"/><circle cx="${X(c)}" cy="${Y(r)}" r="28" fill="none" stroke="#e8231a" stroke-width="5"><animate attributeName="r" values="26;31;26" dur="1s" repeatCount="indefinite"/></circle><path d="M${X(c)-36} ${Y(r)} h14 M${X(c)+22} ${Y(r)} h14 M${X(c)} ${Y(r)-36} v14 M${X(c)} ${Y(r)+22} v14" stroke="#e8231a" stroke-width="5" stroke-linecap="round"/><circle cx="${X(c)+24}" cy="${Y(r)-24}" r="13" fill="#e8231a" stroke="#fff" stroke-width="2"/><text x="${X(c)+24}" y="${Y(r)-19}" font-size="14" text-anchor="middle">🎯</text></g>`}});
   // Arjuna
-  const[ar,acn]=S.a;s+=`<g filter="url(#sh)"><rect x="${X(acn)-22}" y="${Y(ar)-18}" width="44" height="34" rx="9" fill="#e0a526" stroke="#fff" stroke-width="3"/><circle cx="${X(acn)-13}" cy="${Y(ar)+17}" r="7" fill="#5a3200" stroke="#fff" stroke-width="2"/><circle cx="${X(acn)+13}" cy="${Y(ar)+17}" r="7" fill="#5a3200" stroke="#fff" stroke-width="2"/><text x="${X(acn)}" y="${Y(ar)+6}" text-anchor="middle" font-size="18" font-weight="800" fill="#3b2000">अ</text><path d="M${X(acn)+10} ${Y(ar)-28} l0 12 M${X(acn)+4} ${Y(ar)-30} q6 6 12 0" stroke="#f2c14e" stroke-width="2.5" fill="none"/></g>`;
+  const[ar,acn]=S.a;s+=`<g filter="url(#sh)"><circle cx="${X(acn)}" cy="${Y(ar)}" r="27" fill="none" stroke="#f2c14e" stroke-width="3"/><image href="/vyuhx/art/shakata/arjuna.webp" x="${X(acn)-26}" y="${Y(ar)-26}" width="52" height="52"/><circle cx="${X(acn)+15}" cy="${Y(ar)-15}" r="8.5" fill="#1e3a8a" stroke="#fff" stroke-width="1.5"/><text x="${X(acn)+15}" y="${Y(ar)-11}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">अ</text></g>`;
   s+=TG;
   s+=`<rect id="hit" width="540" height="720" fill="transparent"/>`;
   $('B').innerHTML=s;
