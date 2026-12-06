@@ -44,6 +44,16 @@ select{background:#0c1730;color:var(--ink);border:1px solid #35588d;border-radiu
 .opt{cursor:pointer}
 .pulse{animation:pu 1s infinite}
 @keyframes pu{50%{opacity:.45}}
+
+/* painted art kit (ChatGPT artwork) */
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:url(/vyuhx/art/garuda/wide.webp) center/cover;opacity:.22;pointer-events:none}
+@media (orientation:portrait){body:before{background-image:url(/vyuhx/art/garuda/tall.webp)}}
+#B{filter:drop-shadow(0 8px 22px #000a)}
+.setHero{margin:-4px 0 10px;height:120px;border-radius:12px;background:url(/vyuhx/art/garuda/title.webp) center 40%/cover;box-shadow:inset 0 -24px 24px -8px #0008}
+.vxfoot{max-width:1100px;margin:14px auto 22px;padding:0 14px;color:var(--muted);font-size:12px;text-align:center;opacity:.85}
+.winRide{position:fixed;left:-40vw;bottom:8vh;width:min(38vw,360px);z-index:60;pointer-events:none;animation:ride 3.2s ease-in forwards}
+@keyframes ride{to{left:110vw}}
+@media (prefers-reduced-motion:reduce){.winRide{display:none}}
 </style>
 <link rel="manifest" href="/vyuhx/manifest.webmanifest">
 <link rel="icon" href="/vyuhx/icon-192.png">
@@ -64,8 +74,10 @@ select{background:#0c1730;color:var(--ink);border:1px solid #35588d;border-radiu
     <div class="card"><div id="log"></div></div>
   </div>
 </main>
+<div class="vxfoot">VyuhX · Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI)</div>
 
 <div class="modal" id="setup" hidden><div class="box">
+  <div class="setHero"></div>
   <h2>New flight</h2>
   <p style="margin:0 0 6px;color:var(--muted)">Two to four Garuḍas race one lap around the eagle formation.</p>
   <div id="seatRows"></div>
@@ -111,7 +123,9 @@ const GATES=[ // ordered: 1 right wing, 2 tail, 3 left wing, 0 beak (finish)
  {n:'tail',a:[12,23.8],b:[12,32]},
  {n:'left wing',a:[0,10.5],b:[10,10.5]},
  {n:'beak',a:[12,0],b:[12,6.4]}];
-const SEATS=[{c:'#ff5a4f',n:'Red'},{c:'#ffd23f',n:'Gold'},{c:'#4fd1ff',n:'Sky'},{c:'#b98cff',n:'Violet'}];
+const SEATS=[{c:'#ff5a4f',n:'Red'},{c:'#ffd23f',n:'Gold'},{c:'#4fd1ff',n:'Sky'},{c:'#5ad16e',n:'Green'}];
+const RC=['red','gold','sky','green'];
+function rideChariot(){try{const i=new Image();i.src='/vyuhx/art/chakra/chariot.webp';i.className='winRide';i.alt='';document.body.append(i);setTimeout(()=>i.remove(),3400)}catch(e){}}
 const START=[[13,3],[13,5],[15,4],[15,6]];
 function inPoly(x,y,P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[xi,yi]=P[i],[xj,yj]=P[j];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c}return c}
 const freeXY=(x,y)=>inPoly(x,y,OUTER)&&!inPoly(x,y,INNER);
@@ -191,18 +205,17 @@ function drawBoard(){
   let s=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d7cc9"/><stop offset="1" stop-color="#15335f"/></linearGradient>
    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffcf5a"/><stop offset="1" stop-color="#b8650f"/></linearGradient>
    <filter id="sh"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity=".45"/></filter></defs>
-   <rect width="600" height="800" rx="26" fill="#0b1930"/>
-   <path d="${polyD(OUTER)}" fill="url(#sky)" stroke="#8fc1ff" stroke-width="3"/>
+   <clipPath id="oc"><path d="${polyD(OUTER)}"/></clipPath><clipPath id="rr"><rect width="600" height="800" rx="26"/></clipPath>
+   <rect width="600" height="800" rx="26" fill="#0b1930"/><image href="/vyuhx/art/garuda/sky.webp" width="600" height="800" preserveAspectRatio="xMidYMid slice" clip-path="url(#rr)" opacity=".45"/>
+   <image href="/vyuhx/art/garuda/sky.webp" width="600" height="800" preserveAspectRatio="xMidYMid slice" clip-path="url(#oc)"/>
+   <path d="${polyD(OUTER)}" fill="#0b1e44" fill-opacity=".18" stroke="#ffd98a" stroke-width="3"/>
    ${GATES.map((g,k)=>`<line x1="${PX(g.a[0])}" y1="${PY(g.a[1])}" x2="${PX(g.b[0])}" y2="${PY(g.b[1])}" stroke="${k===3?'#fff':'#ffd23f'}" stroke-width="4" stroke-dasharray="8 6"/>`).join('')}
-   <path d="${polyD(INNER)}" fill="url(#gold)" stroke="#7a3b06" stroke-width="3" filter="url(#sh)"/>`;
-  // feather strokes on the formation
-  for(let k=0;k<5;k++){s+=`<path d="M${PX(13)} ${PY(9.6)} L${PX(17.6-k*.9)} ${PY(8.2+k*.45)}" stroke="#7a3b06" stroke-width="2" opacity=".45"/><path d="M${PX(11)} ${PY(9.6)} L${PX(6.4+k*.9)} ${PY(8.2+k*.45)}" stroke="#7a3b06" stroke-width="2" opacity=".45"/>`}
-  for(let k=0;k<4;k++){s+=`<path d="M${PX(12)} ${PY(20)} L${PX(9.8+k*1.45)} ${PY(24.6)}" stroke="#7a3b06" stroke-width="2" opacity=".4"/>`}
-  s+=`<circle cx="${PX(11.55)}" cy="${PY(7.3)}" r="3.5" fill="#fff"/><circle cx="${PX(12.45)}" cy="${PY(7.3)}" r="3.5" fill="#fff"/><path d="M${PX(11.6)} ${PY(6.2)} L${PX(12)} ${PY(5.1)} L${PX(12.4)} ${PY(6.2)}Z" fill="#d9480f"/>
-   <text x="${PX(12)}" y="${PY(17)}" text-anchor="middle" font-size="22" font-weight="800" fill="#5a2a00" opacity=".7">गरुडः</text>`;
+   <path d="${polyD(INNER)}" fill="#7a3b06" fill-opacity=".28" stroke="#ffcf5a" stroke-width="2" stroke-dasharray="5 4"/>`;
+  {const xs=INNER.map(p=>p[0]),ys=INNER.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),w=(x1-x0)*1.1,cx=(x0+x1)/2;
+   s+=`<image href="/vyuhx/art/garuda/eagle.webp" x="${PX(cx-w/2)}" y="${PY(y0-.3)}" width="${PX(cx+w/2)-PX(cx-w/2)}" height="${PY(y1+.2)-PY(y0-.3)}" preserveAspectRatio="none" filter="url(#sh)"/>`;}
   // gates
   GATES.forEach((g,k)=>{
-    const mx=(g.a[0]+g.b[0])/2,my=(g.a[1]+g.b[1])/2;s+=`<circle cx="${PX(mx)}" cy="${PY(my)}" r="13" fill="#0b1930" stroke="${k===3?'#fff':'#ffd23f'}" stroke-width="2"/><text x="${PX(mx)}" y="${PY(my)+5}" text-anchor="middle" font-size="13" font-weight="800" fill="${k===3?'#fff':'#ffd23f'}">${k===3?'🏁':k+1}</text>`});
+    const mx=(g.a[0]+g.b[0])/2,my=(g.a[1]+g.b[1])/2;s+=`<image href="/vyuhx/art/garuda/ring.webp" x="${PX(mx)-17}" y="${PY(my)-17}" width="34" height="44" filter="url(#sh)"/><circle cx="${PX(mx)}" cy="${PY(my)-2}" r="10" fill="#0b1930cc"/><text x="${PX(mx)}" y="${PY(my)+3}" text-anchor="middle" font-size="13" font-weight="800" fill="${k===3?'#fff':'#ffd23f'}">${k===3?'🏁':k+1}</text>`});
   // direction arrows
   [[18,2.5,0],[22,19,90],[12,29,180],[2,19,270]].forEach(([x,y,r])=>{s+=`<path d="M-10 -6 L4 0 L-10 6" stroke="#cfe6ff" stroke-width="3" fill="none" opacity=".7" transform="translate(${PX(x)} ${PY(y)}) rotate(${r})"/>`});
   // dots
@@ -211,7 +224,7 @@ function drawBoard(){
   $('B').innerHTML=s;
 }
 function birdSVG(b,i){const c=SEATS[i].c,x=PX(b.x),y=PY(b.y);const a=(b.vx||b.vy)?Math.atan2(b.vy,b.vx)*180/Math.PI:-90;
-  return`<g transform="translate(${x} ${y}) rotate(${a})" filter="url(#sh)"><path d="M14 0 L-8 -12 L-3 0 L-8 12 Z" fill="${c}" stroke="#fff" stroke-width="2.5"/><circle r="3" cx="5" fill="#fff"/></g>${b.stun?`<text x="${x}" y="${y-16}" text-anchor="middle" font-size="14">💫</text>`:''}`}
+  return`<g transform="translate(${x} ${y}) rotate(${a+90})" filter="url(#sh)"><circle r="19" fill="${c}" opacity=".6" stroke="#fff" stroke-width="2"/><image href="/vyuhx/art/garuda/rider-${RC[i]}.webp" x="-25" y="-22" width="50" height="44"/></g>${b.stun?`<text x="${x}" y="${y-16}" text-anchor="middle" font-size="14">💫</text>`:''}`}
 function draw(){
   let t='',bd='';
   G.birds.forEach((b,i)=>{if(!b)return;b.trail.forEach(([p,q],k)=>{t+=`<line x1="${PX(p[0])}" y1="${PY(p[1])}" x2="${PX(q[0])}" y2="${PY(q[1])}" stroke="${SEATS[i].c}" stroke-width="3" opacity="${.2+k*.12}" stroke-linecap="round"/>`});bd+=birdSVG(b,i)});
@@ -261,7 +274,7 @@ async function fly(o){
   if(r.crashed){SND.crash();toast(`💥 ${SEATS[i].n} crashes!`);log(`💥 ${nm(i)} crashes into the formation and loses a turn.`)}
   else SND.whoosh(Math.hypot(b.vx,b.vy));
   r.passed.forEach(k=>{SND.gate();if(k<3)log(`${nm(i)} passes gate ${k+1} (${GATES[k].n}).`)});
-  if(b.gate>=4&&!b.place){b.place=++G.places;SND.win();toast(`🏁 ${SEATS[i].n} finishes #${b.place}!`);log(`🏁 ${nm(i)} crosses the beak line: place #${b.place} in ${b.moves} moves.`);
+  if(b.gate>=4&&!b.place){b.place=++G.places;SND.win();if(b.place===1)rideChariot();toast(`🏁 ${SEATS[i].n} finishes #${b.place}!`);log(`🏁 ${nm(i)} crosses the beak line: place #${b.place} in ${b.moves} moves.`);
     if(G.places===1)window.__first={winner:i,moves:b.moves,round:G.round}}
   busy=false;updateSide();
   const left=G.birds.filter(x=>x&&!x.place).length;
