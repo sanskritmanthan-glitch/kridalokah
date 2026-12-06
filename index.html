@@ -189,7 +189,10 @@ const FLAGSHIP=[
   hero:"Defend the hill fort: every imp carries a verb form, every tower catches only its own lakāra, puruṣa, vacana or pada. All ten lakāras by the end."},
  {href:"/karaka-escape/",art:"/karaka-escape/art/title.webp",thumb:"/karaka-escape/art/thumb.webp",sa:"कारकमोक्षः",en:"Kāraka Escape",cat:["nouns"],levels:"40 rooms · 80 locks",genre:"Escape room",
   desc:"Every door of the palace is locked by a sentence; set each noun to its kāraka on the golden lock and turn the key: कर्ता, कर्म, करणम्, सम्प्रदानम्…",
-  hero:"Escape a palace of locked doors: every lock is a Sanskrit sentence, and it opens only when each noun stands in its kāraka role, with the sūtra for every role."}
+  hero:"Escape a palace of locked doors: every lock is a Sanskrit sentence, and it opens only when each noun stands in its kāraka role, with the sūtra for every role."},
+ {href:"/pralaya/",art:"/pralaya/art/title.webp",thumb:"/pralaya/art/thumb.webp",sa:"प्रलयः",en:"Pralaya",cat:["nouns"],levels:"40 levels · 42 stems",genre:"Rising flood",
+  desc:"Keep Manu's boat above the rising flood: hop from raft to raft by choosing the noun form the call asks for, राम · चतुर्थी · एकवचनम् → रामाय.",
+  hero:"The flood of the Matsya story is rising: hop Manu's boat from raft to raft by choosing the right noun form, from राम to युष्मद्, before the water reaches it."}
 ];
 const SOON=[
  {sa:"वर्णसागरः",en:"Varṇa Saga",cat:["words"],glyph:"कखग",bg:"linear-gradient(135deg,#ff6f91,#ffc75f)",genre:"Match-3 saga",desc:"Match sweets carrying letters of one varga along a winding map: sthāna and prayatna, level by level."},
@@ -223,6 +226,7 @@ function progress(){
   const ty=+ls("ty-unlocked")||0;if(ty||ls("ty-stars-0"))out.push([FLAGSHIP[4],ty/15,`Round ${ty+1} of 15`]);
   const pc=+ls("pc-unlocked")||0;if(pc||ls("pc-stars-0"))out.push([FLAGSHIP[5],pc/40,`Level ${pc+1} of 40`]);
   const am=+ls("am-unlocked")||0;if(am||ls("am-stars-0"))out.push([FLAGSHIP[6],am/40,`Level ${am+1} of 40`]);
+  const pr=+ls("pr-unlocked")||0;if(pr||ls("pr-stars-0"))out.push([FLAGSHIP[11],pr/40,`Level ${pr+1} of 40`]);
   const ke=+ls("ke-unlocked")||0;if(ke||ls("ke-stars-0"))out.push([FLAGSHIP[10],ke/40,`Room ${ke+1} of 40`]);
   const df=+ls("df-unlocked")||0;if(df||ls("df-stars-0"))out.push([FLAGSHIP[9],df/40,`Level ${df+1} of 40`]);
   const sw=+ls("sw-unlocked")||0;if(sw||ls("sw-stars-0"))out.push([FLAGSHIP[7],sw/474,`Wheel ${sw+1} of 474`]);

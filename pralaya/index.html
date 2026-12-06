@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pralaya · Krīḍālokaḥ · Sanskrit Manthan</title>
+<meta name="description" content="Keep Manu's boat above the rising flood: hop from lotus-leaf raft to raft by choosing the right noun form. 40 levels, 42 stems from राम to युष्मद्, every form from the Pāṇinian engine.">
+<link rel="preload" href="art/village.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="../shared/music.js"></script>
+<script defer src="levels.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<main id="app">
+  <header class="bar">
+    <a class="brand" href="/"><i aria-hidden="true"></i> KRĪḌĀLOKAḤ <span>/</span> PRALAYA</a>
+    <div class="actions">
+      <button id="sound" aria-pressed="true">Sound on</button>
+      <button id="home" hidden>Levels</button>
+    </div>
+  </header>
+
+  <section id="intro" class="screen">
+    <div class="intro-copy">
+      <p class="kicker">THE GREAT FLOOD · <b lang="sa">प्रलयः</b></p>
+      <h1>Pralaya</h1>
+      <p class="lead">The flood of the Matsya story is rising round the village. Keep Manu's boat afloat: every call asks for one noun form, <b lang="sa">राम · चतुर्थी · एकवचनम्</b>, and only the raft that carries <b lang="sa">रामाय</b> will hold the boat. Every right raft pushes the water back.</p>
+      <div class="cta">
+        <button id="play" class="primary">Play</button>
+        <button id="test" class="ghost">Test yourself · 3 min</button>
+        <button id="how" class="ghost">How to play</button>
+      </div>
+      <p id="progress" class="muted"></p>
+    </div>
+    <div id="map" class="map" aria-label="Levels"></div>
+    <footer class="credit">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with Claude (Anthropic) · Every form from the vidyut-prakriyā engine (MIT) · Font: Noto Sans Devanagari (SIL OFL)</footer>
+  </section>
+
+  <section id="help" class="screen" hidden>
+    <div class="card">
+      <h2>How to play</h2>
+      <ol>
+        <li>The <b>call</b> at the top names a stem, a vibhakti and a vacana: <b lang="sa">हरि · षष्ठी · एकवचनम्</b>.</li>
+        <li>Tap the <b>raft</b> in the next row that carries that form (<b lang="sa">हरेः</b>). The boat hops onto it and the water falls back.</li>
+        <li>A wrong raft sinks, the water surges, and the message tells you what that form really is.</li>
+        <li>The water rises all the time. If it reaches the boat, the level is lost.</li>
+        <li>Four right rafts in a row bring the golden fish <b>Matsya</b>, who pushes the flood far back.</li>
+        <li><b>Table</b> shows the full declension of the stem; the flood waits while it is open.</li>
+      </ol>
+      <button id="help-close" class="primary">Back</button>
+    </div>
+  </section>
+
+  <section id="play-screen" class="screen" hidden>
+    <div class="hud">
+      <div><small id="h-level"></small><b id="h-stage" lang="sa"></b></div>
+      <div><small>RAFTS</small><b id="h-rows"></b></div>
+      <div><small>STREAK</small><b id="h-streak"></b></div>
+    </div>
+    <div class="arena">
+      <div id="field" class="field">
+        <div id="call" class="call" lang="sa"></div>
+        <div id="rafts"></div>
+        <img id="boat" class="boat" src="art/manu-boat.webp" alt="Manu's boat">
+        <img id="matsya" class="matsya" src="art/matsya.webp" alt="" hidden>
+        <div id="water" class="water"><i></i></div>
+      </div>
+      <aside class="side">
+        <p id="toast" class="toast" aria-live="polite"></p>
+        <div class="btns"><button id="table" class="ghost">Table</button><button id="pause" class="ghost">Pause</button></div>
+      </aside>
+    </div>
+    <div id="praise" class="praise" lang="sa"></div>
+  </section>
+
+  <div id="tableview" class="overlay" hidden>
+    <div class="bookframe">
+      <h2 id="tb-title" lang="sa"></h2>
+      <div id="tb" lang="sa"></div>
+      <button id="tb-close" class="primary">Close</button>
+    </div>
+  </div>
+
+  <div id="tut" class="tut" hidden>
+    <div class="tut-card"><p id="tut-text"></p><button id="tut-ok" class="primary">Got it</button></div>
+  </div>
+
+  <div id="end" class="overlay" hidden>
+    <div class="card end-card">
+      <p id="end-tag" class="kicker"></p>
+      <h2 id="end-title"></h2>
+      <p id="end-stars" class="stars"></p>
+      <p id="end-copy"></p>
+      <ul id="end-list" class="mistakes" lang="sa"></ul>
+      <div class="cta"><button id="end-next" class="primary"></button><button id="end-retry" class="ghost">Play again</button><button id="end-map" class="ghost">Levels</button></div>
+    </div>
+  </div>
+</main>
+</body>
+</html>
