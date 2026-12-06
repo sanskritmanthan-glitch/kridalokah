@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mirror Palace · Krīḍālokaḥ · Sanskrit Manthan</title>
+<meta name="description" content="In a palace hall of mirrors every sentence shows its reflection in another voice: रामः ग्रन्थं पठति → रामेण ग्रन्थः पठ्यते. Choose the true reflection, कर्तरि, कर्मणि or भावे, before the lamp burns down. 40 levels, 245 sentences.">
+<link rel="preload" href="art/palace.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="../shared/music.js"></script>
+<script defer src="levels.js"></script>
+<script defer src="game.js"></script>
+<script defer src="/shared/notice.js"></script>
+</head>
+<body>
+<main id="app">
+  <header class="bar">
+    <a class="brand" href="/"><i aria-hidden="true"></i> KRĪḌĀLOKAḤ <span>/</span> MIRROR PALACE</a>
+    <div class="actions">
+      <button id="sound" aria-pressed="true">Sound on</button>
+      <button id="home" hidden>Levels</button>
+    </div>
+  </header>
+
+  <section id="intro" class="screen">
+    <div class="intro-copy">
+      <p class="kicker">THE HALL OF MIRRORS · <b lang="sa">दर्पणप्रासादः</b></p>
+      <h1>Mirror Palace</h1>
+      <p class="lead">In the śīśa-mahal every sentence shows its reflection in another voice. <b lang="sa">रामः ग्रन्थं पठति</b> becomes <b lang="sa">रामेण ग्रन्थः पठ्यते</b>; <b lang="sa">बालकः हसति</b> becomes <b lang="sa">बालकेन हस्यते</b>. Only one mirror shows the true reflection; the others each hide one slip. Choose before the lamp burns down.</p>
+      <div class="cta">
+        <button id="play" class="primary">Play</button>
+        <button id="test" class="ghost">Test yourself · 3 min</button>
+        <button id="how" class="ghost">How to play</button>
+      </div>
+      <p id="progress" class="muted"></p>
+    </div>
+    <div id="map" class="map" aria-label="Levels"></div>
+    <footer class="credit">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI) · Forms derived with Vidyut Prakriyā (Ambuda) · Font: Noto Sans Devanagari (SIL OFL)</footer>
+  </section>
+
+  <section id="help" class="screen" hidden>
+    <div class="card">
+      <h2>How to play</h2>
+      <ol>
+        <li>The <b>sentence</b> at the top is in one voice (कर्तरि, कर्मणि or भावे); the label says which voice its reflection must be in.</li>
+        <li>Each <b>mirror</b> shows a reflection. Tap the true one: in कर्मणि the doer goes into the third case, the object into the first, and the verb agrees with the object; in भावे the verb is always third person singular.</li>
+        <li>A wrong mirror clouds over and tells you its slip.</li>
+        <li>The <b>lamp</b> burns down all the time. Every true reflection adds oil; every wrong one takes some. Find the number of reflections shown at the top before the flame goes out.</li>
+        <li>On a keyboard, keys 1–4 pick the mirrors from the left.</li>
+      </ol>
+      <button id="help-close" class="primary">Back</button>
+    </div>
+  </section>
+
+    <section id="play-screen" class="screen" hidden>
+    <div class="hud">
+      <div><small id="h-level"></small><b id="h-stage" lang="sa"></b></div>
+      <div><small>REFLECTIONS</small><b id="h-got"></b></div>
+      <div><small>OIL</small><span class="oil"><i id="oil"></i></span></div>
+      <button id="pause" class="ghost">Pause</button>
+    </div>
+    <div id="hall" class="hall">
+      <div class="src"><img id="lamp" src="art/lamp-full.webp" alt=""><div><small id="voice"></small><p id="sent" lang="sa"></p></div></div>
+      <div id="mirrors" lang="sa"></div>
+      <p id="toast" class="toast" aria-live="polite"></p>
+    </div>
+    <div id="praise" class="praise" lang="sa"></div>
+  </section>
+
+  <div id="tut" class="tut" hidden>
+    <div class="tut-card"><p id="tut-text"></p><button id="tut-ok" class="primary">Got it</button></div>
+  </div>
+
+  <div id="end" class="overlay" hidden>
+    <div class="card end-card">
+      <p id="end-tag" class="kicker"></p>
+      <h2 id="end-title"></h2>
+      <p id="end-stars" class="stars"></p>
+      <p id="end-copy"></p>
+      <ul id="end-list" class="mistakes" lang="sa"></ul>
+      <div class="cta"><button id="end-next" class="primary"></button><button id="end-retry" class="ghost">Play again</button><button id="end-map" class="ghost">Levels</button></div>
+    </div>
+  </div>
+</main>
+</body>
+</html>
