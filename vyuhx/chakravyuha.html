@@ -64,6 +64,18 @@ select{background:#1d1229;color:var(--ink);border:1px solid #6b4b8a;border-radiu
 #lvList{display:grid;gap:6px;max-height:46vh;overflow:auto}.lvb{display:flex;align-items:center;gap:8px;text-align:left;padding:8px 10px;border-radius:10px;border:1px solid #6a4a2c;background:#2b1d12;color:#f3e7d3;font:inherit;cursor:pointer}.lvb b{color:#f2c14e;width:22px}.lvb i{margin-left:auto;font-style:normal;color:#f2c14e;letter-spacing:1px}.lvb.cur{outline:2px solid #f2c14e}.lvb:disabled{opacity:.45}
 @keyframes gl{0%,100%{opacity:1}50%{opacity:.55}}
 .brand{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.5px;color:#1b1026;background:linear-gradient(90deg,#f7d36b,#ffb347);border-radius:6px;padding:2px 7px;margin-bottom:3px}.brand i{font-style:normal;font-weight:600;color:#3b2000}
+
+/* painted art kit (ChatGPT artwork) */
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:url(/vyuhx/art/chakra/wide.webp) center/cover;opacity:.22;pointer-events:none}
+@media (orientation:portrait){body:before{background-image:url(/vyuhx/art/chakra/tall.webp)}}
+#B{filter:drop-shadow(0 8px 22px #000a)}
+.coreImg{animation:corespin 60s linear infinite;transform-origin:center;transform-box:fill-box}
+@keyframes corespin{to{transform:rotate(360deg)}}
+.setHero{margin:-4px 0 10px;height:120px;border-radius:12px;background:url(/vyuhx/art/chakra/title.webp) center 45%/cover;box-shadow:inset 0 -24px 24px -8px #0008}
+.vxfoot{max-width:1100px;margin:14px auto 22px;padding:0 14px;color:var(--muted);font-size:12px;text-align:center;opacity:.85}
+.winRide{position:fixed;left:-40vw;bottom:8vh;width:min(38vw,360px);z-index:60;pointer-events:none;animation:ride 3.2s ease-in forwards}
+@keyframes ride{to{left:110vw}}
+@media (prefers-reduced-motion:reduce){.coreImg{animation:none}.winRide{display:none}}
 </style>
 <link rel="manifest" href="/vyuhx/manifest.webmanifest">
 <link rel="icon" href="/vyuhx/icon-192.png">
@@ -88,8 +100,10 @@ select{background:#1d1229;color:var(--ink);border:1px solid #6b4b8a;border-radiu
     <div class="card"><div id="log"></div></div>
   </div>
 </main>
+<div class="vxfoot">VyuhX · Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI)</div>
 
 <div class="modal" id="setup" hidden><div class="box">
+  <div class="setHero"></div>
   <h2>Chakravyūha</h2>
   <div class="modeSw"><button id="mB" class="on">⚔️ Battle</button><button id="mT">🧘 Abhimanyu's trial</button></div>
   <div id="modeTrial" hidden>
@@ -118,10 +132,10 @@ select{background:#1d1229;color:var(--ink);border:1px solid #6b4b8a;border-radiu
   <p>Bring <b>two of your warriors</b> into the <b>Garbha</b> (the core) and then your <b>Rāja</b>. The army whose Rāja enters first wins. The Rāja cannot enter before his two escorts are inside.</p>
   <h3>Your army of five</h3>
   <ul>
-   <li><b>रा Rāja</b> (gold crown ring): the king. Your warriors on his box or right beside him cannot be captured. If <i>he</i> is captured, your army sits out its next turn.</li>
-   <li><b>म Mantrī</b> (dotted ring): knows the secret of the doors. A door he stands on stays open for your army even after the wheel turns, so others can follow him in.</li>
-   <li><b>से Senādhyakṣa</b> (dashed dark ring): the only one who can fight the guardians. Land exactly on a guardian with a <b>5 or 6</b> to defeat him.</li>
-   <li><b>यो Yoddhā ×2</b>: when both stand on one box they form a <b>wall</b> (square outline): no enemy can pass or land there, and guardians cannot stop on it.</li>
+   <li><b>रा Rāja</b> (crown token, gold ring): the king. Your warriors on his box or right beside him cannot be captured. If <i>he</i> is captured, your army sits out its next turn.</li>
+   <li><b>म Mantrī</b> (scroll token, dotted ring): knows the secret of the doors. A door he stands on stays open for your army even after the wheel turns, so others can follow him in.</li>
+   <li><b>से Senādhyakṣa</b> (conch token, dashed dark ring): the only one who can fight the guardians. Land exactly on a guardian with a <b>5 or 6</b> to defeat him.</li>
+   <li><b>यो Yoddhā ×2</b> (sword-and-shield token): when both stand on one box they form a <b>wall</b> (square outline): no enemy can pass or land there, and guardians cannot stop on it.</li>
   </ul>
   <p>In camp the Rāja sits in the middle, the two Yoddhās in front, the Mantrī and Senādhyakṣa behind.</p>
   <h3>The board</h3>
@@ -188,6 +202,8 @@ const ROLE={
  sena:{n:'Senādhyakṣa',s:'सेनाध्यक्षः',a:'से',r:15,w:1.2},
  yoddha:{n:'Yoddhā',s:'योद्धा',a:'यो',r:13,w:1}};
 const ORDER=['raja','mantri','sena','yoddha','yoddha'];
+const CAMP=['red','green','blue'];
+function rideChariot(){try{const i=new Image();i.src='/vyuhx/art/chakra/chariot.webp';i.className='winRide';i.alt='';document.body.append(i);setTimeout(()=>i.remove(),3400)}catch(e){}}
 const KN={entry:[1,6],need:2};window.KN=KN;
 /* ---------- Abhimanyu's trial: ten solo levels; the dice of each level follow a fixed sequence, so a level is a fair puzzle ---------- */
 const TRIAL=[
@@ -342,7 +358,7 @@ function drawBoard(){
    <radialGradient id="gCore" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#fff7c2"/><stop offset=".6" stop-color="#f2c14e"/><stop offset="1" stop-color="#b8790f"/></radialGradient>
    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity=".35"/></filter>
   </defs>`;
-  s+=`<circle cx="${C}" cy="${C}" r="505" fill="url(#gBg)" stroke="#7a4b1c" stroke-width="6"/>`;
+  s+=`<image href="/vyuhx/art/chakra/board.webp" x="-12" y="-12" width="1024" height="1024" preserveAspectRatio="xMidYMid slice"/>`;
   // venue wedges: each seat owns 60° centred on its start line
   SEATS.forEach((c,si)=>{
     const a1=lineAng(si)-60,a2=a1+120,on=G&&G.seats[si].type!=='off';
@@ -370,21 +386,19 @@ function drawBoard(){
       s+=`<g id="m${k}_${si}"></g>`;
     }else{
       const ow=SEATS.find(q=>q.line===Math.round(i/L[k])%6);
-      s+=`<circle cx="${x}" cy="${y}" r="${cr}" fill="#fffaf0" stroke="${line?(ow?ow.c:'#8a5a2b'):'#c79a63'}" stroke-width="${line?3:1.6}"/>`;
+      s+=`<circle cx="${x}" cy="${y}" r="${cr}" fill="#fff4dc" fill-opacity=".92" stroke="${line?(ow?ow.c:'#8a5a2b'):'#c79a63'}" stroke-width="${line?3:1.6}"/>`;
     }
   }});
   // core
-  s+=`<circle cx="${C}" cy="${C}" r="${CR}" fill="url(#gCore)" stroke="#7a4b1c" stroke-width="4" filter="url(#sh)"/>`;
-  for(let p=0;p<8;p++){const a=p*45;s+=`<ellipse cx="${C}" cy="${C-44}" rx="13" ry="30" fill="#fff" opacity=".18" transform="rotate(${a} ${C} ${C})"/>`}
-  s+=`<text x="${C}" y="${C+8}" text-anchor="middle" font-size="22" font-weight="700" fill="#5a2d00" opacity=".55">गर्भः</text>`;
+  s+=`<circle cx="${C}" cy="${C}" r="${CR}" fill="#3b1d0a" opacity=".35" filter="url(#sh)"/><image href="/vyuhx/art/chakra/core.webp" x="${C-CR*1.18}" y="${C-CR*1.18}" width="${CR*2.36}" height="${CR*2.36}" class="coreImg"/>`;
   // camps
   SEATS.forEach((c,si)=>{const on=G&&G.seats[si].type!=='off';const[x,y]=xy(464,lineAng(si));
-    s+=`<g opacity="${on?1:.25}"><circle cx="${x}" cy="${y}" r="${on?46:36}" fill="${c.l}" stroke="${c.c}" stroke-width="4" filter="url(#sh)"/>${campSlots(si)}</g>`});
+    const cr=on?52:40;s+=`<g opacity="${on?1:.3}"><image href="/vyuhx/art/chakra/camp-${CAMP[si]}.webp" x="${x-cr}" y="${y-cr}" width="${cr*2}" height="${cr*2}" filter="url(#sh)"/>${campSlots(si)}</g>`});
   s+=`<g id="gates"></g><g id="toks"></g>`;
   $('B').innerHTML=s;
   drawGates();
 }
-function campSlots(si){let s='';ORDER.forEach((r,ti)=>{const[x,y]=campXY(si,ti);s+=`<circle cx="${x}" cy="${y}" r="${ROLE[r].r+2}" fill="#fff" stroke="${SEATS[si].c}" stroke-width="1.5" stroke-dasharray="3 2" opacity=".8"/>`});return s}
+function campSlots(si){let s='';ORDER.forEach((r,ti)=>{const[x,y]=campXY(si,ti);s+=`<circle cx="${x}" cy="${y}" r="${ROLE[r].r+2}" fill="#fff3" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 2" opacity=".9"/>`});return s}
 function campXY(si,ti){ // Rāja in the middle, two Yoddhās in front, Mantrī and Senādhyakṣa behind
   const a=lineAng(si),[cx,cy]=xy(464,a),ux=-Math.cos(rad(a)),uy=-Math.sin(rad(a)),tx=-uy,ty=ux;
   const P=[[0,0],[-21,-18],[-21,18],[21,-17],[21,17]][ti];
@@ -415,8 +429,7 @@ function pieceSVG(si,t,x,y,r,can){
   if(t.role==='mantri')ring=`<circle cx="${x}" cy="${y}" r="${r+3}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="1.5 3"/>`;
   const crown=t.role==='raja'?`<path d="M${x-r*.6},${y-r*.45} l${r*.3},${-r*.55} l${r*.3},${r*.35} l${r*.3},${-r*.35} l${r*.3},${r*.55}z" fill="#ffe27a" stroke="#7a4b1c" stroke-width="1"/>`:'';
   return`<g class="tok${can?' can':''}" data-k="${si}_${t._ti}">${can?`<circle class="halo" cx="${x}" cy="${y}" r="${r+6}" fill="none" stroke="#fff" stroke-width="4"/>`:''}
-   <circle cx="${x}" cy="${y+3}" r="${r}" fill="#0005"/>${ring}<circle cx="${x}" cy="${y}" r="${r}" fill="${c.c}" stroke="#fff" stroke-width="2.5"/>${crown}
-   <text x="${x}" y="${y+(t.role==='raja'?r*.62:r*.38)}" text-anchor="middle" font-size="${r*(t.role==='raja'?.8:.95)}" font-weight="700" fill="#fff">${ro.a}</text>
+   <circle cx="${x}" cy="${y+3}" r="${r}" fill="#0005"/>${ring}<image href="/vyuhx/art/chakra/${CAMP[si]}-${t.role}.webp" x="${x-r*1.12}" y="${y-r*1.12}" width="${r*2.24}" height="${r*2.24}"/>
    ${can?`<circle cx="${x}" cy="${y}" r="${hit}" fill="transparent"/>`:''}</g>`;
 }
 function drawTokens(hl){
@@ -425,9 +438,7 @@ function drawTokens(hl){
   G.seats.forEach((s,si)=>s.tokens.forEach((t,ti)=>{if(t.w!=='ring')return;const key=t.k+'_'+t.i;if(!groups.has(key))groups.set(key,[]);groups.get(key).push([si,ti])}));
   let h='';
   (G.rathis||[]).forEach(r=>{if(!r.alive)return;const[x,y]=cellXY(r.k,r.i),cr=CELL[r.k]+3;
-    h+=`<g class="rathi"><circle cx="${x}" cy="${y+3}" r="${cr}" fill="#0006"/><circle cx="${x}" cy="${y}" r="${cr}" fill="#2b1636" stroke="#f2c14e" stroke-width="3"/>
-    <circle cx="${x}" cy="${y}" r="${cr*.62}" fill="none" stroke="#f2c14e" stroke-width="1.5"/>${[0,60,120].map(a=>`<line x1="${x-cr*.62*Math.cos(rad(a))}" y1="${y-cr*.62*Math.sin(rad(a))}" x2="${x+cr*.62*Math.cos(rad(a))}" y2="${y+cr*.62*Math.sin(rad(a))}" stroke="#f2c14e" stroke-width="1.5"/>`).join('')}
-    <circle cx="${x}" cy="${y}" r="3" fill="#f2c14e"/></g>`});
+    h+=`<g class="rathi"><circle cx="${x}" cy="${y+3}" r="${cr}" fill="#0006"/><image href="/vyuhx/art/chakra/guardian.webp" x="${x-cr*1.25}" y="${y-cr*1.25}" width="${cr*2.5}" height="${cr*2.5}"/></g>`});
   G.seats.forEach((s,si)=>s.tokens.forEach((t,ti)=>{
     t._ti=ti;let[x,y]=tokXY(si,ti,t),r=ROLE[t.role].r;
     if(t.w==='core')r=Math.max(9,r-4);
@@ -568,7 +579,7 @@ async function doMove(seat,v,m){
   if(t.w==='core'){SND.core();extra=true;toast(`🏆 ${SEATS[seat].n}'s ${rname(t)} reaches the Garbha!`);msg+=' Reaches the core!'}
   log(msg);
   const s=G.seats[seat];
-  if(t.role==='raja'&&t.w==='core'){s.place=1;log(`👑 ${nm(seat)}'s Rāja enters the Garbha with his escort: the Chakravyūha is broken!`);SND.win();toast(`🎉 ${SEATS[seat].n} wins!`);busy=false;updateSide();await wait(400);endGame();return}
+  if(t.role==='raja'&&t.w==='core'){s.place=1;log(`👑 ${nm(seat)}'s Rāja enters the Garbha with his escort: the Chakravyūha is broken!`);SND.win();rideChariot();toast(`🎉 ${SEATS[seat].n} wins!`);busy=false;updateSide();await wait(400);endGame();return}
   busy=false;updateSide();save();
   if(extra){log(`${nm(seat)} rolls again.`);G.tries=3;await wait(350);beginTurn();return}
   await wait(250);nextTurn();
@@ -590,7 +601,7 @@ function trialStars(){return store.get(TKEY)||{}}
 function trialOpen(i){const st=trialStars();return i===0||!!st[i-1]||isRev()}
 function trialWon(){
   G.over=true;const r=G.round,st=trialStars(),li=G.cfg.level,stars=r<=LV.par?3:r<=LV.par+4?2:1;st[li]=Math.max(st[li]||0,stars);store.set(TKEY,st);
-  SND.win();updateSide();save();$('rollBtn').disabled=true;$('rollBtn').textContent='Level won';
+  SND.win();rideChariot();updateSide();save();$('rollBtn').disabled=true;$('rollBtn').textContent='Level won';
   log(`👑 <b>Level ${li+1} won</b> in ${r} round${r>1?'s':''}: ${'★'.repeat(stars)}${'☆'.repeat(3-stars)} (par ${LV.par}).`);
   const nx=li+1;
   $('moves').innerHTML=`<div style="font-size:15px;line-height:1.6">👑 The Rāja reaches the Garbha in ${r} rounds · ${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div>`+(nx<TRIAL.length?`<div style="font-size:13px;color:var(--muted)">Level ${nx+1}: ${TRIAL[nx].n} starts in a moment…</div>`:`<div>🏆 All ten levels of Abhimanyu's trial are won!</div><button class="big" onclick="openSetup()">Choose a level</button>`);
