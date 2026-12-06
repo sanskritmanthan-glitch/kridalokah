@@ -51,6 +51,16 @@ select{background:#0f1a10;color:var(--ink);border:1px solid #3f6340;border-radiu
 #toast.on{opacity:1}
 .tgt{animation:pu 1s infinite}
 @keyframes pu{50%{opacity:.35}}
+
+/* painted art kit (ChatGPT artwork) */
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:url(/vyuhx/art/sarpa/wide.webp) center/cover;opacity:.22;pointer-events:none}
+@media (orientation:portrait){body:before{background-image:url(/vyuhx/art/sarpa/tall.webp)}}
+#B{filter:drop-shadow(0 8px 22px #000a)}
+.setHero{margin:-4px 0 10px;height:120px;border-radius:12px;background:url(/vyuhx/art/sarpa/title.webp) center 50%/cover;box-shadow:inset 0 -24px 24px -8px #0008}
+.vxfoot{max-width:1100px;margin:14px auto 22px;padding:0 14px;color:var(--muted);font-size:12px;text-align:center;opacity:.85}
+.winRide{position:fixed;left:-40vw;bottom:8vh;width:min(38vw,360px);z-index:60;pointer-events:none;animation:ride 3.2s ease-in forwards}
+@keyframes ride{to{left:110vw}}
+@media (prefers-reduced-motion:reduce){.winRide{display:none}}
 </style>
 <link rel="manifest" href="/vyuhx/manifest.webmanifest">
 <link rel="icon" href="/vyuhx/icon-192.png">
@@ -75,8 +85,10 @@ select{background:#0f1a10;color:var(--ink);border:1px solid #3f6340;border-radiu
     <div class="card"><div id="log"></div></div>
   </div>
 </main>
+<div class="vxfoot">VyuhX · Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI)</div>
 
 <div class="modal" id="setup" hidden><div class="box">
+  <div class="setHero"></div>
   <h2>New battle</h2>
   <p style="margin:0 0 6px;color:var(--muted)">Two to four armies, one in each corner, three warriors and one serpent each. Two armies sit in opposite corners.</p>
   <div id="seatRows"></div>
@@ -123,7 +135,9 @@ select{background:#0f1a10;color:var(--ink);border:1px solid #3f6340;border-radiu
 <script>
 'use strict';
 let S=11;const CELL=56,OFF=22,NW=3,ROUNDS=25;let SNAKE_STEPS=2,GROW=true;window.setK=(a,b)=>{SNAKE_STEPS=a;GROW=b};
-const SEATS=[{c:'#e53935',n:'Red'},{c:'#1e78d8',n:'Blue'},{c:'#d49a00',n:'Gold'},{c:'#8e3bc4',n:'Violet'}];
+const SEATS=[{c:'#e53935',n:'Red'},{c:'#1e78d8',n:'Blue'},{c:'#d49a00',n:'Gold'},{c:'#2e9d48',n:'Green'}];
+const WC=['red','blue','gold','green'];
+function rideChariot(){try{const i=new Image();i.src='/vyuhx/art/chakra/chariot.webp';i.className='winRide';i.alt='';document.body.append(i);setTimeout(()=>i.remove(),3400)}catch(e){}}
 /* ---------- battlefields: rock blocks everyone; water stops warriors but serpents swim; fire (two sets) burns on alternate rounds ---------- */
 const ROT=[(r,c)=>[r,c],(r,c)=>[c,S-1-r],(r,c)=>[S-1-r,S-1-c],(r,c)=>[S-1-c,r]];
 const FIELDS=[
@@ -233,9 +247,11 @@ function drawTerrain(){let h='';TER.forEach((t,cell)=>{const[r,c]=rc(cell),x=OFF
   $('ter').innerHTML=h}
 function drawBoard(){
   let s=`<defs><radialGradient id="gr" cx="50%" cy="50%" r="70%"><stop offset="0" stop-color="#4f7a3a"/><stop offset="1" stop-color="#2a4521"/></radialGradient>
-   <filter id="sh"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity=".5"/></filter></defs>
-   <rect width="${W()}" height="${W()}" rx="24" fill="url(#gr)"/>`;
-  for(let r=0;r<S;r++)for(let c=0;c<S;c++){s+=`<rect x="${OFF+c*CELL+2}" y="${OFF+r*CELL+2}" width="${CELL-4}" height="${CELL-4}" rx="8" fill="${(r+c)%2?'#5f8a45':'#6a9750'}" opacity=".55"/>`}
+   <filter id="sh"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity=".5"/></filter>
+   <pattern id="grass" width="150" height="150" patternUnits="userSpaceOnUse"><image href="/vyuhx/art/sarpa/field.webp" width="150" height="150"/></pattern>
+   <pattern id="scl" width="34" height="34" patternUnits="userSpaceOnUse"><image href="/vyuhx/art/sarpa/scales.webp" width="34" height="34"/></pattern></defs>
+   <rect width="${W()}" height="${W()}" rx="24" fill="url(#grass)"/>`;
+  for(let r=0;r<S;r++)for(let c=0;c<S;c++){s+=`<rect x="${OFF+c*CELL+2}" y="${OFF+r*CELL+2}" width="${CELL-4}" height="${CELL-4}" rx="8" fill="${(r+c)%2?'#2f4a1e':'#fffbe0'}" opacity=".1" stroke="#2f4a1e" stroke-opacity=".25"/>`}
   SEATS.forEach((p,si)=>{const on=G&&G.seats[si].type!=='off';homeOf(si).map(rc).forEach(([r,c])=>{s+=`<rect x="${OFF+c*CELL+4}" y="${OFF+r*CELL+4}" width="${CELL-8}" height="${CELL-8}" rx="8" fill="none" stroke="${p.c}" stroke-width="3" opacity="${on?.8:.2}" stroke-dasharray="5 4"/>`})});
   s+=`<g id="ter"></g><g id="snk"></g><g id="hl"></g><g id="pcs"></g><rect id="hit" width="${W()}" height="${W()}" fill="transparent"/>`;
   $('B').setAttribute('viewBox',`0 0 ${W()} ${W()}`);$('B').innerHTML=s;
@@ -246,11 +262,10 @@ function drawSnakes(){
   let h='';
   G.snakes.forEach((sn,k)=>{const col=SEATS[G.own[k]].c;
     const pts=sn.map(c=>{const[r,cc]=rc(c);return[X(cc),Y(r)]});
-    if(pts.length>1)h+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#1f2d14" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/><polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${col}" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>`;
+    if(pts.length>1)h+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#1f2d14" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/><polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${col}" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="url(#scl)" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" style="mix-blend-mode:multiply"/>`;
     pts.forEach((p,j)=>{if(j===0)return;h+=`<circle cx="${p[0]}" cy="${p[1]}" r="${Math.max(7,12-j*.25)}" fill="none" stroke="#5a3d0a" stroke-width="2" opacity=".55"/><path d="M${p[0]-7} ${p[1]} q 7 -7 14 0" stroke="#5a3d0a" stroke-width="2" fill="none" opacity=".4"/>`});
     const[hx,hy]=pts[0];const[nx,ny]=pts[1]||[hx,hy+1];const a=Math.atan2(hy-ny,hx-nx)*180/Math.PI;
-    h+=`<g transform="translate(${hx} ${hy}) rotate(${a})" filter="url(#sh)"><path d="M18 0 l12 -4 m-12 4 l12 4" stroke="#e0263a" stroke-width="2.5"/><ellipse rx="22" ry="19" fill="${col}" stroke="#3b2a05" stroke-width="2.5"/><circle cx="8" cy="-8" r="5" fill="#fff"/><circle cx="8" cy="8" r="5" fill="#fff"/><ellipse cx="9" cy="-8" rx="1.6" ry="4" fill="#111"/><ellipse cx="9" cy="8" rx="1.6" ry="4" fill="#111"/>
-      ${[0,1,2,3,4].map(i=>`<path d="M${-14+i*5} -10 l3 -8 l3 8" fill="#fff3b0" opacity=".9"/>`).join('')}</g>`;
+    h+=`<g transform="translate(${hx} ${hy}) rotate(${a+90})" filter="url(#sh)"><image href="/vyuhx/art/sarpa/head-${WC[G.own[k]]}.webp" x="-22" y="-32" width="44" height="56"/></g>`;
   });
   $('snk').innerHTML=h;
 }
@@ -258,7 +273,7 @@ function drawPieces(){
   let h='';
   G.seats.forEach((s,si)=>s.w.forEach((p,wi)=>{const[r,c]=rc(p),x=X(c),y=Y(r),col=SEATS[si].c,can=si===G.turn&&myTurn()&&MOV.some(m=>m.wi===wi);
     h+=`<g>${can?`<circle class="tgt" cx="${x}" cy="${y}" r="25" fill="none" stroke="#fff" stroke-width="3"/>`:''}${sel===wi&&si===G.turn?`<circle cx="${x}" cy="${y}" r="25" fill="none" stroke="#f2c14e" stroke-width="5"/>`:''}
-     <circle cx="${x}" cy="${y+3}" r="18" fill="#0007"/><circle cx="${x}" cy="${y}" r="18" fill="${col}" stroke="#fff" stroke-width="3"/><path d="M${x-7} ${y+7} L${x+7} ${y-7} M${x+3} ${y-8} L${x+8} ${y-8} L${x+8} ${y-3}" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>`}));
+     <circle cx="${x}" cy="${y+3}" r="18" fill="#0007"/><image href="/vyuhx/art/padma/w-${WC[si]}.webp" x="${x-21}" y="${y-21}" width="42" height="42"/></g>`}));
   $('pcs').innerHTML=h;
   let hl='';
   if(sel>=0)MOV.filter(m=>m.wi===sel).forEach(m=>{const[r,c]=rc(m.to);hl+=`<circle class="tgt" cx="${X(c)}" cy="${Y(r)}" r="${m.strike?15:11}" fill="${m.strike?(m.strike.head?'#ff3b30':'#ff9f40'):'#c8ffb0'}" stroke="#fff" stroke-width="${m.strike?2:0}"/>`});
@@ -332,7 +347,7 @@ async function doMove(m){
 }
 function finish(why){
   G.over=true;const order=active(G).sort((a,b)=>G.seats[b].score-G.seats[a].score);const top=G.seats[order[0]].score;const winners=order.filter(i=>G.seats[i].score===top);
-  SND.win();log(`🏆 ${why} ${winners.map(nm).join(' and ')} win${winners.length>1?'':'s'} with ${top} points.`);toast(`🏆 ${winners.map(i=>SEATS[i].n).join(' & ')} win${winners.length>1?'':'s'}!`);
+  SND.win();rideChariot();log(`🏆 ${why} ${winners.map(nm).join(' and ')} win${winners.length>1?'':'s'} with ${top} points.`);toast(`🏆 ${winners.map(i=>SEATS[i].n).join(' & ')} win${winners.length>1?'':'s'}!`);
   updateSide();$('who').innerHTML=`🏆 ${winners.map(nm).join(' & ')} win${winners.length>1?'':'s'}<small>${why}</small>`;$('rollBtn').disabled=true;$('rollBtn').textContent='Battle over';
   $('hint').innerHTML='<button class="big" onclick="openSetup()">Play again</button>';window.__result={winners,round:G.round,scores:G.seats.map(s=>s.score)};draw();
 }
