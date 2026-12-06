@@ -171,11 +171,13 @@ const FLAGSHIP=[
   hero:"A Sudoku of Sanskrit forms under the stars: rows are puruṣa, columns vacana, and three dhātus must each stand once in every row and column."},
  {href:"/tirtha-yatra/",art:"/tirtha-yatra/art/title.webp",thumb:"/tirtha-yatra/art/thumb.webp",sa:"तीर्थयात्रा",en:"Tīrtha Yātrā",cat:["sandhi","nouns","verbs","prakriya"],levels:"5 journeys · 15 rounds",genre:"Dice journey",
   desc:"Roll the dice round India's tīrthas by cart, train, ship and plane; every square is a question on sandhi, nouns, verbs or derivation.",
-  hero:"A pilgrimage of grammar: roll the dice from Kedāranātha to Rāmeśvaram, answer a question on every square, and collect the tīrthas."}
+  hero:"A pilgrimage of grammar: roll the dice from Kedāranātha to Rāmeśvaram, answer a question on every square, and collect the tīrthas."},
+ {href:"/pratyaya-craft/",art:"/pratyaya-craft/art/title.webp",thumb:"/pratyaya-craft/art/thumb.webp",sa:"प्रत्ययशिल्पम्",en:"Pratyaya Craft",cat:["prakriya","words"],levels:"40 levels · 104 words",genre:"Merge",
+  desc:"In a craftsman's workshop, merge dhātus and stems with kṛt and taddhita pratyayas to fill orders: कृ + तुमुन् = कर्तुम्, दशरथ + इञ् = दाशरथिः.",
+  hero:"Merge clay dhātus with copper pratyayas into silver words, fill the orders before they lose patience, and build a collection book of 104 words."}
 ];
 const SOON=[
  {sa:"वर्णसागरः",en:"Varṇa Saga",cat:["words"],glyph:"कखग",bg:"linear-gradient(135deg,#ff6f91,#ffc75f)",genre:"Match-3 saga",desc:"Match sweets carrying letters of one varga along a winding map: sthāna and prayatna, level by level."},
- {sa:"प्रत्ययशिल्पम्",en:"Pratyaya Craft",cat:["prakriya","words"],glyph:"+त्वा",bg:"linear-gradient(135deg,#43e97b,#38f9d7)",genre:"Merge",desc:"Merge dhātus and pratyayas into new words (kṛt and taddhita) to fill a collection book."},
  {sa:"अमरयुग्मम्",en:"Amara Mahjong",cat:["words"],glyph:"अमर",bg:"linear-gradient(135deg,#a18cd1,#fbc2eb)",genre:"Tile pairs",desc:"Pair tiles that name the same thing, layer by layer, from the Amarakośa."},
  {sa:"शब्दचक्रम्",en:"Śabda Wheel",cat:["words"],glyph:"☸",bg:"linear-gradient(135deg,#f093fb,#f5576c)",genre:"Word connect",desc:"Swipe letters round a wheel to make real Sanskrit words that fill a crossword."},
  {sa:"धातुदुर्गम्",en:"Dhātu Fort",cat:["verbs"],glyph:"दुर्ग",bg:"linear-gradient(135deg,#ff9a44,#c0392b)",genre:"Tower defence",desc:"Towers accept one lakāra or puruṣa each; wrong verb forms break through the walls."},
@@ -208,6 +210,7 @@ function progress(){
   const sa=+ls("sa-unlocked")||0;if(sa||ls("sa-stars-0"))out.push([FLAGSHIP[2],sa/46,`Level ${sa+1} of 46`]);
   const rd=+ls("rd-unlocked")||0;if(rd||ls("rd-stars-0"))out.push([FLAGSHIP[3],rd/40,`Grid ${rd+1} of 40`]);
   const ty=+ls("ty-unlocked")||0;if(ty||ls("ty-stars-0"))out.push([FLAGSHIP[4],ty/15,`Round ${ty+1} of 15`]);
+  const pc=+ls("pc-unlocked")||0;if(pc||ls("pc-stars-0"))out.push([FLAGSHIP[5],pc/40,`Level ${pc+1} of 40`]);
   if(!out.length)return;
   $("continue-sec").classList.remove("hide");
   $("continue").innerHTML=out.map(([g,f,t])=>`<a class="ci" href="${g.href}"><img src="${g.thumb}" alt=""><div style="flex:1"><b>${g.en} <span class="dv" style="color:#ffe3a3;font-weight:600">${g.sa}</span></b><div class="bar"><i style="width:${Math.round(f*100)}%"></i></div><small>${t}</small></div></a>`).join("");

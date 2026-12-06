@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pratyaya Craft · Krīḍālokaḥ · Sanskrit Manthan</title>
+<meta name="description" content="A merge game in a craftsman's workshop: join dhātus and stems with kṛt and taddhita pratyayas to make the words that orders ask for. 40 levels, every word from the Pāṇinian engine.">
+<link rel="preload" href="art/scene-wide.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="../shared/music.js"></script>
+<script defer src="levels.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<main id="app">
+  <header class="bar">
+    <a class="brand" href="/"><i aria-hidden="true"></i> KRĪḌĀLOKAḤ <span>/</span> PRATYAYA CRAFT</a>
+    <div class="actions">
+      <button id="sound" aria-pressed="true">Sound on</button>
+      <button id="home" hidden>Levels</button>
+    </div>
+  </header>
+
+  <section id="intro" class="screen">
+    <div class="intro-copy">
+      <p class="kicker">THE WORKSHOP OF SUFFIXES · <b lang="sa">प्रत्ययशिल्पशाला</b></p>
+      <h1>Pratyaya Craft</h1>
+      <p class="lead">In a craftsman's workshop, clay tablets carry dhātus and stems and copper tablets carry pratyayas. Drag one onto the other and they merge into a new word: <b lang="sa">कृ + तुमुन् = कर्तुम्</b>, <b lang="sa">दशरथ + इञ् = दाशरथिः</b>. Fill the orders before they lose patience, and every word goes into your collection book.</p>
+      <div class="cta">
+        <button id="play" class="primary">Play</button>
+        <button id="test" class="ghost">Test yourself · 3 min</button>
+        <button id="book-intro" class="ghost">Collection book</button>
+        <button id="how" class="ghost">How to play</button>
+      </div>
+      <p id="progress" class="muted"></p>
+    </div>
+    <div id="map" class="map" aria-label="Levels"></div>
+    <footer class="credit">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with Claude (Anthropic) · Every word from the vidyut-prakriyā engine (MIT) used in Pāṇinilokaḥ · Font: Noto Sans Devanagari (SIL OFL)</footer>
+  </section>
+
+  <section id="help" class="screen" hidden>
+    <div class="card">
+      <h2>How to play</h2>
+      <ol>
+        <li><b>Clay tablets</b> carry a dhātu or a stem (कृ, गम्, दशरथ). <b>Copper tablets</b> carry a pratyaya (क्त्वा, तुमुन्, इञ्…).</li>
+        <li><b>Drag</b> a clay tablet onto a copper one (or the other way). If they make a real word, they merge into a <b>silver tablet</b> with that word.</li>
+        <li>The <b>orders</b> at the top ask for words. Drag a silver tablet onto the order that wants it. A wrong word costs a heart, and the card tells you what you made.</li>
+        <li>Fill the number of orders shown to finish the level. From stage 2, orders <b>lose patience</b>: a full bar turns red, and an order that runs out costs a heart.</li>
+        <li>Board too full? Drag a tablet into the <b>forge</b> to melt it down. Need more? Tap <b>New tablets</b>.</li>
+        <li>Every word you make goes into the <b>collection book</b>, with its pratyaya, its meaning and its sūtra.</li>
+      </ol>
+      <button id="help-close" class="primary">Back</button>
+    </div>
+  </section>
+
+  <section id="play-screen" class="screen" hidden>
+    <div class="hud">
+      <div><small id="h-level"></small><b id="h-stage" lang="sa"></b></div>
+      <div><small>ORDERS</small><b id="h-goal"></b></div>
+      <div><small>HEARTS</small><b id="h-hearts"></b></div>
+    </div>
+    <div id="orders" class="orders" lang="sa" aria-label="Orders"></div>
+    <div class="arena">
+      <div id="board" class="board" aria-label="Workbench"><div id="tiles"></div></div>
+      <aside class="side">
+        <div id="forge" class="forge" title="Drop a tablet here to melt it down">🔥<span>Forge</span></div>
+        <button id="draw" class="ghost">New tablets</button>
+        <button id="book" class="ghost">Collection book <span id="book-count"></span></button>
+        <button id="pause" class="ghost">Pause</button>
+        <p id="toast" class="toast" aria-live="polite"></p>
+      </aside>
+    </div>
+    <div id="praise" class="praise" lang="sa"></div>
+  </section>
+
+  <div id="bookview" class="overlay" hidden>
+    <div class="bookframe">
+      <h2>संग्रहपुस्तकम् · Collection book</h2>
+      <p class="muted" id="book-sum"></p>
+      <div id="book-list" class="book-list" lang="sa"></div>
+      <button id="book-close" class="primary">Close</button>
+    </div>
+  </div>
+
+  <div id="tut" class="tut" hidden>
+    <div class="tut-card"><p id="tut-text"></p><button id="tut-ok" class="primary">Got it</button></div>
+  </div>
+
+  <div id="end" class="overlay" hidden>
+    <div class="card end-card">
+      <p id="end-tag" class="kicker"></p>
+      <h2 id="end-title"></h2>
+      <p id="end-stars" class="stars"></p>
+      <p id="end-copy"></p>
+      <ul id="end-list" class="mistakes"></ul>
+      <div class="cta"><button id="end-next" class="primary"></button><button id="end-retry" class="ghost">Play again</button><button id="end-map" class="ghost">Levels</button></div>
+    </div>
+  </div>
+</main>
+</body>
+</html>
