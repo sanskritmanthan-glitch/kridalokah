@@ -10,6 +10,32 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@600;800&family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
 <!-- Concept and game design (c) Dr. Mantha Srinivasu, sanskritmanthan.in -->
 <link rel="stylesheet" href="yana2.css?v=1">
+<style>
+/* ===== painted art kit (ChatGPT artwork) ===== */
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:url(bus-art/wide.webp) center/cover;opacity:.16;pointer-events:none}
+@media (orientation:portrait){body:before{background-image:url(bus-art/tall.webp);opacity:.14}}
+.board{position:relative;margin-top:16px;border:13px solid transparent;border-image:url(bus-art/frame.webp) 95 100 95 100 fill / 26px 27px 26px 27px stretch;border-radius:0;background:none;box-shadow:0 6px 16px #0008;padding:6px 10px 4px}
+.board:before{content:"";position:absolute;left:50%;top:-34px;width:44px;height:34px;transform:translateX(-50%);background:url(bus-art/crest.webp) center bottom/contain no-repeat;pointer-events:none}
+.scene.bus{background:#e9dcc3}
+.scene.bus:before{content:"";position:absolute;left:var(--hall);right:0;top:0;bottom:0;background:url(bus-art/stand.webp) center 40%/cover no-repeat}
+.scene.bus .yard,.scene.bus .lane{display:none}
+.scene.bus .floor{background:radial-gradient(circle at 30% 40%,#fbf3e2,#eadcc0 70%);border-right:3px solid #d08a2e}
+.sl{position:relative;z-index:2;background:linear-gradient(#0b1030d9,#0b103099)!important}
+.clerk{display:none}
+.desk{width:40px;height:30px;margin-left:-20px;margin-top:-22px;background:url(bus-art/counter.webp) center bottom/contain no-repeat;box-shadow:none;color:transparent;font-size:0;border-radius:0}
+.chk{width:20px;height:46px;margin-left:-10px;margin-top:-8px;background:url(bus-art/check.webp) center top/contain no-repeat;border:0;font-size:0;justify-content:flex-end;padding-bottom:4px;box-sizing:border-box}
+.chk i{width:8px;height:8px;font-size:0;border-width:1px}
+.veh.bus .vimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 3px #0007);pointer-events:none}
+.veh.bus .seatov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.veh.bus .seatov circle{stroke:#0006;stroke-width:.5}
+.veh.bus:has(.vimg[src*="large"]){top:32px;height:72px}
+.desk{transform:scale(1.25);transform-origin:50% 100%}
+.veh.sel .vimg{filter:drop-shadow(0 0 4px #7be08f) drop-shadow(0 0 4px #7be08f)}
+.fig img{position:absolute;left:50%;bottom:0;height:22px;width:auto;transform:translateX(-50%);filter:drop-shadow(0 1px 1px #0007)}
+.fig.red img,.fig.no img{filter:drop-shadow(0 0 2px #ff2b3c) drop-shadow(0 0 3px #ff2b3c)}
+.fig.ok img{filter:drop-shadow(0 0 2px #2ecc71) drop-shadow(0 0 3px #2ecc71)}
+.hero{margin:-14px -16px 10px;height:118px;border-radius:14px 14px 0 0;background:url(bus-art/title.webp) center 55%/cover;box-shadow:inset 0 -30px 30px -10px var(--card)}
+</style>
 <script defer src="/shared/notice.js"></script>
 </head>
 <body>
@@ -26,13 +52,13 @@
   <div class="keys" id="keys"></div>
   <div class="acts"><button class="hintb" id="hint">💡 संकेतः</button><button class="nfb" id="nf">🚌✕ बसयानं नास्ति</button></div>
  </div></div>
- <div class="foot">© संस्कृतमन्थनम् · Concept: Dr. Mantha Srinivasu · <a href="airport.html">✈ Airport</a> · <a href="seaport.html">⛴ Cargo port</a> · <a href="bus-stand.html">🚌 Bus stand</a> · <a href="car-park.html">🅿 Car park</a></div>
+ <div class="foot">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI) · <a href="airport.html">✈ Airport</a> · <a href="seaport.html">⛴ Cargo port</a> · <a href="bus-stand.html">🚌 Bus stand</a> · <a href="car-park.html">🅿 Car park</a></div>
 </div>
 <div class="toast" id="toast"></div>
 <div class="modal" id="modal"><div class="card"></div></div>
 <script src="yana-data.js?v=1"></script>
 <script>
-window.YANA_CFG={key:'bus.v1',data:'sandhi',kind:'bus',cap:6,bonus:3,noPre:'B',busColor:'#e0473a',
+window.YANA_CFG={key:'bus.v1',data:'sandhi',kind:'bus',art:{hero:1,bus:'bus-art/bus-small.webp',busL:'bus-art/bus-large.webp',figs:['bus-art/pax0.webp','bus-art/pax1.webp','bus-art/pax2.webp','bus-art/pax3.webp','bus-art/pax4.webp']},cap:6,bonus:3,noPre:'B',busColor:'#e0473a',
 words:{hall:'TICKETS · CHECK',bay:'स्थानम्',desk:'TICKET',chk:'CHECK',ticket:'Ticket · यात्रापत्रम्',tno:'No.',joinAsk:'which sandhi joined it?',splitAsk:'which sandhi will join them?',
  gone:'This bus has left',full:'Bus full — wait for the next one',nfok:'सत्यम् — this rule has no bus here now',nfhint:'No bus on this route is at the stand',nfShort:'no bus',
  lost:'the passenger leaves',last:'अन्तिमाह्वानम्',lastSay:'अन्तिमाह्वानम्',vehSa:'बसयानम्',goneSa:'प्रस्थितम्',goneEn:'departs',arrEn:'arrives at bay',vehEn:'bus',figEn:'passenger',chkEn:'ticket check',
@@ -66,6 +92,6 @@ levels:[
  {t:'व्यस्तसमयः',e:'Rush hour: eight look-alike rules, joined words and parts mixed, 8-seat buses.',cats:['vrddhi','ayadi','purvarupa','shcutva','shtutva','rutva','vlopa','utva'],mode:'mix',walk:1,nf:.1,nfc:['vrddhi','ayadi','purvarupa','shcutva','shtutva','rutva','vlopa','utva'],vip:.1,cap:8,tg:[15,28,40]}],
 help:`<h2>बसस्थानकम् · How to play</h2><div>You are the <b>conductor</b> at a pilgrim bus stand. Each bus runs on one <b>sandhi rule</b> — the board shows the rule, its sūtra and where the bus goes (काशी, तिरुमला, उज्जयिनी …). Each passenger's ticket shows a joined word — or, in later levels, the two parts.</div><h3>Play</h3><ul><li>Read the ticket, decide which sandhi made it, then press that bay's number (or tap the board row or the bus).</li><li>The passenger walks to the bus and takes a seat; a full bus leaves for its town and a new bus comes in, maybe on another rule.</li></ul><h3>Example</h3><div><span class="sk">रामालयः</span> = राम + आलयः → <b class="sk">सवर्णदीर्घः</b>; <span class="sk">नमस्ते</span> = नमः + ते → <b class="sk">विसर्गः → स्</b>.</div>`};
 </script>
-<script src="yana2.js?v=1"></script>
+<script src="yana2.js?v=2"></script>
 </body>
 </html>
