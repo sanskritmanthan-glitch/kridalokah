@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Śabda Wheel · Krīḍālokaḥ · Sanskrit Manthan</title>
+<meta name="description" content="A Sanskrit word wheel: swipe across akṣara discs to spell Amarakośa words and fill the crossword. 474 wheels in five stages, from two-syllable words to the sand-glass.">
+<link rel="preload" href="art/scene-wide.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="../shared/music.js"></script>
+<script defer src="levels.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<main id="app">
+  <header class="bar">
+    <a class="brand" href="/"><i aria-hidden="true"></i> KRĪḌĀLOKAḤ <span>/</span> ŚABDA WHEEL</a>
+    <div class="actions">
+      <button id="sound" aria-pressed="true">Sound on</button>
+      <button id="home" hidden>Levels</button>
+    </div>
+  </header>
+
+  <section id="intro" class="screen">
+    <div class="intro-copy">
+      <p class="kicker">THE WHEEL OF WORDS · <b lang="sa">शब्दचक्रम्</b></p>
+      <h1>Śabda Wheel</h1>
+      <p class="lead">On a golden plate lie akṣara discs: <b lang="sa">वा · न · रः</b>. Swipe from disc to disc to spell a word, <b lang="sa">वानरः</b>, <b lang="sa">नरः</b>, <b lang="sa">वारः</b>, and watch it drop into its place in the crossword. Every word comes from the Amarakośa, with its meaning.</p>
+      <div class="cta">
+        <button id="play" class="primary">Play</button>
+        <button id="test" class="ghost">Test yourself · 3 min</button>
+        <button id="book-intro" class="ghost">My words</button>
+        <button id="how" class="ghost">How to play</button>
+      </div>
+      <p id="progress" class="muted"></p>
+    </div>
+    <div id="map" class="map" aria-label="Stages"></div>
+    <footer class="credit">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with Claude (Anthropic) · 474 wheels from Śabdakrīḍā, every word and meaning from the Amarakośa · Font: Noto Sans Devanagari (SIL OFL)</footer>
+  </section>
+
+  <section id="help" class="screen" hidden>
+    <div class="card">
+      <h2>How to play</h2>
+      <ol>
+        <li><b>Swipe</b> across the discs on the plate to spell a word, one akṣara per disc. Lift your finger to try it. (With a mouse: press, drag, release. You can also tap discs one by one and tap the word to send it.)</li>
+        <li>A word of the crossword drops into its cells and shows its meaning from the Amarakośa.</li>
+        <li>A real word that is not in the crossword is an <b>extra word</b>: it earns a coin.</li>
+        <li><b>Hint</b> (3 coins) reveals one akṣara in the crossword. <b>⟳</b> shuffles the discs.</li>
+        <li>Stage 5 runs against the <b>ghaṭikā</b>, a sand-glass: finish before the sand runs out. Each word adds a few seconds.</li>
+        <li>Every word you find goes into <b>My words</b>.</li>
+      </ol>
+      <button id="help-close" class="primary">Back</button>
+    </div>
+  </section>
+
+  <section id="play-screen" class="screen" hidden>
+    <div class="hud">
+      <div><small id="h-level"></small><b id="h-stage" lang="sa"></b></div>
+      <div><small>WORDS</small><b id="h-words"></b></div>
+      <div><small>COINS</small><b id="h-coins"></b></div>
+      <div id="glassbox" hidden><small>GHAṬIKĀ</small><span class="glass"><i id="glass"></i></span></div>
+    </div>
+    <div class="arena">
+      <div class="left">
+        <div id="grid" class="grid" lang="sa" aria-label="Crossword"></div>
+        <p id="toast" class="toast" aria-live="polite"></p>
+      </div>
+      <div class="right">
+        <div id="word" class="word" lang="sa"></div>
+        <div id="wheel" class="wheel" aria-label="Akṣara wheel"><svg id="lines"></svg><div id="discs" lang="sa"></div></div>
+        <div class="btns">
+          <button id="shuffle" class="ghost" title="Shuffle the discs">⟳</button>
+          <button id="hint" class="ghost">Hint · 3 ●</button>
+          <button id="extras" class="ghost">Extra words <span id="x-n"></span></button>
+          <button id="pause" class="ghost">Pause</button>
+        </div>
+      </div>
+    </div>
+    <div id="praise" class="praise" lang="sa"></div>
+  </section>
+
+  <div id="bookview" class="overlay" hidden>
+    <div class="bookframe">
+      <h2 id="book-title"></h2>
+      <p class="muted" id="book-sum"></p>
+      <div id="book-list" class="book-list" lang="sa"></div>
+      <button id="book-close" class="primary">Close</button>
+    </div>
+  </div>
+
+  <div id="tut" class="tut" hidden>
+    <div class="tut-card"><p id="tut-text"></p><button id="tut-ok" class="primary">Got it</button></div>
+  </div>
+
+  <div id="end" class="overlay" hidden>
+    <div class="card end-card">
+      <p id="end-tag" class="kicker"></p>
+      <h2 id="end-title"></h2>
+      <p id="end-stars" class="stars"></p>
+      <p id="end-copy"></p>
+      <ul id="end-list" class="mistakes" lang="sa"></ul>
+      <div class="cta"><button id="end-next" class="primary"></button><button id="end-retry" class="ghost">Play again</button><button id="end-map" class="ghost">Levels</button></div>
+    </div>
+  </div>
+</main>
+</body>
+</html>
