@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="sa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>सन्धि-2048 · Vowel sandhi · क्रीडालोकः</title>
+<meta name="description" content="सन्धि-2048 — slide vowel tiles and join them by Pāṇini’s vowel sandhi rules (dīrgha, guṇa, vṛddhi) to build औ.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@600;800&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/k.css?v=1">
+<style>
+
+.log{min-height:44px;text-align:center;background:#161a44;border-radius:10px;padding:6px 10px;margin:6px 0;font:700 15px 'Noto Serif Devanagari'}
+.log small{display:block;font:600 11.5px Inter;color:var(--mut)}
+.gw{margin:8px auto;background:#2a2f63;border-radius:14px;padding:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;touch-action:none;user-select:none}
+.t{aspect-ratio:1;border-radius:10px;display:flex;align-items:center;justify-content:center;font:800 34px 'Noto Serif Devanagari';background:#3a4078;color:#fff}
+.t.e{background:#353a6e}
+.t.v-अ{background:#e8e4d4;color:#3a3420}.t.v-आ{background:#f2d58a;color:#3a2a00}
+.t.v-इ{background:#bfe6c6;color:#13361d}.t.v-ई{background:#5cc27a;color:#08250f}
+.t.v-उ{background:#bcd8f5;color:#0e2a4a}.t.v-ऊ{background:#4f9be0;color:#fff}
+.t.v-ए{background:#ff9f5a;color:#3a1500}.t.v-ओ{background:#ff6f8f;color:#fff}
+.t.v-ऐ{background:#c77dff;color:#fff}.t.v-औ{background:linear-gradient(135deg,#ffd76b,#c77dff);color:#1b0a2a;box-shadow:0 0 16px #ffd76b}
+.t.pop{animation:pp .2s}@keyframes pp{50%{transform:scale(1.12)}}
+.t.new{animation:nw .2s}@keyframes nw{from{transform:scale(.4)}}
+.arrows{display:grid;grid-template-columns:repeat(3,52px);gap:6px;justify-content:center;margin-top:6px}
+.arrows button{height:44px;border:0;border-radius:10px;background:#252b66;color:#fff;font-size:20px}
+.tab{width:100%;border-collapse:collapse;font:600 13px 'Noto Serif Devanagari';margin-top:6px}.tab td{border:1px solid #2c3270;padding:3px 6px;text-align:center}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="crumb"><a href="/" target="_blank" rel="noopener">← क्रीडालोकः</a><span>draft for peer review · <a href="#feedback">feedback</a></span></div>
+ <div class="top"><h1>सन्धि-2048<small>Vowel sandhi</small></h1><button class="ib" id="helpB" title="How to play">?</button></div>
+
+ <div class="task">Slide the vowels (swipe, arrow keys or the buttons). Two vowels join only by a real <b>स्वरसन्धि</b>, read left→right or top→bottom: अ + इ → ए, अ + ए → ऐ, इ + इ → ई… Make <b>औ</b>!</div>
+ <div class="bar"><div class="stat">अङ्काः <b id="sc">0</b> &nbsp; उत्तमम् <b id="best">0</b></div><button class="btn" id="undo">↶</button><button class="btn" id="newG">⟳</button></div>
+ <div class="log" id="log">—<small>the last sandhi appears here</small></div>
+ <div class="gw" id="gw"></div>
+ <div class="arrows"><span></span><button data-d="up">↑</button><span></span><button data-d="left">←</button><button data-d="down">↓</button><button data-d="right">→</button></div>
+ <table class="tab"><tr><td>सवर्णदीर्घः</td><td>अ+अ=आ · इ+इ=ई · उ+उ=ऊ</td><td>अकः सवर्णे दीर्घः ६.१.१०१</td></tr><tr><td>गुणः</td><td>अ+इ=ए · अ+उ=ओ</td><td>आद्गुणः ६.१.८७</td></tr><tr><td>वृद्धिः</td><td>अ+ए=ऐ · अ+ओ=औ</td><td>वृद्धिरेचि ६.१.८८</td></tr></table>
+
+ <div id="feedback"></div>
+ <div class="fbwrap"><div data-fb data-topic="सन्धि-2048 — peer review"></div></div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="mHelp"><div class="card"><button class="cl" data-close>×</button><h2>सन्धि-2048 · Vowel sandhi</h2><p>Each tile is a vowel. Slide all tiles left, right, up or down. When two tiles meet, they join <b>only if Pāṇini's vowel sandhi makes one vowel of them</b> — reading the pair left→right or top→bottom:</p><p><b>सवर्णदीर्घः</b> (अकः सवर्णे दीर्घः): अ+अ=आ, इ+इ=ई, उ+उ=ऊ<br><b>गुणः</b> (आद्गुणः): अ/आ + इ/ई = ए, अ/आ + उ/ऊ = ओ<br><b>वृद्धिः</b> (वृद्धिरेचि): अ/आ + ए/ऐ = ऐ, अ/आ + ओ/औ = औ</p><p>Order matters: अ + इ joins as ए, but इ + अ does not — it would become य (यण्), a consonant. Build <b>औ</b> to win; keep going for points. ↶ undoes a move.</p><div class="btns"><button class="btn pri" data-close>आरभताम् · Start</button></div></div></div>
+<div class="modal" id="mRes"><div class="card"></div></div>
+<script src="/k.js?v=1"></script>
+<script>
+const S=K.store('s2_');
+const cls=v=>({'अ':'a','आ':'a','इ':'i','ई':'i','उ':'u','ऊ':'u'}[v]||v);
+function join(x,y){const a=cls(x),b=cls(y);
+ if(a===b&&'aiu'.includes(a))return[{a:'आ',i:'ई',u:'ऊ'}[a],'सवर्णदीर्घः','अकः सवर्णे दीर्घः (६.१.१०१)',2];
+ if(a==='a'&&b==='i')return['ए','गुणः','आद्गुणः (६.१.८७)',4];
+ if(a==='a'&&b==='u')return['ओ','गुणः','आद्गुणः (६.१.८७)',4];
+ if(a==='a'&&(y==='ए'||y==='ऐ'))return['ऐ','वृद्धिः','वृद्धिरेचि (६.१.८८)',8];
+ if(a==='a'&&(y==='ओ'||y==='औ'))return['औ','वृद्धिः','वृद्धिरेचि (६.१.८८)',16];
+ return null}
+let B,score,hist,won,fresh,popd;
+function spawn(){const e=B.map((v,i)=>v?null:i).filter(i=>i!==null);if(!e.length)return;const i=e[Math.floor(Math.random()*e.length)];const r=Math.random();B[i]=r<.5?'अ':r<.75?'इ':'उ';fresh=i}
+function newGame(){B=Array(16).fill(null);score=0;hist=[];won=false;spawn();spawn();K.$('log').innerHTML='—<small>the last sandhi appears here</small>';render()}
+function lines(d){const L=[];for(let k=0;k<4;k++){const r=[];for(let j=0;j<4;j++){let i;if(d==='left')i=k*4+j;else if(d==='right')i=k*4+3-j;else if(d==='up')i=j*4+k;else i=(3-j)*4+k;r.push(i)}L.push(r)}return L}
+function move(d){const rev=d==='right'||d==='down';const prev=B.slice();let moved=false,last=null,gain=0;popd=[];
+ lines(d).forEach(idx=>{const tiles=idx.map(i=>B[i]).filter(Boolean),out=[];let i=0;
+  while(i<tiles.length){if(i+1<tiles.length){const f=rev?tiles[i+1]:tiles[i],s=rev?tiles[i]:tiles[i+1];const j=join(f,s);if(j){out.push(j[0]);last=[f,s,...j];gain+=j[3];popd.push(idx[out.length-1]);i+=2;continue}}out.push(tiles[i]);i++}
+  idx.forEach((ix,k)=>{const nv=out[k]||null;if(B[ix]!==nv)moved=true;B[ix]=nv})});
+ if(!moved){return}hist.push([prev,score]);if(hist.length>20)hist.shift();score+=gain;fresh=-1;spawn();
+ if(last)K.$('log').innerHTML=`${last[0]} + ${last[1]} → ${last[2]} · ${last[3]}<small>${last[4]}</small>`;
+ const best=Math.max(S.get('best',0),score);S.set('best',best);render();
+ if(!won&&B.includes('औ')){won=true;setTimeout(()=>K.open('mRes',`<button class="cl" data-close>×</button><h2>औ — विजयः!</h2><p>You built <b>औ</b>: अ + उ → ओ by गुणः, then अ + ओ → औ by वृद्धिः. Keep playing for a higher score.</p><div class="btns"><button class="btn pri" data-close>Continue</button></div>`),400)}
+ if(stuck())setTimeout(()=>K.open('mRes',`<button class="cl" data-close>×</button><h2>समाप्तम्</h2><p>No more sandhi is possible. Score <b>${score}</b>.</p><p style="color:var(--mut)">Remember: इ + अ does not join here — it becomes य (यण्), a consonant. ए + अ becomes अय् (अयादि).</p><div class="btns"><button class="btn" id="u2">↶ Undo</button><button class="btn pri" id="n2">⟳ New game</button></div>`),500),setTimeout(()=>{const u=K.$('u2'),n=K.$('n2');if(u)u.onclick=()=>{K.close('mRes');undo()};if(n)n.onclick=()=>{K.close('mRes');newGame()}},560)}
+function stuck(){if(B.includes(null))return false;for(let r=0;r<4;r++)for(let c=0;c<4;c++){const i=r*4+c;if(c<3&&join(B[i],B[i+1]))return false;if(r<3&&join(B[i],B[i+4]))return false}return true}
+function undo(){if(!hist.length)return;const [b,s]=hist.pop();B=b;score=s;fresh=-1;popd=[];render()}
+function render(){const g=K.$('gw');g.innerHTML='';B.forEach((v,i)=>{const t=document.createElement('div');t.className='t '+(v?'v-'+v:'e')+(i===fresh?' new':'')+((popd||[]).includes(i)?' pop':'');t.textContent=v||'';g.appendChild(t)});
+ K.$('sc').textContent=score;K.$('best').textContent=S.get('best',0)}
+document.addEventListener('keydown',e=>{const m={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down'}[e.key];if(m&&!e.target.closest('input,textarea')){e.preventDefault();move(m)}});
+let sx,sy;const gw=K.$('gw');gw.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+gw.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;move(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'))});
+document.querySelectorAll('.arrows button').forEach(b=>b.onclick=()=>move(b.dataset.d));
+K.$('undo').onclick=undo;K.$('newG').onclick=newGame;newGame();
+
+K.$('helpB').onclick=()=>K.open('mHelp');
+if(!K.store('s2_').get('seen',false)){K.store('s2_').set('seen',true);K.open('mHelp')}
+</script>
+</body>
+</html>

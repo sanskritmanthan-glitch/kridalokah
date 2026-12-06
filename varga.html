@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="sa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>वर्गचतुष्टयम् · Four groups · क्रीडालोकः</title>
+<meta name="description" content="वर्गचतुष्टयम् — find four groups of four Sanskrit words: synonyms, pratyayas, lakāras, epic characters, sandhi and samāsa.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@600;800&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/k.css?v=1">
+<style>
+
+.mist{display:flex;gap:5px;align-items:center;font:600 12px Inter;color:var(--mut)}.mist i{width:11px;height:11px;border-radius:50%;background:#7b84d6;display:inline-block}.mist i.off{background:#2c3163}
+.solved{display:flex;flex-direction:column;gap:6px;margin:8px 0 6px}
+.grp{border-radius:12px;padding:8px 10px;text-align:center;color:#13163a;animation:pop .35s}.grp b{display:block;font:800 16px 'Noto Serif Devanagari'}.grp span{font:600 14px 'Noto Serif Devanagari'}
+@keyframes pop{0%{transform:scale(.9);opacity:.3}}
+.c0{background:#e9c348}.c1{background:#7fcf7f}.c2{background:#7fb2f0}.c3{background:#c495f0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.tile{aspect-ratio:1.25/1;border:0;border-radius:11px;background:#e6e3d6;color:#1b1d3a;font-family:'Noto Serif Devanagari';font-weight:800;display:flex;align-items:center;justify-content:center;padding:2px;line-height:1.1;text-align:center;transition:transform .12s}
+.tile.sel{background:#5a5f9e;color:#fff;transform:scale(.96)}
+.tile.jump{animation:jump .3s}@keyframes jump{50%{transform:translateY(-8px)}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="crumb"><a href="/" target="_blank" rel="noopener">← क्रीडालोकः</a><span>draft for peer review · <a href="#feedback">feedback</a></span></div>
+ <div class="top"><h1>वर्गचतुष्टयम्<small>Four groups</small></h1><button class="ib" id="helpB" title="How to play">?</button></div>
+
+ <div class="chips" id="chips"></div>
+ <div class="task">Find <b>four groups of four</b>. Every word belongs to exactly one group. Select four words and press <b>परीक्षा</b>.</div>
+ <div class="solved" id="solved"></div>
+ <div class="grid" id="grid"></div>
+ <div class="bar"><div class="mist" id="mist"></div><button class="btn" id="shuf">⇄</button><button class="btn" id="clr">✕</button><button class="btn pri" id="sub">परीक्षा</button></div>
+
+ <div id="feedback"></div>
+ <div class="fbwrap"><div data-fb data-topic="वर्गचतुष्टयम् (four groups) — peer review"></div></div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="mHelp"><div class="card"><button class="cl" data-close>×</button><h2>वर्गचतुष्टयम् · Four groups</h2><p>Sixteen Sanskrit words hide <b>four groups of four</b> — synonyms from the Amarakośa, forms with the same प्रत्यय, लकार or गण, characters of the epics, kinds of सन्धि and समास…</p><p>Tap four words and press <b>परीक्षा</b>. A right group locks in with its name. A wrong one costs a mistake — four mistakes end the game. “One away” means three of your four belong together.</p><p>Beware of words that seem to fit two groups. Only one arrangement uses all sixteen. A new puzzle is marked <b>आज</b> each day; all puzzles stay open to play.</p><div class="btns"><button class="btn pri" data-close>आरभताम् · Start</button></div></div></div>
+<div class="modal" id="mRes"><div class="card"></div></div>
+<script src="/k.js?v=1"></script>
+<script>
+const PUZ=[{"g": [{"t": "सूर्यस्य नामानि", "w": ["भास्करः", "दिवाकरः", "रविः", "आदित्यः"], "d": 0}, {"t": "चन्द्रस्य नामानि", "w": ["शशी", "सोमः", "इन्दुः", "निशाकरः"], "d": 1}, {"t": "अग्नेः नामानि", "w": ["वह्निः", "अनलः", "पावकः", "कृशानुः"], "d": 2}, {"t": "जलस्य नामानि", "w": ["सलिलम्", "उदकम्", "नीरम्", "तोयम्"], "d": 3}], "n": ""}, {"g": [{"t": "सिंहस्य नामानि", "w": ["केसरी", "मृगेन्द्रः", "हरिः", "पञ्चास्यः"], "d": 0}, {"t": "गजस्य नामानि", "w": ["करी", "हस्ती", "द्विपः", "मतङ्गजः"], "d": 1}, {"t": "अश्वस्य नामानि", "w": ["तुरगः", "वाजी", "हयः", "घोटकः"], "d": 2}, {"t": "वानरस्य नामानि", "w": ["कपिः", "प्लवङ्गः", "शाखामृगः", "मर्कटः"], "d": 3}], "n": "हरिः can also mean a monkey or a horse — but only one arrangement uses all sixteen."}, {"g": [{"t": "वेदाः", "w": ["ऋग्वेदः", "यजुर्वेदः", "सामवेदः", "अथर्ववेदः"], "d": 0}, {"t": "वेदाङ्गानि", "w": ["शिक्षा", "कल्पः", "निरुक्तम्", "ज्योतिषम्"], "d": 1}, {"t": "दर्शनानि", "w": ["सांख्यम्", "योगः", "न्यायः", "वैशेषिकम्"], "d": 2}, {"t": "कालिदासस्य कृतयः", "w": ["रघुवंशम्", "मेघदूतम्", "कुमारसम्भवम्", "ऋतुसंहारम्"], "d": 3}], "n": ""}, {"g": [{"t": "पाण्डवाः", "w": ["युधिष्ठिरः", "भीमः", "अर्जुनः", "नकुलः"], "d": 0}, {"t": "कौरवपक्षीयाः", "w": ["दुर्योधनः", "दुःशासनः", "कर्णः", "शकुनिः"], "d": 1}, {"t": "रामस्य सहायाः", "w": ["सुग्रीवः", "हनुमान्", "अङ्गदः", "जाम्बवान्"], "d": 2}, {"t": "राक्षसाः", "w": ["रावणः", "कुम्भकर्णः", "मेघनादः", "मारीचः"], "d": 3}], "n": ""}, {"g": [{"t": "दीर्घसन्धिः", "w": ["विद्यालयः", "हिमालयः", "रवीन्द्रः", "देवालयः"], "d": 0}, {"t": "गुणसन्धिः", "w": ["रमेशः", "महेशः", "सुरेन्द्रः", "गणेशः"], "d": 1}, {"t": "वृद्धिसन्धिः", "w": ["सदैव", "एकैकम्", "जलौघः", "महौषधिः"], "d": 2}, {"t": "यण्सन्धिः", "w": ["इत्यादि", "स्वागतम्", "प्रत्येकम्", "यद्यपि"], "d": 3}], "n": ""}, {"g": [{"t": "तत्पुरुषः", "w": ["राजपुरुषः", "जलपानम्", "देशभक्तिः", "चोरभयम्"], "d": 0}, {"t": "कर्मधारयः", "w": ["नीलोत्पलम्", "महापुरुषः", "सज्जनः", "नीलकमलम्"], "d": 1}, {"t": "द्विगुः", "w": ["त्रिलोकी", "पञ्चवटी", "नवरात्रम्", "त्रिभुवनम्"], "d": 2}, {"t": "द्वन्द्वः", "w": ["रामलक्ष्मणौ", "मातापितरौ", "सीतारामौ", "धर्मार्थौ"], "d": 3}], "n": ""}, {"g": [{"t": "क्त्वा-प्रत्ययः", "w": ["गत्वा", "कृत्वा", "पठित्वा", "दृष्ट्वा"], "d": 0}, {"t": "ल्यप्-प्रत्ययः", "w": ["आगत्य", "प्रणम्य", "उपविश्य", "विहाय"], "d": 1}, {"t": "तुमुन्-प्रत्ययः", "w": ["गन्तुम्", "कर्तुम्", "पठितुम्", "द्रष्टुम्"], "d": 2}, {"t": "तव्यत्-प्रत्ययः", "w": ["गन्तव्यम्", "कर्तव्यम्", "पठितव्यम्", "द्रष्टव्यम्"], "d": 3}], "n": "Look at the endings: -त्वा without उपसर्ग, -य with उपसर्ग."}, {"g": [{"t": "लङ्लकारः", "w": ["अपठत्", "अगच्छत्", "अभवत्", "अवदत्"], "d": 0}, {"t": "लृट्लकारः", "w": ["लेखिष्यति", "खादिष्यति", "धाविष्यति", "हसिष्यति"], "d": 1}, {"t": "लोट्लकारः", "w": ["चलतु", "नयतु", "जयतु", "रक्षतु"], "d": 2}, {"t": "विधिलिङ्", "w": ["स्मरेत्", "पतेत्", "क्रीडेत्", "नमेत्"], "d": 3}], "n": ""}, {"g": [{"t": "भ्वादिगणः", "w": ["भवति", "पठति", "वदति", "गच्छति"], "d": 0}, {"t": "दिवादिगणः", "w": ["दीव्यति", "नृत्यति", "नश्यति", "कुप्यति"], "d": 1}, {"t": "तुदादिगणः", "w": ["तुदति", "लिखति", "स्पृशति", "विशति"], "d": 2}, {"t": "चुरादिगणः", "w": ["चोरयति", "कथयति", "गणयति", "चिन्तयति"], "d": 3}], "n": ""}, {"g": [{"t": "रसाः", "w": ["शृङ्गारः", "वीरः", "करुणः", "हास्यः"], "d": 0}, {"t": "ऋतवः", "w": ["वसन्तः", "ग्रीष्मः", "वर्षाः", "शरद्"], "d": 1}, {"t": "ग्रहाः", "w": ["बुधः", "गुरुः", "शुक्रः", "शनिः"], "d": 2}, {"t": "महाभूतानि", "w": ["पृथिवी", "आपः", "तेजः", "वायुः"], "d": 3}], "n": ""}, {"g": [{"t": "विष्णोः", "w": ["सुदर्शनम्", "कौमोदकी", "शार्ङ्गम्", "पाञ्चजन्यः"], "d": 0}, {"t": "शिवस्य", "w": ["पिनाकम्", "त्रिशूलम्", "डमरुः", "नन्दी"], "d": 1}, {"t": "इन्द्रस्य", "w": ["वज्रम्", "ऐरावतः", "उच्चैःश्रवाः", "अमरावती"], "d": 2}, {"t": "अर्जुनस्य", "w": ["गाण्डीवम्", "देवदत्तः", "कपिध्वजः", "सुभद्रा"], "d": 3}], "n": ""}, {"g": [{"t": "प्र-उपसर्गः", "w": ["प्रविशति", "प्रणमति", "प्रभवति", "प्रहरति"], "d": 0}, {"t": "उप-उपसर्गः", "w": ["उपगच्छति", "उपविशति", "उपदिशति", "उपैति"], "d": 1}, {"t": "अनु-उपसर्गः", "w": ["अनुगच्छति", "अनुभवति", "अनुसरति", "अन्वेति"], "d": 2}, {"t": "सम्-उपसर्गः", "w": ["सम्भवति", "संहरति", "समेति", "सन्तुष्यति"], "d": 3}], "n": ""}, {"g": [{"t": "मतुप्", "w": ["धनवान्", "बुद्धिमान्", "श्रीमान्", "गुणवान्"], "d": 0}, {"t": "इनि", "w": ["धनी", "गुणी", "ज्ञानी", "योगी"], "d": 1}, {"t": "ठक्", "w": ["वैदिकः", "धार्मिकः", "सामाजिकः", "लौकिकः"], "d": 2}, {"t": "तल्", "w": ["लघुता", "गुरुता", "मधुरता", "मानवता"], "d": 3}], "n": "धनवान् and धनी mean the same — the प्रत्यय decides the group."}, {"g": [{"t": "तृतीया एकवचनम्", "w": ["रामेण", "हरिणा", "गुरुणा", "लतया"], "d": 0}, {"t": "चतुर्थी एकवचनम्", "w": ["रामाय", "हरये", "गुरवे", "लतायै"], "d": 1}, {"t": "षष्ठी एकवचनम्", "w": ["रामस्य", "हरेः", "गुरोः", "लतायाः"], "d": 2}, {"t": "सप्तमी एकवचनम्", "w": ["रामे", "हरौ", "गुरौ", "लतायाम्"], "d": 3}], "n": "हरेः, गुरोः and लतायाः are also पञ्चमी forms — but there is no पञ्चमी group here."}];
+const S=K.store('vc_');let P=null,ix=0;
+function chips(){const b=K.$('chips');b.innerHTML='';const done=S.get('done',{});const td=((K.day()%PUZ.length)+PUZ.length)%PUZ.length;
+ PUZ.forEach((p,i)=>{const e=document.createElement('button');e.className=i===ix?'on':'';e.innerHTML=(i===td?'आज · ':'')+'#'+(i+1)+(done[i]?'<span class="ok">✓</span>':'');e.onclick=()=>start(i);b.appendChild(e);if(i===ix)setTimeout(()=>e.scrollIntoView({inline:'center',block:'nearest'}),0)})}
+function start(i){ix=i;const p=PUZ[i];P={p,left:K.shuf(p.g.flatMap((g,gi)=>g.w.map(w=>({w,gi})))),sel:[],solved:[],miss:0,tried:[],over:false};chips();render()}
+function fs(w){return Math.max(11,Math.min(19,180/Math.max(4,w.length)))}
+function render(){const s=K.$('solved');s.innerHTML='';P.solved.forEach(gi=>{const g=P.p.g[gi];const d=document.createElement('div');d.className='grp c'+g.d;d.innerHTML=`<b>${g.t}</b><span>${g.w.join(' · ')}</span>`;s.appendChild(d)});
+ const gr=K.$('grid');gr.innerHTML='';P.left.forEach((x,i)=>{const b=document.createElement('button');b.className='tile'+(P.sel.includes(i)?' sel':'');b.textContent=x.w;b.style.fontSize=fs(x.w)+'px';b.onclick=()=>tap(i);gr.appendChild(b)});
+ K.$('mist').innerHTML='भ्रमाः '+[0,1,2,3].map(k=>`<i class="${k<4-P.miss?'':'off'}"></i>`).join('');
+ K.$('sub').disabled=P.sel.length!==4||P.over}
+function tap(i){if(P.over)return;const k=P.sel.indexOf(i);if(k>=0)P.sel.splice(k,1);else if(P.sel.length<4)P.sel.push(i);render()}
+K.$('shuf').onclick=()=>{const sw=P.sel.map(i=>P.left[i]);K.shuf(P.left);P.sel=sw.map(x=>P.left.indexOf(x));render()};
+K.$('clr').onclick=()=>{P.sel=[];render()};
+K.$('sub').onclick=()=>{if(P.sel.length!==4)return;const key=P.sel.map(i=>P.left[i].w).sort().join('|');
+ if(P.tried.includes(key)){K.toast('पूर्वमेव परीक्षितम् · already tried');return}P.tried.push(key);
+ const gis=P.sel.map(i=>P.left[i].gi);const cnt={};gis.forEach(g=>cnt[g]=(cnt[g]||0)+1);const best=Math.max(...Object.values(cnt));
+ const tiles=[...document.querySelectorAll('.tile.sel')];
+ if(best===4){const gi=gis[0];P.left=P.left.filter((_,i)=>!P.sel.includes(i));P.sel=[];P.solved.push(gi);render();
+   if(P.solved.length===4)finish(true);return}
+ P.miss++;tiles.forEach(t=>{t.classList.add('shake')});K.toast(best===3?'एकम् अवशिष्टम् · one away!':'न · not a group');
+ if(P.miss>=4){P.over=true;setTimeout(()=>{P.p.g.forEach((g,gi)=>{if(!P.solved.includes(gi))P.solved.push(gi)});P.left=[];render();finish(false)},700)}else setTimeout(render,450)};
+function finish(win){P.over=true;if(win){const d=S.get('done',{});d[ix]=1;S.set('done',d);chips()}
+ const em=P.tried.map(k=>k.split('|').map(w=>['🟨','🟩','🟦','🟪'][P.p.g[P.p.g.findIndex(g=>g.w.includes(w))].d]).join('')).join('\n');
+ setTimeout(()=>K.open('mRes',`<button class="cl" data-close>×</button><h2>${win?(P.miss?'साधु!':'अद्भुतम्!'):'पुनः प्रयतस्व'}</h2>
+ <div class="recap"><div class="t">समूहाः · the groups</div>${P.p.g.map(g=>`<div><b class="dv">${g.t}</b> — <span class="dv">${g.w.join(', ')}</span></div>`).join('')}</div>${P.p.n?`<div class="recap"><div class="t">Remember</div><span class="dv">${P.p.n}</span></div>`:''}
+ <div class="btns"><button class="btn" id="shB">⇪ Share</button><button class="btn pri" id="nxB">अग्रिमम् · Next →</button></div><div id="shX"></div>`),win?900:300);
+ setTimeout(()=>{K.$('nxB').onclick=()=>{K.close('mRes');start((ix+1)%PUZ.length)};K.$('shB').onclick=()=>{const t=`वर्गचतुष्टयम् #${ix+1} ${win?'✓':'✗'}\n${em}\nsanskritmanthan.in/kridalokah/varga`;try{navigator.clipboard.writeText(t).then(()=>K.toast('copied'),()=>{K.$('shX').innerHTML='<textarea style="width:100%;height:110px">'+t+'</textarea>'})}catch(e){}}},win?950:350)}
+start(((K.day()%PUZ.length)+PUZ.length)%PUZ.length);
+
+K.$('helpB').onclick=()=>K.open('mHelp');
+if(!K.store('vc_').get('seen',false)){K.store('vc_').set('seen',true);K.open('mHelp')}
+</script>
+</body>
+</html>

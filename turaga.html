@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="sa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>तुरगबन्धः · Knight’s verse · क्रीडालोकः</title>
+<meta name="description" content="तुरगबन्धः — read a famous Sanskrit verse hidden on a chessboard by knight’s moves, after the citra-kāvya turaga-bandha.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@600;800&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/k.css?v=1">
+<style>
+
+.src{text-align:center;color:var(--mut);font-size:13px;margin:4px 0}
+.prog{min-height:58px;background:#161a44;border-radius:10px;padding:8px 10px;font:700 16px/1.7 'Noto Serif Devanagari';text-align:center;margin:6px 0}
+.prog .b{color:#4a5196}
+.boardw{position:relative;margin:10px auto;width:max-content}
+.tg{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border:3px solid #8b6b2c;border-radius:6px;overflow:hidden}
+.sq{display:flex;align-items:center;justify-content:center;font:800 18px 'Noto Serif Devanagari';position:relative;color:#2b1d08;border:0;padding:0}
+.sq.l{background:#f1e2bf}.sq.d{background:#c9a46a}
+.sq.reach{box-shadow:inset 0 0 0 3px rgba(123,63,224,.7)}
+.sq.vis{background:#3fae5a!important;color:#fff}
+.sq.cur{background:#ffc93c!important;color:#2b1d08;box-shadow:inset 0 0 0 3px #b07d1c}
+.sq.hint{animation:hb .8s infinite}@keyframes hb{50%{box-shadow:inset 0 0 0 4px #ff3b4e}}
+.sq .n{position:absolute;top:1px;left:3px;font:700 9px Inter;opacity:.8}
+.sq.no{animation:shake .35s}
+svg.path{position:absolute;inset:0;pointer-events:none}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="crumb"><a href="/" target="_blank" rel="noopener">← क्रीडालोकः</a><span>draft for peer review · <a href="#feedback">feedback</a></span></div>
+ <div class="top"><h1>तुरगबन्धः<small>Knight’s verse</small></h1><button class="ib" id="helpB" title="How to play">?</button></div>
+
+ <div class="chips" id="chips"></div>
+ <div class="task">The verse is hidden on the board in <b>knight's moves</b> (तुरगगतिः). Start at the gold square; from each square, tap the square a knight can reach that continues the verse. Squares a knight can reach are ringed.</div>
+ <div class="src" id="src"></div>
+ <div class="prog" id="prog"></div>
+ <div class="boardw" id="bw"><div class="tg" id="tg"></div></div>
+ <div class="bar"><div class="stat">⏱ <b id="tm">0:00</b> &nbsp; भ्रमाः <b id="er">0</b></div><button class="btn" id="showB">पाठः</button><button class="btn" id="newB">⟳</button></div>
+
+ <div id="feedback"></div>
+ <div class="fbwrap"><div data-fb data-topic="तुरगबन्धः (knight’s verse) — peer review"></div></div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="mHelp"><div class="card"><button class="cl" data-close>×</button><h2>तुरगबन्धः · Knight's verse</h2><p>A famous anuṣṭubh verse (32 akṣaras) is hidden on a 6×6 board. Its akṣaras lie along one path of <b>knight's moves</b> — two squares one way and one square across, as the horse (तुरगः) moves in chess.</p><p>Start at the <b>gold</b> square. The ringed squares are those a knight can reach; tap the one that continues the verse. Wrong taps are counted; after three misses on one step the right square blinks.</p><p>The source and meaning are shown above the board. <b>पाठः</b> shows the whole verse faintly if you need it. Each board is new: <b>⟳</b> makes another.</p><div class="btns"><button class="btn pri" data-close>आरभताम् · Start</button></div></div></div>
+<div class="modal" id="mRes"><div class="card"></div></div>
+<script src="/k.js?v=1"></script>
+<script>
+const V=[{"s": "रघुवंशम् १.१", "v": "वागर्थाविव सम्पृक्तौ वागर्थप्रतिपत्तये। जगतः पितरौ वन्दे पार्वतीपरमेश्वरौ॥", "m": "For the right grasp of word and meaning I bow to Pārvatī and Parameśvara, the parents of the world, united like word and meaning."}, {"s": "हितोपदेशः", "v": "विद्या ददाति विनयं विनयाद् याति पात्रताम्। पात्रत्वाद् धनमाप्नोति धनाद् धर्मं ततः सुखम्॥", "m": "Learning gives humility; humility, worthiness; worthiness, wealth; wealth, dharma; and from that, happiness."}, {"s": "सुभाषितम्", "v": "उद्यमेन हि सिध्यन्ति कार्याणि न मनोरथैः। न हि सुप्तस्य सिंहस्य प्रविशन्ति मुखे मृगाः॥", "m": "Tasks succeed by effort, not by wishes; deer do not walk into a sleeping lion's mouth."}, {"s": "महोपनिषद्", "v": "अयं निजः परो वेति गणना लघुचेतसाम्। उदारचरितानां तु वसुधैव कुटुम्बकम्॥", "m": "“Mine” and “not mine” is the reckoning of the narrow-minded; for the large-hearted the whole earth is one family."}, {"s": "भगवद्गीता ४.७", "v": "यदा यदा हि धर्मस्य ग्लानिर्भवति भारत। अभ्युत्थानमधर्मस्य तदात्मानं सृजाम्यहम्॥", "m": "Whenever dharma declines and adharma rises, O Bhārata, then I bring myself forth."}, {"s": "मनुस्मृतिः ४.१३८", "v": "सत्यं ब्रूयात् प्रियं ब्रूयात् न ब्रूयात् सत्यमप्रियम्। प्रियं च नानृतं ब्रूयात् एष धर्मः सनातनः॥", "m": "Speak the truth, speak the pleasing; not the unpleasant truth, nor the pleasing lie — this is the eternal dharma."}, {"s": "भगवद्गीता १.१", "v": "धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः। मामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय॥", "m": "On the field of dharma, Kurukṣetra, gathered and eager to fight — what did my sons and the Pāṇḍavas do, O Sañjaya?"}, {"s": "गुरुवन्दना", "v": "गुरुर्ब्रह्मा गुरुर्विष्णुः गुरुर्देवो महेश्वरः। गुरुरेव परं ब्रह्म तस्मै श्रीगुरवे नमः॥", "m": "The guru is Brahmā, Viṣṇu and Maheśvara; the guru is the supreme Brahman itself — salutations to that guru."}, {"s": "गणेशवन्दना", "v": "शुक्लाम्बरधरं देवं शशिवर्णं चतुर्भुजम्। प्रसन्नवदनं ध्यायेत् सर्वविघ्नोपशान्तये॥", "m": "For the calming of all obstacles, meditate on the god in white garments, moon-hued, four-armed, with a gracious face."}, {"s": "माधववन्दना", "v": "मूकं करोति वाचालं पङ्गुं लङ्घयते गिरिम्। यत्कृपा तमहं वन्दे परमानन्दमाधवम्॥", "m": "I bow to Mādhava, supreme bliss, whose grace makes the mute eloquent and the lame cross mountains."}];
+const S=K.store('tg_');const N=6,MV=[[1,2],[2,1],[2,-1],[1,-2],[-1,-2],[-2,-1],[-2,1],[-1,2]];let G=null,ix=0,tick=null;
+const ak=v=>v.replace(/[।॥]/g,' ').trim().split(/\s+/).flatMap(w=>K.seg(w));
+const nb=c=>{const r=Math.floor(c/N),q=c%N;return MV.map(([a,b])=>[r+a,q+b]).filter(([a,b])=>a>=0&&b>=0&&a<N&&b<N).map(([a,b])=>a*N+b)};
+function knightPath(L){for(let t=0;t<200;t++){const p=[Math.floor(Math.random()*N*N)],seen=new Set(p);
+  while(p.length<L){const opts=nb(p[p.length-1]).filter(c=>!seen.has(c));if(!opts.length)break;
+   K.shuf(opts);opts.sort((a,b)=>nb(a).filter(c=>!seen.has(c)).length-nb(b).filter(c=>!seen.has(c)).length);
+   const c=opts[0];p.push(c);seen.add(c)}if(p.length===L)return p}return null}
+function build(A){for(let t=0;t<4000;t++){const p=knightPath(A.length);if(!p)continue;const cells=Array(N*N).fill(null);p.forEach((c,i)=>cells[c]=A[i]);
+  cells.forEach((x,i)=>{if(x===null)cells[i]=A[Math.floor(Math.random()*A.length)]});
+  let ok=true;const vis=new Set([p[0]]);for(let k=0;k<p.length-1&&ok;k++){nb(p[k]).forEach(c=>{if(c!==p[k+1]&&!vis.has(c)&&cells[c]===A[k+1])ok=false});vis.add(p[k+1])}
+  if(ok)return{p,cells}}return null}
+function chips(){const b=K.$('chips');b.innerHTML='';const done=S.get('done',{});V.forEach((v,i)=>{const e=document.createElement('button');e.className=i===ix?'on':'';e.innerHTML=(i+1)+'. '+v.s+(done[i]?'<span class="ok">✓</span>':'');e.onclick=()=>start(i);b.appendChild(e);if(i===ix)setTimeout(()=>e.scrollIntoView({inline:'center',block:'nearest'}),0)})}
+function start(i){ix=i;S.set('last',i);const A=ak(V[i].v);const B=build(A);G={A,p:B.p,cells:B.cells,k:0,err:0,miss:0,t0:null,done:false,show:false};
+ K.$('src').innerHTML=`<b>${V[i].s}</b> · ${V[i].m}`;chips();render();clearInterval(tick);tick=setInterval(()=>{if(G.t0&&!G.done)K.$('tm').textContent=K.fmt(Date.now()-G.t0)},500);K.$('tm').textContent='0:00'}
+function render(){const W=Math.min(window.innerWidth,560)-26,s=Math.floor(W/N);const tg=K.$('tg');tg.innerHTML='';
+ const reach=G.done?[]:nb(G.p[G.k]).filter(c=>!G.p.slice(0,G.k+1).includes(c));
+ G.cells.forEach((x,c)=>{const b=document.createElement('button');const r=Math.floor(c/N),q=c%N;b.className='sq '+((r+q)%2?'d':'l');b.style.width=b.style.height=s+'px';
+  b.style.fontSize=Math.min(s*.42,s*1.5/Math.max(2,x.length))+'px';b.textContent=x;
+  const pi=G.p.indexOf(c);if(pi>=0&&pi<G.k){b.classList.add('vis');b.insertAdjacentHTML('beforeend',`<span class="n">${pi+1}</span>`)}
+  if(pi===G.k&&!G.done)b.classList.add('cur');if(G.done&&pi>=0){b.classList.add('vis');b.insertAdjacentHTML('beforeend',`<span class="n">${pi+1}</span>`)}
+  if(reach.includes(c))b.classList.add('reach');if(G.miss>=3&&c===G.p[G.k+1])b.classList.add('hint');
+  b.onclick=()=>tap(c,b);tg.appendChild(b)});
+ const got=G.A.slice(0,G.done?G.A.length:G.k+1);K.$('prog').innerHTML=G.show?G.A.map((a,i)=>i<=G.k||G.done?a:`<span class="b">${a}</span>`).join(''):got.join('')+(G.done?'':' <span class="b">'+'·'.repeat(G.A.length-got.length)+'</span>');
+ K.$('er').textContent=G.err;drawPath(s)}
+function drawPath(s){const bw=K.$('bw');const old=bw.querySelector('svg');if(old)old.remove();const upto=G.done?G.p.length:G.k+1;if(upto<2)return;
+ const pts=G.p.slice(0,upto).map(c=>[(c%N+.5)*s+3,(Math.floor(c/N)+.5)*s+3].join(',')).join(' ');
+ bw.insertAdjacentHTML('beforeend',`<svg class="path" width="${N*s+6}" height="${N*s+6}"><polyline points="${pts}" fill="none" stroke="#7b3fe0" stroke-width="2.5" stroke-opacity=".75" stroke-linejoin="round"/></svg>`)}
+function tap(c,b){if(G.done)return;if(!G.t0)G.t0=Date.now();
+ if(c===G.p[G.k+1]){G.k++;G.miss=0;if(G.k===G.A.length-1){G.done=true;win()}render();return}
+ if(!nb(G.p[G.k]).includes(c)){K.toast('तुरगः तत्र न गच्छति · a knight cannot go there');return}
+ G.err++;G.miss++;b.classList.add('no');K.$('er').textContent=G.err;if(G.miss>=3)render()}
+function win(){const ms=Date.now()-G.t0;const d=S.get('done',{});d[ix]=1;S.set('done',d);chips();const st=G.err===0?3:G.err<=4?2:1;
+ setTimeout(()=>K.open('mRes',`<button class="cl" data-close>×</button><h2>विजयः! ${'★'.repeat(st)}</h2><div class="recap" style="font:700 17px/1.7 'Noto Serif Devanagari'">${V[ix].v.replace('। ','।<br>')}</div><div class="recap"><div class="t">Meaning</div>${V[ix].m}</div><div class="recap"><div class="t">तुरगबन्धः</div>In the citra-kāvya tradition a <i>turaga-bandha</i> verse can be read by a horse's (knight's) moves across a chessboard — the path you just traced.</div><div style="color:var(--mut);font-size:12px">${K.fmt(ms)} · ${G.err} wrong taps</div><div class="btns"><button class="btn" id="agB">⟳ New board</button><button class="btn pri" id="nxB">अग्रिमः →</button></div>`),700);
+ setTimeout(()=>{K.$('nxB').onclick=()=>{K.close('mRes');start((ix+1)%V.length)};K.$('agB').onclick=()=>{K.close('mRes');start(ix)}},760)}
+K.$('showB').onclick=()=>{G.show=!G.show;render()};K.$('newB').onclick=()=>start(ix);
+window.addEventListener('resize',()=>G&&render());
+start(Math.min(S.get('last',0),V.length-1));
+
+K.$('helpB').onclick=()=>K.open('mHelp');
+if(!K.store('tg_').get('seen',false)){K.store('tg_').set('seen',true);K.open('mHelp')}
+</script>
+</body>
+</html>

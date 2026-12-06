@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="sa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>पदविद् · Padavid · Sanskrit word puzzle · क्रीडालोकः</title>
+<meta name="description" content="पदविद् — guess the Sanskrit word in six tries. Feedback at the level of akṣara, consonant and vowel. A new word every day.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@600;800&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1030;--ink:#eef0ff;--mut:#9aa0c8;--chip:#1c2150;--acc:#ffc93c;--g:#3fae5a;--y:#d4a72c;--x:#2c3163;--cv:#ff8c42;--vv:#3fa7ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;color:var(--ink);font-family:Inter,'Noto Serif Devanagari',sans-serif;background:radial-gradient(circle at 80% 100%,#2a1d5c 0,transparent 55%),radial-gradient(circle at 0 0,#1b2a6b 0,transparent 50%),var(--bg);min-height:100vh}
+.wrap{max-width:520px;margin:0 auto;padding:8px 8px 30px}
+.crumb{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mut);margin:2px 4px 6px}.crumb a{color:var(--acc)}.crumb>a{text-decoration:none;border:1px solid #2c3270;border-radius:14px;padding:3px 10px;background:var(--chip);font:600 13px 'Noto Serif Devanagari'}
+.top{display:flex;align-items:center;gap:6px;padding:0 4px}
+h1{font:800 26px 'Noto Serif Devanagari';margin:0;margin-right:auto}h1 small{font:500 11px Inter;color:var(--mut);letter-spacing:1px;margin-left:6px}
+.ib{border:1px solid #2c3270;background:var(--chip);color:#fff;border-radius:10px;width:34px;height:34px;font:700 15px Inter;display:flex;align-items:center;justify-content:center}
+.modes{display:flex;gap:6px;justify-content:center;margin:8px 0 4px;flex-wrap:wrap}
+.modes button{border:1px solid #2c3270;background:var(--chip);color:var(--ink);border-radius:14px;padding:6px 12px;font:600 13px 'Noto Serif Devanagari'}
+.modes button.on{background:linear-gradient(135deg,#4b3cc9,#7b3fe0);border-color:transparent}
+.sub{text-align:center;font-size:12px;color:var(--mut);min-height:18px}
+.sub b{color:var(--acc)}
+.board{display:grid;gap:6px;justify-content:center;margin:8px auto 10px}
+.row{display:grid;gap:6px}
+.row.shake{animation:shake .4s}@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.cell{position:relative;border:2px solid #353c78;border-radius:10px;display:flex;align-items:center;justify-content:center;font:800 26px 'Noto Serif Devanagari';color:#fff;background:#121640;transition:transform .2s}
+.cell.f{border-color:#7a82c8}
+.cell.over{border-color:#ff5a6a;color:#ff9aa4}
+.cell.g{background:var(--g);border-color:var(--g)}.cell.y{background:var(--y);border-color:var(--y)}.cell.x{background:var(--x);border-color:var(--x);color:#c9cdf0}
+.cell .d{position:absolute;bottom:3px;height:5px;width:34%;border-radius:3px}
+.cell .d.c{left:7%;background:var(--cv)}.cell .d.v{right:7%;background:var(--vv)}
+.cell.flip{animation:flip .45s ease both}@keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+.cell.pop{animation:pop .12s}@keyframes pop{50%{transform:scale(1.08)}}
+.legend{display:flex;justify-content:center;gap:10px;font-size:11px;color:var(--mut);flex-wrap:wrap;margin-bottom:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:3px}
+.kb{display:flex;flex-direction:column;gap:5px;user-select:none}
+.kr{display:flex;gap:4px;justify-content:center}
+.k{flex:1 1 0;max-width:44px;height:38px;border:0;border-radius:7px;background:#3a4280;color:#fff;font:600 18px 'Noto Serif Devanagari';padding:0;display:flex;align-items:center;justify-content:center}
+.k.w{max-width:66px;flex:1.5 1 0;font:700 14px Inter}
+.k.vw{background:#4a3f86}
+.k.in{background:var(--y);color:#1b1400}.k.ok{background:var(--g)}.k.out{background:#1a1d42;color:#5c628f}
+.k:active{filter:brightness(1.3)}
+.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#fff;color:#111;font:700 14px Inter,'Noto Serif Devanagari';padding:8px 14px;border-radius:10px;opacity:0;transition:.2s;pointer-events:none;z-index:20;max-width:90%;text-align:center}
+.toast.show{opacity:1}
+.modal{position:fixed;inset:0;background:#05061acc;display:none;align-items:center;justify-content:center;padding:14px;z-index:10}
+.modal.show{display:flex}
+.card{background:#171c4c;border:1px solid #3a42a0;border-radius:18px;padding:18px;max-width:440px;width:100%;max-height:88vh;overflow:auto;font-size:14px;line-height:1.55;position:relative}
+.card h2{font:800 22px 'Noto Serif Devanagari';margin:0 0 6px;color:var(--acc)}
+.card .cl{position:absolute;right:10px;top:8px;background:none;border:0;color:#fff;font-size:22px}
+.ex{display:flex;gap:4px;margin:6px 0}.ex .cell{width:44px;height:44px;font-size:20px}
+.ans{font:800 34px 'Noto Serif Devanagari';text-align:center;margin:4px 0}
+.split{text-align:center;color:var(--mut);font-family:'Noto Serif Devanagari'}
+.mean{text-align:center;margin:6px 0 10px}
+.stats{display:flex;justify-content:space-around;text-align:center;margin:10px 0}.stats b{display:block;font:800 22px Inter}.stats span{font-size:11px;color:var(--mut)}
+.dist div{display:flex;align-items:center;gap:6px;font:600 12px Inter;margin:3px 0}.dist i{display:block;background:#3a4280;height:16px;border-radius:4px;min-width:16px;text-align:right;padding-right:4px;font-style:normal;color:#fff}.dist i.me{background:var(--g)}
+.btns{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.btn{border:0;border-radius:11px;padding:10px 14px;font:700 14px Inter,'Noto Serif Devanagari';color:#fff;background:#252b66}
+.btn.pri{background:linear-gradient(135deg,#4b3cc9,#7b3fe0)}
+.cd{text-align:center;color:var(--mut);font-size:12px;margin-top:8px}
+textarea.sh{width:100%;height:120px;margin-top:8px;background:#10143a;color:#fff;border:1px solid #323a7a;border-radius:8px;font:13px Inter}
+.fbwrap{--line:#323a7a;--card:#171c4c;--paper:#10143a;--ink:#eef0ff;--muted:#a9aed6;--saffron:#7b3fe0;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="crumb"><a href="/" target="_blank" rel="noopener">← क्रीडालोकः</a><span>draft for peer review · <a href="#feedback">feedback</a></span></div>
+ <div class="top"><h1>पदविद्<small>PADAVID</small></h1><button class="ib" id="hintB" title="Hint">💡</button><button class="ib" id="statB" title="Statistics">📊</button><button class="ib" id="helpB" title="How to play">?</button></div>
+ <div class="modes"><button data-m="d" class="on">दैनिकम् · Daily</button><button data-m="3">अभ्यासः ३</button><button data-m="4">अभ्यासः ४</button><button data-m="5">अभ्यासः ५</button></div>
+ <div class="sub" id="sub"></div>
+ <div class="board" id="board"></div>
+ <div class="legend"><span><i style="background:var(--g)"></i>ठीकम्</span><span><i style="background:var(--y)"></i>अन्यत्र</span><span><i style="background:var(--cv)"></i>व्यञ्जनम्</span><span><i style="background:var(--vv)"></i>स्वरः</span></div>
+ <div class="kb" id="kb"></div>
+ <div id="feedback" style="margin-top:28px"></div>
+ <div class="fbwrap"><div data-fb data-topic="पदविद् (Sanskrit word puzzle) — peer review"></div></div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="mHelp"><div class="card"><button class="cl" data-close>×</button>
+ <h2>कथं क्रीडनीयम् · How to play</h2>
+ <p>Guess the hidden Sanskrit word in <b>6 tries</b>. Each box holds one <b>akṣara</b> (syllable): a consonant or conjunct with its vowel, e.g. <span style="font-family:'Noto Serif Devanagari'">वि · द्या · ल · यः</span>. A final consonant with virāma stays with the akṣara before it (<span style="font-family:'Noto Serif Devanagari'">पु · स्त · कम्</span>).</p>
+ <p>After each guess the boxes change colour:</p>
+ <div class="ex"><div class="cell g">रा</div><div class="cell y">म</div><div class="cell x">य<span class="d c"></span></div><div class="cell x">णम्<span class="d v"></span></div></div>
+ <p><b style="color:var(--g)">Green</b> — right akṣara, right place.<br><b style="color:var(--y)">Gold</b> — this akṣara is in the word, but in another place.<br><b style="color:#c9cdf0">Dark</b> — not in the word as it is. But look at the bars:<br><b style="color:var(--cv)">Orange bar</b> — the <b>consonant</b> part is right for this place, the vowel is not (e.g. you wrote यि, the word has यो).<br><b style="color:var(--vv)">Blue bar</b> — the <b>vowel</b> is right for this place, the consonant is not.</p>
+ <p>The keyboard also learns: letters and vowel signs in the word turn gold, letters not in it go dark.</p>
+ <p>Type a consonant, then its vowel sign (क + ि = कि). For a conjunct use ् (स + ् + त = स्त). <b>दैनिकम्</b> is one 4-akṣara word a day, the same for everyone. <b>अभ्यासः</b> gives unlimited words of 3, 4 or 5 akṣaras. 💡 shows the word's group (animal, text, deity…).</p>
+ <div class="btns"><button class="btn pri" data-close>आरभताम् · Start</button></div></div></div>
+<div class="modal" id="mRes"><div class="card" id="resCard"></div></div>
+<script>
+const C='[\\u0915-\\u0939\\u0958-\\u095F]',N='\\u093C?',M='[\\u093E-\\u094C\\u0962\\u0963]',B='[\\u0901\\u0902\\u0903]',V='[\\u0905-\\u0914\\u0960\\u0961]';
+const AK=new RegExp(`(?:${C}${N}\\u094D)*${C}${N}${M}?${B}?(?:(?:${C}${N}\\u094D)+$)?|${V}${B}?(?:(?:${C}${N}\\u094D)+$)?|[\\s\\S]`,'g');
+function seg(s){return s.match(AK)||[]}
+const WORDS=`कमलम्|lotus|प्रकृतिः
+नगरम्|city|स्थानम्
+भ्रमरः|bumble-bee|प्राणी
+मयूरः|peacock|प्राणी
+कोकिलः|cuckoo|प्राणी
+वानरः|monkey|प्राणी
+हरिणः|deer|प्राणी
+शशकः|hare|प्राणी
+कपोतः|dove|प्राणी
+गरुडः|Garuḍa, king of birds|प्राणी
+सागरः|ocean|प्रकृतिः
+पर्वतः|mountain|प्रकृतिः
+आकाशः|sky|प्रकृतिः
+भास्करः|the sun (maker of light)|प्रकृतिः
+दिवसः|day|प्रकृतिः
+रजनी|night|प्रकृतिः
+प्रभातम्|dawn, morning|प्रकृतिः
+पुस्तकम्|book|वस्तु
+लेखनी|pen|वस्तु
+अमृतम्|nectar of immortality|वस्तु
+जननी|mother|जनः
+भगिनी|sister|जनः
+बालिका|girl|जनः
+बालकः|boy|जनः
+अतिथिः|guest|जनः
+मधुरम्|sweet|भावः
+सुन्दरम्|beautiful|भावः
+उदकम्|water|प्रकृतिः
+भोजनम्|food, meal|वस्तु
+नयनम्|eye|शरीरम्
+वदनम्|face, mouth|शरीरम्
+चरणः|foot|शरीरम्
+हृदयम्|heart|शरीरम्
+कुसुमम्|flower|प्रकृतिः
+पवनः|wind|प्रकृतिः
+अनलः|fire|प्रकृतिः
+गगनम्|sky|प्रकृतिः
+धरणी|the earth|प्रकृतिः
+नर्तकः|dancer|जनः
+गायकः|singer|जनः
+शिक्षकः|teacher|जनः
+मन्दिरम्|temple|स्थानम्
+उद्यानम्|garden|स्थानम्
+वाहनम्|vehicle|वस्तु
+वसन्तः|spring season|प्रकृतिः
+शिशिरः|the cool season|प्रकृतिः
+जलधिः|ocean (holder of water)|प्रकृतिः
+विद्यालयः|school|स्थानम्
+हिमालयः|the Himālaya (abode of snow)|प्रकृतिः
+सरस्वती|Sarasvatī, goddess of learning|देवता
+गणपतिः|Gaṇapati, lord of the gaṇas|देवता
+महोदधिः|great ocean|प्रकृतिः
+राजहंसः|royal swan|प्राणी
+मधुकरः|bee (honey-maker)|प्राणी
+पिपीलिका|ant|प्राणी
+अरविन्दम्|lotus|प्रकृतिः
+सरोवरम्|lake|प्रकृतिः
+पाठशाला|school|स्थानम्
+गुरुकुलम्|gurukula, the teacher's home-school|स्थानम्
+परिवारः|family|जनः
+कमलिनी|lotus plant / lotus pond|प्रकृतिः
+नवनीतम्|fresh butter|वस्तु
+अनुभवः|experience|भावः
+उपदेशः|teaching, advice|भावः
+चलचित्रम्|film, moving picture|वस्तु
+सङ्गणकम्|computer|वस्तु
+अध्यापकः|teacher|जनः
+भगवती|the goddess|देवता
+कल्पतरुः|wish-fulfilling tree|प्रकृतिः
+पितामहः|grandfather|जनः
+मातामही|grandmother|जनः
+सहोदरः|brother (born of the same womb)|जनः
+मनोहरम्|charming|भावः
+परिश्रमः|hard work|भावः
+शकुन्तला|Śakuntalā|पात्रम्
+दमयन्ती|Damayantī|पात्रम्
+युधिष्ठिरः|Yudhiṣṭhira|पात्रम्
+विभीषणः|Vibhīṣaṇa|पात्रम्
+रघुवंशम्|Raghuvaṃśa, Kālidāsa's epic|ग्रन्थः
+मेघदूतम्|Meghadūta, Kālidāsa's cloud-messenger|ग्रन्थः
+रामायणम्|Rāmāyaṇa|ग्रन्थः
+भागवतम्|Bhāgavata Purāṇa|ग्रन्थः
+उपनिषद्|Upaniṣad|ग्रन्थः
+व्याकरणम्|grammar|शास्त्रम्
+वसुन्धरा|the earth (bearer of wealth)|प्रकृतिः
+प्रजापतिः|Prajāpati, lord of creatures|देवता
+अनसूया|Anasūyā|पात्रम्
+सुदर्शनम्|Sudarśana, Viṣṇu's discus|वस्तु
+कौमोदकी|Kaumodakī, Viṣṇu's mace|वस्तु
+पारिजातः|pārijāta, the coral-jasmine tree|प्रकृतिः
+मृगराजः|lion (king of beasts)|प्राणी
+गजराजः|king of elephants|प्राणी
+कुरुक्षेत्रम्|Kurukṣetra|स्थानम्
+अष्टाध्यायी|Aṣṭādhyāyī of Pāṇini|ग्रन्थः
+पञ्चतन्त्रम्|Pañcatantra|ग्रन्थः
+देवालयः|temple (abode of a deity)|स्थानम्
+सूर्योदयः|sunrise|प्रकृतिः
+नीलकण्ठः|Nīlakaṇṭha, Śiva (blue-throated)|देवता
+पद्मनाभः|Padmanābha, Viṣṇu|देवता
+जनार्दनः|Janārdana, Viṣṇu|देवता
+दामोदरः|Dāmodara, Kṛṣṇa|देवता
+महालक्ष्मीः|Mahālakṣmī|देवता
+विश्वकर्मा|Viśvakarmā, divine architect|देवता
+गङ्गाधरः|Gaṅgādhara, Śiva|देवता
+अन्तरिक्षम्|space, the mid-region|प्रकृतिः
+स्वतन्त्रता|freedom|भावः
+गणतन्त्रम्|republic|भावः
+राष्ट्रपतिः|president|जनः
+दूरभाषः|telephone|वस्तु
+कामधेनुः|Kāmadhenu, wish-yielding cow|प्राणी
+ऐरावतः|Airāvata, Indra's elephant|प्राणी
+मन्दाकिनी|Mandākinī, the heavenly Gaṅgā|प्रकृतिः
+तपोवनम्|hermitage forest|स्थानम्
+कमण्डलुः|water-pot of an ascetic|वस्तु
+अग्निहोत्रम्|agnihotra fire ritual|भावः
+इन्द्रधनुः|rainbow (Indra's bow)|प्रकृतिः
+ज्वालामुखी|volcano|प्रकृतिः
+महाभारतम्|Mahābhārata|ग्रन्थः
+हितोपदेशः|Hitopadeśa|ग्रन्थः
+चिकित्सालयः|hospital|स्थानम्
+भोजनालयः|restaurant, dining hall|स्थानम्
+अरुणोदयः|daybreak|प्रकृतिः
+चन्द्रशेखरः|Candraśekhara, Śiva (moon-crested)|देवता
+परमेश्वरः|the Supreme Lord|देवता
+मनोरञ्जनम्|entertainment|भावः
+पर्यावरणम्|environment|प्रकृतिः
+प्रयोगशाला|laboratory|स्थानम्
+प्रधानमन्त्री|prime minister|जनः
+सुवर्णमुद्रा|gold coin|वस्तु
+रुद्राक्षमाला|rudrākṣa rosary|वस्तु
+यज्ञोपवीतम्|sacred thread|वस्तु
+नक्षत्रमाला|garland of stars|प्रकृतिः
+सौरमण्डलम्|solar system|प्रकृतिः
+पुस्तकालयः|library|स्थानम्
+मधुमक्षिका|honey-bee|प्राणी
+दूरदर्शनम्|television|वस्तु
+जलप्रपातः|waterfall|प्रकृतिः
+विमानपत्तनम्|airport|स्थानम्
+कुम्भकर्णः|Kumbhakarṇa|पात्रम्
+द्रौपदी|Draupadī|पात्रम्
+अर्जुनः|Arjuna|पात्रम्
+हनुमान्|Hanumān|पात्रम्
+सुग्रीवः|Sugrīva|पात्रम्
+जटायुः|Jaṭāyu|पात्रम्
+शबरी|Śabarī|पात्रम्
+कालिदासः|Kālidāsa|जनः
+वाल्मीकिः|Vālmīki|जनः
+पतञ्जलिः|Patañjali|जनः
+आर्यभटः|Āryabhaṭa|जनः
+चाणक्यः|Cāṇakya|जनः
+धन्वन्तरिः|Dhanvantari|देवता
+नारायणः|Nārāyaṇa|देवता
+पार्वती|Pārvatī|देवता
+अश्वत्थः|aśvattha, the sacred fig|प्रकृतिः
+चन्दनम्|sandalwood|वस्तु
+कर्पूरम्|camphor|वस्तु
+तुलसी|tulasī, holy basil|प्रकृतिः
+पिपासा|thirst|भावः
+बुभुक्षा|hunger|भावः
+जिज्ञासा|desire to know|भावः
+करुणा|compassion|भावः
+विनयः|humility|भावः
+सन्तोषः|contentment|भावः
+उत्साहः|enthusiasm|भावः`.trim().split('\n').map(l=>{const [w,m,c]=l.split('|');return {w,m,c}});
+
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem('pv_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('pv_'+k,JSON.stringify(v))}catch(e){}}};
+const LISTS={};WORDS.forEach(x=>{const s=seg(x.w);x.s=s;(LISTS[s.length]=LISTS[s.length]||[]).push(x)});
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const PERM=(()=>{const r=mulberry(20261119),a=LISTS[4].map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a})();
+const EPOCH=Date.UTC(2026,10,18);
+function dayIndex(){const d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-EPOCH)/864e5)}
+const IND={'अ':'a','आ':'ा','इ':'ि','ई':'ी','उ':'ु','ऊ':'ू','ऋ':'ृ','ॠ':'ॄ','ए':'े','ऐ':'ै','ओ':'ो','औ':'ौ'};
+const isC=ch=>/[क-हक़-य़]/.test(ch);
+function parts(a){const m=a.match(/^((?:[क-हक़-य़]़?्)*[क-हक़-य़]़?)/);
+  if(m){const rest=a.slice(m[1].length);const v=(rest.match(/^[ा-ौॢॣ]/)||[])[0];return {c:m[1],v:v||'a'}}
+  const iv=IND[a[0]];return {c:'',v:iv||'?'}}
+const okAk=a=>/[क-हक़-य़अ-औॠॡ]/.test(a[0]);
+function vowelsOf(word){const s=new Set();seg(word).forEach(a=>s.add(parts(a).v));return s}
+function score(gs,as){const n=as.length,st=Array(n).fill('x'),cnt={};
+  for(let i=0;i<n;i++){if(gs[i]===as[i])st[i]='g';else cnt[as[i]]=(cnt[as[i]]||0)+1}
+  for(let i=0;i<n;i++)if(st[i]!=='g'&&cnt[gs[i]]>0){st[i]='y';cnt[gs[i]]--}
+  return st.map((s,i)=>{if(s==='g')return{s};const p=parts(gs[i]),q=parts(as[i]);return{s,c:p.c&&p.c===q.c,v:p.v===q.v}})}
+
+let G=null,mode=store.get('mode','d');
+function newGame(m){mode=m;store.set('mode',m);
+  document.querySelectorAll('.modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+  let ans,day=null;
+  if(m==='d'){day=dayIndex();const L=LISTS[4];ans=L[PERM[((day%L.length)+L.length)%L.length]]}
+  else{const L=LISTS[+m];ans=L[Math.floor(Math.random()*L.length)]}
+  G={ans,n:ans.s.length,rows:[],cur:'',done:false,won:false,hint:false,day,keys:{}};
+  if(day!==null){const sv=store.get('d'+day,null);if(sv&&sv.w===ans.w){G.hint=sv.hint;sv.rows.forEach(r=>commit(r,true));if(sv.done){G.done=true;G.won=sv.won}}}
+  $('sub').innerHTML=m==='d'?`दैनिकम् <b>#${day+1}</b> · ${G.n} अक्षराणि · same word for everyone today`:`अभ्यासः · <b>${G.n}</b> अक्षराणि`;
+  render();if(G.done)setTimeout(showRes,400);
+}
+function commit(word,silent){const gs=seg(word),r=score(gs,G.ans.s);G.rows.push({w:word,gs,r});
+  // keyboard knowledge
+  const aw=G.ans.w,av=vowelsOf(aw);
+  [...word].forEach(ch=>{if(isC(ch)){const st=aw.includes(ch)?'in':'out';if(G.keys[ch]!=='ok')G.keys[ch]=st}
+    else if(/[ंः]/.test(ch)){G.keys[ch]=aw.includes(ch)?'in':'out'}});
+  gs.forEach((a,i)=>{const v=parts(a).v;const st=av.has(v)?'in':'out';if(G.keys['v'+v]!=='ok')G.keys['v'+v]=st;
+    if(r[i].s==='g'){const p=parts(a);[...p.c].forEach(ch=>{if(isC(ch))G.keys[ch]='ok'});G.keys['v'+v]='ok'}});
+  if(word===G.ans.w){G.done=true;G.won=true}else if(G.rows.length>=6){G.done=true;G.won=false}
+  if(!silent)save();
+}
+function save(){if(G.day===null)return;store.set('d'+G.day,{w:G.ans.w,rows:G.rows.map(r=>r.w),done:G.done,won:G.won,hint:G.hint});
+  if(G.done){const st=store.get('stats',{p:0,w:0,s:0,m:0,d:[0,0,0,0,0,0],last:-1});if(st.last!==G.day){st.p++;if(G.won){st.w++;st.d[G.rows.length-1]++;st.s=(st.last===G.day-1?st.s:0)+1;st.m=Math.max(st.m,st.s)}else st.s=0;st.last=G.day;store.set('stats',st)}}}
+
+let flipRow=-1;
+function render(){
+  const b=$('board');b.innerHTML='';const W=Math.min(window.innerWidth,520)-16;
+  const S=Math.max(40,Math.min(64,Math.floor((W-(G.n-1)*6)/G.n),Math.floor((window.innerHeight-440)/6)-6));
+  for(let r=0;r<6;r++){const row=document.createElement('div');row.className='row';row.style.gridTemplateColumns=`repeat(${G.n},${S}px)`;
+    let cells=[],res=null;
+    if(r<G.rows.length){cells=G.rows[r].gs;res=G.rows[r].r}else if(r===G.rows.length&&!G.done){cells=seg(G.cur)}
+    const tot=Math.max(G.n,cells.length);
+    for(let i=0;i<G.n;i++){const c=document.createElement('div');c.className='cell';c.style.height=S+'px';
+      let t=cells[i]||'';if(i===G.n-1&&cells.length>G.n&&!res)t=cells.slice(G.n-1).join('');
+      c.textContent=t;c.style.fontSize=Math.min(S*.46,S*1.9/Math.max(2,t.length))+'px';
+      if(t&&!res)c.classList.add('f');if(!res&&cells.length>G.n&&i===G.n-1)c.classList.add('over');
+      if(res){const q=res[i];c.classList.add(q.s);if(q.c){const d=document.createElement('span');d.className='d c';c.appendChild(d)}if(q.v){const d=document.createElement('span');d.className='d v';c.appendChild(d)}
+        if(r===flipRow){c.classList.add('flip');c.style.animationDelay=(i*.12)+'s'}}
+      row.appendChild(c)}
+    b.appendChild(row)}
+  flipRow=-1;renderKb();
+  $('hintB').style.opacity=G.hint?'.5':'1';
+}
+const KB=[['अ','आ','इ','ई','उ','ऊ','ऋ','ए','ऐ','ओ','औ'],['क','ख','ग','घ','ङ','च','छ','ज','झ','ञ'],['ट','ठ','ड','ढ','ण','त','थ','द','ध','न'],['प','फ','ब','भ','म','य','र','ल','व','श'],['ष','स','ह','क्ष','ज्ञ','ा','ि','ी','ु','ू'],['ृ','े','ै','ो','ौ','ं','ः','्','⌫','↵']];
+function keyState(k){if(k.length>1&&k!=='क्ष'&&k!=='ज्ञ')return'';
+  if(k==='क्ष'||k==='ज्ञ'){const a=G.keys[k[0]],b=G.keys[k[2]];return a==='out'||b==='out'?'out':''}
+  if(IND[k])return G.keys['v'+IND[k]]||'';if(/[ा-ौ]/.test(k))return G.keys['v'+k]||'';return G.keys[k]||''}
+function renderKb(){const kb=$('kb');kb.innerHTML='';
+  KB.forEach(r=>{const row=document.createElement('div');row.className='kr';
+    r.forEach(k=>{const b=document.createElement('button');b.className='k';
+      const isM=/^[ा-्ंः]$/.test(k);b.textContent=isM?'◌'+k:k;
+      if(k==='⌫'||k==='↵')b.classList.add('w');if(isM)b.classList.add('vw');
+      const s=keyState(k);if(s)b.classList.add(s);
+      b.onclick=()=>press(k);row.appendChild(b)});kb.appendChild(row)})}
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1800)}
+function shake(){const rows=$('board').children;const r=rows[G.rows.length];if(r){r.classList.remove('shake');void r.offsetWidth;r.classList.add('shake')}}
+function press(k){if(G.done){if(k==='↵')showRes();return}
+  if(k==='⌫'){G.cur=[...G.cur].slice(0,-1).join('');render();return}
+  if(k==='↵'){const gs=seg(G.cur);
+    if(gs.length!==G.n){toast(`${G.n} अक्षराणि आवश्यकानि · need ${G.n} akṣaras`);shake();return}
+    if(!gs.every(okAk)){toast('अशुद्धम् अक्षरम् · a sign without a letter');shake();return}
+    if(G.rows.some(r=>r.w===G.cur)){toast('पूर्वमेव लिखितम् · already tried');shake();return}
+    commit(G.cur);G.cur='';flipRow=G.rows.length-1;render();
+    if(G.done)setTimeout(showRes,G.won?1500:1200);
+    if(G.won)setTimeout(()=>toast(['अद्भुतम्!','उत्तमम्!','साधु!','शोभनम्!','सम्यक्!','कष्टेन प्राप्तम्!'][G.rows.length-1]),700);
+    return}
+  if([...G.cur].length>=30)return;G.cur+=k;render();
+  const cs=$('board').children[G.rows.length];if(cs){const n=Math.min(seg(G.cur).length,G.n)-1;if(cs.children[n])cs.children[n].classList.add('pop')}}
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,select'))return;
+  if(e.key==='Enter'){e.preventDefault();press('↵')}else if(e.key==='Backspace'){e.preventDefault();press('⌫')}
+  else if(e.key.length===1&&/[ऀ-ॿ]/.test(e.key))press(e.key)});
+function shareText(){const em=G.rows.map(r=>r.r.map(q=>q.s==='g'?'🟩':q.s==='y'?'🟨':q.c?'🟧':q.v?'🟦':'⬛').join('')).join('\n');
+  return `पदविद् ${G.day!==null?'#'+(G.day+1):'अभ्यासः'} ${G.won?G.rows.length:'X'}/6${G.hint?' 💡':''}\n${em}\nkridalokah.in/padavid`}
+function showRes(){const a=G.ans,st=store.get('stats',{p:0,w:0,s:0,m:0,d:[0,0,0,0,0,0]});
+  let h=`<button class="cl" data-close>×</button><h2>${G.won?'विजयः!':'पुनः प्रयतस्व'}</h2><div class="ans">${a.w}</div><div class="split">${a.s.join(' · ')}</div><div class="mean">${a.m} <span style="color:var(--mut)">· ${a.c}</span></div>`;
+  if(G.day!==null){const mx=Math.max(1,...st.d);h+=`<div class="stats"><div><b>${st.p}</b><span>क्रीडिताः<br>played</span></div><div><b>${st.p?Math.round(100*st.w/st.p):0}%</b><span>विजयाः<br>won</span></div><div><b>${st.s}</b><span>क्रमः<br>streak</span></div><div><b>${st.m}</b><span>उत्तमः<br>best</span></div></div>
+    <div class="dist">${st.d.map((n,i)=>`<div>${i+1}<i class="${G.won&&G.rows.length===i+1?'me':''}" style="width:${8+92*n/mx}%">${n}</i></div>`).join('')}</div><div class="cd" id="cd"></div>`}
+  h+=`<div class="btns"><button class="btn" id="shareB">⇪ Share</button>${G.day!==null?'<button class="btn pri" id="pracB">अभ्यासः · Practice</button>':'<button class="btn pri" id="againB">नूतनम् · New word</button>'}</div><div id="shBox"></div>`;
+  $('resCard').innerHTML=h;$('mRes').classList.add('show');
+  $('shareB').onclick=()=>{const t=shareText();const done=()=>toast('प्रतिलिपिः कृता · copied');
+    try{navigator.clipboard.writeText(t).then(done,()=>fallback(t))}catch(e){fallback(t)}};
+  const pb=$('pracB');if(pb)pb.onclick=()=>{$('mRes').classList.remove('show');newGame('4')};
+  const ab=$('againB');if(ab)ab.onclick=()=>{$('mRes').classList.remove('show');newGame(mode)};
+  bindClose();tick()}
+function fallback(t){$('shBox').innerHTML='<textarea class="sh" readonly></textarea>';const ta=$('shBox').firstChild;ta.value=t;ta.select()}
+function tick(){const el=$('cd');if(!el)return;const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),s=Math.floor((m-n)/1000);
+  el.textContent=`अग्रिमं पदम् · next word in ${Math.floor(s/3600)}h ${Math.floor(s%3600/60)}m`}
+function bindClose(){document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.modal').classList.remove('show'))}
+$('helpB').onclick=()=>{$('mHelp').classList.add('show');bindClose()};
+$('statB').onclick=()=>{if(G.done)showRes();else{const st=store.get('stats',{p:0,w:0,s:0,m:0});toast(`played ${st.p} · won ${st.w} · streak ${st.s}`)}};
+$('hintB').onclick=()=>{if(G.done)return;G.hint=true;save();render();toast('वर्गः · group: '+G.ans.c)};
+document.querySelectorAll('.modes button').forEach(b=>b.onclick=()=>newGame(b.dataset.m));
+window.addEventListener('resize',()=>G&&render());
+newGame(mode);
+if(!store.get('seenHelp',false)){store.set('seenHelp',true);$('mHelp').classList.add('show');bindClose()}
+try{document.fonts.ready.then(()=>render())}catch(e){}
+</script>
+</body>
+</html>

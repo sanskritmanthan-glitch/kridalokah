@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="sa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>अन्वय-क्रीडा · Prose order · क्रीडालोकः</title>
+<meta name="description" content="अन्वय-क्रीडा — arrange the words of a Sanskrit verse in prose (anvaya) order: Gītā, Raghuvaṃśa, Kumārasambhava, Hitopadeśa and subhāṣitas.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@600;800&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/k.css?v=1">
+<style>
+
+.verse{background:#161a44;border-left:4px solid var(--acc);border-radius:10px;padding:10px 12px;font:700 17px/1.7 'Noto Serif Devanagari';white-space:pre-line;margin:6px 0}
+.verse small{display:block;font:600 12px Inter;color:var(--mut);margin-top:4px}
+.tiles{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0;min-height:60px}
+.w{border:2px solid #3a4280;background:#232a66;color:#fff;border-radius:10px;padding:8px 11px;font:700 17px 'Noto Serif Devanagari';position:relative}
+.w .n{position:absolute;top:-8px;left:-6px;font:700 10px Inter;background:#0d1030;color:var(--mut);border-radius:8px;padding:0 4px}
+.w.sel{border-color:var(--acc);transform:translateY(-3px)}
+.w.ok{background:var(--g);border-color:var(--g)}
+.w.bad{border-color:var(--r)}
+.prose{font:700 17px/1.7 'Noto Serif Devanagari';color:#bff0c9}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="crumb"><a href="/" target="_blank" rel="noopener">← क्रीडालोकः</a><span>draft for peer review · <a href="#feedback">feedback</a></span></div>
+ <div class="top"><h1>अन्वय-क्रीडा<small>Prose order</small></h1><button class="ib" id="helpB" title="How to play">?</button></div>
+
+ <div class="chips" id="chips"></div>
+ <div class="task">Put the words of the verse in <b>अन्वय</b> (prose) order. Tap one word, then another, to swap them. <b>परीक्षा</b> turns the words in the right place green and fixes them.</div>
+ <div class="verse" id="verse"></div>
+ <div class="tiles" id="tiles"></div>
+ <div class="bar"><div class="stat">⏱ <b id="tm">0:00</b> &nbsp; परिवर्तनानि <b id="mv">0</b> &nbsp; परीक्षाः <b id="ck">0</b></div><button class="btn pri" id="chk">परीक्षा</button></div>
+
+ <div id="feedback"></div>
+ <div class="fbwrap"><div data-fb data-topic="अन्वय-क्रीडा — peer review"></div></div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="mHelp"><div class="card"><button class="cl" data-close>×</button><h2>अन्वय-क्रीडा · Prose order</h2><p>Verse order is set by metre; <b>अन्वय</b> is the prose order in which the sense is read: subject, then object and qualifiers, then the verb — each adjective just before its noun, each clause closed by its verb.</p><p>The words are shown split from their सन्धि (पदच्छेद). Tap a word, then another, to swap them. <b>परीक्षा</b> turns the words already in place green and fixes them. Fewer checks and swaps give more stars.</p><p>The answer follows the standard अन्वय given in school and commentary editions. Where the verse leaves a word understood (like the verb), it is not added.</p><div class="btns"><button class="btn pri" data-close>आरभताम् · Start</button></div></div></div>
+<div class="modal" id="mRes"><div class="card"></div></div>
+<script src="/k.js?v=1"></script>
+<script>
+const V=[{"s": "हितोपदेशः", "v": "विद्या ददाति विनयं विनयाद् याति पात्रताम्।\nपात्रत्वाद् धनमाप्नोति धनाद् धर्मं ततः सुखम्॥", "a": ["विद्या", "विनयम्", "ददाति", "विनयात्", "पात्रताम्", "याति", "पात्रत्वात्", "धनम्", "आप्नोति", "धनात्", "धर्मम्", "ततः", "सुखम्"], "m": "Learning gives humility; through humility one becomes worthy; worthiness brings wealth; wealth brings dharma, and from that comes happiness."}, {"s": "सुभाषितम्", "v": "उद्यमेन हि सिध्यन्ति कार्याणि न मनोरथैः।\nन हि सुप्तस्य सिंहस्य प्रविशन्ति मुखे मृगाः॥", "a": ["कार्याणि", "उद्यमेन", "हि", "सिध्यन्ति", "मनोरथैः", "न", "सुप्तस्य", "सिंहस्य", "मुखे", "मृगाः", "न", "हि", "प्रविशन्ति"], "m": "Tasks are accomplished by effort, not by wishes; deer do not walk into the mouth of a sleeping lion."}, {"s": "सुभाषितम्", "v": "परोपकाराय फलन्ति वृक्षाः परोपकाराय वहन्ति नद्यः।\nपरोपकाराय दुहन्ति गावः परोपकारार्थमिदं शरीरम्॥", "a": ["वृक्षाः", "परोपकाराय", "फलन्ति", "नद्यः", "परोपकाराय", "वहन्ति", "गावः", "परोपकाराय", "दुहन्ति", "इदम्", "शरीरम्", "परोपकारार्थम्"], "m": "Trees bear fruit for others, rivers flow for others, cows give milk for others — this body too is for the good of others."}, {"s": "मनुस्मृतिः ४.१३८", "v": "सत्यं ब्रूयात् प्रियं ब्रूयात् न ब्रूयात् सत्यमप्रियम्।\nप्रियं च नानृतं ब्रूयात् एष धर्मः सनातनः॥", "a": ["सत्यम्", "ब्रूयात्", "प्रियम्", "ब्रूयात्", "अप्रियम्", "सत्यम्", "न", "ब्रूयात्", "प्रियम्", "च", "अनृतम्", "न", "ब्रूयात्", "एषः", "सनातनः", "धर्मः"], "m": "Speak the truth, speak what is pleasing; do not speak an unpleasant truth, nor a pleasing falsehood — this is the eternal dharma."}, {"s": "महोपनिषद्", "v": "अयं निजः परो वेति गणना लघुचेतसाम्।\nउदारचरितानां तु वसुधैव कुटुम्बकम्॥", "a": ["लघुचेतसाम्", "अयम्", "निजः", "परः", "वा", "इति", "गणना", "उदारचरितानाम्", "तु", "वसुधा", "एव", "कुटुम्बकम्"], "m": "“This one is mine, that one a stranger” — such reckoning belongs to the narrow-minded; for the large-hearted the whole earth is one family."}, {"s": "रघुवंशम् १.१", "v": "वागर्थाविव सम्पृक्तौ वागर्थप्रतिपत्तये।\nजगतः पितरौ वन्दे पार्वतीपरमेश्वरौ॥", "a": ["वागर्थप्रतिपत्तये", "वागर्थौ", "इव", "सम्पृक्तौ", "जगतः", "पितरौ", "पार्वतीपरमेश्वरौ", "वन्दे"], "m": "For the right grasp of word and meaning, I bow to Pārvatī and Parameśvara, the parents of the world, united like word and meaning."}, {"s": "भगवद्गीता २.४७", "v": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।\nमा कर्मफलहेतुर्भूः मा ते सङ्गोऽस्त्वकर्मणि॥", "a": ["ते", "कर्मणि", "एव", "अधिकारः", "फलेषु", "कदाचन", "मा", "कर्मफलहेतुः", "मा", "भूः", "ते", "अकर्मणि", "सङ्गः", "मा", "अस्तु"], "m": "Your right is to the action alone, never to its fruits; do not make the fruit your motive, nor let yourself cling to inaction."}, {"s": "भगवद्गीता ४.७", "v": "यदा यदा हि धर्मस्य ग्लानिर्भवति भारत।\nअभ्युत्थानमधर्मस्य तदात्मानं सृजाम्यहम्॥", "a": ["भारत", "यदा", "यदा", "हि", "धर्मस्य", "ग्लानिः", "अधर्मस्य", "अभ्युत्थानम्", "भवति", "तदा", "अहम्", "आत्मानम्", "सृजामि"], "m": "O Bhārata, whenever dharma declines and adharma rises, then I bring myself forth."}, {"s": "भगवद्गीता २.२२", "v": "वासांसि जीर्णानि यथा विहाय नवानि गृह्णाति नरोऽपराणि।\nतथा शरीराणि विहाय जीर्णान्यन्यानि संयाति नवानि देही॥", "a": ["यथा", "नरः", "जीर्णानि", "वासांसि", "विहाय", "अपराणि", "नवानि", "गृह्णाति", "तथा", "देही", "जीर्णानि", "शरीराणि", "विहाय", "अन्यानि", "नवानि", "संयाति"], "m": "As a man discards worn-out clothes and puts on new ones, so the embodied self discards worn-out bodies and enters new ones."}, {"s": "कुमारसम्भवम् १.१", "v": "अस्त्युत्तरस्यां दिशि देवतात्मा हिमालयो नाम नगाधिराजः।\nपूर्वापरौ तोयनिधी वगाह्य स्थितः पृथिव्या इव मानदण्डः॥", "a": ["उत्तरस्याम्", "दिशि", "देवतात्मा", "हिमालयः", "नाम", "नगाधिराजः", "अस्ति", "पूर्वापरौ", "तोयनिधी", "वगाह्य", "पृथिव्याः", "मानदण्डः", "इव", "स्थितः"], "m": "In the north stands the king of mountains named Himālaya, divine in spirit; plunging into the eastern and western oceans, he stands like the measuring rod of the earth."}];
+const S=K.store('av_');let G=null,ix=0,tick=null;
+function chips(){const b=K.$('chips');b.innerHTML='';const done=S.get('done',{});V.forEach((v,i)=>{const e=document.createElement('button');e.className=i===ix?'on':'';e.innerHTML=(i+1)+'. '+v.s+(done[i]?'<span class="ok">✓</span>':'');e.onclick=()=>start(i);b.appendChild(e);if(i===ix)setTimeout(()=>e.scrollIntoView({inline:'center',block:'nearest'}),0)})}
+function start(i){ix=i;S.set('last',i);const v=V[i];let ord;for(let t=0;t<50;t++){ord=K.shuf(v.a.map((w,k)=>k));const right=ord.filter((k,p)=>v.a[k]===v.a[p]).length;if(right<=Math.floor(v.a.length/6))break}
+ G={v,ord,lock:v.a.map(()=>false),sel:-1,moves:0,checks:0,t0:null,done:false,bad:null};
+ K.$('verse').innerHTML=v.v+`<small>${v.s}</small>`;chips();render();clearInterval(tick);tick=setInterval(()=>{if(G.t0&&!G.done)K.$('tm').textContent=K.fmt(Date.now()-G.t0)},500);K.$('tm').textContent='0:00'}
+function render(){const b=K.$('tiles');b.innerHTML='';G.ord.forEach((k,p)=>{const e=document.createElement('button');e.className='w'+(G.lock[p]?' ok':'')+(G.sel===p?' sel':'')+(G.bad&&G.bad.has(p)?' bad':'');e.innerHTML=`<span class="n">${p+1}</span>`+G.v.a[k];e.onclick=()=>tap(p);b.appendChild(e)});
+ K.$('mv').textContent=G.moves;K.$('ck').textContent=G.checks}
+function tap(p){if(G.done||G.lock[p])return;if(!G.t0)G.t0=Date.now();if(G.sel<0){G.sel=p}else if(G.sel===p){G.sel=-1}else{[G.ord[G.sel],G.ord[p]]=[G.ord[p],G.ord[G.sel]];G.sel=-1;G.moves++;G.bad=null}render()}
+K.$('chk').onclick=()=>{if(G.done)return;G.checks++;const bad=new Set();G.ord.forEach((k,p)=>{if(G.v.a[k]===G.v.a[p])G.lock[p]=true;else bad.add(p)});G.bad=bad;G.sel=-1;render();
+ if(!bad.size){G.done=true;const ms=Date.now()-(G.t0||Date.now());const d=S.get('done',{});d[ix]=1;S.set('done',d);chips();
+  const st=G.checks<=1?3:G.checks<=3?2:1;
+  setTimeout(()=>K.open('mRes',`<button class="cl" data-close>×</button><h2>विजयः! ${'★'.repeat(st)}</h2><div class="recap"><div class="t">अन्वयः</div><div class="prose">${G.v.a.join(' ')}</div></div><div class="recap"><div class="t">Meaning</div>${G.v.m}</div><div style="color:var(--mut);font-size:12px">${K.fmt(ms)} · ${G.moves} swaps · ${G.checks} checks</div><div class="btns"><button class="btn" id="agB">⟳</button><button class="btn pri" id="nxB">अग्रिमः श्लोकः →</button></div>`),500);
+  setTimeout(()=>{K.$('nxB').onclick=()=>{K.close('mRes');start((ix+1)%V.length)};K.$('agB').onclick=()=>{K.close('mRes');start(ix)}},560)}
+ else K.toast(`${G.v.a.length-bad.size} / ${G.v.a.length} ठीकम्`)};
+start(Math.min(S.get('last',0),V.length-1));
+
+K.$('helpB').onclick=()=>K.open('mHelp');
+if(!K.store('av_').get('seen',false)){K.store('av_').set('seen',true);K.open('mHelp')}
+</script>
+</body>
+</html>

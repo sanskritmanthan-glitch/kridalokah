@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="sa">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>बसस्थानकम् · Sanskrit bus stand (sandhi) · क्रीडालोकः</title>
+<meta name="description" content="A Sanskrit sandhi game: send each passenger to the bus of the sandhi rule that joined their word.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@600;800&family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<!-- Concept and game design (c) Dr. Mantha Srinivasu, sanskritmanthan.in -->
+<link rel="stylesheet" href="yana2.css?v=1">
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><a class="bk" href="/">← क्रीडालोकः</a><h1>बसस्थानकम्<small><span>Bus stand · Sandhi</span> · <span class="rk" id="rk"></span></small></h1><button class="ib" id="snd">🔊</button><button class="ib" id="vc" title="Voice announcements">🗣</button><button class="ib" id="help">?</button></div>
+ <div class="chips" id="lvls"></div>
+ <div class="hud"><div>अङ्काः · Score<b><span id="sc">0</span><span class="stk" id="stk"></span></b></div><div class="tm" id="tmb">समयः · Time<b id="tm">5:00</b></div><div>यात्रिणः · Riders<b id="dn">0</b></div><div>यानानि · Buses<b id="fl">0</b></div></div>
+ <div class="main"><div>
+  <div class="board"><div class="bh"><span>BAYS</span><span class="dv">प्रस्थानानि</span></div><div id="brows"></div></div>
+  <div class="pa" id="pa"><span>🔊 स्वागतम्</span></div>
+  <div class="scene" id="scene"></div>
+ </div><div>
+  <div class="counter"><div class="ticket" id="tk"></div><div class="queue">QUEUE<b id="qn">0</b></div></div>
+  <div class="keys" id="keys"></div>
+  <div class="acts"><button class="hintb" id="hint">💡 संकेतः</button><button class="nfb" id="nf">🚌✕ बसयानं नास्ति</button></div>
+ </div></div>
+ <div class="foot">© संस्कृतमन्थनम् · Concept: Dr. Mantha Srinivasu · <a href="airport.html">✈ Airport</a> · <a href="seaport.html">⛴ Cargo port</a> · <a href="bus-stand.html">🚌 Bus stand</a> · <a href="car-park.html">🅿 Car park</a></div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="card"></div></div>
+<script src="yana-data.js?v=1"></script>
+<script>
+window.YANA_CFG={key:'bus.v1',data:'sandhi',kind:'bus',cap:6,bonus:3,noPre:'B',busColor:'#e0473a',
+words:{hall:'TICKETS · CHECK',bay:'स्थानम्',desk:'TICKET',chk:'CHECK',ticket:'Ticket · यात्रापत्रम्',tno:'No.',joinAsk:'which sandhi joined it?',splitAsk:'which sandhi will join them?',
+ gone:'This bus has left',full:'Bus full — wait for the next one',nfok:'सत्यम् — this rule has no bus here now',nfhint:'No bus on this route is at the stand',nfShort:'no bus',
+ lost:'the passenger leaves',last:'अन्तिमाह्वानम्',lastSay:'अन्तिमाह्वानम्',vehSa:'बसयानम्',goneSa:'प्रस्थितम्',goneEn:'departs',arrEn:'arrives at bay',vehEn:'bus',figEn:'passenger',chkEn:'ticket check',
+ stArr:'आगच्छति',stGo:'प्रस्थितम्',stOn:'आरोहणम्',level:'स्तरः',start:'🚌 Start',doneSa:'यात्रिणः',fullSa:'बसयानानि',
+ walkNote:'From now on each passenger walks through the ticket check; a wrong ticket is stopped there and comes back red.',nfNote:'Some passengers want a route that has no bus at the stand now: press ✕ बसयानं नास्ति (+1).'},
+ranks:[[0,'प्रशिक्षुः','Trainee','#7a8299',''],[40,'परिचालकः','Conductor','#e0473a','▪'],[120,'चालकः','Driver','#1f8a5a','▪▪'],[260,'मार्गनिरीक्षकः','Route inspector','#3a6bd8','▪▪▪'],[480,'स्थानकाधिकारी','Stand officer','#8a3ad8','★'],[800,'आगारप्रबन्धकः','Depot manager','#c0392b','★★'],[1300,'परिवहन-निदेशकः','Transport director','#1a1a2a','★★★']],
+dest:[['काशी','काशीम्'],['प्रयागः','प्रयागम्'],['अयोध्या','अयोध्याम्'],['मथुरा','मथुराम्'],['हरिद्वारम्','हरिद्वारम्'],['ऋषिकेशः','ऋषिकेशम्'],['उज्जयिनी','उज्जयिनीम्'],['पुरी','पुरीम्'],['तिरुमला','तिरुमलाम्'],['श्रीशैलम्','श्रीशैलम्'],['काञ्ची','काञ्चीम्'],['मधुरा','मधुराम्'],['गया','गयाम्'],['नासिकम्','नासिकम्'],['पण्ढरपुरम्','पण्ढरपुरम्'],['शृङ्गगिरिः','शृङ्गगिरिम्'],['उडुपी','उडुपीम्'],['गोकर्णम्','गोकर्णम्'],['कुरुक्षेत्रम्','कुरुक्षेत्रम्'],['पुष्करम्','पुष्करम्'],['भद्राचलम्','भद्राचलम्'],['सिंहाचलम्','सिंहाचलम्'],['अन्नवरम्','अन्नवरम्'],['द्वारका','द्वारकाम्']],
+cats:{dirgha:['सवर्णदीर्घः','अकः सवर्णे दीर्घः (६.१.१०१)','अ+अ=आ · इ+इ=ई · उ+उ=ऊ (रामालयः, कवीन्द्रः)'],
+guna:['गुणः','आद्गुणः (६.१.८७)','अ/आ + इ/ई = ए · अ/आ + उ/ऊ = ओ · अ + ऋ = अर् (देवेन्द्रः, महोदयः)'],
+vrddhi:['वृद्धिः','वृद्धिरेचि (६.१.८८)','अ/आ + ए/ऐ = ऐ · अ/आ + ओ/औ = औ (सदैव, वनौषधिः)'],
+yan:['यण्','इको यणचि (६.१.७७)','इ/ई→य् · उ/ऊ→व् · ऋ→र् before an unlike vowel (इत्यादि, स्वागतम्)'],
+ayadi:['अयादिः','एचोऽयवायावः (६.१.७८)','ए→अय् · ऐ→आय् · ओ→अव् · औ→आव् before a vowel (नयनम्, पावकः)'],
+purvarupa:['पूर्वरूपम्','एङः पदान्तादति (६.१.१०९)','word-final ए/ओ + अ → the अ merges, written ऽ (हरेऽव, लोकेऽस्मिन्)'],
+jashtva:['जश्त्वम्','झलां जशोऽन्ते (८.२.३९)','word-final क्/च्/ट्/त्/प् → ग्/ज्/ड्/द्/ब् (वागीशः, जगदीशः)'],
+shcutva:['श्चुत्वम्','स्तोः श्चुना श्चुः (८.४.४०)','स्/त-वर्ग meeting श्/च-वर्ग → श्/च-वर्ग (सच्चित्, यज्ञः)'],
+shtutva:['ष्टुत्वम्','ष्टुना ष्टुः (८.४.४१)','स्/त-वर्ग meeting ष्/ट-वर्ग → ष्/ट-वर्ग (तट्टीका, इष्टः)'],
+anusvara:['अनुस्वारः','मोऽनुस्वारः (८.३.२३)','word-final म् before a consonant → ं (हरिं वन्दे)'],
+satva:['विसर्गः → स्/श्/ष्','विसर्जनीयस्य सः (८.३.३४)','ः before त्/थ्, च्/छ्, ट्/ठ् → स्/श्/ष् (नमस्ते, हरिश्चन्द्रः)'],
+utva:['विसर्गः → ओ','अतो रोरप्लुतादप्लुते (६.१.११३) · हशि च (६.१.११४)','अः before अ or a soft consonant → ओ (रामो गच्छति, मनोरथः)'],
+rutva:['विसर्गः → र्','ससजुषो रुः (८.२.६६)','इः/उः… before a vowel or soft consonant → र् (हरिरागच्छति, दुर्जनः)'],
+vlopa:['विसर्ग-लोपः','भोभगोअघोअपूर्वस्य योऽशि (८.३.१७) · लोपः शाकल्यस्य (८.३.१९)','अः before another vowel, आः before a soft sound → the visarga drops (राम आगच्छति, देवा आगताः)']},
+levels:[
+ {t:'दीर्घः गुणः',e:'Two buses: सवर्णदीर्घ and गुण. Read the joined word, find the rule that made it.',cats:['dirgha','guna'],mode:'join',tg:[20,35,50]},
+ {t:'+ वृद्धिः',e:'Three vowel-sandhi buses.',cats:['dirgha','guna','vrddhi'],mode:'join',tg:[20,35,50]},
+ {t:'यण् अयादिः पूर्वरूपम्',e:'The other vowel sandhis · the ticket check opens.',cats:['yan','ayadi','purvarupa'],mode:'join',walk:1,tg:[18,32,46]},
+ {t:'स्वरसन्धिः',e:'All six vowel sandhis, five bays — some routes wait for a bus.',cats:['dirgha','guna','vrddhi','yan','ayadi','purvarupa'],mode:'join',walk:1,nf:.08,nfc:['dirgha','guna','vrddhi','yan','ayadi','purvarupa'],vip:.08,tg:[15,28,40]},
+ {t:'व्यञ्जनसन्धिः',e:'Consonant sandhi.',cats:['jashtva','shcutva','shtutva','anusvara'],mode:'join',walk:1,nf:.06,nfc:['satva','utva','rutva','vlopa'],tg:[18,32,46]},
+ {t:'विसर्गसन्धिः',e:'Visarga sandhi.',cats:['satva','utva','rutva','vlopa'],mode:'join',walk:1,nf:.06,nfc:['jashtva','shcutva','shtutva','anusvara'],vip:.08,tg:[18,32,46]},
+ {t:'विग्रहः → सन्धिः (स्वर)',e:'Now the ticket shows the two parts: which sandhi will join them?',cats:['dirgha','guna','vrddhi','yan','ayadi','purvarupa'],mode:'split',walk:1,nf:.08,nfc:['dirgha','guna','vrddhi','yan','ayadi','purvarupa'],vip:.08,tg:[15,28,40]},
+ {t:'विग्रहः → सन्धिः (हल्, विसर्ग)',e:'Parts first, for consonant and visarga sandhi.',cats:['jashtva','shcutva','shtutva','anusvara','satva','utva','rutva','vlopa'],mode:'split',walk:1,nf:.1,nfc:['jashtva','shcutva','shtutva','anusvara','satva','utva','rutva','vlopa'],vip:.08,tg:[15,28,40]},
+ {t:'व्यस्तसमयः',e:'Rush hour: eight look-alike rules, joined words and parts mixed, 8-seat buses.',cats:['vrddhi','ayadi','purvarupa','shcutva','shtutva','rutva','vlopa','utva'],mode:'mix',walk:1,nf:.1,nfc:['vrddhi','ayadi','purvarupa','shcutva','shtutva','rutva','vlopa','utva'],vip:.1,cap:8,tg:[15,28,40]}],
+help:`<h2>बसस्थानकम् · How to play</h2><div>You are the <b>conductor</b> at a pilgrim bus stand. Each bus runs on one <b>sandhi rule</b> — the board shows the rule, its sūtra and where the bus goes (काशी, तिरुमला, उज्जयिनी …). Each passenger's ticket shows a joined word — or, in later levels, the two parts.</div><h3>Play</h3><ul><li>Read the ticket, decide which sandhi made it, then press that bay's number (or tap the board row or the bus).</li><li>The passenger walks to the bus and takes a seat; a full bus leaves for its town and a new bus comes in, maybe on another rule.</li></ul><h3>Example</h3><div><span class="sk">रामालयः</span> = राम + आलयः → <b class="sk">सवर्णदीर्घः</b>; <span class="sk">नमस्ते</span> = नमः + ते → <b class="sk">विसर्गः → स्</b>.</div>`};
+</script>
+<script src="yana2.js?v=1"></script>
+</body>
+</html>

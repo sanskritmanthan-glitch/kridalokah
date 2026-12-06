@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="sa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>रूपविन्यासः · Grammar Ball Sort · क्रीडालोकः</title>
+<meta name="description" content="रूपविन्यासः — a Sanskrit grammar ball-sort game: sort word-form coins by vacana, vibhakti, liṅga, lakāra, puruṣa, gaṇa, upasarga, pratyaya, sandhi and samāsa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@600;800&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1030;--ink:#eef0ff;--mut:#9aa0c8;--chip:#1c2150;--acc:#ffc93c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:
+  radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent 51%),
+  radial-gradient(1px 1px at 72% 9%,#fff7 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 88% 42%,#fff6 50%,transparent 51%),
+  radial-gradient(1px 1px at 30% 66%,#fff5 50%,transparent 51%),
+  radial-gradient(1px 1px at 55% 88%,#fff6 50%,transparent 51%),
+  radial-gradient(circle at 80% 100%,#2a1d5c 0,transparent 55%),
+  radial-gradient(circle at 0% 0%,#1b2a6b 0,transparent 50%),var(--bg);
+  color:var(--ink);font-family:Inter,'Noto Serif Devanagari',sans-serif;user-select:none;overflow-x:hidden}
+.wrap{max-width:520px;margin:0 auto;padding:12px 12px 90px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h1{font-family:'Noto Serif Devanagari',serif;font-size:24px;margin:0;letter-spacing:.5px}
+h1 small{display:block;font-family:Inter;font-size:11px;color:var(--mut);font-weight:500;letter-spacing:1px;text-transform:uppercase}
+.toggle{display:flex;background:var(--chip);border-radius:20px;padding:3px}
+.toggle button{border:0;background:none;color:var(--mut);font:600 13px 'Noto Serif Devanagari';padding:6px 10px;border-radius:16px}
+.toggle button.on{background:#323a7a;color:#fff}
+.levels{display:flex;gap:6px;overflow-x:auto;margin:12px -12px 8px;padding:0 12px;scrollbar-width:none}
+.levels::-webkit-scrollbar{display:none}
+.lv{flex:0 0 auto;white-space:nowrap;border:1px solid #2c3270;background:var(--chip);color:var(--ink);border-radius:14px;padding:7px 12px;font:600 14px 'Noto Serif Devanagari'}
+.lv b{font-family:Inter;color:var(--mut);margin-right:4px;font-size:12px}
+.lv.on{background:linear-gradient(135deg,#4b3cc9,#7b3fe0);border-color:transparent}
+.lv .best{font:500 10px Inter;color:var(--acc);margin-left:4px}
+.task{background:#161a44;border-radius:12px;padding:9px 12px;font-size:13px;color:#cfd3f5;line-height:1.45}
+.task .sk{font-family:'Noto Serif Devanagari';font-weight:600;color:#fff}
+.bar{display:flex;align-items:center;gap:6px;margin:10px 0 4px}
+.moves{font:700 14px Inter;color:var(--mut);margin-right:auto}
+.moves span{color:#fff;font-size:18px}
+.btn{border:0;background:#252b66;color:#fff;border-radius:11px;padding:8px 11px;font:700 13px Inter;display:flex;align-items:center;gap:4px}
+.btn:disabled{opacity:.35}
+.board{display:flex;flex-direction:column;gap:22px;align-items:center;margin-top:18px}
+.row{display:flex;justify-content:center;gap:14px}
+.col{display:flex;flex-direction:column;align-items:center;gap:6px}
+.tube{position:relative;border:2.5px solid rgba(200,210,255,.55);border-top:0;border-radius:0 0 999px 999px;
+  background:linear-gradient(90deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 40%,rgba(255,255,255,.09));
+  display:flex;flex-direction:column-reverse;align-items:center;gap:5px;padding:0 0 5px;transition:box-shadow .3s,border-color .3s}
+.tube::before{content:"";position:absolute;top:-3px;left:-7px;right:-7px;height:5px;border-radius:4px;background:rgba(200,210,255,.55)}
+.tube.solved{border-color:var(--c);box-shadow:0 0 16px var(--c),inset 0 0 14px color-mix(in srgb,var(--c) 30%,transparent)}
+.tube.solved::before{background:var(--c)}
+.tube.sel{border-color:#fff}
+.lab{font:700 11px 'Noto Serif Devanagari';color:var(--mut);min-height:16px;text-align:center;max-width:90px;line-height:1.2}
+.tube.solved + .lab{color:var(--c)}
+.coin{border-radius:50%;display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+  font-family:'Noto Serif Devanagari',serif;font-weight:800;letter-spacing:-.2px;line-height:1;white-space:nowrap;position:relative;
+  transition:transform .18s cubic-bezier(.3,1.4,.5,1)}
+.st-coin .coin{color:#7d5208;
+  background:radial-gradient(circle at 35% 28%,#fff6cf 0%,#f3cd63 28%,#cf9b2e 62%,#8c5e10 100%);
+  box-shadow:inset 0 0 0 2px #a8761a,inset 0 0 0 4px #f6dc8c,inset 0 0 0 5.5px #9a6a14,inset 0 -4px 8px rgba(80,45,0,.35),0 3px 6px rgba(0,0,0,.5);
+  text-shadow:0 1px 0 rgba(255,246,205,.95),0 -1px 0 rgba(95,58,0,.6)}
+.st-ball .coin{color:#3c4659;
+  background:radial-gradient(circle at 32% 26%,#fff 0%,#f1f4f9 22%,#c3cbd8 65%,#7d889b 100%);
+  box-shadow:inset 0 -5px 10px rgba(40,50,70,.35),0 3px 6px rgba(0,0,0,.5);
+  text-shadow:0 1px 0 rgba(255,255,255,.95),0 -1px 0 rgba(0,0,0,.35)}
+.coin.won{box-shadow:inset 0 0 0 3.5px var(--c),inset 0 -4px 8px rgba(0,0,0,.25),0 0 10px var(--c)!important}
+.coin.multi::after{content:"✦";position:absolute;top:2px;right:5px;font-size:9px;color:#b0367a;text-shadow:none}
+.coin.drop{animation:drop .28s ease-out}
+@keyframes drop{from{transform:translateY(-34px);opacity:.4}}
+.shake{animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.coin.bad{box-shadow:inset 0 0 0 4px #ff3b4e,0 0 12px #ff3b4e!important}
+.tube.res{border-style:dashed}
+.lab{opacity:.95}
+.score{display:flex;justify-content:center;gap:22px;margin:8px 0}.score div{font-size:12px;color:var(--mut)}.score b{display:block;font:800 22px Inter;color:#fff}
+.grp{display:inline-block;background:#2b2f6e;color:var(--acc);border-radius:8px;padding:1px 7px;font:700 11px 'Noto Serif Devanagari';margin-right:4px}
+.info{min-height:20px;text-align:center;font-size:13px;color:#e7b6ff;margin-top:14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);opacity:0;max-width:92%;width:440px;
+  background:#1d2358;border:1px solid #3a42a0;border-radius:14px;padding:10px 14px;font-size:13px;line-height:1.5;transition:.25s;pointer-events:none;box-shadow:0 8px 24px #0008}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.toast .h{font:800 16px 'Noto Serif Devanagari'}
+.dv{font-family:'Noto Serif Devanagari';font-weight:600}
+.modal{position:fixed;inset:0;background:#05061acc;display:none;align-items:center;justify-content:center;padding:18px;z-index:9}
+.modal.show{display:flex}
+.card{background:#171c4c;border:1px solid #3a42a0;border-radius:20px;padding:20px;max-width:440px;width:100%;max-height:86vh;overflow:auto;text-align:center}
+.card h2{font:800 30px 'Noto Serif Devanagari';margin:0;color:var(--acc)}
+.stars{font-size:30px;letter-spacing:4px;margin:6px 0;color:var(--acc)}
+.stars i{color:#3a4080;font-style:normal}
+.recap{text-align:left;background:#10143a;border-radius:12px;padding:10px 12px;margin:12px 0;font-size:13px;line-height:1.6}
+.recap .t{color:var(--acc);font-weight:700;font-size:12px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px}
+.card .btns{display:flex;gap:8px;justify-content:center}
+.card .btn{padding:11px 16px;font-size:14px}
+.btn.pri{background:linear-gradient(135deg,#4b3cc9,#7b3fe0)}
+.crumb{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mut);margin-bottom:8px}.crumb a{color:var(--acc)}.crumb>a{text-decoration:none;border:1px solid #2c3270;border-radius:14px;padding:3px 10px;background:var(--chip);font:600 13px "Noto Serif Devanagari"}
+.fbh{font:800 20px "Noto Serif Devanagari";text-align:center;margin:34px 0 0;color:var(--acc)}
+.fbwrap{--line:#323a7a;--card:#171c4c;--paper:#10143a;--ink:#eef0ff;--muted:#a9aed6;--saffron:#7b3fe0;color:var(--ink);user-select:text}
+.help{font-size:11.5px;color:var(--mut);text-align:center;margin-top:18px;line-height:1.5}
+</style>
+</head>
+<body class="st-coin">
+<div class="wrap">
+  <div class="crumb"><a href="/" target="_blank" rel="noopener">← क्रीडालोकः</a><span>draft for peer review · <a href="#feedback">feedback</a></span></div>
+  <div class="top">
+    <h1>रूपविन्यासः<small>Grammar ball sort</small></h1>
+    <div class="toggle"><button id="tCoin" class="on">मुद्राः</button><button id="tBall">गोलकाः</button></div>
+  </div>
+  <div class="levels" id="levels"></div>
+  <div class="task" id="task"></div>
+  <div class="bar">
+    <div class="moves">⏱ <span id="tm">0:00</span> &nbsp; Moves <span id="mv">0</span></div>
+    <button class="btn" id="mode">◻ Hard</button>
+    <button class="btn" id="undo">↶</button>
+    <button class="btn" id="newG">⟳</button>
+  </div>
+  <div class="board" id="board"></div>
+  <div style="text-align:center;margin-top:16px"><button class="btn pri" id="chk" style="margin:0 auto;padding:11px 22px;font-size:15px">✓ परीक्षा · Check</button></div>
+  <div class="info" id="info"></div>
+  <div class="help">Each tube is named below it. Move any top coin into any tube that has room, and arrange every form in its own tube. The रिक्तम् tube must be empty at the end. Then press <b>Check</b>. Time, moves and checks make your score. Coins marked ✦ fit more than one tube.</div>
+</div>
+<div style="max-width:560px;margin:0 auto;padding:0 12px 40px"><div id="feedback"></div>
+  <div class="fbwrap"><div data-fb data-topic="रूपविन्यासः (grammar ball sort) — peer review"></div></div></div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="win"><div class="card" id="winCard"></div></div>
+
+<script>
+const CC=['#ff5a6a','#3fa7ff','#3ddc84','#ffc93c','#c77dff','#ff8c42','#2ee6d6','#ff6fb5'];
+const VAC=['एकवचनम्','द्विवचनम्','बहुवचनम्'];
+const rnd=n=>Math.floor(Math.random()*n);
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(a,n)=>shuf(a.slice()).slice(0,n);
+
+/* ---------- data ---------- */
+// noun paradigms: 21 suffixes (vibhakti*3+vacana) added to a base; "ण|न" pairs pick the ṇatva form when flag=1
+const NP={
+ ma:['ः','ौ','ाः','म्','ौ','ान्','ेण|ेन','ाभ्याम्','ैः','ाय','ाभ्याम्','ेभ्यः','ात्','ाभ्याम्','ेभ्यः','स्य','योः','ाणाम्|ानाम्','े','योः','ेषु'],
+ fa:['ा','े','ाः','ाम्','े','ाः','या','ाभ्याम्','ाभिः','ायै','ाभ्याम्','ाभ्यः','ायाः','ाभ्याम्','ाभ्यः','ायाः','योः','ाणाम्|ानाम्','ायाम्','योः','ासु'],
+ na:['म्','े','ाणि|ानि','म्','े','ाणि|ानि','ेण|ेन','ाभ्याम्','ैः','ाय','ाभ्याम्','ेभ्यः','ात्','ाभ्याम्','ेभ्यः','स्य','योः','ाणाम्|ानाम्','े','योः','ेषु'],
+ mi:['िः','ी','यः','िम्','ी','ीन्','िणा|िना','िभ्याम्','िभिः','ये','िभ्याम्','िभ्यः','ेः','िभ्याम्','िभ्यः','ेः','्योः','ीणाम्|ीनाम्','ौ','्योः','िषु'],
+ mu:['ुः','ू','वः','ुम्','ू','ून्','ुणा|ुना','ुभ्याम्','ुभिः','वे','ुभ्याम्','ुभ्यः','ोः','ुभ्याम्','ुभ्यः','ोः','्वोः','ूणाम्|ूनाम्','ौ','्वोः','ुषु'],
+ fi:['ी','्यौ','्यः','ीम्','्यौ','ीः','्या','ीभ्याम्','ीभिः','्यै','ीभ्याम्','ीभ्यः','्याः','ीभ्याम्','ीभ्यः','्याः','्योः','ीणाम्|ीनाम्','्याम्','्योः','ीषु']};
+const NS={ma:[['राम',1],['बालक',0],['देव',0],['वृक्ष',1],['छात्र',1],['अश्व',0]],fa:[['लत',0],['माल',0],['बाल',0],['कन्य',0],['विद्य',0]],
+ na:[['फल',0],['वन',0],['पुस्तक',0],['पुष्प',1],['मित्र',1],['जल',0]],mi:[['हर',1],['कव',0],['मुन',0],['ऋष',1],['रव',1]],
+ mu:[['गुर',1],['भान',0],['साध',0],['तर',1],['प्रभ',1]],fi:[['नद',0],['नार',1],['पुत्र',1],['जनन',0]]};
+function nForms(ty,[b,n]){return NP[ty].map(s=>{const p=s.split('|');return b+(p.length>1?(n?p[0]:p[1]):p[0])})}
+function nWords(types,k){const all=[];types.forEach(ty=>NS[ty].forEach(w=>all.push([ty,w])));return pick(all,k)}
+const VIB=['प्रथमा','द्वितीया','तृतीया','चतुर्थी','पञ्चमी','षष्ठी','सप्तमी'];
+
+// verbs (parasmaipada, a-stem gaṇas)
+const VD=[['पठ','पठिष्य'],['गच्छ','गमिष्य'],['भव','भविष्य'],['वद','वदिष्य'],['खाद','खादिष्य'],['चल','चलिष्य'],['धाव','धाविष्य'],['पत','पतिष्य'],['रक्ष','रक्षिष्य'],['हस','हसिष्य'],['नय','नेष्य'],['जय','जेष्य'],['स्मर','स्मरिष्य'],['लिख','लेखिष्य']];
+const VA=[['सेव','सेविष्य'],['लभ','लप्स्य'],['वर्ध','वर्धिष्य'],['मोद','मोदिष्य'],['भाष','भाषिष्य'],['वन्द','वन्दिष्य'],['याच','याचिष्य'],['कम्प','कम्पिष्य']];
+const PS={lat:[['ति','तः','न्ति'],['सि','थः','थ'],['ामि','ावः','ामः']],lan:[['त्','ताम्','न्'],['ः','तम्','त'],['म्','ाव','ाम']],
+ lot:[['तु','ताम्','न्तु'],['','तम्','त'],['ानि','ाव','ाम']],vid:[['ेत्','ेताम्','ेयुः'],['ेः','ेतम्','ेत'],['ेयम्','ेव','ेम']]};
+const AS={lat:[['ते','ेते','न्ते'],['से','ेथे','ध्वे'],['े','ावहे','ामहे']],lan:[['त','ेताम्','न्त'],['थाः','ेथाम्','ध्वम्'],['े','ावहि','ामहि']],
+ lot:[['ताम्','ेताम्','न्ताम्'],['स्व','ेथाम्','ध्वम्'],['ै','ावहै','ामहै']],vid:[['ेत','ेयाताम्','ेरन्'],['ेथाः','ेयाथाम्','ेध्वम्'],['ेय','ेवहि','ेमहि']]};
+const LAK=['lat','lan','lrt','lot','vid'];
+function vf(T,[s,f],l,p,v){if(l==='lrt')return f+T.lat[p][v];if(l==='lan')return 'अ'+s+T.lan[p][v];return s+T[l][p][v]}
+const PUR=['प्रथमपुरुषः','मध्यमपुरुषः','उत्तमपुरुषः'],PURs=['प्रथमः','मध्यमः','उत्तमः'];
+const LAKn=['लट् (वर्तमानः)','लङ् (अनद्यतनभूतः)','लृट् (भविष्यत्)','लोट् (आज्ञा)','विधिलिङ् (विधिः)'],LAKs=['लट्','लङ्','लृट्','लोट्','विधिलिङ्'];
+// all combos of chosen dhātus × lakāras × puruṣa × vacana; dim chooses which one is the tube
+function vCombos(T,ds,laks,dim){const out=[];ds.forEach(d=>laks.forEach((l,li)=>[0,1,2].forEach(p=>[0,1,2].forEach(v=>{
+  out.push({t:vf(T,d,l,p,v),c:dim==='pur'?p:dim==='vac'?v:li,vac:v})}))));return out}
+
+// pool levels: [category name, short label, [form, note?]...]
+const POOLS={
+ lin:[['पुंलिङ्गम्','पुंलिङ्गम्',['बालकः'],['रामः'],['वृक्षः'],['देवः'],['सूर्यः'],['मुनिः','मुनिः — इकारान्त पुंलिङ्ग'],['गुरुः','गुरुः — उकारान्त पुंलिङ्ग'],['पिता','पिता — ऋकारान्त पुंलिङ्ग (looks like लता!)'],['राजा','राजा — नकारान्त पुंलिङ्ग']],
+      ['स्त्रीलिङ्गम्','स्त्रीलिङ्गम्',['लता'],['माला'],['कन्या'],['नदी'],['वाणी'],['मतिः','मतिः ends in ः yet is स्त्रीलिङ्ग (इकारान्त)'],['धेनुः','धेनुः ends in ः yet is स्त्रीलिङ्ग (उकारान्त)'],['माता','माता — ऋकारान्त स्त्रीलिङ्ग']],
+      ['नपुंसकलिङ्गम्','नपुंसकम्',['फलम्'],['वनम्'],['पुस्तकम्'],['जलम्'],['मित्रम्'],['पुष्पम्'],['दधि','दधि — इकारान्त नपुंसक (no -म्)'],['मधु','मधु — उकारान्त नपुंसक (no -म्)'],['वारि','वारि — इकारान्त नपुंसक']]],
+ gana1:[['भ्वादिः (१) — अ','भ्वादिः',['भव'],['पठ'],['गच्छ'],['वद'],['धाव'],['नय']],['दिवादिः (४) — य','दिवादिः',['दीव्य'],['नृत्य'],['नश्य'],['कुप्य'],['तुष्य'],['सिध्य']],
+      ['तुदादिः (६) — अ','तुदादिः',['तुद'],['लिख'],['स्पृश'],['इच्छ'],['विश'],['मिल']],['चुरादिः (१०) — अय','चुरादिः',['चोरय'],['चिन्तय'],['कथय'],['गणय'],['पूजय'],['भक्षय']]],
+ gana2:[['अदादिः (२)','अदादिः',['अत्ति'],['अस्ति'],['एति'],['वेत्ति'],['हन्ति'],['स्वपिति'],['रोदिति']],['जुहोत्यादिः (३)','जुहोत्यादिः',['जुहोति'],['ददाति'],['दधाति'],['बिभेति'],['जहाति'],['बिभर्ति']],
+      ['स्वादिः (५) — नु','स्वादिः',['शृणोति'],['सुनोति'],['आप्नोति'],['चिनोति'],['शक्नोति']],['रुधादिः (७) — न (श्नम्)','रुधादिः',['रुणद्धि'],['भिनत्ति'],['छिनत्ति'],['युनक्ति'],['भुनक्ति']],
+      ['क्र्यादिः (९) — ना','क्र्यादिः',['क्रीणाति'],['जानाति'],['गृह्णाति'],['बध्नाति'],['अश्नाति'],['पुनाति']]],
+ up1:[['प्र','प्र',['प्रविशति'],['प्रहरति'],['प्रभवति'],['प्रणमति','प्रणमति = प्र + नमति (णत्व)'],['प्रेरयति','प्रेरयति = प्र + ईरयति (गुण)'],['प्रार्थयते','प्रार्थयते = प्र + अर्थयते (दीर्घ)']],
+      ['उप','उप',['उपगच्छति'],['उपविशति'],['उपदिशति'],['उपहरति'],['उपैति','उपैति = उप + एति (वृद्धि)'],['उपेक्षते','उपेक्षते = उप + ईक्षते (गुण)']],
+      ['अनु','अनु',['अनुगच्छति'],['अनुभवति'],['अनुसरति'],['अनुमोदते'],['अन्वेति','अन्वेति = अनु + एति (यण्)'],['अन्विच्छति','अन्विच्छति = अनु + इच्छति (यण्)']],
+      ['वि','वि',['विहरति'],['विजयते'],['विस्मरति'],['विक्रीणाति'],['विदधाति'],['व्येति','व्येति = वि + एति (यण्)']],
+      ['सम्','सम्',['सम्भवति'],['संहरति'],['संगच्छते'],['समेति','समेति = सम् + एति'],['सन्तुष्यति','सन्तुष्यति = सम् + तुष्यति (परसवर्ण)'],['समर्पयति','समर्पयति = सम् + अर्पयति']]],
+ up2:[['आ','आ',['आगच्छति'],['आनयति'],['आरोहति'],['आचरति'],['आददाति'],['आह्वयति']],
+      ['नि','नि',['निवसति'],['निपतति'],['नियच्छति'],['निवेदयति'],['न्यस्यति','न्यस्यति = नि + अस्यति (यण्)'],['निषीदति','निषीदति = नि + सीदति (षत्व)']],
+      ['परि','परि',['परिहरति'],['परिक्रामति'],['परिवर्तते'],['परिणयति','परिणयति = परि + नयति (णत्व)'],['पर्येति','पर्येति = परि + एति (यण्)'],['परिणमति','परिणमति = परि + नमति (णत्व)']],
+      ['अभि','अभि',['अभिनयति'],['अभिभवति'],['अभिनन्दति'],['अभिलषति'],['अभ्येति','अभ्येति = अभि + एति (यण्)'],['अभ्यस्यति','अभ्यस्यति = अभि + अस्यति (यण्)']],
+      ['प्रति','प्रति',['प्रतिगच्छति'],['प्रतिवदति'],['प्रतिक्षिपति'],['प्रतिभाति'],['प्रत्येति','प्रत्येति = प्रति + एति (यण्)'],['प्रत्यर्पयति','प्रत्यर्पयति = प्रति + अर्पयति (यण्)']]],
+ krt1:[['क्त्वा (-त्वा)','क्त्वा',['गत्वा'],['पठित्वा'],['कृत्वा'],['दृष्ट्वा'],['श्रुत्वा'],['भुक्त्वा'],['नीत्वा'],['पीत्वा']],
+      ['ल्यप् (उपसर्ग + -य)','ल्यप्',['आगत्य'],['प्रणम्य'],['विहस्य'],['संगृह्य'],['उपविश्य'],['अनुभूय'],['आदाय'],['विहाय']],
+      ['तुमुन् (-तुम्)','तुमुन्',['गन्तुम्'],['पठितुम्'],['कर्तुम्'],['द्रष्टुम्'],['श्रोतुम्'],['भोक्तुम्'],['नेतुम्'],['पातुम्']],
+      ['क्त (-त)','क्त',['गतः'],['पठितः'],['कृतः'],['दृष्टः'],['श्रुतः'],['भुक्तः'],['नीतः'],['पीतः']]],
+ krt2:[['क्तवतु (-तवान्)','क्तवतु',['गतवान्'],['पठितवान्'],['कृतवान्'],['दृष्टवान्'],['श्रुतवान्'],['नीतवान्']],
+      ['शतृ (परस्मै -अत्)','शतृ',['गच्छन्'],['पठन्'],['कुर्वन्'],['पश्यन्'],['शृण्वन्'],['वदन्']],
+      ['शानच् (आत्मने -मान/आन)','शानच्',['वर्धमानः'],['सेवमानः'],['लभमानः'],['भाषमाणः'],['शयानः','शयानः — शीङ् + शानच्'],['आसीनः','आसीनः — आस् + शानच् (आन → ईन)']],
+      ['तव्यत् (-तव्य)','तव्यत्',['गन्तव्यम्'],['पठितव्यम्'],['कर्तव्यम्'],['द्रष्टव्यम्'],['श्रोतव्यम्'],['ज्ञातव्यम्']],
+      ['अनीयर् (-अनीय)','अनीयर्',['पठनीयम्'],['करणीयम्','करणीयम् — णत्व after र'],['दर्शनीयम्'],['श्रवणीयम्'],['स्मरणीयम्'],['पूजनीयम्']]],
+ tad:[['मतुप् (-मत्/-वत्)','मतुप्',['धनवान्'],['बुद्धिमान्'],['श्रीमान्'],['गुणवान्'],['बलवान्'],['आयुष्मान्']],
+      ['इनि (-इन्)','इनि',['धनी','धनी (इनि) and धनवान् (मतुप्) — same meaning, different प्रत्यय'],['गुणी'],['ज्ञानी'],['बली'],['योगी'],['दण्डी']],
+      ['ठक् (-इक)','ठक्',['वैदिकः','ठक् brings वृद्धि of the first vowel: वेद → वैदिकः'],['धार्मिकः'],['सामाजिकः'],['ऐतिहासिकः'],['लौकिकः'],['नैतिकः']],
+      ['त्व (-त्वम्)','त्व',['गुरुत्वम्'],['लघुत्वम्'],['मनुष्यत्वम्'],['देवत्वम्'],['बालत्वम्'],['महत्त्वम्']],
+      ['तल् (-ता)','तल्',['लघुता','त्व and तल् both make भाववाचक nouns: लघुत्वम् = लघुता'],['गुरुता'],['मधुरता'],['सुन्दरता'],['मानवता'],['जनता']]],
+ san:[['दीर्घसन्धिः','दीर्घः',['विद्यालयः'],['हिमालयः'],['रवीन्द्रः','रवि + इन्द्रः'],['गुरूपदेशः','गुरु + उपदेशः'],['देवालयः'],['कवीशः'],['भानूदयः']],
+      ['गुणसन्धिः','गुणः',['रमेशः','रमा + ईशः'],['महेशः'],['सुरेन्द्रः'],['गणेशः'],['हितोपदेशः','हित + उपदेशः'],['महोत्सवः'],['महर्षिः','महा + ऋषिः → अर्']],
+      ['वृद्धिसन्धिः','वृद्धिः',['सदैव','सदा + एव'],['एकैकम्'],['जलौघः'],['महौषधिः','महा + ओषधिः'],['वनौषधिः'],['सर्वैश्वर्यम्']],
+      ['यण्सन्धिः','यण्',['इत्यादि','इति + आदि'],['स्वागतम्','सु + आगतम्'],['अन्वयः'],['प्रत्येकम्'],['यद्यपि'],['पित्राज्ञा','पितृ + आज्ञा → र्']],
+      ['अयादिसन्धिः','अयादिः',['नयनम्','ने + अनम् → अय्'],['पवनः','पो + अनः → अव्'],['गायकः','गै + अकः → आय्'],['पावकः','पौ + अकः → आव्'],['भवनम्'],['नायकः']]],
+ sam:[['तत्पुरुषः','तत्पुरुषः',['राजपुरुषः'],['ग्रामगतः'],['जलपानम्'],['देशभक्तिः'],['चोरभयम्'],['सभापतिः']],
+      ['कर्मधारयः','कर्मधारयः',['नीलोत्पलम्'],['महापुरुषः'],['घनश्यामः','घनश्यामः — घन इव श्यामः (उपमान-कर्मधारय)'],['सज्जनः'],['नीलकमलम्'],['महादेवः']],
+      ['द्विगुः','द्विगुः',['त्रिलोकी'],['पञ्चवटी'],['नवरात्रम्'],['चतुर्युगम्'],['त्रिभुवनम्'],['सप्ताहः']],
+      ['द्वन्द्वः','द्वन्द्वः',['रामलक्ष्मणौ'],['मातापितरौ'],['पाणिपादम्','पाणिपादम् — समाहार-द्वन्द्व (singular neuter)'],['सीतारामौ'],['धर्मार्थौ'],['अहोरात्रः']],
+      ['अव्ययीभावः','अव्ययीभावः',['यथाशक्ति'],['प्रतिदिनम्'],['उपगङ्गम्'],['निर्विघ्नम्'],['अनुरूपम्'],['आजीवनम्']]]};
+function poolCombos(P){const out=[];P.forEach((c,ci)=>c.slice(2).forEach(([t,note])=>out.push({t,c:ci,note})));return out}
+
+// pick `cap` distinct forms per tube; cats = every tube a form could legally sit in
+function build(combos,n,cap){
+  const tc={};combos.forEach(x=>{(tc[x.t]=tc[x.t]||new Set()).add(x.c)});
+  for(let tries=0;tries<30;tries++){
+    const used=new Set(),items=[];let ok=true;
+    const order=[...Array(n).keys()].sort((a,b)=>combos.filter(x=>x.c===a).length-combos.filter(x=>x.c===b).length);
+    for(const c of order){let k=0;
+      for(const x of shuf(combos.filter(x=>x.c===c))){if(k>=cap)break;if(used.has(x.t))continue;used.add(x.t);
+        items.push({t:x.t,cat:c,vac:x.vac,note:x.note,cats:[...tc[x.t]].sort((a,b)=>a-b)});k++}
+      if(k<cap){ok=false;break}}
+    if(ok)return items}
+  throw new Error('not enough forms')}
+const P=k=>({cats:POOLS[k].map(x=>x[0]),lab:POOLS[k].map(x=>x[1])});
+
+const LEVELS=[
+ // ---- शब्दाः ----
+ {key:'vac',grp:'शब्दाः',name:'वचनम्',cap:4,cats:VAC,lab:VAC,
+  task:'Put each noun in its <span class="sk">वचन</span> tube (all in प्रथमा).',
+  gen(){const c=[];nWords(['ma','fa','na','mi','mu','fi'],6).forEach(([ty,w])=>nForms(ty,w).slice(0,3).forEach((t,v)=>c.push({t,c:v,vac:v})));return build(c,3,4)}},
+ {key:'lin',grp:'शब्दाः',name:'लिङ्गम्',cap:4,...P('lin'),
+  task:'Sort the nouns by <span class="sk">लिङ्ग</span>. The ending alone can mislead — मतिः, पिता, दधि…',
+  gen(){return build(poolCombos(POOLS.lin),3,4)}},
+ {key:'vib13',grp:'शब्दाः',name:'विभक्तिः १–३',cap:4,cats:VIB.slice(0,3),lab:VIB.slice(0,3),
+  task:'अकारान्त nouns: sort into <span class="sk">प्रथमा · द्वितीया · तृतीया</span>. ✦ coins fit more than one tube.',
+  gen(){const c=[];nWords(['ma','na'],4).forEach(([ty,w])=>nForms(ty,w).slice(0,9).forEach((t,i)=>c.push({t,c:Math.floor(i/3),vac:i%3})));return build(c,3,4)}},
+ {key:'vib47',grp:'शब्दाः',name:'विभक्तिः ४–७',cap:4,cats:VIB.slice(3),lab:VIB.slice(3),
+  task:'अकारान्त and आकारान्त nouns: <span class="sk">चतुर्थी · पञ्चमी · षष्ठी · सप्तमी</span>. Watch -ाभ्याम्, -आयाः, -योः.',
+  gen(){const c=[];nWords(['ma','fa'],4).forEach(([ty,w])=>nForms(ty,w).slice(9).forEach((t,i)=>c.push({t,c:Math.floor(i/3),vac:i%3})));return build(c,4,4)}},
+ {key:'vacall',grp:'शब्दाः',name:'वचनम् — सर्वविभक्तयः',cap:6,cats:VAC,lab:VAC,
+  task:'Tall tubes. Forms from <span class="sk">every विभक्ति</span> and six stem types — sort by वचन only. फले, हरी, नदीः… think twice.',
+  gen(){const c=[];nWords(['ma','fa','na','mi','mu','fi'],6).forEach(([ty,w])=>nForms(ty,w).forEach((t,i)=>c.push({t,c:i%3,vac:i%3})));return build(c,3,6)}},
+ {key:'vibmix',grp:'शब्दाः',name:'विभक्तिः — मिश्रा',cap:5,
+  task:'Five विभक्तिs, six stem types (अ, आ, इ, उ, ई, नपुंसक) in tall tubes. The hardest noun level.',
+  gen(){const sel=pick([0,1,2,3,4,5,6],5).sort();this.cats=sel.map(i=>VIB[i]);this.lab=this.cats;
+   const c=[];nWords(['ma','fa','na','mi','mu','fi'],6).forEach(([ty,w])=>nForms(ty,w).forEach((t,i)=>{const vi=sel.indexOf(Math.floor(i/3));if(vi>=0)c.push({t,c:vi,vac:i%3})}));return build(c,5,5)}},
+ {key:'vib',grp:'शब्दाः',name:'सप्तविभक्तयः',cap:3,cats:VIB,lab:VIB,bonus:true,
+  task:'Grand test: all 21 forms of one अकारान्त noun in 7 tubes. Bonus ★: stack each tube एक → द्वि → बहु from the bottom.',
+  gen(){const [s,n]=NS.ma[rnd(NS.ma.length)];const f=nForms('ma',[s,n]);
+   const it=f.map((t,i)=>({t,cat:Math.floor(i/3),vac:i%3}));const m={};it.forEach(x=>{(m[x.t]=m[x.t]||new Set()).add(x.cat)});it.forEach(x=>x.cats=[...m[x.t]].sort());return it}},
+ // ---- धातवः ----
+ {key:'pur',grp:'धातवः',name:'पुरुषः',cap:4,cats:PUR,lab:PURs,
+  task:'लट् forms: sort by <span class="sk">पुरुष</span> — प्रथम (सः) · मध्यम (त्वम्) · उत्तम (अहम्).',
+  gen(){return build(vCombos(PS,pick(VD,6),['lat'],'pur'),3,4)}},
+ {key:'vvac',grp:'धातवः',name:'वचनम् (क्रिया)',cap:4,cats:VAC,lab:VAC,
+  task:'लट् verb forms: sort by <span class="sk">वचन</span>. पठथः or पठथ?',
+  gen(){return build(vCombos(PS,pick(VD,6),['lat'],'vac'),3,4)}},
+ {key:'lak',grp:'धातवः',name:'लकारः I',cap:4,cats:LAKn.slice(0,4),lab:LAKs.slice(0,4),
+  task:'All persons and numbers — sort by <span class="sk">लकार</span>: लट् · लङ् · लृट् · लोट्.',
+  gen(){return build(vCombos(PS,pick(VD,5),['lat','lan','lrt','lot'],'lak'),4,4)}},
+ {key:'purall',grp:'धातवः',name:'पुरुषः — सर्वलकाराः',cap:6,cats:PUR,lab:PURs,
+  task:'Tall tubes. Forms from <span class="sk">all five लकारs</span> — sort by पुरुष only. अपठः, पठेः, पठ…',
+  gen(){return build(vCombos(PS,pick(VD,5),LAK,'pur'),3,6)}},
+ {key:'vacall2',grp:'धातवः',name:'वचनम् — सर्वलकाराः',cap:6,cats:VAC,lab:VAC,
+  task:'Tall tubes. Forms from all five लकारs — sort by <span class="sk">वचन</span>. अपठत vs अपठत्!',
+  gen(){return build(vCombos(PS,pick(VD,5),LAK,'vac'),3,6)}},
+ {key:'lak2',grp:'धातवः',name:'लकारः II',cap:4,cats:LAKn,lab:LAKs,
+  task:'Five लकारs including <span class="sk">विधिलिङ्</span> — every पुरुष and वचन mixed.',
+  gen(){return build(vCombos(PS,pick(VD,5),LAK,'lak'),5,4)}},
+ {key:'apur',grp:'धातवः',name:'आत्मनेपदम् — पुरुषः',cap:5,cats:PUR,lab:PURs,
+  task:'<span class="sk">आत्मनेपद</span> forms (सेवते, लभते…) in all five लकारs — sort by पुरुष.',
+  gen(){return build(vCombos(AS,pick(VA,5),LAK,'pur'),3,5)}},
+ {key:'alak',grp:'धातवः',name:'आत्मनेपदम् — लकारः',cap:4,cats:LAKn,lab:LAKs,
+  task:'<span class="sk">आत्मनेपद</span> — sort by लकार. असेवेताम् or सेवेताम्? सेवेत or सेवेते?',
+  gen(){return build(vCombos(AS,pick(VA,5),LAK,'lak'),5,4)}},
+ {key:'gana1',grp:'धातवः',name:'गणः I',cap:5,...P('gana1'),
+  task:'Sort by <span class="sk">गण</span> from the विकरण: भ्वादि -अ- · दिवादि -य- · तुदादि -अ- (no गुण) · चुरादि -अय-.',
+  gen(){const c=[];POOLS.gana1.forEach((g,gi)=>g.slice(2).forEach(([s])=>[0,1,2].forEach(p=>[0,1,2].forEach(v=>c.push({t:s+PS.lat[p][v],c:gi,vac:v})))));return build(c,4,5)}},
+ {key:'gana2',grp:'धातवः',name:'गणः II',cap:4,...P('gana2'),
+  task:'The other गणs: <span class="sk">अदादि · जुहोत्यादि · स्वादि · रुधादि · क्र्यादि</span>. Look for द्वित्व, -नु-, -न-, -ना-.',
+  gen(){return build(poolCombos(POOLS.gana2),5,4)}},
+ // ---- उपसर्ग-प्रत्ययाः ----
+ {key:'up1',grp:'उपसर्ग-प्रत्ययाः',name:'उपसर्गः I',cap:4,...P('up1'),
+  task:'Find the <span class="sk">उपसर्ग</span>, even when सन्धि hides it: उपैति, अन्वेति, व्येति…',
+  gen(){return build(poolCombos(POOLS.up1),5,4)}},
+ {key:'up2',grp:'उपसर्ग-प्रत्ययाः',name:'उपसर्गः II',cap:4,...P('up2'),
+  task:'More <span class="sk">उपसर्ग</span>s: आ · नि · परि · अभि · प्रति — न्यस्यति, पर्येति, प्रत्येति…',
+  gen(){return build(poolCombos(POOLS.up2),5,4)}},
+ {key:'krt1',grp:'उपसर्ग-प्रत्ययाः',name:'कृत् I',cap:5,...P('krt1'),
+  task:'Sort by <span class="sk">कृत्-प्रत्यय</span>: क्त्वा · ल्यप् · तुमुन् · क्त.',
+  gen(){return build(poolCombos(POOLS.krt1),4,5)}},
+ {key:'krt2',grp:'उपसर्ग-प्रत्ययाः',name:'कृत् II',cap:4,...P('krt2'),
+  task:'Sort by <span class="sk">कृत्-प्रत्यय</span>: क्तवतु · शतृ · शानच् · तव्यत् · अनीयर्.',
+  gen(){return build(poolCombos(POOLS.krt2),5,4)}},
+ {key:'tad',grp:'उपसर्ग-प्रत्ययाः',name:'तद्धितः',cap:4,...P('tad'),
+  task:'Sort by <span class="sk">तद्धित-प्रत्यय</span>: मतुप् · इनि · ठक् · त्व · तल्.',
+  gen(){return build(poolCombos(POOLS.tad),5,4)}},
+ // ---- सन्धि-समासौ ----
+ {key:'san',grp:'सन्धि-समासौ',name:'स्वरसन्धिः',cap:4,...P('san'),
+  task:'Which <span class="sk">स्वरसन्धि</span> made the word? दीर्घ · गुण · वृद्धि · यण् · अयादि.',
+  gen(){return build(poolCombos(POOLS.san),5,4)}},
+ {key:'sam',grp:'सन्धि-समासौ',name:'समासः',cap:4,...P('sam'),
+  task:'Sort by <span class="sk">समास</span>: तत्पुरुष · कर्मधारय · द्विगु · द्वन्द्व · अव्ययीभाव.',
+  gen(){return build(poolCombos(POOLS.sam),5,4)}}
+];
+
+/* ---------- state ---------- */
+let L=0,S=null,style='coin',hard=true,tick=null;
+const store={get(k,d){try{const v=localStorage.getItem('rv_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('rv_'+k,JSON.stringify(v))}catch(e){}}};
+const $=id=>document.getElementById(id);
+const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+
+function newGame(){
+  const lv=LEVELS[L];const items=lv.gen();
+  const k=lv.cats.length,cap=lv.cap,E=hard?1:2;let tubes;
+  for(let tries=0;tries<200;tries++){
+    const idx=shuf(items.map((_,i)=>i));tubes=[];
+    for(let t=0;t<k;t++)tubes.push(idx.slice(t*cap,t*cap+cap));
+    // no tube should start already correct
+    if(tubes.every((t,ti)=>t.filter(i=>items[i].cats.includes(ti)).length<cap))break;
+  }
+  for(let e=0;e<E;e++)tubes.push([]);
+  S={items,tubes,cap,k,sel:-1,moves:0,hist:[],done:false,last:null,t0:null,t1:null,checks:0,bad:null};
+  $('task').innerHTML=`<span class="grp">${lv.grp} · ${L+1}/${LEVELS.length}</span> `+lv.task;$('info').textContent='';$('win').classList.remove('show');
+  clearInterval(tick);tick=setInterval(()=>{if(S.t0&&!S.done)$('tm').textContent=fmt(Date.now()-S.t0)},500);
+  $('tm').textContent='0:00';
+  render();renderLevels();
+}
+const inter=(a,b)=>a.filter(x=>b.includes(x));
+function assign(sets){const used=new Set(),res=[];const bt=k=>{if(k===sets.length)return true;for(const c of sets[k])if(!used.has(c)){used.add(c);res[k]=c;if(bt(k+1))return true;used.delete(c)}return false};return bt(0)?res:null}
+const ready=()=>S.tubes.every((t,ti)=>ti<S.k?t.length===S.cap:t.length===0);
+
+/* ---------- render ---------- */
+const cv=document.createElement('canvas').getContext('2d');const fc={};
+function fit(t,D){const k=t+D;if(fc[k])return fc[k];cv.font="800 100px 'Noto Serif Devanagari'";const w=cv.measureText(t).width/100;
+  return fc[k]=Math.max(8,Math.min(D*.38,D*.8/w))}
+function render(){
+  const lv=LEVELS[L],b=$('board');b.innerHTML='';
+  const n=S.tubes.length,W=Math.min(window.innerWidth,520)-24;
+  if(!S.dneed){let mw=0;cv.font="800 100px 'Noto Serif Devanagari'";S.items.forEach(it=>mw=Math.max(mw,cv.measureText(it.t).width/100));S.dneed=Math.max(46,Math.min(64,mw*14.5))}
+  let per=Math.min(n,Math.max(2,Math.floor((W+14)/(S.dneed+24))));
+  const D=Math.min(64,Math.floor((W-(per-1)*14)/per)-10);
+  b.style.marginTop=(D+26)+'px';
+  let r=null;
+  S.tubes.forEach((t,ti)=>{
+    if(ti%per===0){r=document.createElement('div');r.className='row';b.appendChild(r)}
+    const col=document.createElement('div');col.className='col';
+    const tb=document.createElement('div');tb.className='tube';tb.style.width=(D+10)+'px';tb.style.height=(S.cap*(D+5)+8)+'px';
+    const reserve=ti>=S.k,c=reserve?'#8890c0':CC[ti];
+    tb.style.setProperty('--c',c);
+    if(S.done&&!reserve)tb.classList.add('solved');
+    if(reserve)tb.classList.add('res');
+    if(S.sel===ti)tb.classList.add('sel');
+    t.forEach((ii,k)=>{const it=S.items[ii];const e=document.createElement('div');e.className='coin';
+      e.style.width=e.style.height=D+'px';e.style.fontSize=fit(it.t,D)+'px';e.textContent=it.t;
+      if(it.cats.length>1)e.classList.add('multi');
+      if(S.done&&!reserve){e.classList.add('won');e.style.setProperty('--c',c)}
+      if(S.bad&&S.bad.has(ii))e.classList.add('bad');
+      if(S.sel===ti&&k===t.length-1)e.style.transform=`translateY(-${(S.cap-t.length)*(D+5)+D*.75+14}px)`;
+      if(S.last===ti&&k===t.length-1)e.classList.add('drop');
+      tb.appendChild(e)});
+    tb.onclick=()=>tap(ti);
+    const lab=document.createElement('div');lab.className='lab';lab.style.color=c;
+    lab.textContent=reserve?'रिक्तम्':lv.lab[ti];
+    col.append(tb,lab);r.appendChild(col);
+  });
+  S.last=null;
+  $('mv').textContent=S.moves;$('undo').disabled=!S.hist.length||S.done;
+  $('chk').disabled=!ready()||S.done;
+}
+function renderLevels(){
+  const box=$('levels');box.innerHTML='';
+  LEVELS.forEach((lv,i)=>{const b=document.createElement('button');b.className='lv'+(i===L?' on':'');
+    const best=store.get('best_'+lv.key+(hard?'_h':''),null);
+    b.innerHTML=`<b>${i+1}</b>${lv.name}${best?`<span class="best">★${best.m}</span>`:''}`;
+    b.onclick=()=>{L=i;store.set('lvl',i);newGame()};box.appendChild(b);if(i===L)setTimeout(()=>b.scrollIntoView({inline:'center',block:'nearest'}),0)});
+}
+
+/* ---------- play: free moves, no hints until the player asks for the check ---------- */
+function tap(i){
+  if(S.done)return;
+  if(S.sel<0){if(!S.tubes[i].length)return;S.sel=i;render();return}
+  if(S.sel===i){S.sel=-1;render();return}
+  const a=S.sel;S.sel=-1;
+  if(S.tubes[i].length>=S.cap){render();$('board').querySelectorAll('.tube')[i].classList.add('shake');return}
+  if(!S.t0)S.t0=Date.now();
+  S.tubes[i].push(S.tubes[a].pop());S.hist.push([a,i]);S.moves++;S.last=i;S.bad=null;$('info').textContent='';
+  render();
+}
+function check(){
+  if(!ready()||S.done)return;
+  S.checks++;const bad=new Set();
+  for(let ti=0;ti<S.k;ti++)S.tubes[ti].forEach(ii=>{if(!S.items[ii].cats.includes(ti))bad.add(ii)});
+  if(!bad.size){win();return}
+  S.bad=bad;const N=S.items.length;
+  $('info').innerHTML=`${N-bad.size} / ${N} correct — red coins are in the wrong tube. Keep going.`;
+  render();
+}
+function win(){
+  S.done=true;S.t1=Date.now();const lv=LEVELS[L],N=S.items.length,ms=S.t1-(S.t0||S.t1);
+  let stars=S.moves<=Math.ceil(N*1.6)?3:S.moves<=N*2.5?2:1;
+  stars=Math.max(1,stars-(S.checks-1));
+  const key='best_'+lv.key+(hard?'_h':''),best=store.get(key,null);
+  const nb={m:best?Math.min(best.m,S.moves):S.moves,t:best?Math.min(best.t,ms):ms};store.set(key,nb);
+  let bonus='';
+  if(lv.bonus){const ok=S.tubes.slice(0,S.k).every(t=>t.every((ii,k)=>S.items[ii].vac===k));
+    bonus=ok?`<div style="color:var(--acc);font-weight:700;margin-top:6px">★ पूर्णरूपावलिः bonus — every tube in एक → द्वि → बहु order!</div>`:`<div style="color:var(--mut);font-size:12px;margin-top:6px">Bonus missed: stack each tube एक → द्वि → बहु from the bottom.</div>`}
+  const multi={};S.items.forEach(it=>{if(it.cats.length>1)multi[it.t]=it});
+  const notes=[...new Set(S.items.filter(it=>it.note).map(it=>it.note))];
+  let rec='';
+  if(Object.keys(multi).length)rec+=`<div class="recap"><div class="t">✦ Forms with more than one home</div>${Object.values(multi).map(it=>`<div><span class="dv">${it.t}</span> — ${it.cats.map(c=>lv.cats[c]).join(' · ')} ${lv.key==='vib'?'('+VAC[it.vac]+')':''}</div>`).join('')}</div>`;
+  if(notes.length)rec+=`<div class="recap"><div class="t">Remember</div>${notes.map(n=>`<div>${n}</div>`).join('')}</div>`;
+  $('winCard').innerHTML=`<h2>विजयः!</h2>${hard?'<div style="color:#ff8c42;font-weight:700">कठिनम् — one empty tube</div>':''}
+   <div class="stars">${'★'.repeat(stars)}<i>${'★'.repeat(3-stars)}</i></div>
+   <div class="score"><div><b>${fmt(ms)}</b>time</div><div><b>${S.moves}</b>moves</div><div><b>${S.checks}</b>check${S.checks>1?'s':''}</div></div>
+   <div style="color:var(--mut);font-size:12px">Best: ${nb.m} moves · ${fmt(nb.t)}</div>${bonus}${rec}
+   <div class="btns"><button class="btn" id="again">⟳ Again</button>${L<LEVELS.length-1?`<button class="btn pri" id="next">Next: ${LEVELS[L+1].name} →</button>`:''}</div>`;
+  render();setTimeout(()=>$('win').classList.add('show'),700);
+  $('again').onclick=()=>newGame();
+  const nx=$('next');if(nx)nx.onclick=()=>{L++;store.set('lvl',L);newGame()};
+}
+$('undo').onclick=()=>{if(S.done||!S.hist.length)return;const [a,b]=S.hist.pop();S.tubes[a].push(S.tubes[b].pop());S.moves++;S.sel=-1;S.bad=null;$('info').textContent='';render()};
+$('chk').onclick=check;
+$('newG').onclick=()=>newGame();
+function setMode(h){hard=h;store.set('hard1',h);$('mode').textContent=h?'◻ Hard':'◻◻ Easy'}
+$('mode').onclick=()=>{setMode(!hard);newGame()};
+function setStyle(s){style=s;document.body.className='st-'+s;$('tCoin').classList.toggle('on',s==='coin');$('tBall').classList.toggle('on',s==='ball');store.set('style',s)}
+$('tCoin').onclick=()=>setStyle('coin');$('tBall').onclick=()=>setStyle('ball');
+window.addEventListener('resize',()=>S&&render());
+setStyle(store.get('style','coin'));setMode(store.get('hard1',true));L=Math.min(store.get('lvl',0),LEVELS.length-1);newGame();
+try{document.fonts.ready.then(()=>{for(const k in fc)delete fc[k];if(S)S.dneed=0;render();renderLevels()})}catch(e){}
+</script>
+</body>
+</html>

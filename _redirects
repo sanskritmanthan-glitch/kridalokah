@@ -1,0 +1,12 @@
+/vimana.html /airport.html 301
+/vimana /airport 301
+/samana.html /conveyor-belt.html 301
+/samana /conveyor-belt 301
+/nauka.html /seaport.html 301
+/nauka /seaport 301
+/bus.html /bus-stand.html 301
+/bus /bus-stand 301
+/car.html /car-park.html 301
+/car /car-park 301
+/vimana-forms.html /airport-forms.html 301
+/nauka-forms.html /seaport-forms.html 301

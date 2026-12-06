@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="sa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>वर्णमेलनम् · Letter match · क्रीडालोकः</title>
+<meta name="description" content="वर्णमेलनम् — match three Sanskrit letters of the same varga (कवर्ग, चवर्ग…) in this match-three puzzle.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@600;800&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/k.css?v=1">
+<style>
+
+.log{min-height:24px;text-align:center;font:700 14px 'Noto Serif Devanagari';color:var(--acc);margin:4px 0}
+.mg{display:grid;gap:4px;margin:6px auto;background:#20255a;border-radius:12px;padding:6px;width:max-content;touch-action:none;user-select:none}
+.mt{border:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 20px 'Noto Serif Devanagari';color:#2b1d08;padding:0;transition:transform .15s;
+ background:radial-gradient(circle at 35% 28%,#fff6cf 0%,#f3cd63 30%,#cf9b2e 65%,#8c5e10 100%);box-shadow:inset 0 -3px 6px rgba(80,45,0,.35),0 2px 3px rgba(0,0,0,.45);text-shadow:0 1px 0 rgba(255,246,205,.9)}
+.mt.sel{transform:scale(1.15);box-shadow:0 0 0 3px #fff,0 0 12px #fff}
+.mt.boom{animation:boom .28s forwards}@keyframes boom{to{transform:scale(0);opacity:0}}
+.mt.fall{animation:fall .25s}@keyframes fall{from{transform:translateY(-30px);opacity:.3}}
+.prog{height:8px;background:#20255a;border-radius:6px;overflow:hidden;margin:4px 0}.prog i{display:block;height:100%;background:linear-gradient(90deg,#3fae5a,#ffc93c);width:0;transition:width .3s}
+.vt{width:100%;border-collapse:collapse;font:700 14px 'Noto Serif Devanagari';margin-top:8px}.vt td{border:1px solid #2c3270;padding:4px 6px;text-align:center}.vt td:first-child{color:var(--acc)}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="crumb"><a href="/" target="_blank" rel="noopener">← क्रीडालोकः</a><span>draft for peer review · <a href="#feedback">feedback</a></span></div>
+ <div class="top"><h1>वर्णमेलनम्<small>Letter match</small></h1><button class="ib" id="helpB" title="How to play">?</button></div>
+
+ <div class="chips" id="chips"></div>
+ <div class="task" id="task"></div>
+ <div class="bar"><div class="stat">अङ्काः <b id="sc">0</b>/<span id="tg"></span> &nbsp; चालाः <b id="mv">0</b></div><button class="btn" id="newG">⟳</button></div>
+ <div class="prog"><i id="pb"></i></div>
+ <div class="log" id="log"></div>
+ <div class="mg" id="mg"></div>
+ <table class="vt"><tr><td>कवर्गः · कण्ठ्यः</td><td>क ख ग घ ङ</td></tr><tr><td>चवर्गः · तालव्यः</td><td>च छ ज झ ञ</td></tr><tr><td>टवर्गः · मूर्धन्यः</td><td>ट ठ ड ढ ण</td></tr><tr><td>तवर्गः · दन्त्यः</td><td>त थ द ध न</td></tr><tr><td>पवर्गः · ओष्ठ्यः</td><td>प फ ब भ म</td></tr><tr><td>अन्तःस्थाः</td><td>य र ल व</td></tr><tr><td>ऊष्माणः</td><td>श ष स ह</td></tr></table>
+
+ <div id="feedback"></div>
+ <div class="fbwrap"><div data-fb data-topic="वर्णमेलनम् (letter match) — peer review"></div></div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="mHelp"><div class="card"><button class="cl" data-close>×</button><h2>वर्णमेलनम् · Letter match</h2><p>Swap two neighbouring letters (tap one, then the next — or swipe) to line up <b>three or more letters of the same वर्ग</b>: क ख ग घ ङ belong together, so do च छ ज झ ञ, and so on.</p><p>Four in a line clears the whole row or column. Five clears every letter of that वर्ग on the board. Chains score more.</p><p>Reach the target score before your moves run out. Levels 1, 2 and 4 colour the groups to help; levels 3 and 5 take the colours away, so you must know the वर्णमाला.</p><div class="btns"><button class="btn pri" data-close>आरभताम् · Start</button></div></div></div>
+<div class="modal" id="mRes"><div class="card"></div></div>
+<script src="/k.js?v=1"></script>
+<script>
+const GR=[['कवर्गः','कखगघङ','#ff6b6b'],['चवर्गः','चछजझञ','#ffb347'],['टवर्गः','टठडढण','#6bd17a'],['तवर्गः','तथदधन','#5aa9ff'],['पवर्गः','पफबभम','#c77dff'],['अन्तःस्थाः','यरलव','#2ee6d6'],['ऊष्माणः','शषसह','#ff6fb5']];
+const LV=[{g:[0,1,3,4],col:1,t:600,m:25,d:'Match <b>three of the same वर्ग</b> in a row — coloured help is on.'},{g:[0,1,2,3,4],col:1,t:800,m:25,d:'All five vargas, with colours.'},{g:[0,1,2,3,4],col:0,t:700,m:25,d:'All five vargas — <b>no colours</b>: read the letters!'},{g:[0,1,2,3,4,5,6],col:1,t:600,m:28,d:'Add अन्तःस्थाः (य र ल व) and ऊष्माणः (श ष स ह), with colours.'},{g:[0,1,2,3,4,5,6],col:0,t:600,m:30,d:'All seven groups, no colours — the full वर्णमाला test.'}];
+const S=K.store('vm_');const N=7;let Bd,L=0,lv,score,moves,sel=-1,busy=false;
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const mk=()=>{const g=rnd(lv.g);return{g,ch:rnd([...GR[g][1]])}};
+function chips(){const b=K.$('chips');b.innerHTML='';const done=S.get('done',{});LV.forEach((x,i)=>{const e=document.createElement('button');e.className=i===L?'on':'';e.innerHTML='स्तरः '+(i+1)+(done[i]?'<span class="ok">✓</span>':'');e.onclick=()=>start(i);b.appendChild(e)})}
+function start(i){L=i;lv=LV[i];score=0;moves=lv.m;sel=-1;busy=false;
+ do{Bd=Array(N*N).fill(0).map(mk);let c=0;while(runs().length&&c++<200)runs().forEach(r=>r.cells.forEach(x=>Bd[x]=mk()))}while(!hasMove());
+ K.$('task').innerHTML=lv.d;K.$('tg').textContent=lv.t;K.$('log').textContent='';chips();render()}
+function runs(){const out=[];const dirs=[[1,0],[0,1]];for(const [dr,dc] of dirs)for(let r=0;r<N;r++)for(let c=0;c<N;c++){const i=r*N+c;if(!Bd[i])continue;
+  const pr=r-dr,pc=c-dc;if(pr>=0&&pc>=0&&Bd[pr*N+pc]&&Bd[pr*N+pc].g===Bd[i].g)continue;let k=0,cells=[];
+  while(r+k*dr<N&&c+k*dc<N&&Bd[(r+k*dr)*N+c+k*dc]&&Bd[(r+k*dr)*N+c+k*dc].g===Bd[i].g){cells.push((r+k*dr)*N+c+k*dc);k++}
+  if(cells.length>=3)out.push({cells,g:Bd[i].g,h:dc===1,r,c})}return out}
+function hasMove(){for(let i=0;i<N*N;i++)for(const j of [i+1,i+N]){if((j===i+1&&i%N===N-1)||j>=N*N)continue;[Bd[i],Bd[j]]=[Bd[j],Bd[i]];const ok=runs().length>0;[Bd[i],Bd[j]]=[Bd[j],Bd[i]];if(ok)return true}return false}
+function render(boom){const g=K.$('mg');const W=Math.min(window.innerWidth,560)-32,s=Math.min(52,Math.floor((W-6*4)/N));g.style.gridTemplateColumns=`repeat(${N},${s}px)`;g.innerHTML='';
+ Bd.forEach((t,i)=>{const b=document.createElement('button');b.className='mt'+(i===sel?' sel':'')+(boom&&boom.has(i)?' boom':'');b.style.width=b.style.height=s+'px';b.style.fontSize=(s*.45)+'px';
+  if(t){b.textContent=t.ch;if(lv.col)b.style.background=`radial-gradient(circle at 35% 28%,#fff 0%,${GR[t.g][2]} 55%,#222a 130%)`}else b.style.visibility='hidden';
+  b.onclick=()=>tap(i);b.addEventListener('touchstart',e=>{ts=[i,e.touches[0].clientX,e.touches[0].clientY]},{passive:true});
+  b.addEventListener('touchend',e=>{if(!ts||ts[0]!==i)return;const dx=e.changedTouches[0].clientX-ts[1],dy=e.changedTouches[0].clientY-ts[2];if(Math.max(Math.abs(dx),Math.abs(dy))<18)return;e.preventDefault();
+   const r=Math.floor(i/N),c=i%N;let j=-1;if(Math.abs(dx)>Math.abs(dy)){if(dx>0&&c<N-1)j=i+1;if(dx<0&&c>0)j=i-1}else{if(dy>0&&r<N-1)j=i+N;if(dy<0&&r>0)j=i-N}if(j>=0){sel=-1;trySwap(i,j)}});g.appendChild(b)});
+ K.$('sc').textContent=score;K.$('mv').textContent=moves;K.$('pb').style.width=Math.min(100,100*score/lv.t)+'%'}
+let ts=null;
+function tap(i){if(busy)return;if(sel<0){sel=i;render();return}if(sel===i){sel=-1;render();return}
+ const a=sel;sel=-1;const adj=(Math.abs(a-i)===1&&Math.floor(a/N)===Math.floor(i/N))||Math.abs(a-i)===N;if(!adj){sel=i;render();return}trySwap(a,i)}
+function trySwap(a,b){if(busy||moves<=0)return;[Bd[a],Bd[b]]=[Bd[b],Bd[a]];if(!runs().length){[Bd[a],Bd[b]]=[Bd[b],Bd[a]];render();K.$('mg').classList.remove('shake');void K.$('mg').offsetWidth;K.$('mg').classList.add('shake');return}
+ moves--;busy=true;resolve(1)}
+function resolve(combo){const rs=runs();if(!rs.length){busy=false;if(!hasMove()){K.toast('नूतनं विन्यसनम् · reshuffling');K.shuf(Bd);while(runs().length||!hasMove())K.shuf(Bd)}render();end();return}
+ const kill=new Set();const names=new Set();rs.forEach(r=>{r.cells.forEach(x=>kill.add(x));names.add(GR[r.g][0]);
+  if(r.cells.length>=5){Bd.forEach((t,i)=>{if(t&&t.g===r.g)kill.add(i)})}else if(r.cells.length===4){for(let k=0;k<N;k++)kill.add(r.h?r.r*N+k:k*N+r.c)}});
+ score+=kill.size*10*combo;K.$('log').textContent=[...names].join(' · ')+(combo>1?'  ×'+combo:'');render(kill);
+ setTimeout(()=>{kill.forEach(i=>Bd[i]=null);for(let c=0;c<N;c++){const col=[];for(let r=N-1;r>=0;r--)if(Bd[r*N+c])col.push(Bd[r*N+c]);for(let r=N-1,k=0;r>=0;r--,k++)Bd[r*N+c]=col[k]||mk()}render();setTimeout(()=>resolve(combo+1),220)},300)}
+function end(){if(score>=lv.t){const d=S.get('done',{});d[L]=1;S.set('done',d);chips();
+  K.open('mRes',`<button class="cl" data-close>×</button><h2>विजयः! स्तरः ${L+1}</h2><p>${score} points with ${moves} moves to spare.</p><div class="recap"><div class="t">स्थानानि</div>कवर्गः कण्ठ्यः (throat) · चवर्गः तालव्यः (palate) · टवर्गः मूर्धन्यः (roof) · तवर्गः दन्त्यः (teeth) · पवर्गः ओष्ठ्यः (lips) — the order of the वर्णमाला follows the mouth from back to front.</div><div class="btns">${L<LV.length-1?'<button class="btn pri" id="nx">अग्रिमः स्तरः →</button>':''}<button class="btn" data-close>Close</button></div>`);const n=K.$('nx');if(n)n.onclick=()=>{K.close('mRes');start(L+1)}}
+ else if(moves<=0)K.open('mRes',`<button class="cl" data-close>×</button><h2>पुनः प्रयतस्व</h2><p>${score} / ${lv.t} points. Try again!</p><div class="btns"><button class="btn pri" id="rt">⟳ पुनः</button></div>`),K.$('rt').onclick=()=>{K.close('mRes');start(L)}}
+K.$('newG').onclick=()=>start(L);window.addEventListener('resize',()=>Bd&&render());
+start(0);
+
+K.$('helpB').onclick=()=>K.open('mHelp');
+if(!K.store('vm_').get('seen',false)){K.store('vm_').set('seen',true);K.open('mHelp')}
+</script>
+</body>
+</html>
