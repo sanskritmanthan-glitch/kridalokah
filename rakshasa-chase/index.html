@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rākṣasa Chase · Krīḍālokaḥ · Sanskrit Manthan</title>
+<meta name="description" content="A parrot flies through a palace garden maze with a clumsy rākṣasa lumbering behind: at every crossing, fly through the gate whose upasarga gives the called meaning, हृ 'to take away' → अपहरति. 40 levels, 90 upasarga forms.">
+<link rel="preload" href="art/maze.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="../shared/music.js"></script>
+<script defer src="levels.js"></script>
+<script defer src="game.js"></script>
+<script defer src="/shared/notice.js"></script>
+</head>
+<body>
+<main id="app">
+  <header class="bar">
+    <a class="brand" href="/"><i aria-hidden="true"></i> KRĪḌĀLOKAḤ <span>/</span> RĀKṢASA CHASE</a>
+    <div class="actions">
+      <button id="sound" aria-pressed="true">Sound on</button>
+      <button id="home" hidden>Levels</button>
+    </div>
+  </header>
+
+  <section id="intro" class="screen">
+    <div class="intro-copy">
+      <p class="kicker">THE PALACE GARDEN MAZE · <b lang="sa">राक्षसपलायनम्</b></p>
+      <h1>Rākṣasa Chase</h1>
+      <p class="lead">A young parrot flies through the palace garden maze, and a big, clumsy rākṣasa lumbers after it. At every crossing the call gives a dhātu and a meaning, <b lang="sa">हृ</b> “to take away”; fly through the gate whose verb has that meaning, <b lang="sa">अपहरति</b>, not <b lang="sa">आहरति</b> or <b lang="sa">विहरति</b>. <i lang="sa">उपसर्गेण धात्वर्थो बलादन्यत्र नीयते</i>.</p>
+      <div class="cta">
+        <button id="play" class="primary">Play</button>
+        <button id="test" class="ghost">Test yourself · 3 min</button>
+        <button id="how" class="ghost">How to play</button>
+      </div>
+      <p id="progress" class="muted"></p>
+    </div>
+    <div id="map" class="map" aria-label="Levels"></div>
+    <footer class="credit">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI) · Forms derived with Vidyut Prakriyā (Ambuda) · Font: Noto Sans Devanagari (SIL OFL)</footer>
+  </section>
+
+  <section id="help" class="screen" hidden>
+    <div class="card">
+      <h2>How to play</h2>
+      <ol>
+        <li>The <b>call</b> names a dhātu and a meaning: <b lang="sa">गम्</b> “to follow”.</li>
+        <li>Each <b>gate</b> carries the same dhātu with a different upasarga, in लट् third person singular. Tap the gate with the called meaning, <b lang="sa">अनुगच्छति</b>, and the parrot flies through.</li>
+        <li>A wrong gate stays shut and the <b>rākṣasa</b> takes a step nearer; so does waiting too long at a crossing. Every right gate puts a step between you again.</li>
+        <li>If he catches up, the level is lost. Pass the number of crossings shown at the top to reach the golden pavilion.</li>
+        <li>On a keyboard, keys 1–4 pick the gates from the left.</li>
+      </ol>
+      <button id="help-close" class="primary">Back</button>
+    </div>
+  </section>
+
+    <section id="play-screen" class="screen" hidden>
+    <div class="hud">
+      <div><small id="h-level"></small><b id="h-stage" lang="sa"></b></div>
+      <div><small>CROSSINGS</small><b id="h-got"></b></div>
+      <div><small>RĀKṢASA</small><b id="h-snake"></b></div>
+      <button id="pause" class="ghost">Pause</button>
+    </div>
+    <div id="maze" class="maze">
+      <p id="call" class="call" lang="sa"></p>
+      <div class="timer"><i id="timer"></i></div>
+      <div id="gates" lang="sa"></div>
+      <img id="parrot" class="parrot" src="art/parrot.webp" alt="">
+      <img id="rakshasa" class="rakshasa" src="art/rakshasa-1.webp" alt="">
+      <p id="toast" class="toast" aria-live="polite"></p>
+    </div>
+    <div id="praise" class="praise" lang="sa"></div>
+  </section>
+
+  <div id="tut" class="tut" hidden>
+    <div class="tut-card"><p id="tut-text"></p><button id="tut-ok" class="primary">Got it</button></div>
+  </div>
+
+  <div id="end" class="overlay" hidden>
+    <div class="card end-card">
+      <p id="end-tag" class="kicker"></p>
+      <h2 id="end-title"></h2>
+      <p id="end-stars" class="stars"></p>
+      <p id="end-copy"></p>
+      <ul id="end-list" class="mistakes" lang="sa"></ul>
+      <div class="cta"><button id="end-next" class="primary"></button><button id="end-retry" class="ghost">Play again</button><button id="end-map" class="ghost">Levels</button></div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

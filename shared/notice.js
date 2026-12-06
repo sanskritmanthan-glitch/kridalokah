@@ -3,7 +3,7 @@
   const KEY = "kl-notice-closed";
   try { const t = Number(localStorage.getItem(KEY) || 0); if (Date.now() - t < 3 * 864e5) return; } catch {}
   const mail = "jnanmanthan" + "@" + "gmail.com";
-  const css = `.kl-notice{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9999;width:min(94vw,640px);box-sizing:border-box;display:flex;gap:.8rem;align-items:flex-start;justify-content:space-between;
+  const css = `.kl-notice{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:55;width:min(94vw,640px);box-sizing:border-box;display:flex;gap:.8rem;align-items:flex-start;justify-content:space-between;
 background:#fff7e0;color:#3a2606;border:1.5px solid #d9a441;border-radius:14px;box-shadow:0 10px 30px #0006;padding:.7rem .8rem .7rem 1rem;font:500 14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
 .kl-notice b{font-weight:700}.kl-notice a{color:#8a3a0c;font-weight:700}
 .kl-notice button{flex:none;border:0;background:#3a2606;color:#fff7e0;width:28px;height:28px;border-radius:50%;font-size:18px;line-height:1;cursor:pointer}
