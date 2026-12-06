@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sūtra Arrows · Krīḍālokaḥ · Sanskrit Manthan</title>
+<meta name="description" content="An arrow puzzle in a royal archery court: every arrow is one step of a Pāṇinian derivation. Loose them in the order of the sūtras to build the word. 46 levels, from रामः to आगच्छति.">
+<link rel="preload" href="art/scene-wide.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="../shared/music.js"></script>
+<script defer src="levels.js"></script>
+<script defer src="logic.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<main id="app">
+  <header class="bar">
+    <a class="brand" href="/"><i aria-hidden="true"></i> KRĪḌĀLOKAḤ <span>/</span> SŪTRA ARROWS</a>
+    <div class="actions">
+      <button id="sound" aria-pressed="true">Sound on</button>
+      <button id="home" hidden>Levels</button>
+    </div>
+  </header>
+
+  <section id="intro" class="screen">
+    <div class="intro-copy">
+      <p class="kicker">THE ARCHERY COURT OF SŪTRAS · <b lang="sa">सूत्रबाणाः</b></p>
+      <h1>Sūtra Arrows</h1>
+      <p class="lead">Every arrow carries one step of a real Pāṇinian derivation. Loose them in the order the sūtras apply, from <b lang="sa">राम</b> to <b lang="sa">रामेण</b>, from <b lang="sa">भू</b> to <b lang="sa">अभवत्</b>. An arrow flies only on a clear path, and only when its turn has come.</p>
+      <div class="cta">
+        <button id="play" class="primary">Play</button>
+        <button id="test" class="ghost">Test yourself · 3 min</button>
+        <button id="how" class="ghost">How to play</button>
+      </div>
+      <p id="progress" class="muted"></p>
+    </div>
+    <div id="map" class="map" aria-label="Levels"></div>
+    <footer class="credit">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with Claude (Anthropic) · Every derivation, step and sūtra number from the vidyut-prakriyā engine (MIT) used in Pāṇinilokaḥ · Font: Noto Sans Devanagari (SIL OFL)</footer>
+  </section>
+
+  <section id="help" class="screen" hidden>
+    <div class="card">
+      <h2>How to play</h2>
+      <ol>
+        <li>The top of the screen shows where the word <b>starts</b> (<span lang="sa">राम</span>, with the case it needs) and the <b>form to build</b> (<span lang="sa">रामेण</span>).</li>
+        <li>Each <b>gold arrow</b> carries the word as it stands after one sūtra: <span lang="sa">राम + टा</span>, then <span lang="sa">राम + आ</span>, then <span lang="sa">राम + इन</span>… <b>Tap</b> the arrow for the next step.</li>
+        <li>An arrow flies off in the direction it points, but only if <b>nothing lies in its path</b>. A blocked arrow bounces back and costs a heart. So an arrow with another in its way can never be the next step: the board itself is a clue.</li>
+        <li>An arrow tapped <b>before its turn</b> will not fly: the message tells you what must come first.</li>
+        <li><b>Silver arrows</b> are steps from other forms of the same word. They never belong here; tapping one costs a heart and shows where it really belongs.</li>
+        <li>You have <b>three hearts</b>. From the second stage the <b>sun is setting</b>: each right arrow gives you a little more time.</li>
+        <li>The <b>prakriyā scroll</b> beside the board records each step with its sūtra, so a finished level is a complete derivation.</li>
+        <li><b>Test yourself</b> gives three minutes of mixed derivations from every stage, without hints, and lists your mistakes at the end.</li>
+      </ol>
+      <button id="help-close" class="primary">Back</button>
+    </div>
+  </section>
+
+  <section id="play-screen" class="screen" hidden>
+    <div class="hud">
+      <div class="from"><small>START</small><b id="h-start" lang="sa"></b><small id="h-tag" lang="sa"></small></div>
+      <div class="goal"><small id="h-level"></small><b id="h-goal" lang="sa"></b></div>
+      <div><small>HEARTS</small><b id="h-hearts"></b></div>
+      <div id="sun-box" hidden><small>SUNSET</small><span class="meter"><i id="sun-meter"></i></span></div>
+    </div>
+    <div class="arena">
+      <div id="board" class="board" aria-label="Archery board">
+        <div id="arrows"></div>
+      </div>
+      <aside class="side">
+        <div class="scroll">
+          <p class="scroll-title">प्रक्रिया · DERIVATION</p>
+          <ol id="steps" lang="sa"></ol>
+        </div>
+        <div class="tray-actions">
+          <button id="hint" class="ghost">Hint</button>
+          <button id="pause" class="ghost">Pause</button>
+        </div>
+        <p id="toast" class="toast" aria-live="polite"></p>
+      </aside>
+    </div>
+    <div id="praise" class="praise" lang="sa"></div>
+  </section>
+
+  <div id="tut" class="tut" hidden>
+    <div class="tut-card"><p id="tut-text"></p><button id="tut-ok" class="primary">Got it</button></div>
+    <div id="hand" class="hand" aria-hidden="true">👆</div>
+  </div>
+
+  <div id="end" class="overlay" hidden>
+    <div class="card end-card">
+      <p id="end-tag" class="kicker"></p>
+      <h2 id="end-title"></h2>
+      <p id="end-stars" class="stars"></p>
+      <p id="end-copy"></p>
+      <ol id="end-steps" class="end-steps" lang="sa"></ol>
+      <ul id="end-list" class="mistakes"></ul>
+      <div class="cta"><button id="end-next" class="primary"></button><button id="end-retry" class="ghost">Play again</button><button id="end-map" class="ghost">Levels</button></div>
+    </div>
+  </div>
+</main>
+</body>
+</html>
