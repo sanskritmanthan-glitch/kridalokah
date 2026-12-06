@@ -14,3 +14,5 @@
 /lakshya-vedha /lakshya-bheda/ 301
 /varnamela.html /varna-saga/ 301
 /varnamela /varna-saga/ 301
+/train-junction/* /sutra-express/:splat 301
+/train-junction /sutra-express/ 301

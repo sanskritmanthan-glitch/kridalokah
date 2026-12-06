@@ -219,7 +219,7 @@ function render(){const d=el(),top=d.scrollTop;let h='<div id="krin"><div id="kr
   if(S.v==='home')h+=(standalone?'':'<button class="krb alt sm" data-k="close">✕</button>');else h+='<button class="krb alt sm" data-k="'+(S.v==='res'&&S.back?S.back:S.v==='hunt'||S.v==='praty'?(S.back||'praty'):'home')+'">←</button>';
   h+='<span class="sp"></span><span class="krlang"><button data-k="lang" data-a="en" class="'+(sv.lang==='en'?'on':'')+'">English</button><button data-k="lang" data-a="hi" class="'+(sv.lang==='hi'?'on':'')+'">हिन्दी</button></span></div>';
   if(S.v==='home'){
-    h+='<div class="krboard"><b>पाणिनिलोकः</b><i>PĀṆINILOKAḤ · व्याकरण-सङ्गमः</i></div><p class="krsub">'+L('Throw the points. Send every train to the shed of the right answer.','काँटा बदलिए। प्रत्येक गाड़ी को सही उत्तर के शेड में भेजिए।')+'</p>';
+    h+='<div class="krboard"><b>सूत्रयानम्</b><i>SŪTRA EXPRESS · पाणिनिलोकः</i></div><p class="krsub">'+L('Throw the points. Send every train to the shed of the right answer.','काँटा बदलिए। प्रत्येक गाड़ी को सही उत्तर के शेड में भेजिए।')+'</p>';
     h+='<div class="krh">'+L('TOPICS · one train at a time · three grades each','विषय · एक बार में एक गाड़ी · प्रत्येक की तीन श्रेणियाँ')+'</div><div class="krg">';
     UNITS.forEach((u,i)=>{h+='<button class="krc" data-k="unit" data-a="'+u[0]+'"><b>'+dn(i+1)+' · '+esc(u[1])+'</b><span>'+esc(L(u[2],u[3]))+'</span><i>★ '+dn(sv.us&&sv.us[u[0]]||0)+'</i></button>';});
     if(DLIST&&DLIST.length){h+='</div><div class="krh">'+L('DRIVER · take a verb from root to finished word · choose the sūtra at every junction','चालक-क्रीडा · धातु से सिद्ध पद तक · प्रत्येक सङ्गम पर सूत्र चुनिए')+'</div><div class="krg">';
