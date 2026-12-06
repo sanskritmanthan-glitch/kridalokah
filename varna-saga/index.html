@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Varṇa Saga · Krīḍālokaḥ · Sanskrit Manthan</title>
+<meta name="description" content="Match three sweets carrying letters of the same place of articulation (sthāna) or the same effort (prayatna): कण्ठ्य, तालव्य, मूर्धन्य, दन्त्य, ओष्ठ्य; 1st to 5th of each varga. 40 levels along a winding village map.">
+<link rel="preload" href="art/board.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="../shared/music.js"></script>
+<script defer src="levels.js"></script>
+<script defer src="game.js"></script>
+<script defer src="/shared/notice.js"></script>
+</head>
+<body>
+<main id="app">
+  <header class="bar">
+    <a class="brand" href="/"><i aria-hidden="true"></i> KRĪḌĀLOKAḤ <span>/</span> VARṆA SAGA</a>
+    <div class="actions">
+      <button id="sound" aria-pressed="true">Sound on</button>
+      <button id="home" hidden>Levels</button>
+    </div>
+  </header>
+
+  <section id="intro" class="screen">
+    <div class="intro-copy">
+      <p class="kicker">THE SWEET SHOP OF SOUNDS · <b lang="sa">वर्णसागरः</b></p>
+      <h1>Varṇa Saga</h1>
+      <p class="lead">A festival tray of sweets, and every sweet carries a letter. Swap two neighbours to line up three or more letters made in the same place of the mouth: <b lang="sa">क ख ग</b> from the throat, <b lang="sa">त थ द</b> from the teeth. Later the sweets give way to plain letters, and then the match is by effort: the first, second, third, fourth or fifth of each varga.</p>
+      <div class="cta">
+        <button id="play" class="primary">Play</button>
+        <button id="test" class="ghost">Test yourself · 3 min</button>
+        <button id="how" class="ghost">How to play</button>
+      </div>
+      <p id="progress" class="muted"></p>
+      <div id="map" class="map list" aria-label="Levels"></div>
+    </div>
+    <div class="vmap" id="vmap" aria-label="Level map"></div>
+    <footer class="credit">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI) · Sthāna statements as in the Siddhāntakaumudī · Font: Noto Sans Devanagari (SIL OFL)</footer>
+  </section>
+
+  <section id="help" class="screen" hidden>
+    <div class="card">
+      <h2>How to play</h2>
+      <ol>
+        <li><b>Swap</b> two neighbouring sweets (drag, or tap one and then the other) so that three or more in a row or column belong to the same group.</li>
+        <li>The <b>group</b> is the place of articulation (कण्ठ, तालु, मूर्धा, दन्त, ओष्ठ) or, in the प्रयत्न levels, the place in the varga (1st to 5th). The card on the side lists each group's letters.</li>
+        <li>Match four to make a <b>dīpa</b> (lamp): it clears its row and column. Match five to make a <b>śaṅkha</b> (conch): it clears every letter of its group. Tap a lamp or conch to fire it.</li>
+        <li>The <b>ḍamaru</b> shuffles the tray; you have two shakes a level.</li>
+        <li>Collect the letters the level asks for before your moves run out.</li>
+      </ol>
+      <button id="help-close" class="primary">Back</button>
+    </div>
+  </section>
+
+    <section id="play-screen" class="screen" hidden>
+    <div class="hud">
+      <div><small id="h-level"></small><b id="h-stage" lang="sa"></b></div>
+      <div><small>MOVES</small><b id="h-moves"></b></div>
+      <div id="goals" class="goals" lang="sa"></div>
+      <button id="pause" class="ghost">Pause</button>
+    </div>
+    <div class="table">
+      <div id="board" class="board"><div id="grid" lang="sa"></div></div>
+      <aside class="panel">
+        <div id="key" class="key" lang="sa"></div>
+        <button id="shake" class="ghost"><img src="art/damaru.webp" alt=""> Shake the tray <span id="shakes"></span></button>
+        <p id="toast" class="toast" aria-live="polite"></p>
+      </aside>
+    </div>
+    <div id="praise" class="praise" lang="sa"></div>
+  </section>
+
+  <div id="tut" class="tut" hidden>
+    <div class="tut-card"><p id="tut-text"></p><button id="tut-ok" class="primary">Got it</button></div>
+  </div>
+
+  <div id="end" class="overlay" hidden>
+    <div class="card end-card">
+      <p id="end-tag" class="kicker"></p>
+      <h2 id="end-title"></h2>
+      <p id="end-stars" class="stars"></p>
+      <p id="end-copy"></p>
+      <ul id="end-list" class="mistakes" lang="sa"></ul>
+      <div class="cta"><button id="end-next" class="primary"></button><button id="end-retry" class="ghost">Play again</button><button id="end-map" class="ghost">Levels</button></div>
+    </div>
+  </div>
+</main>
+</body>
+</html>
