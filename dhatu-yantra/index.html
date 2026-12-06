@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dhātu Yantra · Krīḍālokaḥ · Sanskrit Manthan</title>
+<meta name="description" content="A workshop of wonderful machines: crates of derived verbs ride the belt; send each into its machine, सन्नन्त, णिजन्त, यङन्त or नामधातु, before it falls off the end. 40 levels, 436 forms, every one with its base and sūtra.">
+<link rel="preload" href="art/workshop.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="../shared/music.js"></script>
+<script defer src="levels.js"></script>
+<script defer src="game.js"></script>
+<script defer src="/shared/notice.js"></script>
+</head>
+<body>
+<main id="app">
+  <header class="bar">
+    <a class="brand" href="/"><i aria-hidden="true"></i> KRĪḌĀLOKAḤ <span>/</span> DHĀTU YANTRA</a>
+    <div class="actions">
+      <button id="sound" aria-pressed="true">Sound on</button>
+      <button id="home" hidden>Levels</button>
+    </div>
+  </header>
+
+  <section id="intro" class="screen">
+    <div class="intro-copy">
+      <p class="kicker">THE YANTRA WORKSHOP · <b lang="sa">धातुयन्त्रम्</b></p>
+      <h1>Dhātu Yantra</h1>
+      <p class="lead">Crates of derived verbs ride the belt through a workshop of wonderful machines. Send each one into the machine that made it: <b lang="sa">बुभूषति</b> to the सन्नन्त machine of wishing, <b lang="sa">भावयति</b> to the णिजन्त machine of causing, <b lang="sa">बोभूयते</b> to the यङन्त machine of again-and-again, <b lang="sa">पुत्रीयति</b> to the नामधातु machine. The belt only goes faster.</p>
+      <div class="cta">
+        <button id="play" class="primary">Play</button>
+        <button id="test" class="ghost">Test yourself · 3 min</button>
+        <button id="how" class="ghost">How to play</button>
+      </div>
+      <p id="progress" class="muted"></p>
+    </div>
+    <div id="map" class="map" aria-label="Levels"></div>
+    <footer class="credit">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI) · Forms derived with Vidyut Prakriyā (Ambuda) · Font: Noto Sans Devanagari (SIL OFL)</footer>
+  </section>
+
+  <section id="help" class="screen" hidden>
+    <div class="card">
+      <h2>How to play</h2>
+      <ol>
+        <li>Crates ride the <b>belt</b> from left to right, each carrying a derived verb.</li>
+        <li><b>Tap a crate</b> to pick it, then <b>tap a machine</b>: सन्नन्त (wishing, सन्), णिजन्त (causing, णिच्), यङन्त (again and again, यङ्) or नामधातु (verbs made from nouns). Tapping a machine with no crate picked sends the crate nearest the end.</li>
+        <li>The right machine puffs gold steam and shows the base and the sūtra. A wrong machine jams for a moment and the crate goes back on the belt.</li>
+        <li>A crate that falls off the end of the belt, or a jam, costs one of your three gears. Sort the number of crates shown at the top to finish the level.</li>
+        <li>On a keyboard, keys 1–4 send the crate nearest the end to the machines from the left.</li>
+      </ol>
+      <button id="help-close" class="primary">Back</button>
+    </div>
+  </section>
+
+    <section id="play-screen" class="screen" hidden>
+    <div class="hud">
+      <div><small id="h-level"></small><b id="h-stage" lang="sa"></b></div>
+      <div><small>SORTED</small><b id="h-got"></b></div>
+      <div><small>GEARS</small><b id="h-lives"></b></div>
+      <button id="pause" class="ghost">Pause</button>
+    </div>
+    <div id="shop" class="shop">
+      <div id="belt" class="belt"></div>
+      <div id="crates" lang="sa"></div>
+      <div id="machines" lang="sa"></div>
+      <p id="toast" class="toast" aria-live="polite"></p>
+    </div>
+    <div id="praise" class="praise" lang="sa"></div>
+  </section>
+
+  <div id="tut" class="tut" hidden>
+    <div class="tut-card"><p id="tut-text"></p><button id="tut-ok" class="primary">Got it</button></div>
+  </div>
+
+  <div id="end" class="overlay" hidden>
+    <div class="card end-card">
+      <p id="end-tag" class="kicker"></p>
+      <h2 id="end-title"></h2>
+      <p id="end-stars" class="stars"></p>
+      <p id="end-copy"></p>
+      <ul id="end-list" class="mistakes" lang="sa"></ul>
+      <div class="cta"><button id="end-next" class="primary"></button><button id="end-retry" class="ghost">Play again</button><button id="end-map" class="ghost">Levels</button></div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

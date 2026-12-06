@@ -208,7 +208,10 @@ const FLAGSHIP=[
   hero:"On the Yamunā at Vṛndāvana, gather lotuses that carry taddhita forms, from पार्थः and वैदिकः to तेजस्वी and गरिष्ठः; every slip lets Kāliya swim nearer."},
  {href:"/rakshasa-chase/",art:"/rakshasa-chase/art/title.webp",thumb:"/rakshasa-chase/art/thumb.webp",sa:"राक्षसपलायनम्",en:"Rākṣasa Chase",cat:["verbs"],levels:"40 levels · 90 upasarga forms",genre:"Maze chase",
   desc:"A parrot flies through a garden maze with a clumsy rākṣasa behind: at each crossing, fly through the gate whose upasarga gives the called meaning, हृ “to take away” → अपहरति.",
-  hero:"Upasargas bend a dhātu to new meanings: at every gate of the palace maze choose अनुभवति or पराभवति, उपकरोति or अपकरोति, before the comic rākṣasa catches up."}
+  hero:"Upasargas bend a dhātu to new meanings: at every gate of the palace maze choose अनुभवति or पराभवति, उपकरोति or अपकरोति, before the comic rākṣasa catches up."},
+ {href:"/dhatu-yantra/",art:"/dhatu-yantra/art/title.webp",thumb:"/dhatu-yantra/art/thumb.webp",sa:"धातुयन्त्रम्",en:"Dhātu Yantra",cat:["verbs","prakriya"],levels:"40 levels · 436 derived verbs",genre:"Factory belt",
+  desc:"Crates of derived verbs ride the belt; send each into its machine, सन्नन्त, णिजन्त, यङन्त or नामधातु, before it falls off the end.",
+  hero:"A workshop of wonderful machines: बुभूषति to wishing, भावयति to causing, बोभूयते to again-and-again, पुत्रीयति to verbs from nouns, on a belt that only speeds up."}
 ];
 const SOON=[
  {sa:"वर्णसागरः",en:"Varṇa Saga",cat:["words"],glyph:"कखग",bg:"linear-gradient(135deg,#ff6f91,#ffc75f)",genre:"Match-3 saga",desc:"Match sweets carrying letters of one varga along a winding map: sthāna and prayatna, level by level."},
@@ -247,6 +250,7 @@ function progress(){
   const dvd=+ls("dv-unlocked")||0;if(dvd||ls("dv-stars-0"))out.push([FLAGSHIP[14],dvd/40,`Level ${dvd+1} of 40`]);
   const kld=+ls("kl-unlocked")||0;if(kld||ls("kl-stars-0"))out.push([FLAGSHIP[15],kld/40,`Level ${kld+1} of 40`]);
   const rkd=+ls("rk-unlocked")||0;if(rkd||ls("rk-stars-0"))out.push([FLAGSHIP[16],rkd/40,`Level ${rkd+1} of 40`]);
+  const dyd=+ls("dy-unlocked")||0;if(dyd||ls("dy-stars-0"))out.push([FLAGSHIP[17],dyd/40,`Level ${dyd+1} of 40`]);
   const pr=+ls("pr-unlocked")||0;if(pr||ls("pr-stars-0"))out.push([FLAGSHIP[11],pr/40,`Level ${pr+1} of 40`]);
   const ke=+ls("ke-unlocked")||0;if(ke||ls("ke-stars-0"))out.push([FLAGSHIP[10],ke/40,`Room ${ke+1} of 40`]);
   const df=+ls("df-unlocked")||0;if(df||ls("df-stars-0"))out.push([FLAGSHIP[9],df/40,`Level ${df+1} of 40`]);
