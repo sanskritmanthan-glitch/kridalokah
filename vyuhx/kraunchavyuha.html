@@ -42,6 +42,16 @@ select{background:#0f1430;color:var(--ink);border:1px solid #3a4a85;border-radiu
 .tgt{animation:pu 1s infinite}
 @keyframes pu{50%{opacity:.35}}
 .pc{transition:transform .25s ease}
+
+/* painted art kit (ChatGPT artwork) */
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:url(/vyuhx/art/krauncha/wide.webp) center/cover;opacity:.22;pointer-events:none}
+@media (orientation:portrait){body:before{background-image:url(/vyuhx/art/krauncha/tall.webp)}}
+#B{filter:drop-shadow(0 8px 22px #000a)}
+.setHero{margin:-4px 0 10px;height:120px;border-radius:12px;background:url(/vyuhx/art/krauncha/title.webp) center 30%/cover;box-shadow:inset 0 -24px 24px -8px #0008}
+.vxfoot{max-width:1100px;margin:14px auto 22px;padding:0 14px;color:var(--muted);font-size:12px;text-align:center;opacity:.85}
+.winRide{position:fixed;left:-40vw;bottom:8vh;width:min(38vw,360px);z-index:60;pointer-events:none;animation:ride 3.2s ease-in forwards}
+@keyframes ride{to{left:110vw}}
+@media (prefers-reduced-motion:reduce){.winRide{display:none}}
 </style>
 <link rel="manifest" href="/vyuhx/manifest.webmanifest">
 <link rel="icon" href="/vyuhx/icon-192.png">
@@ -62,8 +72,10 @@ select{background:#0f1430;color:var(--ink);border:1px solid #3a4a85;border-radiu
     <div class="card"><div id="log"></div></div>
   </div>
 </main>
+<div class="vxfoot">VyuhX · Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI)</div>
 
 <div class="modal" id="setup" hidden><div class="box">
+  <div class="setHero"></div>
   <h2>New battle</h2>
   <p style="margin:0;color:var(--muted)">One side is the <b>Krauñca</b>, the heron formation (3 pieces). The other is the <b>Senā</b>, the attacking army (15 soldiers).</p>
   <div class="opts">
@@ -108,6 +120,7 @@ select{background:#0f1430;color:var(--ink);border:1px solid #3a4a85;border-radiu
 'use strict';
 /* ---------- board ---------- */
 const ROWS={0:[3],1:[2,3,4],2:[2,3,4],3:[0,1,2,3,4,5,6],4:[0,1,2,3,4,5,6],5:[1,2,3,4,5],6:[2,3,4],7:[2,3,4],8:[3]};
+function rideChariot(){try{const i=new Image();i.src='/vyuhx/art/chakra/chariot.webp';i.className='winRide';i.alt='';document.body.append(i);setTimeout(()=>i.remove(),3400)}catch(e){}}
 const P=[];const IDX={};
 Object.entries(ROWS).forEach(([r,cs])=>cs.forEach(c=>{IDX[c+','+r]=P.length;P.push([c,+r])}));
 const N=P.length; // 31
@@ -219,26 +232,27 @@ function drawBoard(){
    <radialGradient id="gP" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#9fb2d8"/></radialGradient>
    <radialGradient id="gS" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffb4a8"/><stop offset="1" stop-color="#b3261e"/></radialGradient>
    <filter id="sh"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity=".5"/></filter></defs>
-   <rect width="640" height="980" rx="28" fill="#141b3a"/>`;
+   <clipPath id="rr"><rect width="640" height="980" rx="28"/></clipPath><rect width="640" height="980" rx="28" fill="#2c3a1a"/><image href="/vyuhx/art/krauncha/field.webp" width="640" height="980" preserveAspectRatio="xMidYMid slice" clip-path="url(#rr)"/>`;
   // heron silhouette
   const X=c=>50+c*90,Y=r=>62+r*104;
-  s+=`<g opacity=".9">
+  s+=`<g opacity=".22">
    <path d="M${X(0)-34} ${Y(3)-10} Q ${X(1.5)} ${Y(2)-30} ${X(3)} ${Y(3)-40} Q ${X(4.5)} ${Y(2)-30} ${X(6)+34} ${Y(3)-10} L ${X(6)+30} ${Y(4)+26} Q ${X(5)} ${Y(5)} ${X(4)} ${Y(5)+20} L ${X(2)} ${Y(5)+20} Q ${X(1)} ${Y(5)} ${X(0)-30} ${Y(4)+26} Z" fill="#26346e"/>
    <path d="M${X(2)-30} ${Y(5)} L ${X(4)+30} ${Y(5)} L ${X(4)+26} ${Y(7)+20} L ${X(3)} ${Y(8)+34} L ${X(2)-26} ${Y(7)+20} Z" fill="#22306a"/>
    <rect x="${X(3)-26}" y="${Y(1)}" width="52" height="${Y(3)-Y(1)}" rx="20" fill="#26346e"/>
    <ellipse cx="${X(3)}" cy="${Y(1)}" rx="${X(4)-X(3)+30}" ry="40" fill="#2b3b7a"/>
-   <path d="M${X(3)-18} ${Y(0)+30} L ${X(3)} ${Y(0)-40} L ${X(3)+18} ${Y(0)+30} Z" fill="#e8b53a" opacity=".55"/>
+   <path d="M${X(3)-18} ${Y(0)+30} L ${X(3)} ${Y(0)-40} L ${X(3)+18} ${Y(0)+30} Z" fill="#8a5a10" opacity=".55"/>
    ${[0,1,2,3,4,5,6].map(c=>`<path d="M${X(c)} ${Y(4)+10} q 10 26 -6 40" stroke="#3a4c92" stroke-width="3" fill="none"/>`).join('')}
    <circle cx="${X(3)-22}" cy="${Y(1)-12}" r="6" fill="#f2c14e"/><circle cx="${X(3)+22}" cy="${Y(1)-12}" r="6" fill="#f2c14e"/>
   </g>`;
+  s+=`<image href="/vyuhx/art/krauncha/heron.webp" x="${X(0)-40}" y="${Y(3)-0.5*(X(6)-X(0)+80)/0.874-8}" width="${X(6)-X(0)+80}" height="${(X(6)-X(0)+80)/0.874}" opacity=".72" filter="url(#sh)"/>`;
   // lines
   const seen=new Set();
-  for(let i=0;i<N;i++)ADJ[i].forEach(j=>{const k=i<j?i+'-'+j:j+'-'+i;if(seen.has(k))return;seen.add(k);const[a,b]=XY(i),[c,d]=XY(j);s+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#7f93d6" stroke-width="3" stroke-linecap="round" opacity=".75"/>`});
-  for(let i=0;i<N;i++){const[x,y]=XY(i);s+=`<circle cx="${x}" cy="${y}" r="9" fill="#cdd6f6"/>`}
+  for(let i=0;i<N;i++)ADJ[i].forEach(j=>{const k=i<j?i+'-'+j:j+'-'+i;if(seen.has(k))return;seen.add(k);const[a,b]=XY(i),[c,d]=XY(j);s+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#3b2a12" stroke-width="3" stroke-linecap="round" opacity=".7"/>`});
+  for(let i=0;i<N;i++){const[x,y]=XY(i);s+=`<circle cx="${x}" cy="${y}" r="9" fill="#fff6de" stroke="#5a3a12" stroke-width="2"/>`}
   // labels
-  s+=`<text x="${X(3)}" y="${Y(0)-34}" text-anchor="middle" font-size="14" fill="#f2c14e" font-weight="700">तुण्डम्</text>
-   <text x="${X(0)}" y="${Y(3)-34}" text-anchor="middle" font-size="13" fill="#cdd6f6">पक्षः</text><text x="${X(6)}" y="${Y(3)-34}" text-anchor="middle" font-size="13" fill="#cdd6f6">पक्षः</text>
-   <text x="${X(3)}" y="${Y(8)+56}" text-anchor="middle" font-size="13" fill="#cdd6f6">पुच्छम्</text>`;
+  s+=`<text x="${X(3)}" y="${Y(0)-34}" text-anchor="middle" font-size="15" fill="#6a3c00" font-weight="800" stroke="#fff6de" stroke-width="3" paint-order="stroke">तुण्डम्</text>
+   <text x="${X(0)}" y="${Y(3)-34}" text-anchor="middle" font-size="14" fill="#3b2a12" font-weight="700" stroke="#fff6de" stroke-width="3" paint-order="stroke">पक्षः</text><text x="${X(6)}" y="${Y(3)-34}" text-anchor="middle" font-size="14" fill="#3b2a12" font-weight="700" stroke="#fff6de" stroke-width="3" paint-order="stroke">पक्षः</text>
+   <text x="${X(3)}" y="${Y(8)+56}" text-anchor="middle" font-size="14" fill="#3b2a12" font-weight="700" stroke="#fff6de" stroke-width="3" paint-order="stroke">पुच्छम्</text>`;
   s+=`<g id="hl"></g><g id="pcs"></g><g id="hit"></g>`;
   $('B').innerHTML=s;
   // tap targets
@@ -248,9 +262,9 @@ function drawBoard(){
 function drawPieces(){
   const s=G.s;let h='';
   for(let i=0;i<N;i++){const p=s.b[i];if(!p)continue;const[x,y]=XY(i);
-    if(p===SOL)h+=`<g class="pc"><circle cx="${x}" cy="${y+3}" r="22" fill="#0007"/><circle cx="${x}" cy="${y}" r="22" fill="url(#gS)" stroke="#fff" stroke-width="2.5"/><path d="M${x-8} ${y+8} L${x} ${y-10} L${x+8} ${y+8}" stroke="#fff" stroke-width="3" fill="none"/></g>`;
-    if(p===TUN)h+=`<g class="pc"><circle cx="${x}" cy="${y+3}" r="27" fill="#0007"/><circle cx="${x}" cy="${y}" r="27" fill="url(#gT)" stroke="#fff" stroke-width="3"/><path d="M${x-12} ${y+10} L${x} ${y-16} L${x+12} ${y+10} Z" fill="#7a4b06"/></g>`;
-    if(p===PAK)h+=`<g class="pc"><circle cx="${x}" cy="${y+3}" r="25" fill="#0007"/><circle cx="${x}" cy="${y}" r="25" fill="url(#gP)" stroke="#fff" stroke-width="3"/><path d="M${x-12} ${y+8} Q ${x} ${y-22} ${x+12} ${y+8} Q ${x} ${y-4} ${x-12} ${y+8}Z" fill="#46609e"/></g>`;
+    if(p===SOL)h+=`<g class="pc"><circle cx="${x}" cy="${y+3}" r="22" fill="#0007"/><image href="/vyuhx/art/krauncha/soldier.webp" x="${x-24}" y="${y-24}" width="48" height="48"/></g>`;
+    if(p===TUN)h+=`<g class="pc"><circle cx="${x}" cy="${y+3}" r="27" fill="#0007"/><image href="/vyuhx/art/krauncha/beak.webp" x="${x-30}" y="${y-30}" width="60" height="60"/></g>`;
+    if(p===PAK)h+=`<g class="pc"><circle cx="${x}" cy="${y+3}" r="25" fill="#0007"/><image href="/vyuhx/art/krauncha/wing.webp" x="${x-28}" y="${y-28}" width="56" height="56"/></g>`;
   }
   $('pcs').innerHTML=h;
   // highlights
@@ -279,7 +293,7 @@ function updateSide(){
   else w=`${sideName(s.side)} to move${myTurn()?'':' <small>computer thinking…</small>'}<small>${s.side==='S'?(s.toPlace>0?'Tap an empty point to place a soldier':'Tap a soldier, then where it should go'):'Tap a heron piece, then where it should go. Red = capture.'}</small>`;
   $('who').innerHTML=w;
   const onBoard=s.b.filter(p=>p===SOL).length;
-  $('stats').innerHTML=`<div>⚔️ Soldiers to place: <b>${s.toPlace}</b><br>on board: ${onBoard}</div><div>🪶 Captured: <b>${s.cap}/${TARGET}</b><br>Senā moves left: <b>${s.left}</b></div>`;
+  $('stats').innerHTML=`<div>⚔️ Soldiers to place: <b>${s.toPlace}</b><br>on board: ${onBoard}</div><div><img src="/vyuhx/art/krauncha/feather.webp" alt="" style="height:16px;vertical-align:-3px"> Captured: <b>${s.cap}/${TARGET}</b><br>Senā moves left: <b>${s.left}</b></div>`;
   $('undoBtn').hidden=G.cfg.side==='both'?hist.length===0:hist.length===0;
 }
 function tap(i){
@@ -304,7 +318,7 @@ async function commit(m){
   if(G.s.lastPin){SND.cap();G.s.lastPin.forEach(()=>{});const tun=G.s.tunPinned;log(tun?'⚔️ The Tuṇḍa is caught on two lines at once and falls!':'⚔️ A Pakṣa is trapped between two soldiers and taken!');toast(tun?'⚔️ The beak is taken!':'⚔️ A wing is taken!')}
   drawPieces();updateSide();store.set('kr_game',G);
   busy=false;
-  if(G.s.over){SND.win();toast($('who').textContent);log($('who').innerHTML);window.__result={winner:G.s.over,moves:G.s.moves,cap:G.s.cap};return}
+  if(G.s.over){SND.win();rideChariot();toast($('who').textContent);log($('who').innerHTML);window.__result={winner:G.s.over,moves:G.s.moves,cap:G.s.cap};return}
   if(!myTurn())setTimeout(cpu,350);
 }
 function cpu(){
