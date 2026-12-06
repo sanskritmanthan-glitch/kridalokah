@@ -149,6 +149,7 @@ function home() {
       <button data-g="cross" class="${game === "cross" ? "on" : ""}">पदजालम्<small>Crossword</small></button>
       <button data-g="katha" class="${game === "katha" ? "on" : ""}">कथाजालम्<small>Story & śāstra</small></button>
       <button data-g="bandha" class="${game === "bandha" ? "on" : ""}">बन्धः<small>Citra-bandha</small></button>
+      <a href="/turaga.html" style="display:inline-flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 12px;border-radius:10px;border:1px solid currentColor;color:inherit;text-decoration:none;opacity:.9">तुरगबन्धः<small>Knight's verse ↗</small></a>
     </div>${body}
     <p class="foot">Words and clues come from the Amarakośa (stems, प्रातिपदिकम्). Every grid cell holds one akṣara. Any other real word you can make from the letters also earns points.</p>`;
   app.querySelectorAll("[data-g]").forEach((b) => (b.onclick = () => { store.set("game", b.dataset.g); home(); }));
