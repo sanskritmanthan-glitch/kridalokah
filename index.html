@@ -125,7 +125,7 @@ footer.kf{margin-top:34px;border-top:1px solid var(--line);font-size:13px;color:
 <body>
 <header class="top"><div class="in">
   <a class="logo" href="/"><i>क्री</i><span><b>क्रीडालोकः</b><small>KRĪḌĀLOKAḤ · THE WORLD OF PLAY</small></span></a>
-  <nav class="nav"><a href="#games">Games</a><a href="#vyuha">VyuhX</a><a href="/practice.html">Practice</a><a href="/daily.html">Daily</a><a href="#workshop">Coming soon</a><a href="#about">About</a><a class="out" href="https://sanskritmanthan.in/" target="_blank" rel="noopener">sanskritmanthan.in ↗</a></nav>
+  <nav class="nav"><a href="#vyuha">VyuhX</a><a href="#games">Games</a><a href="/practice.html">Practice</a><a href="/daily.html">Daily</a><a href="#workshop">Coming soon</a><a href="#about">About</a><a class="out" href="https://sanskritmanthan.in/" target="_blank" rel="noopener">sanskritmanthan.in ↗</a></nav>
 </div></header>
 
 <section class="hero" aria-label="Featured games">
@@ -139,6 +139,12 @@ footer.kf{margin-top:34px;border-top:1px solid var(--line);font-size:13px;color:
     <div class="cont" id="continue"></div>
   </section>
 
+  <section id="vyuha">
+    <h3 class="sec">व्यूहX <small>VYUHX · BATTLE-FORMATION GAMES</small></h3>
+    <p class="lead">Eight strategy games from the vyūhas of the Mahābhārata and Kauṭilya's Arthaśāstra: play the computer or friends. <a href="/vyuhx/" style="color:var(--gold)">Guide to all eight →</a></p>
+    <div class="posters vxp" id="vyuhap"></div>
+    <div class="grid" id="vyuhas"></div>
+  </section>
   <section id="games">
     <h3 class="sec">क्रीडाः <small>THE GAMES</small></h3>
     <p class="lead">Every move is a real Sanskrit form, checked against Pāṇini's sūtras. Pick a part of grammar, or play them all.</p>
@@ -146,12 +152,6 @@ footer.kf{margin-top:34px;border-top:1px solid var(--line);font-size:13px;color:
     <div class="posters" id="flagship"></div>
   </section>
 
-  <section id="vyuha">
-    <h3 class="sec">व्यूहX <small>VYUHX · BATTLE-FORMATION GAMES</small></h3>
-    <p class="lead">Eight strategy games from the vyūhas of the Mahābhārata and Kauṭilya's Arthaśāstra: play the computer or friends. <a href="/vyuhx/" style="color:var(--gold)">Guide to all eight →</a></p>
-    <div class="posters vxp" id="vyuhap"></div>
-    <div class="grid" id="vyuhas"></div>
-  </section>
 
   <section id="workshop">
     <h3 class="sec">निर्माणशाला <small>IN THE WORKSHOP · COMING SOON</small></h3>
@@ -286,7 +286,7 @@ function hero(){
   const games=FLAGSHIP.slice().sort((a,b)=>az(a).localeCompare(az(b)));
   const vy=VYUHA.slice().sort((a,b)=>az(a).localeCompare(az(b)));
   const tile=g=>`<a href="${g.href}" style="${g.thumb?`background-image:url(${g.thumb})`:''}" aria-label="${g.en}">${g.thumb?'':g.ic}<b>${g.sa}</b></a>`;
-  const SL=[...games.map(g=>({g})),{ban:1},...vy.map(g=>({v:g}))];
+  const SL=[{ban:1},...vy.map(g=>({v:g})),...games.map(g=>({g}))];
   SL.forEach((o,i)=>{
     const el=document.createElement("div");el.className="slide"+(i?"":" on");let label;
     if(o.g){const g=o.g;label=g.en;el.style.backgroundImage=`url(${g.art})`;
