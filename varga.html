@@ -20,13 +20,29 @@
 .tile.sel{background:#5a5f9e;color:#fff;transform:scale(.96)}
 .tile.jump{animation:jump .3s}@keyframes jump{50%{transform:translateY(-8px)}}
 
+
+/* ===== painted art kit (artwork by ChatGPT, OpenAI) ===== */
+body{background:linear-gradient(#0b0d2a8c,#0b0d2ab0),url(/daily-art/bg-varga.webp) center/cover fixed,#0d1030}
+.wrap{background:#0f1236d9;border-radius:18px;box-shadow:0 10px 40px #0008;margin-top:10px;margin-bottom:20px;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.dhero{height:110px;border-radius:14px;margin:4px 0 8px;background:url(/daily-art/varga-card.webp) center 55%/cover;border:2px solid #e0b25a;box-shadow:0 4px 14px #0007}
+.dcred{text-align:center;font-size:11.5px;color:#c9c3e6;opacity:.85;margin:16px 6px 4px;line-height:1.45}
+
+.tile{background:url(/daily-art/c-card.webp) center/100% 100% no-repeat;color:#3a2208;box-shadow:none}
+.tile.sel{background:url(/daily-art/c-sel.webp) center/100% 100% no-repeat;color:#3a2208;filter:drop-shadow(0 0 6px #ffd36b)}
+.tile.shake{background-image:url(/daily-art/c-bad.webp)}
+.grp{background:center/100% 100% no-repeat!important;padding:10px 46px;border-radius:0;filter:drop-shadow(0 3px 4px #0006)}
+.grp.c0{background-image:url(/daily-art/r0.webp)!important;color:#3a2208}
+.grp.c1{background-image:url(/daily-art/r1.webp)!important;color:#fff;text-shadow:0 1px 2px #0008}
+.grp.c2{background-image:url(/daily-art/r2.webp)!important;color:#fff;text-shadow:0 1px 2px #0008}
+.grp.c3{background-image:url(/daily-art/r3.webp)!important;color:#fff;text-shadow:0 1px 2px #0008}
+@media(max-width:640px){.dhero{height:64px}.wrap{margin-top:0;border-radius:0}}
 </style>
 <script defer src="/shared/notice.js"></script>
 </head>
 <body>
 <div class="wrap">
  <div class="crumb"><a href="/" target="_blank" rel="noopener">← क्रीडालोकः</a><span>draft for peer review · <a href="#feedback">feedback</a></span></div>
- <div class="top"><h1>वर्गचतुष्टयम्<small>Four groups</small></h1><button class="ib" id="helpB" title="How to play">?</button></div>
+ <div class="dhero"></div><div class="top"><h1>वर्गचतुष्टयम्<small>Four groups</small></h1><button class="ib" id="helpB" title="How to play">?</button></div>
 
  <div class="chips" id="chips"></div>
  <div class="task">Find <b>four groups of four</b>. Every word belongs to exactly one group. Select four words and press <b>परीक्षा</b>.</div>
@@ -74,5 +90,6 @@ start(((K.day()%PUZ.length)+PUZ.length)%PUZ.length);
 K.$('helpB').onclick=()=>K.open('mHelp');
 if(!K.store('vc_').get('seen',false)){K.store('vc_').set('seen',true);K.open('mHelp')}
 </script>
+<p class="dcred" style="max-width:520px;margin:0 auto 24px;color:#fff;opacity:.8">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI)</p>
 </body>
 </html>

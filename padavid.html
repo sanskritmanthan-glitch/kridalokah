@@ -60,13 +60,37 @@ h1{font:800 26px 'Noto Serif Devanagari';margin:0;margin-right:auto}h1 small{fon
 .cd{text-align:center;color:var(--mut);font-size:12px;margin-top:8px}
 textarea.sh{width:100%;height:120px;margin-top:8px;background:#10143a;color:#fff;border:1px solid #323a7a;border-radius:8px;font:13px Inter}
 .fbwrap{--line:#323a7a;--card:#171c4c;--paper:#10143a;--ink:#eef0ff;--muted:#a9aed6;--saffron:#7b3fe0;color:var(--ink)}
+
+/* ===== painted art kit (artwork by ChatGPT, OpenAI) ===== */
+body{background:linear-gradient(#0b0d2a8c,#0b0d2ab0),url(/daily-art/bg-padavid.webp) center/cover fixed,#0d1030}
+.wrap{background:#0f1236d9;border-radius:18px;box-shadow:0 10px 40px #0008;margin-top:10px;margin-bottom:20px;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.dhero{height:110px;border-radius:14px;margin:4px 0 8px;background:url(/daily-art/padavid-card.webp) center 55%/cover;border:2px solid #e0b25a;box-shadow:0 4px 14px #0007}
+.dcred{text-align:center;font-size:11.5px;color:#c9c3e6;opacity:.85;margin:16px 6px 4px;line-height:1.45}
+
+.cell{border:0!important;background:url(/daily-art/t-empty.webp) center/100% 100% no-repeat!important;text-shadow:0 1px 2px #0009}
+.cell.f,.cell.over{background-image:url(/daily-art/t-fill.webp)!important;color:#2a1a08;text-shadow:none}
+.cell.over{color:#b0172a}
+.cell.g{background-image:url(/daily-art/t-g.webp)!important;color:#fff}
+.cell.y{background-image:url(/daily-art/t-y.webp)!important;color:#2a1400;text-shadow:0 1px 0 #fff6}
+.cell.x{background-image:url(/daily-art/t-x.webp)!important;color:#eef0ff}
+.cell .d{bottom:9%}
+.k{background:url(/daily-art/k-key.webp) center/100% 100% no-repeat;color:#3a2208;font-weight:700;height:42px}
+.k.w{background-image:url(/daily-art/k-wide.webp);color:#3a2208}
+.k.vw{background-image:url(/daily-art/k-key.webp);color:#1d4fa0}
+.k.in{background-image:url(/daily-art/t-y.webp);color:#2a1400}
+.k.ok{background-image:url(/daily-art/t-g.webp);color:#fff}
+.k.out{background-image:url(/daily-art/t-x.webp);color:#c4c7de;opacity:.55}
+.k:active{background-image:url(/daily-art/k-press.webp);filter:none}
+.ex .cell{color:#2a1a08}
+@media(max-width:640px){.dhero{display:none}.wrap{margin-top:0;border-radius:0}}
+.k,.k.w,.k.vw,.k.in,.k.ok,.k.out,.k:active{background-size:100% 100%!important;background-repeat:no-repeat!important;background-position:center!important;background-color:transparent!important}
 </style>
 <script defer src="/shared/notice.js"></script>
 </head>
 <body>
 <div class="wrap">
  <div class="crumb"><a href="/" target="_blank" rel="noopener">← क्रीडालोकः</a><span>draft for peer review · <a href="#feedback">feedback</a></span></div>
- <div class="top"><h1>पदविद्<small>PADAVID</small></h1><button class="ib" id="hintB" title="Hint">💡</button><button class="ib" id="statB" title="Statistics">📊</button><button class="ib" id="helpB" title="How to play">?</button></div>
+ <div class="dhero"></div><div class="top"><h1>पदविद्<small>PADAVID</small></h1><button class="ib" id="hintB" title="Hint">💡</button><button class="ib" id="statB" title="Statistics">📊</button><button class="ib" id="helpB" title="How to play">?</button></div>
  <div class="modes"><button data-m="d" class="on">दैनिकम् · Daily</button><button data-m="3">अभ्यासः ३</button><button data-m="4">अभ्यासः ४</button><button data-m="5">अभ्यासः ५</button></div>
  <div class="sub" id="sub"></div>
  <div class="board" id="board"></div>
@@ -371,5 +395,6 @@ newGame(mode);
 if(!store.get('seenHelp',false)){store.set('seenHelp',true);$('mHelp').classList.add('show');bindClose()}
 try{document.fonts.ready.then(()=>render())}catch(e){}
 </script>
+<p class="dcred" style="max-width:520px;margin:0 auto 24px;color:#fff;opacity:.8">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI)</p>
 </body>
 </html>
