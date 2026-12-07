@@ -104,6 +104,7 @@ body{font-family:Inter,'Noto Serif Devanagari',sans-serif;color:#fff;user-select
   <div class="msg" id="msg"></div>
 </div>
 <div id="ov"></div>
+<script src="/shared/music.js"></script>
 <script>
 'use strict';
 /* ---------- nouns: forms in vibhakti 1..7 (singular) ---------- */
@@ -220,11 +221,11 @@ function explain(u,form,noun){const vs=u[1].map(v=>VB[v]).join(' / ');return `<b
 function good(form){
   const u=G.cur.u;G.done++;G.score+=10+(G.streak>=2?5:0);G.streak++;hud();
   $('field').style.display='';$('field').src='/upapada-art/f2.webp';
-  [523,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.15),i*70));sci('cheer',1400);par('fly',1400);
+  SMAudio.play('magnet',.9);SMAudio.event('right',$('sci'),true);sci('cheer',1400);par('fly',1400);
   $('msg').innerHTML='✓ '+explain(u,form,G.cur.noun);setTimeout(newRound,2100);
 }
 function bad(){
-  G.lives--;G.streak=0;G.miss.push(G.cur.u);hud();tone(140,.35,'sawtooth',.12);sci('shock',1300);par('side',1300);
+  G.lives--;G.streak=0;G.miss.push(G.cur.u);hud();SMAudio.event('wrong',$('sci'));sci('shock',1300);par('side',1300);
   if(G.lives<=0){G.busy=true;return setTimeout(()=>end(false),1600);}
 }
 function pick(b){
@@ -250,7 +251,7 @@ function pickMag(b){
 }
 function start(i){const lv=LV[i];G={i,lv,score:0,done:0,lives:3,streak:0,miss:[],bag:[],ci:(Math.random()*6)|0,state:'play'};
   $('lvname').innerHTML=`${lv.sa}<small>${DN(i+1)} · ${lv.en}</small>`;$('ov').classList.add('hide');hud();newRound();}
-function end(win){
+function end(win){setTimeout(()=>window.SMAudio&&SMAudio.event(win?'win':'lose',$('sci')),60);
   G.state='end';const i=G.i,lv=G.lv;let stars=0;
   if(lv.endless){SAVE.best=Math.max(SAVE.best||0,G.score);stars=G.done>=30?3:G.done>=15?2:G.done>=6?1:0;}else if(win)stars=G.lives;
   if(stars>(SAVE.st[i]||0))SAVE.st[i]=stars;if(win&&!lv.endless)SAVE.open=Math.max(SAVE.open||0,i+1);save();
@@ -280,5 +281,6 @@ if(matchMedia('(max-width:640px)').matches)$('app').insertBefore($('tiles'),$('m
 $('menuB').onclick=menu;menu();
 window.__UP={U,N,LV,state:()=>G,start,pick,pickMag};
 </script>
+<script>SMAudio.auto('hamsadhvani',84,{preload:['magnet']});SMAudio.button();</script>
 </body>
 </html>

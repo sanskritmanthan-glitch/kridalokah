@@ -97,6 +97,7 @@ body{font-family:Inter,'Noto Serif Devanagari',sans-serif;color:#fff;user-select
   </div>
 </div>
 <div id="ov"></div>
+<script src="/shared/music.js"></script>
 <script>
 'use strict';
 /* forms by vibhakti (7) × vacana (3); neuter differs only in प्रथमा and द्वितीया */
@@ -178,7 +179,7 @@ function tap(i,el){
   if(!G||G.state!=='play')return;const c=G.cards[i];if(c.down)return;
   const all=G.shown>=G.clues.length,stillFits=fits(c.f);
   if(all&&left()===0||G.lv.fast){ // answer phase
-    if(c.f===G.T.f){el.classList.add('ok');G.score+=G.lv.fast?15:20;G.done++;tone(880,.15);setTimeout(()=>tone(1320,.2),100);st('laugh',1400);
+    if(c.f===G.T.f){el.classList.add('ok');G.score+=G.lv.fast?15:20;G.done++;SMAudio.event('right',$('st'));st('laugh',1400);
       const an=ANAL(c.f).filter(x=>!(x.p===G.T.p&&x.g===G.T.g&&x.v===G.T.v&&x.n===G.T.n));
       $('msg').innerHTML=`✓ <b>${c.f}</b> = ${G.T.p} · ${GE[G.T.g]} · ${VIB[G.T.v]} · ${VAC[G.T.n]}${an.length?`<br><small>The same form is also: ${an.slice(0,4).map(x=>x.p+' '+GE[x.g]+' '+VIB[x.v]+' '+VAC[x.n]).join(' · ')}</small>`:''}`;hud();
       G.cards.forEach((x,j)=>{if(j!==i)x.down=true});setTimeout(()=>{draw();const e=$('board').querySelector(`[data-i="${i}"]`);e.classList.add('ok');},300);
@@ -187,14 +188,14 @@ function tap(i,el){
     return;
   }
   if(stillFits){wrong(el,c,`${c.f} still fits: ${anyFitWhy(c.f)}. Keep it up.`);return;}
-  c.down=true;el.classList.add('down');G.score+=2;tone(600+Math.random()*200,.06,'square',.04);hud();upd();
+  c.down=true;el.classList.add('down');G.score+=2;SMAudio.play('cardflip',.7);hud();upd();
 }
 function anyFitWhy(f){const a=ANAL(f).find(c=>G.lv.ps.includes(c.p)&&G.lv.gs.includes(c.g)&&G.clues.slice(0,G.shown).every(k=>c[k]===G.T[k]));return a?`${a.p} · ${GE[a.g]} · ${VIB[a.v]} · ${VAC[a.n]}`:'';}
-function wrong(el,c,txt){el.classList.remove('bad');void el.offsetWidth;el.classList.add('bad','no');setTimeout(()=>el.classList.remove('no'),900);G.lives--;G.miss.push(c.f);tone(150,.35,'triangle',.18);st('oops',1000);$('msg').innerHTML=`<span class="no">✗ ${txt}</span>`;hud();if(G.lives<=0)setTimeout(()=>end(false),1200);}
-$('nextB').onclick=()=>{if(!G||left()>0)return;G.shown++;clues();st('point',800);tone(520,.1);$('msg').innerHTML=G.shown>=G.clues.length?'The last clue! Flip what no longer fits, then tap the answer.':'A new clue. Flip down what no longer fits.';upd();};
+function wrong(el,c,txt){el.classList.remove('bad');void el.offsetWidth;el.classList.add('bad','no');setTimeout(()=>el.classList.remove('no'),900);G.lives--;G.miss.push(c.f);SMAudio.event('wrong',$('st'));st('oops',1000);$('msg').innerHTML=`<span class="no">✗ ${txt}</span>`;hud();if(G.lives<=0)setTimeout(()=>end(false),1200);}
+$('nextB').onclick=()=>{if(!G||left()>0)return;G.shown++;clues();st('point',800);SMAudio.play('pageflip',.6);$('msg').innerHTML=G.shown>=G.clues.length?'The last clue! Flip what no longer fits, then tap the answer.':'A new clue. Flip down what no longer fits.';upd();};
 $('hintB').onclick=()=>{if(!G||G.state!=='play')return;const i=G.cards.findIndex(c=>!c.down&&!fits(c.f));if(i<0){$('msg').innerHTML='Every face left fits the clues so far.';return}G.score=Math.max(0,G.score-3);hud();const el=$('board').querySelector(`[data-i="${i}"]`);el.classList.add('hint');setTimeout(()=>el.classList.remove('hint'),1500);};
 function start(i){const lv=LV[i];lv.rounds=lv.rounds||(lv.fast?8:5);G={i,lv,score:0,done:0,lives:3,miss:[],state:'play',round:0};$('lvname').innerHTML=`${lv.sa}<small>${DN(i+1)} · ${lv.en}</small>`;$('ov').classList.add('hide');hud();newRound();}
-function end(win){
+function end(win){setTimeout(()=>window.SMAudio&&SMAudio.event(win?'win':'lose',$('st')),60);
   G.state='end';const i=G.i,lv=G.lv;let stars=0;
   if(lv.endless){SAVE.best=Math.max(SAVE.best||0,G.score);stars=G.done>=20?3:G.done>=10?2:G.done>=4?1:0;}else if(win)stars=G.lives;
   if(stars>(SAVE.st[i]||0))SAVE.st[i]=stars;if(win&&!lv.endless)SAVE.open=Math.max(SAVE.open||0,i+1);save();
@@ -223,5 +224,6 @@ function menu(){
 $('menuB').onclick=menu;menu();
 window.__SG={CELLS,TB,LV,state:()=>G,start,tap,fits,left};
 </script>
+<script>SMAudio.auto('durga',84,{preload:['cardflip','pageflip']});SMAudio.button();</script>
 </body>
 </html>

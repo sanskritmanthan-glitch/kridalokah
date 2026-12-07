@@ -94,6 +94,7 @@ body{font-family:Inter,'Noto Serif Devanagari',sans-serif;color:#fff;user-select
   <div id="crew"><img id="ap" src="/forge-art/ap-pump.webp" alt=""><img id="sm" src="/forge-art/sm-raise.webp" alt=""></div>
 </div>
 <div id="ov"></div>
+<script src="/shared/music.js"></script>
 <script>
 'use strict';
 const R={
@@ -158,7 +159,7 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;
 const SAVE=(()=>{try{return JSON.parse(localStorage.getItem('kl-forge')||'{}')}catch(e){return{}}})();SAVE.st=SAVE.st||{};
 const save=()=>{try{localStorage.setItem('kl-forge',JSON.stringify(SAVE))}catch(e){}};
 let AC=null;function tone(f,d,type='sine',v=.13){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d);}catch(e){}}
-const clang=()=>{tone(1800,.25,'triangle',.12);tone(2700,.18,'sine',.06)};
+const clang=()=>{SMAudio.play('anvil',.9);SMAudio.event('right',$('sm'),true)};
 let G=null;
 function sm(p,ms){$('sm').src='/forge-art/sm-'+p+'.webp';clearTimeout(sm.t);if(ms)sm.t=setTimeout(()=>$('sm').src='/forge-art/sm-raise.webp',ms);}
 function ap(p,ms){$('ap').src='/forge-art/ap-'+p+'.webp';clearTimeout(ap.t);if(ms)ap.t=setTimeout(()=>$('ap').src='/forge-art/ap-pump.webp',ms);}
@@ -174,7 +175,7 @@ function round(){
 }
 function heat(h){
   if(!G||G.busy||G.state!=='play')return;const it=G.cur;G.busy=true;
-  $('bar').style.backgroundImage=`url(/forge-art/bar${h}.webp)`;tone(220+h*120,.4,'sawtooth',.04);ap('pump');
+  $('bar').style.backgroundImage=`url(/forge-art/bar${h}.webp)`;SMAudio.play('whoosh',.4,0,.7+h*.2);ap('pump');
   setTimeout(()=>{
     if(h===it.h){
       sm('strike',600);$('bar').classList.remove('hit');void $('bar').offsetWidth;$('bar').classList.add('hit');fx(['sp1','sp2','sp3','sp4'],80);clang();
@@ -186,7 +187,7 @@ function heat(h){
         document.querySelectorAll('.heat').forEach(b=>b.classList.add('off'));},350);
     }else{
       G.lives--;G.wrong++;G.miss.push(it.r);$('bar').style.backgroundImage='url(/forge-art/bar3.webp)';$('bar').classList.remove('bad');void $('bar').offsetWidth;$('bar').classList.add('bad');
-      tone(140,.4,'triangle',.18);sm('oops',1200);ap('ears',1200);
+      SMAudio.event('wrong',$('sm'));sm('oops',1200);ap('ears',1200);
       const nm=['no heat','one heat (guṇa)','two heats (vṛddhi)'];
       $('msg').innerHTML=`<span class="no">✗ The bar cracked! ${nm[h]} is wrong here.</span> <small>Try again.</small>`;hud();
       document.querySelector(`.heat[data-h="${h}"]`).classList.add('off');
@@ -198,7 +199,7 @@ function heat(h){
 document.querySelectorAll('.heat').forEach(b=>b.onclick=()=>heat(+b.dataset.h));
 $('next').onclick=()=>round();
 function start(i){const lv=LV[i];G={i,lv,score:0,done:0,lives:3,miss:[],bag:[],state:'play'};$('shelf').innerHTML='';$('lvname').innerHTML=`${lv.sa}<small>${DN(i+1)} · ${lv.en}</small>`;$('ov').classList.add('hide');hud();round();}
-function end(win){
+function end(win){setTimeout(()=>window.SMAudio&&SMAudio.event(win?'win':'lose',$('sm')),60);
   G.state='end';const i=G.i,lv=G.lv;let stars=0;
   if(lv.endless){SAVE.best=Math.max(SAVE.best||0,G.score);stars=G.done>=30?3:G.done>=15?2:G.done>=6?1:0;}else if(win)stars=G.lives;
   if(stars>(SAVE.st[i]||0))SAVE.st[i]=stars;if(win&&!lv.endless)SAVE.open=Math.max(SAVE.open||0,i+1);save();
@@ -227,5 +228,6 @@ function menu(){
 $('menuB').onclick=menu;menu();
 window.__GF={W,LV,state:()=>G,start,heat};
 </script>
+<script>SMAudio.auto('malkauns',86,{preload:['anvil'],ambient:'fire',ambientVol:.35});SMAudio.button();</script>
 </body>
 </html>

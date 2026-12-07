@@ -90,6 +90,7 @@ body:before{content:"";position:fixed;inset:-20px;background:url(/kitchen-art/bg
   <div style="text-align:center"><button class="btn pri" id="next">Next recipe →</button></div>
 </div>
 <div id="ov"></div>
+<script src="/shared/music.js"></script>
 <script>
 'use strict';
 const VL={"पठ्":["पठति","पठतः","पठन्ति","पठसि","पठथः","पठथ","पठामि","पठावः","पठामः"],"लिख्":["लिखति","लिखतः","लिखन्ति","लिखसि","लिखथः","लिखथ","लिखामि","लिखावः","लिखामः"],"खाद्":["खादति","खादतः","खादन्ति","खादसि","खादथः","खादथ","खादामि","खादावः","खादामः"],"पा":["पिबति","पिबतः","पिबन्ति","पिबसि","पिबथः","पिबथ","पिबामि","पिबावः","पिबामः"],"गम्":["गच्छति","गच्छतः","गच्छन्ति","गच्छसि","गच्छथः","गच्छथ","गच्छामि","गच्छावः","गच्छामः"],"दृश्":["पश्यति","पश्यतः","पश्यन्ति","पश्यसि","पश्यथः","पश्यथ","पश्यामि","पश्यावः","पश्यामः"],"वद्":["वदति","वदतः","वदन्ति","वदसि","वदथः","वदथ","वदामि","वदावः","वदामः"],"श्रु":["शृणोति","शृणुतः","शृण्वन्ति","शृणोषि","शृणुथः","शृणुथ","शृणोमि","शृणुवः","शृणुमः"],"दा":["ददाति","दत्तः","ददति","ददासि","दत्थः","दत्थ","ददामि","दद्वः","दद्मः"],"क्रीड्":["क्रीडति","क्रीडतः","क्रीडन्ति","क्रीडसि","क्रीडथः","क्रीडथ","क्रीडामि","क्रीडावः","क्रीडामः"],"पत्":["पतति","पततः","पतन्ति","पतसि","पतथः","पतथ","पतामि","पतावः","पतामः"]};
@@ -190,12 +191,12 @@ function pick(b){
   if(G.state!=='play'||G.k>=G.R.slots.length)return;const s=G.R.slots[G.k],f=b.dataset.f;
   if(f===s.form){
     const pr=$('pot').getBoundingClientRect(),br=b.getBoundingClientRect();b.style.setProperty('--dx',(pr.left+pr.width/2-br.left-br.width/2)+'px');b.style.setProperty('--dy',(pr.top+pr.height*.6-br.top-br.height/2)+'px');b.classList.add('fly');
-    tone(700,.1);setTimeout(()=>tone(1050,.12),80);G.k++;G.score+=5;
+    SMAudio.play('sizzle',.5);SMAudio.event('right',$('cook'),true);G.k++;G.score+=5;
     const last=G.k>=G.R.slots.length;$('pot').src='/kitchen-art/pot'+(last?2:1)+'.webp';cook('taste',700);
     setTimeout(()=>{drawSent();if(last)finish();else{bowls();$('msg').innerHTML=`✓ <b>${f}</b>. Next: the <b>${G.R.slots[G.k].role}</b>.`;}},450);hud();
   }else{
     b.classList.remove('no');void b.offsetWidth;b.classList.add('no');G.lives--;G.wrong++;G.miss.push(s.form);$('pot').src='/kitchen-art/pot3.webp';setTimeout(()=>{if(G.state==='play')$('pot').src='/kitchen-art/pot'+(G.k?1:0)+'.webp'},900);
-    tone(150,.35,'triangle',.18);cook('shock',1000);$('msg').innerHTML=`<span class="no">✗ ${f} boils over!</span> ${why(s,f)}`;hud();
+    SMAudio.event('wrong',$('cook'));cook('shock',1000);$('msg').innerHTML=`<span class="no">✗ ${f} boils over!</span> ${why(s,f)}`;hud();
     if(G.lives<=0)setTimeout(()=>end(false),1200);
   }
 }
@@ -205,13 +206,13 @@ function why(s,f){
   return `The ${s.role} needs the ${VIB[s.v]} ${VAC[s.n]}वचनम्.`;
 }
 function finish(){
-  G.done++;G.score+=G.wrong?10:20;hud();$('recipe').className='done';[523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,.22),i*90));cook('cheer',1500);
+  G.done++;G.score+=G.wrong?10:20;hud();$('recipe').className='done';SMAudio.event('great',$('cook'));cook('cheer',1500);
   $('dish').src='/kitchen-art/dish'+(G.done%3)+'.webp';$('dish').classList.add('on');$('bowls').innerHTML='';
   $('msg').innerHTML=`✓ Served! <b>${G.R.slots.map(s=>s.form).join(' ')} ।</b><br><small>${G.R.en}</small>`;$('next').style.display='inline-block';
 }
 $('next').onclick=()=>round();
 function start(i){const lv=LV[i];G={i,lv,score:0,done:0,lives:3,miss:[],state:'play'};$('lvname').innerHTML=`${lv.sa}<small>${DN(i+1)} · ${lv.en}</small>`;$('ov').classList.add('hide');hud();round();}
-function end(win){
+function end(win){setTimeout(()=>window.SMAudio&&SMAudio.event(win?'win':'lose',$('cook')),60);
   G.state='end';const i=G.i,lv=G.lv;let stars=0;
   if(lv.endless){SAVE.best=Math.max(SAVE.best||0,G.score);stars=G.done>=20?3:G.done>=10?2:G.done>=4?1:0;}else if(win)stars=G.lives;
   if(stars>(SAVE.st[i]||0))SAVE.st[i]=stars;if(win&&!lv.endless)SAVE.open=Math.max(SAVE.open||0,i+1);save();
@@ -239,5 +240,6 @@ function menu(){
 $('menuB').onclick=menu;menu();
 window.__VK={NN,VB,LV,state:()=>G,start,pick,makeRecipe:()=>makeRecipe()};
 </script>
+<script>SMAudio.auto('bhupali',90,{preload:['sizzle']});SMAudio.button();</script>
 </body>
 </html>

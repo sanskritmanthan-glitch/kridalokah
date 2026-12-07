@@ -89,6 +89,7 @@ body{font-family:Inter,'Noto Serif Devanagari',sans-serif;color:#fff;user-select
   <div class="msg" id="msg"></div>
 </div>
 <div id="ov"></div>
+<script src="/shared/music.js"></script>
 <script>
 'use strict';
 const DH=[[1,"भू","सत्तायाम्","भवति"],[1,"पठँ","व्यक्तायां वाचि","पठति"],[1,"गमॢँ","गतौ","गच्छति"],[1,"वदँ","व्यक्तायां वाचि","वदति"],[1,"डुपचँष्","पाके","पचति"],[1,"णीञ्","प्रापणे","नयति"],[1,"जि","जये","जयति"],[1,"स्मृ","आध्याने","स्मरति"],[1,"पा","पाने","पिबति"],[1,"ष्ठा","गतिनिवृत्तौ","तिष्ठति"],[2,"अदँ","भक्षणे","अत्ति"],[2,"असँ","भुवि","अस्ति"],[2,"इण्","गतौ","एति"],[2,"या","प्रापणे","याति"],[2,"ष्टुञ्","स्तुतौ","स्तौति"],[2,"ब्रूञ्","व्यक्तायां वाचि","ब्रवीति"],[2,"रुदिँर्","अश्रुविमोचने","रोदिति"],[2,"ञिष्वपँ","शये","स्वपिति"],[2,"हनँ","हिंसागत्योः","हन्ति"],[2,"विदँ","ज्ञाने","वेत्ति"],[2,"शीङ्","स्वप्ने","शेते"],[2,"आसँ","उपवेशने","आस्ते"],[3,"हु","दानादानयोः आदाने प्रीणने च","जुहोति"],[3,"डुदाञ्","दाने","ददाति"],[3,"डुधाञ्","धारणपोषणयोः","दधाति"],[3,"ञिभी","भये","बिभेति"],[3,"डुभृञ्","धारणपोषणयोः","बिभर्ति"],[3,"ओँहाक्","त्यागे","जहाति"],[4,"दिवुँ","क्रीडाविजिगीषाव्यवहारद्युतिस्तुतिमोदमदस्वप्नकान्तिगतिषु","दीव्यति"],[4,"नृतीँ","गात्रविक्षेपे","नृत्यति"],[4,"णशँ","अदर्शने","नश्यति"],[4,"कुपँ","क्रोधे","कुप्यति"],[4,"तुषँ","प्रीतौ","तुष्यति"],[4,"क्रुधँ","क्रोधे","क्रुध्यति"],[4,"पुषँ","पुष्टौ","पुष्यति"],[4,"शमुँ","उपशमे","शाम्यति"],[4,"मनँ","ज्ञाने","मन्यते"],[4,"जनीँ","प्रादुर्भावे","जायते"],[5,"षुञ्","अभिषवे","सुनोति"],[5,"आपॢँ","व्याप्तौ","आप्नोति"],[5,"शकॢँ","शक्तौ","शक्नोति"],[5,"चिञ्","चयने","चिनोति"],[5,"वृञ्","वरणे","वृणोति"],[6,"तुदँ","व्यथने","तुदति"],[6,"लिखँ","अक्षरविन्यासे","लिखति"],[6,"स्पृशँ","संस्पर्शने","स्पृशति"],[6,"इषुँ","इच्छायाम्","इच्छति"],[6,"विशँ","प्रवेशने","विशति"],[6,"मुचॢँ","मोक्षणे","मुञ्चति"],[6,"सृजँ","विसर्गे","सृजति"],[6,"क्षिपँ","प्रेरणे","क्षिपति"],[6,"प्रछँ","ज्ञीप्सायाम्","पृच्छति"],[7,"रुधिँर्","आवरणे","रुणद्धि"],[7,"भिदिँर्","विदारणे","भिनत्ति"],[7,"छिदिँर्","द्वैधीकरणे","छिनत्ति"],[7,"युजिँर्","योगे","युनक्ति"],[7,"भुजँ","पालनाभ्यवहारयोः","भुनक्ति"],[7,"पिषॢँ","सञ्चूर्णने हिंसायाम् च","पिनष्टि"],[7,"हिसिँ","हिंसायाम्","हिनस्ति"],[8,"तनुँ","विस्तारे","तनोति"],[8,"डुकृञ्","करणे","करोति"],[8,"मनुँ","अवबोधने","मनुते"],[8,"षणुँ","दाने","सनोति"],[9,"डुक्रीञ्","द्रव्यविनिमये","क्रीणाति"],[9,"ज्ञा","अवबोधने","जानाति"],[9,"ग्रहँ","उपादाने","गृह्णाति"],[9,"बन्धँ","बन्धने","बध्नाति"],[9,"अशँ","भोजने","अश्नाति"],[9,"पूञ्","पवने","पुनाति"],[9,"लूञ्","छेदने","लुनाति"],[10,"चुरँ","स्तेये","चोरयति"],[10,"कथ","वाक्यप्रबन्धे","कथयति"],[10,"गण","सङ्ख्याने","गणयति"],[10,"चितिँ","स्मृत्याम्","चिन्तयति"],[10,"पूजँ","पूजायाम्","पूजयति"],[10,"भक्षँ","अदने","भक्षयति"],[10,"तडँ","आघाते","ताडयति"],[10,"रच","प्रतियत्ने","रचयति"]]; // [gaṇa, upadeśa, meaning, present 3sg]
@@ -132,15 +133,15 @@ function round(){
 }
 function send(g){
   if(!G||G.busy||G.state!=='play')return;G.busy=true;const it=G.cur,[x,y]=PLOT[g],d=document.querySelector(`.dist[data-g="${g}"]`);
-  place(x,y+4);tone(500,.08);
+  place(x,y+4);SMAudio.play('footsteps',.5);
   setTimeout(()=>{
     if(g===it[0]){
-      d.classList.add('on');G.done++;G.score+=10;hud();[660,880,1175].forEach((f,i)=>setTimeout(()=>tone(f,.15),i*80));gd('cheer',1300);
+      d.classList.add('on');G.done++;G.score+=10;hud();SMAudio.play('coin',.6);SMAudio.event('right',$('guide'));gd('cheer',1300);
       const c=document.createElement('img');c.className='coin';c.src='/gana-art/coin-g.webp';c.style.left=x+'%';c.style.top=(y-6)+'%';$('map').appendChild(c);setTimeout(()=>c.remove(),1100);
       $('msg').innerHTML=`✓ <b>√${it[1]} → ${it[3]}</b> lives in <b>${GN[g][0]}</b> · vikaraṇa <b>${GN[g][1]}</b> (${GN[g][2]})<br><small>${GN[g][3]}</small>`;
       setTimeout(round,1900);
     }else{
-      d.classList.add('bad');G.lives--;G.miss.push(it);tone(150,.35,'triangle',.18);gd('puzzled',1300);
+      d.classList.add('bad');G.lives--;G.miss.push(it);SMAudio.event('wrong',$('guide'));gd('puzzled',1300);
       const p=document.createElement('img');p.className='puff';p.src='/gana-art/puff.webp';p.style.left=x+'%';p.style.top=y+'%';$('map').appendChild(p);setTimeout(()=>p.remove(),950);
       $('msg').innerHTML=`<span class="no">✗ Not ${GN[g][0]}.</span> <b>${it[3]}</b> (√${it[1]}) is a <b>${GN[it[0]][0]}</b> verb · vikaraṇa ${GN[it[0]][1]}.`;hud();
       setTimeout(()=>{const [cx,cy]=PLOT[it[0]];place(cx,cy+4);document.querySelector(`.dist[data-g="${it[0]}"]`).classList.add('on');},700);
@@ -150,7 +151,7 @@ function send(g){
   },1000);
 }
 function start(i){const lv=LV[i];G={i,lv,score:0,done:0,lives:3,miss:[],bag:[],state:'play'};$('lvname').innerHTML=`${lv.sa}<small>${DN(i+1)} · ${lv.en}</small>`;$('ov').classList.add('hide');build();hud();round();}
-function end(win){
+function end(win){setTimeout(()=>window.SMAudio&&SMAudio.event(win?'win':'lose',$('guide')),60);
   G.state='end';const i=G.i,lv=G.lv;let stars=0;
   if(lv.endless){SAVE.best=Math.max(SAVE.best||0,G.score);stars=G.done>=30?3:G.done>=15?2:G.done>=6?1:0;}else if(win)stars=G.lives;
   if(stars>(SAVE.st[i]||0))SAVE.st[i]=stars;if(win&&!lv.endless)SAVE.open=Math.max(SAVE.open||0,i+1);save();
@@ -178,5 +179,6 @@ function menu(){
 $('menuB').onclick=menu;menu();
 window.__GN={DH,LV,state:()=>G,start,send};
 </script>
+<script>SMAudio.auto('yaman',80,{preload:['footsteps','coin'],ambient:'market',ambientVol:.3});SMAudio.button();</script>
 </body>
 </html>

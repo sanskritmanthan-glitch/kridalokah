@@ -90,6 +90,7 @@ body{font-family:Inter,'Noto Serif Devanagari',sans-serif;color:#fff;user-select
   <div id="whyrow"><div id="why"></div><button class="btn pri" id="go">Walk on →</button></div>
 </div>
 <div id="ov"></div>
+<script src="/shared/music.js"></script>
 <script>
 'use strict';
 /* word, index of the न/ण or स/ष letter, right letter, reason. The letter is replaced by ◌ on screen. */
@@ -174,7 +175,7 @@ function walk(){
   clearInterval(G.walker);const target=G.passed<G.gates.length?G.gates[G.passed]-1:G.m.path.length-1;
   G.walker=setInterval(()=>{
     if(G.pos>=target){clearInterval(G.walker);if(G.passed<G.gates.length)ask();else win();return;}
-    const a=G.m.path[G.pos],b=G.m.path[G.pos+1];G.dir=b[1]<a[1]?'up':b[1]>a[1]?'down':b[0]<a[0]?'left':'right';G.pos++;draw();tone(900+Math.random()*80,.03,'square',.02);
+    const a=G.m.path[G.pos],b=G.m.path[G.pos+1];G.dir=b[1]<a[1]?'up':b[1]>a[1]?'down':b[0]<a[0]?'left':'right';G.pos++;draw();SMAudio.play('tap',.25);
   },110);
 }
 function blank(it){const w=it.w;return w.slice(0,it.i)+'<i>◌</i>'+w.slice(it.i+1);}
@@ -190,9 +191,9 @@ function door(d){
   if(!G||G.ans||!$('gp').classList.contains('on'))return;G.ans=true;const it=G.cur,pick=G.pair[d],ok=pick===it.r,rd=G.pair.indexOf(it.r);
   $('word').querySelector('.w').innerHTML=it.w.slice(0,it.i)+`<i style="color:${ok?'#1d7a3a':'#c0320a'}">${it.r}</i>`+it.w.slice(it.i+1);
   $('pl'+rd).className='plq '+(rd?'r':'l')+' ok';
-  if(ok){$('gimg').src='/maze-art/gate-'+(d?'r':'l')+'.webp';G.score+=10;[660,880].forEach((f,i)=>setTimeout(()=>tone(f,.2),i*90));
+  if(ok){$('gimg').src='/maze-art/gate-'+(d?'r':'l')+'.webp';G.score+=10;SMAudio.play('door',.7);SMAudio.event('right',$('gp'),true);
     $('why').innerHTML=`✓ <b>${it.w}</b> · ${it.y}`;setTimeout(passGate,1500);}
-  else{$('pl'+d).className='plq '+(d?'r':'l')+' bad';$('de').style.display='flex';G.lives--;G.miss.push(it);tone(150,.35,'triangle',.18);
+  else{$('pl'+d).className='plq '+(d?'r':'l')+' bad';$('de').style.display='flex';G.lives--;G.miss.push(it);SMAudio.event('wrong',$('gp'));
     $('why').innerHTML=`<span class="no">✗ A dead end!</span> It is <b>${it.w}</b> · ${it.y}`;hud();
     if(G.lives<=0){setTimeout(()=>{$('gp').classList.remove('on');end(false)},1800);return;}
     $('go').style.display='inline-block';}
@@ -201,7 +202,7 @@ function passGate(){$('gp').classList.remove('on');G.passed++;G.pos++;hud();draw
 $('go').onclick=()=>{$('gimg').src='/maze-art/gate-'+(G.pair.indexOf(G.cur.r)?'r':'l')+'.webp';setTimeout(passGate,500);};
 document.querySelectorAll('.door').forEach(b=>b.onclick=()=>door(+b.dataset.d));
 function win(){
-  G.won=true;draw();[523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,.3),i*120));
+  G.won=true;draw();SMAudio.event('great',$('gp'));
   if(G.lv.endless){G.mazes++;G.score+=50;setTimeout(()=>{if(G.state==='play')newMaze()},1600);return;}
   setTimeout(()=>end(true),1300);
 }
@@ -210,7 +211,7 @@ function start(i){
   G={i,lv,lives:3,score:0,miss:[],state:'play',bag:null,mazes:0};
   $('lvname').innerHTML=`${lv.sa}<small>${DN(i+1)} · ${lv.en}</small>`;$('ov').classList.add('hide');$('gp').classList.remove('on');newMaze();
 }
-function end(win){
+function end(win){setTimeout(()=>window.SMAudio&&SMAudio.event(win?'win':'lose',$('gp')),60);
   G.state='end';clearInterval(G.walker);const i=G.i,lv=G.lv;let stars=0;
   if(lv.endless){SAVE.best=Math.max(SAVE.best||0,G.score);stars=G.mazes>=4?3:G.mazes>=2?2:G.mazes>=1?1:0;}else if(win)stars=G.lives;
   if(stars>(SAVE.st[i]||0))SAVE.st[i]=stars;if(win&&!lv.endless)SAVE.open=Math.max(SAVE.open||0,i+1);save();
@@ -245,5 +246,6 @@ function menu(){
 $('menuB').onclick=menu;addEventListener('resize',layout);layout();menu();
 window.__NM={N,S,LV,state:()=>G,start,door};
 </script>
+<script>SMAudio.auto('durga',88,{preload:['door']});SMAudio.button();</script>
 </body>
 </html>

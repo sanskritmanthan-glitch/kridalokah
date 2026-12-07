@@ -1,0 +1,73 @@
+Krīḍālokaḥ sound credits
+
+Recorded effects: Freesound.org, Creative Commons 0 (public domain). Trimmed and level-matched for the games.
+
+airportchime: "" by  — https://freesound.org/s//
+anvil: "" by  — https://freesound.org/s//
+arrowhit: "" by  — https://freesound.org/s//
+blockplace: "" by  — https://freesound.org/s//
+bow: "" by  — https://freesound.org/s//
+bushorn: "" by  — https://freesound.org/s//
+cannon: "" by  — https://freesound.org/s//
+cardflip: "" by  — https://freesound.org/s//
+carhorn: "" by  — https://freesound.org/s//
+cart: "" by  — https://freesound.org/s//
+clockbell: "" by  — https://freesound.org/s//
+clocktick: "" by  — https://freesound.org/s//
+coin: "" by  — https://freesound.org/s//
+conch: "" by  — https://freesound.org/s//
+conveyor: "" by  — https://freesound.org/s//
+craft: "" by  — https://freesound.org/s//
+crane: "" by  — https://freesound.org/s//
+dice: "" by  — https://freesound.org/s//
+door: "" by  — https://freesound.org/s//
+eagle: "" by  — https://freesound.org/s//
+engine: "" by  — https://freesound.org/s//
+fire: "" by  — https://freesound.org/s//
+footsteps: "" by  — https://freesound.org/s//
+gate: "" by  — https://freesound.org/s//
+gem: "" by  — https://freesound.org/s//
+glass: "" by  — https://freesound.org/s//
+hiss: "" by  — https://freesound.org/s//
+jump: "" by  — https://freesound.org/s//
+ladder: "" by  — https://freesound.org/s//
+lose: "" by  — https://freesound.org/s//
+machine: "" by  — https://freesound.org/s//
+magnet: "" by  — https://freesound.org/s//
+march: "" by  — https://freesound.org/s//
+market: "" by  — https://freesound.org/s//
+pageflip: "" by  — https://freesound.org/s//
+pencil: "" by  — https://freesound.org/s//
+plane: "" by  — https://freesound.org/s//
+poolball: "" by  — https://freesound.org/s//
+pop: "" by  — https://freesound.org/s//
+rain: "" by  — https://freesound.org/s//
+right: "" by  — https://freesound.org/s//
+roar: "" by  — https://freesound.org/s//
+shatter: "" by  — https://freesound.org/s//
+shiphorn: "" by  — https://freesound.org/s//
+sizzle: "" by  — https://freesound.org/s//
+sling: "" by  — https://freesound.org/s//
+splash: "" by  — https://freesound.org/s//
+stamp: "" by  — https://freesound.org/s//
+star: "" by  — https://freesound.org/s//
+tap: "" by  — https://freesound.org/s//
+templebell: "" by  — https://freesound.org/s//
+tick: "" by  — https://freesound.org/s//
+tile: "" by  — https://freesound.org/s//
+trainchug: "" by  — https://freesound.org/s//
+traincrash: "" by  — https://freesound.org/s//
+trainwhistle: "" by  — https://freesound.org/s//
+unlock: "" by  — https://freesound.org/s//
+wardrum: "" by  — https://freesound.org/s//
+water: "" by  — https://freesound.org/s//
+waves: "" by  — https://freesound.org/s//
+wheelspin: "" by  — https://freesound.org/s//
+whoosh: "" by  — https://freesound.org/s//
+win: "" by  — https://freesound.org/s//
+wings: "" by  — https://freesound.org/s//
+wrong: "" by  — https://freesound.org/s//
+
+Spoken Sanskrit words (files v-*.mp3, a-*.mp3): synthesised with Piper TTS, voice mr_IN-google-medium, licensed CC BY-SA 4.0. These clips are shared under the same licence.
+
+Music: generated in code by /shared/music.js.

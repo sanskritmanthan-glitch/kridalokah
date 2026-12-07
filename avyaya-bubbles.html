@@ -91,6 +91,7 @@ body{font-family:Inter,'Noto Serif Devanagari',sans-serif;color:#fff;background:
   <div id="combo"><img src="/avyaya-art/i-flame.webp" alt=""><span>×2</span></div>
 </div>
 <div id="ov"></div>
+<script src="/shared/music.js"></script>
 <script>
 'use strict';
 /* ---------- data: avyayas by kind, with meanings ---------- */
@@ -124,7 +125,7 @@ const rnd=a=>a[(Math.random()*a.length)|0];
 const DN=n=>String(n).replace(/\d/g,d=>'०१२३४५६७८९'[d]);
 /* ---------- sound ---------- */
 let AC=null;function tone(f,d,type='sine',v=.15){if(!SAVE.snd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,AC.currentTime);o.frequency.exponentialRampToValueAtTime(f*1.6,AC.currentTime+d);g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d);}catch(e){}}
-const sPop=()=>{tone(520,.12);setTimeout(()=>tone(780,.1),60)},sBad=()=>tone(160,.3,'triangle',.18),sWin=()=>[523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,.25),i*120));
+const sPop=()=>{SMAudio.play('pop',.9);SMAudio.event('right',$('kf'),true)},sBad=()=>{SMAudio.play('splash',.6);SMAudio.event('wrong',$('kf'))},sWin=()=>{};
 /* ---------- helpers ---------- */
 function isTarget(it){if(!it.av)return false;const t=G.target;return t==='all'||it.k===t;}
 function taskHTML(){const t=G.target;if(t==='all')return `<img src="/avyaya-art/i-star.webp" alt=""><div>सर्वाणि अव्ययानि<small>pop every avyaya</small></div>`;
@@ -195,7 +196,7 @@ function start(i){
   $('lvname').innerHTML=`${lv.sa}<small>${DN(i+1)} · ${lv.en}</small>`;$('task').innerHTML=taskHTML();$('task').style.display='';$('bar').style.display='';
   hearts();hud();kf('sit');ov.classList.add('hide');
 }
-function end(win){
+function end(win){setTimeout(()=>window.SMAudio&&SMAudio.event(win?'win':'lose',$('kf')),60);
   G.state='end';const lv=G.lv,i=G.i;let stars=0;
   if(lv.endless){SAVE.best=Math.max(SAVE.best||0,G.score);stars=G.score>=600?3:G.score>=300?2:G.score>=120?1:0;}
   else if(win){stars=G.lives;}
@@ -235,5 +236,6 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&G.state
 menu();raf=requestAnimationFrame(loop);
 window.__AV={AV,DEC,LOOK,LV,state:()=>G,start};
 </script>
+<script>SMAudio.auto('bhupali',80,{preload:['pop','splash']});SMAudio.button();</script>
 </body>
 </html>

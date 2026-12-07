@@ -100,6 +100,7 @@ body{font-family:Inter,'Noto Serif Devanagari',sans-serif;color:#fff;user-select
   <div id="traywrap"></div>
 </div>
 <div id="ov"></div>
+<script src="/shared/music.js"></script>
 <script>
 'use strict';
 const T={
@@ -209,8 +210,8 @@ function pick(b){
   if(o===it.r){
     G.ans=true;b.classList.add('ok');$('opts').querySelectorAll('.opt').forEach(x=>{if(x!==b)x.classList.add('no')});
     G.done++;G.score+=G.miss1?5:10;G.miss1=false;
-    const ch=$('chisel');ch.classList.add('strike');tone(1400,.08,'square',.06);
-    setTimeout(()=>{ch.classList.remove('strike');fx(['cut1','cut2','cut3','cut4'],80);[880,1320,1760].forEach((f,i)=>setTimeout(()=>tone(f,.2),i*70));
+    const ch=$('chisel');ch.classList.add('strike');SMAudio.play('anvil',.5);
+    setTimeout(()=>{ch.classList.remove('strike');fx(['cut1','cut2','cut3','cut4'],80);SMAudio.play('gem',.8);SMAudio.event('right',$('cr'),true);
       const [l,r]=it.r.split(' + ');const W=$('gem').getBoundingClientRect(),bw=$('bench').getBoundingClientRect();$('gem').style.display='none';
       ['l','r'].forEach((s,k)=>{const h=document.createElement('div');h.className='half';h.innerHTML=`<img src="/ratna-art/h${G.col}${s}.webp" alt=""><div class="lbl">${k?r:l}</div>`;
         h.style.top=(W.top-bw.top)+'px';h.style.height=W.height+'px';if(k)h.style.left=(W.left-bw.left+W.width/2)+'px';else h.style.right=(bw.right-W.left-W.width/2)+'px';$('bench').appendChild(h);requestAnimationFrame(()=>requestAnimationFrame(()=>h.style.transform=`translateX(${k?40:-40}px) rotate(${k?8:-8}deg)`));});
@@ -219,7 +220,7 @@ function pick(b){
     $('msg').innerHTML=`✓ <b>${it.w} = ${it.r}</b><br><small>${T[it.t].n} · ${it.y} · ${T[it.t].s}</small>`;hud();
     setTimeout(round,2300);
   }else{
-    b.classList.add('no');G.lives--;G.miss1=true;G.miss.push(it);tone(150,.35,'triangle',.18);cr('wince',1100);
+    b.classList.add('no');G.lives--;G.miss1=true;G.miss.push(it);SMAudio.event('wrong',$('cr'));cr('wince',1100);
     const g=$('gem');g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake');fx(['dust'],500);
     $('msg').innerHTML=`<span class="no">✗ ${o} would not give ${it.w}.</span> <small>The gem chipped. Try again.</small>`;hud();
     if(G.lives<=0){G.ans=true;setTimeout(()=>end(false),1200);}
@@ -229,7 +230,7 @@ function slot(){const i=G.tray.length%6;if(i===0&&G.tray.length){$('traywrap').i
   const X=[10.4,27,42.7,58.2,73.7,89.7],s=document.createElement('div');s.className='slot pop';s.style.left=X[i]+'%';s.innerHTML=`<img src="/ratna-art/h${G.col}l.webp" alt=""><img src="/ratna-art/h${G.col}r.webp" alt="">`;$('traywrap').appendChild(s);}
 function start(i){const lv=LV[i];G={i,lv,score:0,done:0,lives:3,bag:[],miss:[],tray:[],state:'play'};$('traywrap').innerHTML='';
   $('lvname').innerHTML=`${lv.sa}<small>${DN(i+1)} · ${lv.en}</small>`;$('ov').classList.add('hide');hud();round();}
-function end(win){
+function end(win){setTimeout(()=>window.SMAudio&&SMAudio.event(win?'win':'lose',$('cr')),60);
   G.state='end';const i=G.i,lv=G.lv;let stars=0;
   if(lv.endless){SAVE.best=Math.max(SAVE.best||0,G.score);stars=G.done>=30?3:G.done>=15?2:G.done>=6?1:0;}else if(win)stars=G.lives;
   if(stars>(SAVE.st[i]||0))SAVE.st[i]=stars;if(win&&!lv.endless)SAVE.open=Math.max(SAVE.open||0,i+1);save();
@@ -258,5 +259,6 @@ function menu(){
 $('menuB').onclick=menu;menu();
 window.__RV={D,LV,state:()=>G,start,pick};
 </script>
+<script>SMAudio.auto('malkauns',76,{preload:['gem','anvil']});SMAudio.button();</script>
 </body>
 </html>

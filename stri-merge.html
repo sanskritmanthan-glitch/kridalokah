@@ -107,6 +107,7 @@ body:before{content:"";position:fixed;inset:0;background:#12241f55;pointer-event
   </div>
 </div>
 <div id="ov"></div>
+<script src="/shared/music.js"></script>
 <script>
 'use strict';
 /* six charms = six feminine suffixes */
@@ -147,7 +148,7 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;
 const SAVE=(()=>{try{return JSON.parse(localStorage.getItem('kl-stri')||'{}')}catch(e){return{}}})();SAVE.st=SAVE.st||{};if(SAVE.snd===undefined)SAVE.snd=1;
 const save=()=>{try{localStorage.setItem('kl-stri',JSON.stringify(SAVE))}catch(e){}};
 let AC=null;function tone(f,d,type='sine',v=.14){if(!SAVE.snd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d);}catch(e){}}
-const sOk=()=>[660,880,1320].forEach((f,i)=>setTimeout(()=>tone(f,.25),i*80)),sBad=()=>tone(150,.35,'triangle',.18),sTri=()=>[523,659,784,1046,1318].forEach((f,i)=>setTimeout(()=>tone(f,.3),i*90));
+const sOk=()=>{SMAudio.play('gem',.8);SMAudio.event('right',$('artisan'),true)},sBad=()=>SMAudio.event('wrong',$('artisan')),sTri=()=>SMAudio.event('great',$('artisan'));
 let G=null;
 const sufOf=id=>SUF.find(s=>s.id===id);
 function artisan(p,ms){$('artisan').src='/stri-art/art-'+p+'.webp';clearTimeout(artisan.t);if(ms)artisan.t=setTimeout(()=>$('artisan').src='/stri-art/art-hold.webp',ms);}
@@ -206,7 +207,7 @@ function start(i){
   $('lvname').innerHTML=`${lv.sa}<small>${DN(i+1)} · ${lv.en}</small>`;$('msg').innerHTML='Tap a bead, then the charm it takes (or drag the bead onto the charm).';
   artisan('hold');$('ov').classList.add('hide');hud();fill();
 }
-function end(win){
+function end(win){setTimeout(()=>window.SMAudio&&SMAudio.event(win?'win':'lose',$('artisan')),60);
   G.state='end';const i=G.i,lv=G.lv;let stars=0;
   if(lv.endless){SAVE.best=Math.max(SAVE.best||0,G.score);stars=G.done>=40?3:G.done>=20?2:G.done>=8?1:0;}else if(win)stars=G.lives;
   if(stars>(SAVE.st[i]||0))SAVE.st[i]=stars;if(win&&!lv.endless)SAVE.open=Math.max(SAVE.open||0,i+1);save();
@@ -238,5 +239,6 @@ const sndB=()=>{$('snd').textContent=SAVE.snd?'🔊':'🔇'};$('snd').onclick=()
 menu();
 window.__SM={W,SUF,LV,state:()=>G,start,attempt};
 </script>
+<script>SMAudio.auto('hamsadhvani',84,{preload:['gem']});SMAudio.button();</script>
 </body>
 </html>
