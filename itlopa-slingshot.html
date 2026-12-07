@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="sa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>इत्-लोपः · It-lopa Slingshot · क्रीडालोकः</title>
+<meta name="description" content="It-lopa Slingshot: a pratyaya or dhātu stands letter by letter on clay pots. Knock off only the it-letters (हलन्त्यम्, उपदेशेऽजनुनासिक इत्, चुटू, लशक्वतद्धिते, आदिर्ञिटुडवः, षः प्रत्ययस्य) and keep the real part.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@600;800&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<!-- Concept and game design (c) Dr. Mantha Srinivasu. Game engine and code by Claude (Anthropic); artwork by ChatGPT (OpenAI). -->
+<script defer src="/shared/notice.js"></script>
+<style>
+:root{--ink:#3a2410;--card:#fff8ec}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;overflow-x:hidden}
+body{font-family:Inter,'Noto Serif Devanagari',sans-serif;color:#fff;user-select:none;background:#3a5a1a url(/itlopa-art/bg.webp) center top/cover fixed;min-height:100vh}
+#app{max-width:1000px;margin:0 auto;padding:6px 10px 16px;position:relative;min-height:100vh}
+#hud{display:flex;align-items:center;gap:8px;padding:4px 0 8px}
+#hud a,#hud button,.pill{border:0;background:#2a1a0ad0;color:#fff;border-radius:12px;height:36px;min-width:36px;padding:0 10px;font:700 14px Inter;display:flex;align-items:center;justify-content:center;text-decoration:none;gap:4px}
+.pill img{height:20px}
+#lvname{font:800 16px 'Noto Serif Devanagari';line-height:1.15;background:#2a1a0ad0;padding:4px 10px;border-radius:12px}
+#lvname small{display:block;font:600 11px Inter;opacity:.85}
+@media(max-width:480px){#lvname small{display:none}}
+.sp{flex:1}#hearts i{opacity:.3;font-style:normal}
+#task{background:#2a1a0ad8;border-radius:14px;padding:8px 12px;text-align:center;font-size:14px}
+#task b{font:800 20px 'Noto Serif Devanagari';color:#ffd76a}
+#range{position:relative;margin-top:10px;height:min(28vh,220px)}
+#monkey{position:absolute;right:-6px;top:-34px;height:min(15vh,120px);z-index:2;filter:drop-shadow(0 4px 6px #0007)}
+#rail{position:absolute;left:0;right:0;bottom:0;height:22px;background:linear-gradient(#b5793a,#7a4a1e);border-radius:6px;box-shadow:0 6px 10px #0007,inset 0 2px 0 #d9a060}
+#pots{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center;align-items:flex-end;gap:clamp(2px,1vw,10px)}
+.pot{position:relative;width:clamp(52px,13vw,110px);aspect-ratio:193/200;border:0;background:none;padding:0;cursor:crosshair}
+.pot img{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 4px #0006)}
+.pot span{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);font:800 clamp(18px,5vw,34px) 'Noto Serif Devanagari';color:#3a1a08;text-shadow:0 1px 0 #fff8;white-space:nowrap}
+.pot.gone{pointer-events:none}
+.pot.gone span{opacity:0}
+.pot.crack{pointer-events:none}
+.pot.keep span{color:#1d6a30}
+.pot.hit{animation:shk .35s}@keyframes shk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#shooter{position:relative;display:flex;justify-content:center;align-items:flex-end;margin-top:10px;height:min(26vh,200px)}
+#sling{height:100%;filter:drop-shadow(0 6px 8px #0008)}
+#boy{position:absolute;left:0;bottom:0;height:90%;filter:drop-shadow(0 4px 6px #0007)}
+.peb{position:fixed;z-index:30;width:28px;height:28px;pointer-events:none;transition:transform .32s cubic-bezier(.3,.1,.6,1)}
+.fx{position:fixed;z-index:31;pointer-events:none;transform:translate(-50%,-50%)}
+.msg{min-height:44px;background:#2a1a0ae0;border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.5;text-align:center;margin-top:8px}
+.msg b{color:#ffd76a;font-family:'Noto Serif Devanagari';font-size:16px}.msg .no{color:#ffb3a8}.msg small{opacity:.85}
+#next{display:none;margin:8px auto 0}
+/* overlay */
+#ov{position:fixed;inset:0;z-index:40;display:flex;justify-content:center;align-items:flex-start;background:#1a2a0acc;overflow:auto;padding:14px}
+#ov.hide{display:none}
+.card{background:var(--card);color:var(--ink);border-radius:20px;max-width:640px;width:100%;padding:0 0 16px;box-shadow:0 20px 50px #0009;overflow:hidden;margin:auto}
+.card .hero{aspect-ratio:16/8;background:url(/itlopa-art/title.webp) center 45%/cover}
+.card .in{padding:12px 18px 0}
+.card h1{margin:0;font:800 30px 'Noto Serif Devanagari';color:#5a6a1a}.card h1 small{display:block;font:700 13px Inter;letter-spacing:2px;color:#c67a12}
+.card h2{margin:6px 0 4px;font:800 24px 'Noto Serif Devanagari';color:#5a6a1a;text-align:center}
+.card p{margin:6px 0;font-size:14px;line-height:1.55;color:#4a4030}
+.lvls{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}
+@media(max-width:460px){.lvls{grid-template-columns:1fr}}
+.lv{display:flex;align-items:center;gap:8px;text-align:left;border:2px solid #dde8c8;background:#fff;border-radius:14px;padding:8px;font:inherit;color:var(--ink);cursor:pointer}
+.lv img{height:38px;width:38px;object-fit:contain}.lv b{display:block;font:800 16px 'Noto Serif Devanagari'}.lv small{font-size:11.5px;color:#6a6050;line-height:1.3;display:block}
+.lv .st{margin-left:auto;font-size:13px;color:#d49a00;white-space:nowrap}
+.lv.lock{opacity:.45;pointer-events:none}
+.btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.btn{border:0;border-radius:14px;padding:11px 20px;font:800 16px Inter;background:#ecf2dc;color:#5a6a1a;cursor:pointer}
+.btn.pri{background:linear-gradient(#ffb43a,#e0800a);color:#fff;box-shadow:0 4px 0 #a05a08}
+.big{font:800 40px Inter;color:#5a6a1a;text-align:center;margin:4px 0}
+.stars{text-align:center;font-size:34px;letter-spacing:6px;color:#e0a526}
+.res{display:flex;justify-content:center;align-items:flex-end;gap:6px;margin-top:10px}.res img{height:110px}
+.rules{font-size:13px;margin:8px 0;border-collapse:collapse;width:100%}.rules td{padding:3px 6px;border-bottom:1px solid #e6ecd6;vertical-align:top}.rules td:first-child{font:800 14px 'Noto Serif Devanagari';color:#5a6a1a;white-space:nowrap}
+.cred{font-size:11.5px!important;color:#9a8470!important;text-align:center;margin-top:14px!important}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="hud">
+    <a href="/" title="All games">←</a>
+    <div id="lvname">इत्-लोपः<small>It-lopa Slingshot</small></div>
+    <span class="sp"></span>
+    <div class="pill" id="hearts"></div>
+    <div class="pill"><img src="/itlopa-art/i-pouch.webp" alt=""><span id="shots"></span></div>
+    <div class="pill" id="score">०</div>
+    <button id="menuB" title="Levels">☰</button>
+  </div>
+  <div id="task"></div>
+  <div id="range"><img id="monkey" src="/itlopa-art/mk-watch.webp" alt=""><div id="pots"></div><div id="rail"></div></div>
+  <div class="msg" id="msg"></div>
+  <div style="text-align:center"><button class="btn pri" id="next">Next target →</button></div>
+  <div id="shooter"><img id="boy" src="/itlopa-art/boy-aim.webp" alt=""><img id="sling" src="/itlopa-art/sl-rest.webp" alt=""></div>
+</div>
+<div id="ov"></div>
+<script>
+'use strict';
+const SU={H:'हलन्त्यम् (१.३.३): the last consonant of an upadeśa is it',A:'उपदेशेऽजनुनासिक इत् (१.३.२): a nasalised vowel is it',C:'चुटू (१.३.७): an initial ca- or ṭa-group letter of a pratyaya is it',
+ L:'लशक्वतद्धिते (१.३.८): an initial ल्, श् or ka-group letter of a non-taddhita pratyaya is it',D:'आदिर्ञिटुडवः (१.३.५): initial ञि, टु, डु of a dhātu are it',S:'षः प्रत्ययस्य (१.३.६): an initial ष् of a pratyaya is it',
+ I:'इर इत्संज्ञा वाच्या (vārttika): the इर् of a dhātu is it',N:'न विभक्तौ तुस्माः (१.३.४): a final त-group, स् or म् of a vibhakti is NOT it'};
+/* units: text or text/KEY (it-letter by that rule) or text!N (looks like an it, but is not) ; = remainder note ; g = group/level tag */
+const IT=`h|तिप्|ति|प्/H=ति|parasmaipada ending, 3rd sg.
+h|सिप्|सि|प्/H=सि|parasmaipada ending, 2nd sg.
+h|मिप्|मि|प्/H=मि|parasmaipada ending, 1st sg.
+h|तव्यत्|त|व्य|त्/H=तव्य|kṛt: कर्तव्यम्
+h|अनीयर्|अ|नी|य|र्/H=अनीय|kṛt: करणीयम्
+h|यत्|य|त्/H=य|kṛt: देयम्
+h|अण्|अ|ण्/H=अ|taddhita: औपगवः
+h|तृच्|तृ|च्/H=तृ|kṛt: कर्ता
+i|ण्वुल्|ण्/C|वु|ल्/H=वु (→ अक)|kṛt: कारकः
+i|घञ्|घ्/L|अ|ञ्/H=अ|kṛt: पाकः
+i|क्त्वा|क्/L|त्वा=त्वा|kṛt: कृत्वा
+i|क्त|क्/L|त=त|kṛt: कृतः
+i|ल्युट्|ल्/L|यु|ट्/H=यु (→ अन)|kṛt: करणम्
+i|ल्यप्|ल्/L|य|प्/H=य|kṛt: प्रकृत्य
+i|क्तिन्|क्/L|ति|न्/H=ति|kṛt: कृतिः
+i|शप्|श्/L|अ|प्/H=अ|vikaraṇa: भवति
+i|श्यन्|श्/L|य|न्/H=य|vikaraṇa: दीव्यति
+i|श्नम्|श्/L|न|म्/H=न|vikaraṇa: रुणद्धि
+i|णिच्|ण्/C|इ|च्/H=इ|causative: कारयति
+i|टाप्|ट्/C|आ|प्/H=आ|strī: अजा
+i|ङीप्|ङ्/L|ई|प्/H=ई|strī: कुमारी
+i|चाप्|च्/C|आ|प्/H=आ|strī: कारीषगन्ध्या
+i|ष्वुन्|ष्/S|वु|न्/H=वु (→ अक)|kṛt: नर्तकः
+i|शानच्|श्/L|आ|न|च्/H=आन|kṛt: वर्धमानः
+a|शतृ|श्/L|अ|त्|ऋ/A=अत्|kṛt: गच्छत्
+a|क्तवतु|क्/L|त|व|त्|उ/A=तवत्|kṛt: कृतवान्
+a|तुमुन्|तु|म्|उ/A|न्/H=तुम्|kṛt: कर्तुम्
+a|सुँ|स्|उँ/A=स्|vibhakti: रामः
+a|गमॢँ|ग|म्|ॢँ/A=गम्|dhātu: गच्छति
+a|पठँ|प|ठ्|अँ/A=पठ्|dhātu: पठति
+a|लिखँ|लि|ख्|अँ/A=लिख्|dhātu: लिखति
+a|वदँ|व|द्|अँ/A=वद्|dhātu: वदति
+a|चुरँ|चु|र्|अँ/A=चुर्|dhātu: चोरयति
+a|क्रीडृँ|क्री|ड्|ऋँ/A=क्रीड्|dhātu: क्रीडति
+a|णीञ्|णी|ञ्/H=णी (→ नी)|dhātu: नयति
+d|डुकृञ्|डु/D|कृ|ञ्/H=कृ|dhātu: करोति
+d|डुपचँष्|डु/D|प|च्|अँ/A|ष्/H=पच्|dhātu: पचति
+d|ञिमिदाँ|ञि/D|मि|द्|आँ/A=मिद्|dhātu: मेद्यति
+d|टुनदिँ|टु/D|न|द्|इँ/A=नद् (→ नन्द्)|dhātu: नन्दति
+d|डुदाञ्|डु/D|दा|ञ्/H=दा|dhātu: ददाति
+d|दृशिँर्|दृ|श्|इँर्/I=दृश्|dhātu: पश्यति
+v|जस्|ज्/C|अ|स्!N=अस्|vibhakti: रामाः
+v|शस्|श्/L|अ|स्!N=अस्|vibhakti: रामान्
+v|टा|ट्/C|आ=आ|vibhakti: रामेण
+v|ङस्|ङ्/L|अ|स्!N=अस्|vibhakti (षष्ठी): हरेः, रामस्य
+v|ङि|ङ्/L|इ=इ|vibhakti: रामे
+v|ङसिँ|ङ्/L|अ|स्|इँ/A=अस्|vibhakti (पञ्चमी): हरेः, रामात्`.split('\n').map(l=>{
+  const [L,Rt]=l.split('=');const [g,name,...us]=L.split('|');const [rem,ex]=Rt.split('|');const units=us.map(u=>{const m=u.match(/^(.*?)(?:\/([A-Z])|!(N))?$/);return{t:m[1],it:m[2]||null,trap:m[3]||null}});
+  return{g,name,units,rem,ex};});
+/* the last field (after =) was 'remainder|example' — split it */
+
+const LV=[
+ {sa:'अन्त्य-इत्',en:'Last consonants (हलन्त्यम्)',gs:['h'],n:6},
+ {sa:'आदि-इत्',en:'Initial letters of pratyayas (चुटू, लशक्व, षः)',gs:['i','h'],n:8},
+ {sa:'अनुनासिक-इत्',en:'Nasal vowels (उपदेशेऽजनुनासिक इत्)',gs:['a','i'],n:8},
+ {sa:'धातु-इत्',en:'Dhātu its: ञि टु डु, इर्',gs:['d','a'],n:8},
+ {sa:'तुस्माः',en:'Vibhaktis: some letters are NOT it',gs:['v','i','h'],n:8},
+ {sa:'सर्वे',en:'Everything mixed',gs:['h','i','a','d','v'],n:10},
+ {sa:'अनन्तम् उद्यानम्',en:'Endless orchard',gs:['h','i','a','d','v'],n:Infinity,endless:1}
+];
+const $=id=>document.getElementById(id),rnd=a=>a[(Math.random()*a.length)|0],DN=n=>String(n).replace(/\d/g,d=>'०१२३४५६७८९'[d]);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const SAVE=(()=>{try{return JSON.parse(localStorage.getItem('kl-itlopa')||'{}')}catch(e){return{}}})();SAVE.st=SAVE.st||{};
+const save=()=>{try{localStorage.setItem('kl-itlopa',JSON.stringify(SAVE))}catch(e){}};
+let AC=null;function tone(f,d,type='sine',v=.13){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d);}catch(e){}}
+let G=null;
+function boy(p,ms){$('boy').src='/itlopa-art/boy-'+p+'.webp';clearTimeout(boy.t);if(ms)boy.t=setTimeout(()=>$('boy').src='/itlopa-art/boy-aim.webp',ms);}
+function mk(p,ms){$('monkey').src='/itlopa-art/mk-'+p+'.webp';clearTimeout(mk.t);if(ms)mk.t=setTimeout(()=>$('monkey').src='/itlopa-art/mk-watch.webp',ms);}
+function hud(){$('score').textContent=DN(G.score);$('hearts').innerHTML='♥'.repeat(Math.max(0,G.lives))+'<i>'+'♥'.repeat(Math.max(0,3-G.lives))+'</i>';$('shots').textContent=G.cur?DN(G.shots):'';}
+function round(){
+  if(G.done>=G.lv.n)return end(true);
+  if(!G.bag.length)G.bag=shuffle(IT.filter(x=>G.lv.gs.includes(x.g)));const it=G.bag.pop();G.cur=it;G.left=it.units.filter(u=>u.it).length;G.shots=G.left+2;G.busy=false;G.wrong=0;
+  $('task').innerHTML=`Knock off the it-letters of <b>${it.name}</b>`;
+  $('pots').innerHTML=it.units.map((u,i)=>`<button class="pot" data-i="${i}"><img src="/itlopa-art/pot${i%4}.webp" alt=""><span>${u.t}</span></button>`).join('');
+  $('pots').querySelectorAll('.pot').forEach(b=>b.onclick=()=>shoot(+b.dataset.i,b));
+  $('msg').innerHTML='Tap a pot to fire. Break only the it-letters!';$('next').style.display='none';$('sling').src='/itlopa-art/sl-rest.webp';boy('aim');mk('watch');hud();
+}
+function shoot(i,b){
+  if(G.busy||G.state!=='play')return;G.busy=true;const u=G.cur.units[i];
+  $('sling').src='/itlopa-art/sl-pull.webp';tone(300,.08,'square',.05);
+  setTimeout(()=>{
+    $('sling').src='/itlopa-art/sl-snap.webp';tone(900,.06,'square',.05);
+    const s=$('sling').getBoundingClientRect(),t=b.getBoundingClientRect();const p=document.createElement('img');p.className='peb';p.src='/itlopa-art/pebble.webp';
+    p.style.left=(s.left+s.width/2-14)+'px';p.style.top=(s.top+s.height*.25)+'px';document.body.appendChild(p);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{p.style.transform=`translate(${t.left+t.width/2-(s.left+s.width/2)}px,${t.top+t.height*.5-(s.top+s.height*.25)}px) scale(.6)`;}));
+    setTimeout(()=>{p.remove();land(i,b,u,t);setTimeout(()=>$('sling').src='/itlopa-art/sl-rest.webp',250);},340);
+  },180);
+}
+function fx(x,y,frames,ms,w){const f=document.createElement('img');f.className='fx';f.style.left=x+'px';f.style.top=y+'px';f.style.width=w+'px';document.body.appendChild(f);let k=0;const st=()=>{if(k>=frames.length){f.remove();return}f.src='/itlopa-art/'+frames[k++]+'.webp';setTimeout(st,ms)};st();}
+function land(i,b,u,t){
+  G.shots--;const x=t.left+t.width/2,y=t.top+t.height/2;fx(x,y,['hit'],120,t.width*.8);
+  if(u.it){
+    G.left--;G.score+=10;b.classList.add('gone');const img=b.querySelector('img');let k=0;const fr=['br1','br2','br3','br4'];const st=()=>{if(k<fr.length){img.src='/itlopa-art/'+fr[k++]+'.webp';setTimeout(st,90)}};st();
+    [660,990].forEach((f,j)=>setTimeout(()=>tone(f,.12),j*70));boy('cheer',700);mk('clap',700);
+    $('msg').innerHTML=`✓ <b>${u.t}</b> is it · <small>${SU[u.it]}</small>`;
+    if(G.left<=0)return setTimeout(done,700);
+  }else{
+    G.lives--;G.wrong++;G.miss.push(G.cur.name);b.classList.add('crack','hit');b.querySelector('img').src='/itlopa-art/pot-crack.webp';tone(150,.35,'triangle',.18);boy('oops',1000);mk('giggle',1000);
+    $('msg').innerHTML=`<span class="no">✗ <b>${u.t}</b> is a real letter, not it.</span>${u.trap?' <small>'+SU[u.trap]+'</small>':' <small>It stays in the final form.</small>'}`;
+    if(G.lives<=0)return setTimeout(()=>end(false),1200);
+  }
+  if(G.shots<G.left){G.lives--;$('msg').innerHTML+=`<br><span class="no">Out of pebbles!</span>`;if(G.lives<=0)return setTimeout(()=>end(false),1200);setTimeout(done,900);return;}
+  hud();G.busy=false;
+}
+function done(){
+  const it=G.cur;G.done++;G.score+=G.wrong?5:20;G.busy=true;hud();
+  $('pots').querySelectorAll('.pot').forEach((b,i)=>{if(!it.units[i].it){b.classList.add('keep')}else if(!b.classList.contains('gone')){b.classList.add('gone')}});
+  [523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,.2),i*90));boy('cheer',1400);mk('clap',1400);
+  const its=[...new Set(it.units.filter(u=>u.it).map(u=>u.it))];
+  $('msg').innerHTML=`✓ <b>${it.name}</b> → <b>${it.rem}</b> <small>· ${it.ex}</small><br><small>${its.map(k=>SU[k].split(':')[0]).join(' · ')} · तस्य लोपः (१.३.९)</small>`;
+  $('next').style.display='inline-block';
+}
+$('next').onclick=()=>round();
+function start(i){const lv=LV[i];G={i,lv,score:0,done:0,lives:3,miss:[],bag:[],state:'play'};$('lvname').innerHTML=`${lv.sa}<small>${DN(i+1)} · ${lv.en}</small>`;$('ov').classList.add('hide');round();}
+function end(win){
+  G.state='end';const i=G.i,lv=G.lv;let stars=0;
+  if(lv.endless){SAVE.best=Math.max(SAVE.best||0,G.score);stars=G.done>=25?3:G.done>=12?2:G.done>=5?1:0;}else if(win)stars=Math.max(0,G.lives);
+  if(stars>(SAVE.st[i]||0))SAVE.st[i]=stars;if(win&&!lv.endless)SAVE.open=Math.max(SAVE.open||0,i+1);save();
+  const seen=[...new Set(G.miss)].slice(0,8);
+  $('ov').innerHTML=`<div class="card"><div class="in"><div class="res"><img src="/itlopa-art/boy-${win||stars?'cheer':'oops'}.webp" alt=""><img src="/itlopa-art/mk-${win||stars?'clap':'giggle'}.webp" alt=""></div>
+   <h2>${lv.endless?'अनन्तम् उद्यानम्':win?'साधु! Sharp shooting!':'पुनः प्रयतस्व · Try again'}</h2>
+   <div class="big">${DN(G.score)}</div><div class="stars">${'★'.repeat(stars)}<span style="opacity:.25">${'★'.repeat(3-stars)}</span></div>
+   ${lv.endless?`<p style="text-align:center">${DN(G.done)} targets · best ${DN(SAVE.best)}</p>`:''}
+   ${seen.length?`<p><b>Look again at:</b> ${seen.map(f=>`<b style="font-family:'Noto Serif Devanagari'">${f}</b>`).join(', ')}</p>`:''}
+   <div class="btns"><button class="btn" data-a="menu">Levels</button><button class="btn" data-a="again">Again</button>${win&&LV[i+1]?`<button class="btn pri" data-a="next">Next level →</button>`:''}</div></div></div>`;
+  $('ov').classList.remove('hide');
+  $('ov').querySelector('[data-a=menu]').onclick=menu;$('ov').querySelector('[data-a=again]').onclick=()=>start(i);const n=$('ov').querySelector('[data-a=next]');if(n)n.onclick=()=>start(i+1);
+}
+function menu(){
+  if(G)G.state='menu';const open=SAVE.open||0,ic=['pot0','pot1','pot2','pot3','i-pouch','i-star','i-trophy'];
+  $('ov').innerHTML=`<div class="card"><div class="hero"></div><div class="in">
+   <h1>इत्-लोपः<small>IT-LOPA SLINGSHOT</small></h1>
+   <p>Every pratyaya and dhātu in Pāṇini's grammar is taught with extra marker letters, the <b>it</b>s, which tell us how it behaves and then vanish (तस्य लोपः). Here the item stands letter by letter on clay pots. <b>Knock off only the it-letters</b> with your slingshot. Break a real letter and you lose a heart. Watch out: in vibhaktis a final त-group letter, स् or म् is <i>not</i> it.</p>
+   <div class="lvls">${LV.map((l,i)=>`<button class="lv ${i>open?'lock':''}" data-i="${i}"><img src="/itlopa-art/${ic[i]}.webp" alt=""><div><b>${DN(i+1)} · ${l.sa}</b><small>${l.en}</small></div><span class="st">${i>open?'🔒':'★'.repeat(SAVE.st[i]||0)}</span></button>`).join('')}</div>
+   <details><summary style="cursor:pointer;font-weight:700;color:#5a6a1a">The it-rules</summary><table class="rules">${Object.entries(SU).map(([k,v])=>`<tr><td>${v.split(':')[0]}</td><td>${v.split(':').slice(1).join(':')}</td></tr>`).join('')}</table></details>
+   <p class="cred">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI)</p>
+  </div></div>`;
+  $('ov').classList.remove('hide');$('ov').querySelectorAll('.lv').forEach(b=>b.onclick=()=>start(+b.dataset.i));
+}
+$('menuB').onclick=menu;menu();
+window.__IL={IT,LV,state:()=>G,start,shoot};
+</script>
+</body>
+</html>
