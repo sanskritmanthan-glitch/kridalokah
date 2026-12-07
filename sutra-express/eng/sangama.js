@@ -2,6 +2,10 @@
 /* पाणिनिलोकः · सङ्गम-क्रीडा: lesson junction game (levers, points, answer sheds). Engine from Vyakarana Junction. */
 'use strict';
 (function(){
+/* painted art kit (artwork by ChatGPT, OpenAI) */
+const ART={},ARTN=['coach','steam','diesel','tree1','palm','mango','banyan','hut','shrine','ground'];let ARTOK=0;
+ARTN.forEach(n=>{const im=new Image();im.onload=()=>{ART[n]=im;if(++ARTOK===ARTN.length&&typeof G!=='undefined'&&G&&typeof renderBg==='function'){try{renderBg();}catch(e){}}};im.src='/express-art/'+n+'.webp';});
+const ok=n=>ART[n]&&ART[n].complete&&ART[n].naturalWidth;
 /* ---------- overlay (built once) ---------- */
 (function(){
   const st=document.createElement('style');
@@ -688,6 +692,7 @@ function renderBg(){
   bg.width=Math.max(1,Math.round(W*DPR));bg.height=Math.max(1,Math.round(H*DPR));
   const c=bctx,T=theme();c.setTransform(DPR,0,0,DPR,0,0);
   c.fillStyle=T.ground;c.fillRect(0,0,W,H);
+  if(ok('ground')){c.save();c.fillStyle=c.createPattern(ART.ground,'repeat');c.globalAlpha=G.night?0.55:1;c.fillRect(0,0,W,H);c.restore();}
   const R=rng(G.cfg.seed*3+(G.night?11:0));
   // track sample points for avoidance
   const tp=[];G.edges.forEach(e=>samples(e,10).forEach(p=>tp.push(p)));
@@ -697,7 +702,7 @@ function renderBg(){
   const area=W*H;
   for(let i=0;i<area/7000;i++){
     const x=R()*W,y=R()*H,w=30+R()*90,h=20+R()*60;
-    c.save();c.translate(x,y);c.rotate((R()-.5)*0.5);c.fillStyle=T.patch[(R()*T.patch.length)|0];c.globalAlpha=0.75;rr(c,-w/2,-h/2,w,h,8);c.fill();
+    c.save();c.translate(x,y);c.rotate((R()-.5)*0.5);c.fillStyle=T.patch[(R()*T.patch.length)|0];c.globalAlpha=ok('ground')?(G.night?0.45:0.22):0.75;rr(c,-w/2,-h/2,w,h,8);c.fill();
     // furrows
     c.globalAlpha=0.12;c.strokeStyle='#000';c.lineWidth=1;for(let k=-w/2+5;k<w/2;k+=6){c.beginPath();c.moveTo(k,-h/2+3);c.lineTo(k,h/2-3);c.stroke();}
     c.restore();
@@ -708,6 +713,8 @@ function renderBg(){
   for(let i=0,placed=0;i<60&&placed<Math.max(2,area/60000);i++){
     const x=R()*W,y=HUD_H+R()*(H-HUD_H),s=9+R()*7;
     if(near(x,y,s*1.8+G.gauge*2)||inStation(x,y))continue;placed++;
+    if(ok('hut')){const im=R()<.25&&ok('shrine')?ART.shrine:ART.hut,hh=s*2.6,ww=hh*im.width/im.height;c.drawImage(im,x-ww/2,y-hh/2,ww,hh);
+      if(G.night){c.fillStyle='#ffd257';c.globalAlpha=.9;c.fillRect(x-1.5,y+hh*0.18,3,2);c.globalAlpha=1;}continue;}
     c.fillStyle=T.shade;c.fillRect(x-s+3,y-s*.7+3,s*2,s*1.4);
     c.fillStyle=T.hut;c.fillRect(x-s,y-s*.7,s*2,s*1.4);
     c.fillStyle=T.hutR;c.fillRect(x-s,y-1,s*2,2);
@@ -717,10 +724,13 @@ function renderBg(){
   for(let i=0,placed=0;i<500&&placed<area/3800;i++){
     const x=R()*W,y=R()*H,r=6+R()*9;
     if(near(x,y,r+G.gauge*2.2)||inStation(x,y))continue;placed++;
+    if(ok('tree1')){const k=R(),im=ART[k<.4?'tree1':k<.65?'mango':k<.85?'palm':'banyan'],hh=r*2.9*(im===ART.banyan?1.25:1),ww=hh*im.width/im.height;
+      c.fillStyle=T.shade;c.beginPath();c.ellipse(x+2,y+hh*0.42,ww*0.32,hh*0.08,0,0,Math.PI*2);c.fill();c.drawImage(im,x-ww/2,y-hh/2,ww,hh);continue;}
     c.fillStyle=T.shade;c.beginPath();c.arc(x+3,y+3,r,0,Math.PI*2);c.fill();
     c.fillStyle=T.tree2;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();
     c.fillStyle=T.tree;c.beginPath();c.arc(x-r*.25,y-r*.25,r*.72,0,Math.PI*2);c.fill();
   }
+  if(G.night&&ok('ground')){c.fillStyle='rgba(8,16,34,.55)';c.fillRect(0,0,W,H);}
   // tracks: ballast, sleepers, rails
   const gg=G.gauge,sm=G.edges.map(e=>({e,p:samples(e,4)}));
   c.lineCap='round';c.lineJoin='round';
@@ -983,6 +993,10 @@ function drawCar(c,p,k,t){
   const L=G.carLen*0.92,Wd=G.carW,C=LIVERIES[t.livery],night=G.night;
   c.save();c.translate(p.x,p.y);c.rotate(p.a);
   c.fillStyle='rgba(0,0,0,.28)';rr(c,-L/2+2,-Wd/2+2,L,Wd,3);c.fill();
+  {const nm=k===0?(t.style==='steam'?'steam':'diesel'):'coach';
+   if(ok(nm)&&!(k>0&&t.type==='goods')){const hh=Wd*0.95,LL=L*1.04;if(night)c.filter='brightness(.62)';c.drawImage(ART[nm],-LL/2,-hh/2,LL,hh);c.filter='none';
+     if(k>0){c.fillStyle=C.c;c.globalAlpha=.85;c.fillRect(-L*0.3,-hh*0.08,L*0.6,hh*0.16);c.globalAlpha=1;if(night){c.fillStyle='#ffe58a';c.globalAlpha=.6;c.fillRect(-L*0.32,-hh*0.46,L*0.64,1.4);c.fillRect(-L*0.32,hh*0.46-1.4,L*0.64,1.4);c.globalAlpha=1;}}
+     c.restore();return;}}
   if(k===0){
     if(t.style==='steam'){
       c.fillStyle='#1d1d1f';rr(c,-L/2,-Wd/2,L,Wd,Wd*0.25);c.fill();
