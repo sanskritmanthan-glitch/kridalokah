@@ -52,6 +52,16 @@ select{background:#1c130d;color:var(--ink);border:1px solid #6a4a30;border-radiu
 #toast.on{opacity:1}
 .tgt{animation:pu 1s infinite}
 @keyframes pu{50%{opacity:.35}}
+
+/* painted art kit (ChatGPT artwork) */
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:url(/vyuhx/art/sarva/wide.webp) center/cover;opacity:.22;pointer-events:none}
+@media (orientation:portrait){body:before{background-image:url(/vyuhx/art/sarva/tall.webp)}}
+#B{filter:drop-shadow(0 8px 22px #000a)}
+.setHero{margin:-4px 0 10px;height:120px;border-radius:12px;background:url(/vyuhx/art/sarva/title.webp) center 55%/cover;box-shadow:inset 0 -24px 24px -8px #0008}
+.vxfoot{max-width:1100px;margin:14px auto 22px;padding:0 14px;color:var(--muted);font-size:12px;text-align:center;opacity:.85}
+.winRide{position:fixed;left:-40vw;bottom:8vh;width:min(38vw,360px);z-index:60;pointer-events:none;animation:ride 3.2s ease-in forwards}
+@keyframes ride{to{left:110vw}}
+@media (prefers-reduced-motion:reduce){.winRide{display:none}}
 </style>
 <link rel="manifest" href="/vyuhx/manifest.webmanifest">
 <link rel="icon" href="/vyuhx/icon-192.png">
@@ -76,8 +86,10 @@ select{background:#1c130d;color:var(--ink);border:1px solid #6a4a30;border-radiu
     <div class="card"><div id="log"></div></div>
   </div>
 </main>
+<div class="vxfoot">VyuhX · Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI)</div>
 
 <div class="modal" id="setup" hidden><div class="box">
+  <div class="setHero"></div>
   <h2>New battle</h2>
   <p style="margin:0 0 6px;color:var(--muted)">Two to four armies, one at each side of the fortress.</p>
   <div id="seatRows"></div>
@@ -125,6 +137,8 @@ const SEATS=[
  {c:'#1e78d8',n:'Blue',side:'east',entry:[5,10]},
  {c:'#2e9d48',n:'Green',side:'south',entry:[10,5]},
  {c:'#d49a00',n:'Gold',side:'west',entry:[5,0]}];
+const PC=['red','blue','green','gold'];
+function rideChariot(){try{const i=new Image();i.src='/vyuhx/art/chakra/chariot.webp';i.className='winRide';i.alt='';document.body.append(i);setTimeout(()=>i.remove(),3400)}catch(e){}}
 const id=(r,c)=>r*S+c, rc=i=>[Math.floor(i/S),i%S];
 const ring=i=>{const[r,c]=rc(i);return Math.max(Math.abs(r-C),Math.abs(c-C))};
 const OUTER_G=[[[0,5],[1,5]],[[5,10],[5,9]],[[10,5],[9,5]],[[5,0],[5,1]]];
@@ -200,28 +214,28 @@ function campXY(si,wi){const s=SEATS[si].side,k=(wi-1.5)*40;
   if(s==='east')return[770,Y(5)+k+(k>=0?60:-60)];return[30,Y(5)+k+(k>=0?60:-60)]}
 function drawBoard(){
   let s=`<defs><radialGradient id="gS" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#fff2b0"/><stop offset="1" stop-color="#e0a526"/></radialGradient>
-   <filter id="sh"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity=".5"/></filter></defs>
+   <filter id="sh"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity=".5"/></filter><pattern id="pFl" x="${OFF}" y="${OFF}" width="120" height="120" patternUnits="userSpaceOnUse"><image href="/vyuhx/art/sarva/floor.webp" width="120" height="120"/></pattern><pattern id="pWl" width="40" height="40" patternUnits="userSpaceOnUse"><image href="/vyuhx/art/sarva/wall.webp" width="40" height="40"/></pattern></defs>
    <rect width="800" height="800" rx="26" fill="#3a2516"/>`;
   // cells
   for(let i=0;i<S*S;i++){const[r,c]=rc(i),R=ring(i);
     let f=R===5?'#7a5536':R>=3?'#a8794c':R===2?'#c99a5e':'#f0c86a';
     if(i===CENTER)f='url(#gS)';
-    s+=`<rect x="${OFF+c*CELL+2}" y="${OFF+r*CELL+2}" width="${CELL-4}" height="${CELL-4}" rx="7" fill="${f}" opacity="${R===5?.85:1}"/>`;
+    s+=`<rect x="${OFF+c*CELL+2}" y="${OFF+r*CELL+2}" width="${CELL-4}" height="${CELL-4}" rx="7" fill="url(#pFl)"/><rect x="${OFF+c*CELL+2}" y="${OFF+r*CELL+2}" width="${CELL-4}" height="${CELL-4}" rx="7" fill="${i===CENTER?'#f0c86a':f}" opacity="${R===5?.55:R>=3?.3:.22}"/>`;
     if(SAFE.has(i))s+=`<path d="M${X(c)} ${Y(r)-12} l10 4 v7 c0 7 -5 11 -10 13 c-5 -2 -10 -6 -10 -13 v-7z" fill="#e7eef7" opacity=".85" stroke="#5b7491" stroke-width="1.5"/>`;
   }
   // sanctum pattern
   s+=`<rect x="${OFF+4*CELL}" y="${OFF+4*CELL}" width="${3*CELL}" height="${3*CELL}" fill="none" stroke="#fff3b0" stroke-width="3" rx="8"/>
-   <g transform="translate(${X(5)} ${Y(5)})"><path d="M0 -22 L6 -6 L22 0 L6 6 L0 22 L-6 6 L-22 0 L-6 -6Z" fill="#b8790f" opacity=".7"/><circle r="7" fill="#fff6c8"/></g>`;
+   <image href="/vyuhx/art/sarva/sanctum.webp" x="${X(5)-1.45*CELL}" y="${Y(5)-1.43*CELL}" width="${2.9*CELL}" height="${2.86*CELL}" opacity=".92" filter="url(#sh)"/>`;
   // walls: draw a thick segment on every blocked edge between rings 5/4 and 3/2
   for(let i=0;i<S*S;i++){const[r,c]=rc(i);[[0,1],[1,0]].forEach(([dr,dc])=>{const r2=r+dr,c2=c+dc;if(r2>=S||c2>=S)return;const j=id(r2,c2),a=ring(i),b=ring(j);
     const wall=((a===5&&b===4)||(a===4&&b===5)||(a===3&&b===2)||(a===2&&b===3));
     if(!wall)return;const gate=GATES.has(key(i,j));
-    if(dr===1){const y=OFF+r2*CELL,x1=OFF+c*CELL,x2=x1+CELL;s+=gate?`<line x1="${x1+8}" y1="${y}" x2="${x2-8}" y2="${y}" stroke="#ffcf3f" stroke-width="5" stroke-dasharray="3 5"/>`:`<line x1="${x1-1}" y1="${y}" x2="${x2+1}" y2="${y}" stroke="#f3e2bd" stroke-width="10" stroke-linecap="square"/>`}
-    else{const x=OFF+c2*CELL,y1=OFF+r*CELL,y2=y1+CELL;s+=gate?`<line x1="${x}" y1="${y1+8}" x2="${x}" y2="${y2-8}" stroke="#ffcf3f" stroke-width="5" stroke-dasharray="3 5"/>`:`<line x1="${x}" y1="${y1-1}" x2="${x}" y2="${y2+1}" stroke="#f3e2bd" stroke-width="10" stroke-linecap="square"/>`}
+    if(dr===1){const y=OFF+r2*CELL,x1=OFF+c*CELL,x2=x1+CELL;s+=gate?`<line x1="${x1+8}" y1="${y}" x2="${x2-8}" y2="${y}" stroke="#ffcf3f" stroke-width="5" stroke-dasharray="3 5"/>`:`<line x1="${x1-1}" y1="${y}" x2="${x2+1}" y2="${y}" stroke="url(#pWl)" stroke-width="12" stroke-linecap="square"/>`}
+    else{const x=OFF+c2*CELL,y1=OFF+r*CELL,y2=y1+CELL;s+=gate?`<line x1="${x}" y1="${y1+8}" x2="${x}" y2="${y2-8}" stroke="#ffcf3f" stroke-width="5" stroke-dasharray="3 5"/>`:`<line x1="${x}" y1="${y1-1}" x2="${x}" y2="${y2+1}" stroke="url(#pWl)" stroke-width="12" stroke-linecap="square"/>`}
   })}
   // entry stars + camps
   SEATS.forEach((p,si)=>{const on=G&&G.seats[si].type!=='off';const[r,c]=p.entry;
-    s+=`<g opacity="${on?1:.25}"><circle cx="${X(c)}" cy="${Y(r)}" r="22" fill="none" stroke="${p.c}" stroke-width="4"/><text x="${X(c)}" y="${Y(r)+7}" text-anchor="middle" font-size="20" fill="${p.c}">★</text>
+    s+=`<g opacity="${on?1:.25}"><image href="/vyuhx/art/sarva/gate-${PC[si]}.webp" x="${X(c)-24}" y="${Y(r)-33}" width="48" height="61" filter="url(#sh)"/>
       ${[0,1,2,3].map(wi=>{const[x,y]=campXY(si,wi);return`<circle cx="${x}" cy="${y}" r="16" fill="#1c130d" stroke="${p.c}" stroke-width="2" stroke-dasharray="3 2"/>`}).join('')}</g>`});
   s+=`<g id="hl"></g><g id="pcs"></g><rect id="hit" width="800" height="800" fill="transparent"/>`;
   $('B').innerHTML=s;
@@ -232,7 +246,7 @@ function drawPieces(){
   let h='';
   G.seats.forEach((s,si)=>s.w.forEach((p,wi)=>{const[x,y]=wXY(si,wi,p),c=SEATS[si].c,can=MOV.some(m=>m.wi===wi)&&si===G.turn&&myTurn();
     h+=`<g>${can?`<circle cx="${x}" cy="${y}" r="27" fill="none" stroke="#fff" stroke-width="3" class="tgt"/>`:''}${sel===wi&&si===G.turn?`<circle cx="${x}" cy="${y}" r="27" fill="none" stroke="#f2c14e" stroke-width="5"/>`:''}
-     <circle cx="${x}" cy="${y+3}" r="19" fill="#0007"/><circle cx="${x}" cy="${y}" r="19" fill="${c}" stroke="#fff" stroke-width="3"/><circle cx="${x-6}" cy="${y-7}" r="6" fill="#fff" opacity=".5"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">${wi+1}</text></g>`}));
+     <circle cx="${x}" cy="${y+3}" r="19" fill="#0007"/><image href="/vyuhx/art/padma/w-${PC[si]}.webp" x="${x-22}" y="${y-22}" width="44" height="44"/><circle cx="${x+15}" cy="${y-15}" r="8.5" fill="${c}" stroke="#fff" stroke-width="1.5"/><text x="${x+15}" y="${y-11}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">${wi+1}</text></g>`}));
   $('pcs').innerHTML=h;
   let hl='';
   if(sel>=0)MOV.filter(m=>m.wi===sel).forEach(m=>{const[r,c]=rc(m.to);hl+=`<circle class="tgt" cx="${X(c)}" cy="${Y(r)}" r="15" fill="${m.cap?'#ff4d40':'#7dd87d'}"/>`});
@@ -272,7 +286,7 @@ function scoreRound(){
   if(got.length){SND.bell();log(`🔔 Round ${G.round} scoring: ${got.map(([si,g])=>`${nm(si)} +${g}`).join(', ')}.`)}
   const top=active(G).filter(si=>G.seats[si].score>=TARGET).sort((a,b)=>G.seats[b].score-G.seats[a].score);
   if(top.length&&(top.length===1||G.seats[top[0]].score>G.seats[top[1]].score)){
-    G.over=true;G.winner=top[0];SND.win();toast(`🏆 ${SEATS[G.winner].n} wins!`);log(`🏆 ${nm(G.winner)} reaches ${G.seats[G.winner].score} points and wins.`);
+    G.over=true;G.winner=top[0];SND.win();rideChariot();toast(`🏆 ${SEATS[G.winner].n} wins!`);log(`🏆 ${nm(G.winner)} reaches ${G.seats[G.winner].score} points and wins.`);
     updateSide();$('rollBtn').disabled=true;$('rollBtn').textContent='Battle over';$('hint').innerHTML='<button class="big" onclick="openSetup()">Play again</button>';
     window.__result={winner:G.winner,rounds:G.round};drawPieces();return true}
   updateSide();return false;
