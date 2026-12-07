@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="sa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>उपपदचुम्बकाः · Upapada Magnets · क्रीडालोकः</title>
+<meta name="description" content="Upapada Magnets: every magnet is a word like सह, नमः, बहिः, उपरि that pulls one case. Stick the noun form it attracts: रामेण सह, गुरवे नमः, ग्रामात् बहिः, वृक्षस्य उपरि.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@600;800&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<!-- Concept and game design (c) Dr. Mantha Srinivasu. Game engine and code by Claude (Anthropic); artwork by ChatGPT (OpenAI). -->
+<script defer src="/shared/notice.js"></script>
+<style>
+:root{--ink:#3a2410;--card:#fffaf0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:Inter,'Noto Serif Devanagari',sans-serif;color:#fff;user-select:none;background:#6a3a14;min-height:100vh}
+#app{max-width:1100px;margin:0 auto;padding:6px 8px 16px}
+#hud{display:flex;align-items:center;gap:8px;padding:4px 0 8px}
+#hud a,#hud button,.pill{border:0;background:#3a1e08d8;color:#fff;border-radius:12px;height:36px;min-width:36px;padding:0 10px;font:700 14px Inter;display:flex;align-items:center;justify-content:center;text-decoration:none}
+#lvname{font:800 16px 'Noto Serif Devanagari';line-height:1.15;background:#3a1e08d8;padding:4px 10px;border-radius:12px}
+#lvname small{display:block;font:600 11px Inter;opacity:.85}
+@media(max-width:480px){#lvname small{display:none}}
+.sp{flex:1}#hearts i{opacity:.3;font-style:normal}
+#stage{position:relative;width:min(100%,calc((100vh - 150px)*1.5));margin:0 auto;aspect-ratio:3/2;background:url(/upapada-art/bg.webp) center/100% 100% no-repeat;border-radius:14px;box-shadow:0 10px 24px #0009;overflow:hidden;container-type:inline-size}
+.mag{position:absolute;transform:translate(-50%,0);border:0;background:none;padding:0;cursor:default;transition:transform .25s}
+.mag img{width:100%;display:block;filter:drop-shadow(0 .6cqw .6cqw #0006)}
+.mag .lb{position:absolute;left:50%;top:6%;transform:translateX(-50%);width:62%;height:13%;display:flex;align-items:center;justify-content:center;color:var(--ink);font:800 2.2cqw/1 'Noto Serif Devanagari';white-space:nowrap}
+.mag.big{width:13cqw;left:50%;top:11%}
+.mag.big .lb{font-size:2.6cqw;width:90%;top:-1%;height:auto;transform:translate(-50%,-110%);background:#fffaf0;border-radius:1cqw;padding:.5cqw 1.2cqw;box-shadow:0 .3cqw .8cqw #0005}
+.mag.pick{width:9cqw;top:15%;cursor:pointer}
+.mag.pick .lb{top:auto;bottom:-23%;width:auto;height:auto;background:#fffaf0;border-radius:1cqw;padding:.4cqw 1cqw;font-size:2.2cqw;box-shadow:0 .3cqw .8cqw #0005}
+.mag.pick:hover{transform:translate(-50%,-4%)}
+.mag.yank{animation:yank .5s}@keyframes yank{50%{transform:translate(-50%,-8%) rotate(-6deg)}}
+.mag.shake{animation:shk .4s}@keyframes shk{25%{transform:translate(-56%,0)}75%{transform:translate(-44%,0)}}
+#field{position:absolute;left:50%;top:33%;width:20cqw;transform:translate(-50%,-50%);opacity:.9;pointer-events:none}
+#phrase{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:1.4cqw;white-space:nowrap}
+#slot{width:19cqw;aspect-ratio:3/1;background:url(/upapada-art/tile-near.webp) center/100% 100% no-repeat;display:flex;align-items:center;justify-content:center;color:var(--ink);font:800 3cqw 'Noto Serif Devanagari';padding-right:1.5cqw}
+#slot.on{background-image:url(/upapada-art/tile-on.webp);padding-right:0}
+#slot.form{background-image:url(/upapada-art/tile.webp);padding-right:0}
+#up{font:800 4.4cqw 'Noto Serif Devanagari';color:#2a1a5a;text-shadow:0 .2cqw 0 #fff8}
+#gloss{position:absolute;left:50%;top:58%;transform:translateX(-50%);font:600 1.7cqw Inter;color:#2a3a6a;background:#ffffffb0;border-radius:2cqw;padding:.4cqw 1.6cqw;white-space:nowrap}
+#tiles{position:absolute;left:14%;right:22%;top:69%;display:grid;grid-template-columns:repeat(4,1fr);gap:1.2cqw}
+.tl{border:0;aspect-ratio:3/1;background:url(/upapada-art/tile.webp) center/100% 100% no-repeat;color:var(--ink);font:800 2.7cqw 'Noto Serif Devanagari';cursor:pointer;padding:0;transition:transform .15s}
+.tl:hover{transform:translateY(-.6cqw)}
+.tl.bad{background-image:url(/upapada-art/tile-bad.webp);color:#7a1a1a;transform:rotate(-8deg) translateY(1.5cqw);opacity:.6;pointer-events:none;transition:all .4s}
+.tl.fly{position:fixed;z-index:30;transition:left .45s ease-in,top .45s ease-in,width .45s;pointer-events:none}
+.fx{position:absolute;pointer-events:none;z-index:8;transform:translate(-50%,-50%);animation:fade .8s forwards}@keyframes fade{to{opacity:0;transform:translate(-50%,-80%) scale(1.3)}}
+#sci{position:absolute;right:.5%;bottom:0;height:42%;pointer-events:none;filter:drop-shadow(0 .5cqw .6cqw #0007)}
+#par{position:absolute;left:2%;top:20%;height:24%;pointer-events:none}
+.msg{max-width:860px;margin:8px auto 0;min-height:44px;background:#3a1e08e8;border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.5;text-align:center}
+.msg b{color:#ffd76a;font-family:'Noto Serif Devanagari';font-size:16px}.msg .no{color:#ffb3a8}.msg small{opacity:.85}
+@media(max-width:640px){#gloss{font-size:2.8cqw}#sci{height:34%}#par{height:18%}
+ .mag.big .lb{font-size:3.6cqw}.mag.pick{width:11cqw}.mag.pick .lb{font-size:3.4cqw}#slot{font-size:4.4cqw;width:26cqw}#up{font-size:5.4cqw}
+ #app>#tiles{position:static;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px auto 0}
+ #app>#tiles .tl{aspect-ratio:auto;height:58px;font-size:22px;background-size:100% 100%}
+ #app>#tiles .tl.bad{transform:rotate(-4deg)}}
+/* overlay */
+#ov{position:fixed;inset:0;z-index:40;display:flex;justify-content:center;align-items:flex-start;background:#2a1406cc;overflow:auto;padding:14px}
+#ov.hide{display:none}
+.card{background:var(--card);color:var(--ink);border-radius:20px;max-width:680px;width:100%;padding:0 0 16px;box-shadow:0 20px 50px #0009;overflow:hidden;margin:auto}
+.card .hero{aspect-ratio:16/8;background:url(/upapada-art/title.webp) center 45%/cover}
+.card .in{padding:12px 18px 0}
+.card h1{margin:0;font:800 30px 'Noto Serif Devanagari';color:#b0281a}.card h1 small{display:block;font:700 13px Inter;letter-spacing:2px;color:#2a5ab0}
+.card h2{margin:6px 0 4px;font:800 24px 'Noto Serif Devanagari';color:#b0281a;text-align:center}
+.card p{margin:6px 0;font-size:14px;line-height:1.55;color:#4a4030}
+.lvls{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}
+@media(max-width:460px){.lvls{grid-template-columns:1fr}}
+.lv{display:flex;align-items:center;gap:8px;text-align:left;border:2px solid #f0dcc0;background:#fff;border-radius:14px;padding:8px;font:inherit;color:var(--ink);cursor:pointer}
+.lv img{height:38px;width:38px;object-fit:contain}.lv b{display:block;font:800 16px 'Noto Serif Devanagari'}.lv small{font-size:11.5px;color:#6a6050;line-height:1.3;display:block}
+.lv .st{margin-left:auto;font-size:13px;color:#d49a00;white-space:nowrap}
+.lv.lock{opacity:.45;pointer-events:none}
+.btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.btn{border:0;border-radius:14px;padding:11px 20px;font:800 16px Inter;background:#f5e8d8;color:#8a2a1a;cursor:pointer}
+.btn.pri{background:linear-gradient(#ff6a4a,#d0301a);color:#fff;box-shadow:0 4px 0 #8a1a0a}
+.big{font:800 40px Inter;color:#b0281a;text-align:center;margin:4px 0}
+.stars{text-align:center;font-size:34px;letter-spacing:6px;color:#e0a526}
+.res{display:flex;justify-content:center;align-items:flex-end;gap:6px;margin-top:10px}.res img{height:120px}
+.tbl{font-size:13px;border-collapse:collapse;width:100%;margin:6px 0}.tbl td,.tbl th{border:1px solid #f0e0c8;padding:3px 6px;font-family:'Noto Serif Devanagari';vertical-align:top}.tbl th{background:#fbefdc}
+.tbl small{font-family:Inter;color:#8a7a6a}
+.cred{font-size:11.5px!important;color:#9a8470!important;text-align:center;margin-top:14px!important}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="hud">
+    <a href="/" title="All games">←</a>
+    <div id="lvname">उपपदचुम्बकाः<small>Upapada Magnets</small></div>
+    <span class="sp"></span>
+    <div class="pill" id="hearts"></div>
+    <div class="pill" id="score">०</div>
+    <button id="menuB" title="Levels">☰</button>
+  </div>
+  <div id="stage">
+    <img id="field" src="/upapada-art/f1.webp" alt="">
+    <div id="mags"></div>
+    <div id="phrase"><div id="slot">?</div><div id="up"></div></div>
+    <div id="gloss"></div>
+    <div id="tiles"></div>
+    <img id="par" src="/upapada-art/p-sit.webp" alt="">
+    <img id="sci" src="/upapada-art/s-hold.webp" alt="">
+  </div>
+  <div class="msg" id="msg"></div>
+</div>
+<div id="ov"></div>
+<script>
+'use strict';
+/* ---------- nouns: forms in vibhakti 1..7 (singular) ---------- */
+const N={};
+function A(st,mean,nat,neu){const e=nat?'ेण':'ेन';N[st]={m:mean,f:[neu?st+'म्':st+'ः',st+'म्',st+e,st+'ाय',st+'ात्',st+'स्य',st+'े']};}
+A('राम','Rāma',1);A('कृष्ण','Kṛṣṇa',1);A('शिव','Śiva',0);A('देव','god',0);A('ग्राम','village',1);A('इन्द्र','Indra',1);A('सूर्य','the Sun',1);
+A('वृक्ष','tree',1);A('समुद्र','sea',1);A('विद्यालय','school',0);A('छात्र','student',1);A('दुर्जन','wicked man',0);A('चौर','thief',1);
+A('वन','forest',0,1);A('नगर','city',1,1);A('गृह','house',1,1);A('मन्दिर','temple',1,1);A('शास्त्र','śāstra',1,1);A('गान','singing',0,1);
+A('ज्ञान','knowledge',0,1);A('जल','water',0,1);A('बाल्य','childhood',0,1);A('प्रभात','dawn',0,1);
+N['हरि']={m:'Hari',f:['हरिः','हरिम्','हरिणा','हरये','हरेः','हरेः','हरौ']};
+N['अग्नि']={m:'Agni',f:['अग्निः','अग्निम्','अग्निना','अग्नये','अग्नेः','अग्नेः','अग्नौ']};
+N['गुरु']={m:'teacher',f:['गुरुः','गुरुम्','गुरुणा','गुरवे','गुरोः','गुरोः','गुरौ']};
+N['पितृ']={m:'father',f:['पिता','पितरम्','पित्रा','पित्रे','पितुः','पितुः','पितरि']};
+N['मातृ']={m:'mother',f:['माता','मातरम्','मात्रा','मात्रे','मातुः','मातुः','मातरि']};
+N['सीता']={m:'Sītā',f:['सीता','सीताम्','सीतया','सीतायै','सीतायाः','सीतायाः','सीतायाम्']};
+N['नदी']={m:'river',f:['नदी','नदीम्','नद्या','नद्यै','नद्याः','नद्याः','नद्याम्']};
+const VB=['','प्रथमा','द्वितीया','तृतीया','चतुर्थी','पञ्चमी','षष्ठी','सप्तमी'];
+const PL='ग्राम नगर गृह वन मन्दिर'.split(' '),PER='राम सीता गुरु पितृ मातृ छात्र हरि'.split(' ');
+/* ---------- upapadas: [word, allowed vibhaktis, gloss, nouns, sūtra, order(0=noun first)] ---------- */
+const U=[
+ ['परितः',[2],'all around',PL,'अभितःपरितःसमयानिकषाहाप्रतियोगेऽपि (वार्त्तिकम्)'],
+ ['अभितः',[2],'on both sides of',PL,'अभितःपरितःसमयानिकषाहाप्रतियोगेऽपि (वार्त्तिकम्)'],
+ ['समया',[2],'near',['ग्राम','नगर','वन','नदी'],'अभितःपरितःसमयानिकषाहाप्रतियोगेऽपि (वार्त्तिकम्)'],
+ ['निकषा',[2],'near',['ग्राम','नगर','वन','नदी'],'अभितःपरितःसमयानिकषाहाप्रतियोगेऽपि (वार्त्तिकम्)'],
+ ['प्रति',[2],'towards',['ग्राम','नगर','वन','गृह','गुरु'],'कर्मप्रवचनीययुक्ते द्वितीया (२.३.८)'],
+ ['उभयतः',[2],'on both sides of',['ग्राम','नगर','नदी','वृक्ष'],'उभसर्वतसोः कार्या धिगुपर्यादिषु त्रिषु (वार्त्तिकम्)'],
+ ['सर्वतः',[2],'on every side of',['ग्राम','नगर','नदी','वृक्ष'],'उभसर्वतसोः कार्या धिगुपर्यादिषु त्रिषु (वार्त्तिकम्)'],
+ ['धिक्',[2],'shame on',['दुर्जन','चौर'],'उभसर्वतसोः कार्या धिगुपर्यादिषु त्रिषु (वार्त्तिकम्)',1],
+ ['अन्तरेण',[2],'without',['राम','गुरु','हरि','जल'],'अन्तरान्तरेण युक्ते (२.३.४)'],
+ ['सह',[3],'together with',PER,'सहयुक्तेऽप्रधाने (२.३.१९)'],
+ ['साकम्',[3],'together with',PER,'सहयुक्तेऽप्रधाने (२.३.१९)'],
+ ['सार्धम्',[3],'together with',PER,'सहयुक्तेऽप्रधाने (२.३.१९)'],
+ ['समम्',[3],'together with',PER,'सहयुक्तेऽप्रधाने (२.३.१९)'],
+ ['नमः',[4],'salutation to',['शिव','गुरु','हरि','सूर्य','देव','राम'],'नमःस्वस्तिस्वाहास्वधालंवषड्योगाच्च (२.३.१६)'],
+ ['स्वस्ति',[4],'well-being to',['छात्र','गुरु','राम','सीता','पितृ'],'नमःस्वस्तिस्वाहास्वधालंवषड्योगाच्च (२.३.१६)'],
+ ['स्वाहा',[4],'oblation to',['अग्नि','इन्द्र','सूर्य'],'नमःस्वस्तिस्वाहास्वधालंवषड्योगाच्च (२.३.१६)'],
+ ['स्वधा',[4],'offering to the fathers',['पितृ'],'नमःस्वस्तिस्वाहास्वधालंवषड्योगाच्च (२.३.१६)'],
+ ['वषट्',[4],'offering to',['अग्नि','इन्द्र'],'नमःस्वस्तिस्वाहास्वधालंवषड्योगाच्च (२.३.१६)'],
+ ['बहिः',[5],'outside',PL,'बहिर्योगे पञ्चमी (वार्त्तिकम्)'],
+ ['ऋते',[5],'without, except',['ज्ञान','जल','राम','गुरु'],'अन्यारादितरर्तेदिक्शब्दाञ्चूत्तरपदाजाहियुक्ते (२.३.२९)'],
+ ['आरात्',[5],'near / far from',['ग्राम','नगर','वन'],'अन्यारादितरर्तेदिक्शब्दाञ्चूत्तरपदाजाहियुक्ते (२.३.२९)'],
+ ['अन्यः',[5],'other than',['राम','कृष्ण','देव','हरि'],'अन्यारादितरर्तेदिक्शब्दाञ्चूत्तरपदाजाहियुक्ते (२.३.२९)'],
+ ['इतरः',[5],'different from',['राम','कृष्ण','देव','हरि'],'अन्यारादितरर्तेदिक्शब्दाञ्चूत्तरपदाजाहियुक्ते (२.३.२९)'],
+ ['प्रभृति',[5],'starting from',['बाल्य','प्रभात'],'प्रभृत्यर्थयोगे पञ्चमी (वार्त्तिकम्)'],
+ ['आ',[5],'up to (limit)',['ग्राम','समुद्र','नगर'],'आङ् मर्यादावचने (१.४.८९), पञ्चम्यपाङ्परिभिः (२.३.१०)',1],
+ ['उपरि',[6],'above',['वृक्ष','गृह','मन्दिर','नदी'],'षष्ठ्यतसर्थप्रत्ययेन (२.३.३०)'],
+ ['अधः',[6],'below',['वृक्ष','गृह','मन्दिर'],'षष्ठ्यतसर्थप्रत्ययेन (२.३.३०)'],
+ ['पुरतः',[6],'in front of',['गृह','गुरु','राम','मन्दिर','वृक्ष'],'षष्ठ्यतसर्थप्रत्ययेन (२.३.३०)'],
+ ['पश्चात्',[6],'behind',['गृह','गुरु','राम','मन्दिर','वृक्ष'],'षष्ठ्यतसर्थप्रत्ययेन (२.३.३०)'],
+ ['कृते',[6],'for the sake of',['छात्र','पितृ','मातृ','राम'],'षष्ठी शेषे (२.३.५०)'],
+ ['साधुः',[7],'good towards',['मातृ','पितृ','गुरु'],'साधुनिपुणाभ्यामर्चायां सप्तम्यप्रतेः (२.३.४३)'],
+ ['निपुणः',[7],'skilled in',['शास्त्र','गान'],'साधुनिपुणाभ्यामर्चायां सप्तम्यप्रतेः (२.३.४३)'],
+ ['विना',[2,3,5],'without',['राम','गुरु','जल','ज्ञान','हरि'],'पृथग्विनानानाभिस्तृतीयान्यतरस्याम् (२.३.३२)']
+];
+const byV=v=>U.filter(u=>u[1].length===1&&u[1][0]===v);
+const LV=[
+ {sa:'द्वितीया-तृतीया',en:'परितः, प्रति, धिक् … and सह, साकम्',vs:[2,3],n:10,ic:'m0'},
+ {sa:'चतुर्थी-पञ्चमी',en:'नमः, स्वाहा … and बहिः, ऋते, प्रभृति',vs:[4,5],n:10,ic:'m1'},
+ {sa:'षष्ठी-सप्तमी',en:'उपरि, अधः, कृते … and साधुः, निपुणः',vs:[6,7],n:10,ic:'m2'},
+ {sa:'सर्वे चुम्बकाः',en:'All magnets, and विना (three cases!)',vs:[2,3,4,5,6,7,0],n:14,ic:'i-magnet'},
+ {sa:'चुम्बक-चयनम्',en:'Reverse: which magnet pulls this form?',vs:[2,3,4,5,6,7],n:12,rev:1,ic:'compass'},
+ {sa:'अनन्तप्रयोगः',en:'Endless lab, both kinds of round',vs:[2,3,4,5,6,7,0],n:Infinity,endless:1,ic:'i-trophy'}
+];
+const $=id=>document.getElementById(id),rnd=a=>a[(Math.random()*a.length)|0],DN=n=>String(n).replace(/\d/g,d=>'०१२३४५६७८९'[d]);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const SAVE=(()=>{try{return JSON.parse(localStorage.getItem('kl-upapada')||'{}')}catch(e){return{}}})();SAVE.st=SAVE.st||{};
+const save=()=>{try{localStorage.setItem('kl-upapada',JSON.stringify(SAVE))}catch(e){}};
+let AC=null;function tone(f,d,type='sine',v=.13){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d);}catch(e){}}
+let G=null;
+function pool(vs){return U.filter(u=>vs.includes(0)?true:(u[1].length===1&&vs.includes(u[1][0])));}
+function sci(p,ms){$('sci').src='/upapada-art/s-'+p+'.webp';clearTimeout(sci.t);if(ms)sci.t=setTimeout(()=>$('sci').src='/upapada-art/s-hold.webp',ms);}
+function par(p,ms){$('par').src='/upapada-art/p-'+p+'.webp';clearTimeout(par.t);if(ms)par.t=setTimeout(()=>$('par').src='/upapada-art/p-sit.webp',ms);}
+function hud(){$('score').textContent=DN(G.score);$('hearts').innerHTML='♥'.repeat(Math.max(0,G.lives))+'<i>'+'♥'.repeat(Math.max(0,3-G.lives))+'</i>';}
+function fx(src,x,y,w){const e=document.createElement('img');e.className='fx';e.src='/upapada-art/'+src+'.webp';e.style.left=x+'%';e.style.top=y+'%';e.style.width=w+'cqw';$('stage').appendChild(e);setTimeout(()=>e.remove(),850);}
+function phraseHTML(u,form){return u[5]?`${u[0]} ${form}`:`${form} ${u[0]}`;}
+function setPhrase(u,slotTxt,cls){
+  const ph=$('phrase');ph.style.flexDirection=u&&u[5]?'row-reverse':'row';
+  $('slot').className=cls||'';$('slot').textContent=slotTxt;$('up').textContent=u?u[0]:'';
+}
+function newRound(){
+  if(G.done>=G.lv.n)return end(true);
+  G.busy=false;$('field').src='/upapada-art/f1.webp';$('field').style.opacity=.9;
+  const rev=G.lv.rev||(G.lv.endless&&Math.random()<.35);G.rev=rev;
+  if(!G.bag.length)G.bag=shuffle(pool(G.lv.vs).slice());
+  const u=G.bag.pop(),noun=rnd(u[3]),nf=N[noun].f;
+  if(!rev){
+    const ok=new Set(u[1].map(v=>nf[v-1]));const ans=nf[rnd(u[1])-1];
+    const wrong=shuffle([2,3,4,5,6,7].filter(v=>!u[1].includes(v)).map(v=>nf[v-1]).filter(s=>!ok.has(s)));
+    const opts=shuffle([ans,...[...new Set(wrong)].slice(0,3)]);
+    G.cur={u,noun,ok,opts};
+    $('mags').innerHTML=`<div class="mag big" style="left:50%"><img src="/upapada-art/m${G.ci++%6}.webp" alt=""><span class="lb">${u[0]}</span></div>`;
+    $('field').style.display='';setPhrase(u,'?','');
+    $('gloss').innerHTML=`${u[0]} = <b>${u[2]}</b> · stem <b>${noun}</b> (${N[noun].m})`;
+    $('tiles').innerHTML=opts.map(s=>`<button class="tl">${s}</button>`).join('');
+    $('tiles').querySelectorAll('.tl').forEach(b=>b.onclick=()=>pick(b));
+    $('msg').innerHTML='Which form of the noun does this magnet pull? Tap the tile.';
+  }else{
+    const v=rnd(u[1]),form=N[noun].f[v-1];
+    // magnets that also accept this exact form are not distractors
+    const accepts=w=>w[1].some(x=>N[noun].f[x-1]===form);
+    const others=shuffle(U.filter(w=>w!==u&&!accepts(w)&&w[1].length===1));const pickd=[];const seenV=new Set([v]);
+    for(const w of others){if(pickd.length>=3)break;if(!seenV.has(w[1][0])){seenV.add(w[1][0]);pickd.push(w);}}
+    const ms=shuffle([u,...pickd]);G.cur={u,noun,form,ms};
+    $('mags').innerHTML=ms.map((w,i)=>`<button class="mag pick" style="left:${26+i*16}%" data-i="${i}"><img src="/upapada-art/m${(G.ci+i)%6}.webp" alt=""><span class="lb">${w[0]}</span></button>`).join('');G.ci++;
+    $('mags').querySelectorAll('.mag').forEach(b=>b.onclick=()=>pickMag(b));
+    $('field').style.display='none';setPhrase(null,form,'form');$('phrase').style.top='52%';
+    $('gloss').innerHTML=`<b>${form}</b> · ${N[noun].m} · which magnet pulls it?`;
+    $('tiles').innerHTML='';$('msg').innerHTML='Tap the magnet that attracts this form.';
+  }
+  if(!rev)$('phrase').style.top='48%';
+  sci('hold');par('sit');
+}
+function explain(u,form,noun){const vs=u[1].map(v=>VB[v]).join(' / ');return `<b>${phraseHTML(u,form)}</b> · ${u[0]} takes <b>${vs}</b><br><small>${u[4]}</small>`;}
+function good(form){
+  const u=G.cur.u;G.done++;G.score+=10+(G.streak>=2?5:0);G.streak++;hud();
+  $('field').style.display='';$('field').src='/upapada-art/f2.webp';
+  [523,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.15),i*70));sci('cheer',1400);par('fly',1400);
+  $('msg').innerHTML='✓ '+explain(u,form,G.cur.noun);setTimeout(newRound,2100);
+}
+function bad(){
+  G.lives--;G.streak=0;G.miss.push(G.cur.u);hud();tone(140,.35,'sawtooth',.12);sci('shock',1300);par('side',1300);
+  if(G.lives<=0){G.busy=true;return setTimeout(()=>end(false),1600);}
+}
+function pick(b){
+  if(!G||G.busy||G.state!=='play')return;const s=b.textContent,c=G.cur;
+  if(c.ok.has(s)){
+    G.busy=true;const r=b.getBoundingClientRect(),t=$('slot').getBoundingClientRect();
+    const cl=b.cloneNode(true);cl.classList.add('fly');Object.assign(cl.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});document.body.appendChild(cl);b.style.visibility='hidden';
+    requestAnimationFrame(()=>Object.assign(cl.style,{left:t.left+'px',top:t.top+'px',width:t.width+'px'}));
+    setTimeout(()=>{cl.remove();$('slot').textContent=s;$('slot').className='on';document.querySelector('.mag')?.classList.add('yank');good(s);},460);
+  }else{
+    b.classList.add('bad');const r=b.getBoundingClientRect(),st=$('stage').getBoundingClientRect();
+    const x=(r.left+r.width/2-st.left)/st.width*100,y=(r.top-st.top)/st.height*100;fx('spark',x,y,9);fx('puff',x,y+4,10);
+    document.querySelector('.mag')?.classList.add('shake');setTimeout(()=>document.querySelector('.mag')?.classList.remove('shake'),420);
+    const v=[2,3,4,5,6,7].find(v=>N[c.noun].f[v-1]===s);
+    $('msg').innerHTML=`<span class="no">✗ Repelled!</span> <b>${s}</b> is ${VB[v]||'another case'}; <b>${c.u[0]}</b> pulls ${c.u[1].map(v=>VB[v]).join(' / ')}.`;bad();
+  }
+}
+function pickMag(b){
+  if(!G||G.busy||G.state!=='play')return;const c=G.cur,w=c.ms[+b.dataset.i];
+  if(w===c.u){G.busy=true;b.classList.add('yank');$('slot').className='on';$('up').textContent=w[0];$('phrase').style.flexDirection=w[5]?'row-reverse':'row';good(c.form);}
+  else{b.classList.add('shake');b.style.opacity=.45;b.style.pointerEvents='none';const l=parseFloat(b.style.left);fx('spark',l,30,8);
+    $('msg').innerHTML=`<span class="no">✗ Repelled!</span> <b>${w[0]}</b> pulls ${w[1].map(v=>VB[v]).join(' / ')}, but <b>${c.form}</b> is not that case.`;bad();}
+}
+function start(i){const lv=LV[i];G={i,lv,score:0,done:0,lives:3,streak:0,miss:[],bag:[],ci:(Math.random()*6)|0,state:'play'};
+  $('lvname').innerHTML=`${lv.sa}<small>${DN(i+1)} · ${lv.en}</small>`;$('ov').classList.add('hide');hud();newRound();}
+function end(win){
+  G.state='end';const i=G.i,lv=G.lv;let stars=0;
+  if(lv.endless){SAVE.best=Math.max(SAVE.best||0,G.score);stars=G.done>=30?3:G.done>=15?2:G.done>=6?1:0;}else if(win)stars=G.lives;
+  if(stars>(SAVE.st[i]||0))SAVE.st[i]=stars;if(win&&!lv.endless)SAVE.open=Math.max(SAVE.open||0,i+1);save();
+  const seen=[...new Set(G.miss)].slice(0,8);
+  $('ov').innerHTML=`<div class="card"><div class="in"><div class="res"><img src="/upapada-art/s-${win||stars?'cheer':'shock'}.webp" alt=""><img src="/upapada-art/p-${win||stars?'fly':'side'}.webp" alt="" style="height:90px"></div>
+   <h2>${lv.endless?'अनन्तप्रयोगः':win?'साधु! Every magnet held!':'पुनः प्रयतस्व · Try again'}</h2>
+   <div class="big">${DN(G.score)}</div><div class="stars">${'★'.repeat(stars)}<span style="opacity:.25">${'★'.repeat(3-stars)}</span></div>
+   ${lv.endless?`<p style="text-align:center">${DN(G.done)} correct · best ${DN(SAVE.best)}</p>`:''}
+   ${seen.length?`<p><b>Look again at:</b> ${seen.map(u=>`<b style="font-family:'Noto Serif Devanagari'">${u[0]}</b> (${u[1].map(v=>VB[v]).join('/')})`).join(', ')}</p>`:''}
+   <div class="btns"><button class="btn" data-a="menu">Levels</button><button class="btn" data-a="again">Again</button>${win&&LV[i+1]?`<button class="btn pri" data-a="next">Next level →</button>`:''}</div></div></div>`;
+  $('ov').classList.remove('hide');
+  $('ov').querySelector('[data-a=menu]').onclick=menu;$('ov').querySelector('[data-a=again]').onclick=()=>start(i);const n=$('ov').querySelector('[data-a=next]');if(n)n.onclick=()=>start(i+1);
+}
+function menu(){
+  if(G)G.state='menu';const open=SAVE.open||0;
+  const rows=[2,3,4,5,6,7].map(v=>`<tr><td>${VB[v]}</td><td>${byV(v).map(u=>u[0]).join(', ')}</td></tr>`).join('')+`<tr><td>द्वितीया / तृतीया / पञ्चमी</td><td>विना <small>(पृथक्, नाना too)</small></td></tr>`;
+  $('ov').innerHTML=`<div class="card"><div class="hero"></div><div class="in">
+   <h1>उपपदचुम्बकाः<small>UPAPADA MAGNETS</small></h1>
+   <p>Some words pull the noun beside them into a fixed case, like a magnet: <b>रामेण सह</b>, <b>गुरवे नमः</b>, <b>ग्रामात् बहिः</b>, <b>वृक्षस्य उपरि</b>. This is <b>उपपदविभक्तिः</b>, the case decided by a nearby word rather than by the action. <b>Tap the form that the magnet attracts.</b> A wrong form is repelled! In the reverse rounds, one form waits and you pick the magnet that pulls it.</p>
+   <table class="tbl"><tr><th>विभक्तिः</th><th>उपपदानि</th></tr>${rows}</table>
+   <div class="lvls">${LV.map((l,i)=>`<button class="lv ${i>open?'lock':''}" data-i="${i}"><img src="/upapada-art/${l.ic}.webp" alt=""><div><b>${DN(i+1)} · ${l.sa}</b><small>${l.en}</small></div><span class="st">${i>open?'🔒':'★'.repeat(SAVE.st[i]||0)}</span></button>`).join('')}</div>
+   <p class="cred">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI)</p>
+  </div></div>`;
+  $('ov').classList.remove('hide');$('ov').querySelectorAll('.lv').forEach(b=>b.onclick=()=>start(+b.dataset.i));
+}
+if(matchMedia('(max-width:640px)').matches)$('app').insertBefore($('tiles'),$('msg'));
+$('menuB').onclick=menu;menu();
+window.__UP={U,N,LV,state:()=>G,start,pick,pickMag};
+</script>
+</body>
+</html>
