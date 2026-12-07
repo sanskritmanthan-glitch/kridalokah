@@ -123,6 +123,31 @@ body.playing .chips,body.playing .foot{display:none}
 @media (orientation:landscape) and (min-width:700px){.wrap{max-width:1100px}.main{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;align-items:start}.hall{height:300px}}
 @media (orientation:landscape) and (max-height:520px){.top h1 small{display:none}.ib{height:28px}.hud{margin:2px 0 4px}.hud div{padding:1px 6px}.hud b{display:inline;margin-left:6px;font-size:15px}.hall{height:232px}.pc{min-height:80px}.pc .rt{font-size:19px}.foot,.tip{display:none}.wrap{padding-top:4px}}
 @media (max-width:440px){.top h1 small{display:none}.top a.bk{font-size:0;padding:4px 9px}.top a.bk:before{content:'←';font-size:15px}}
+
+/* ===== painted art kit (ChatGPT artwork) ===== */
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:url(/airport-art/wide.webp) center/cover;opacity:.14;pointer-events:none}
+.hall{background:url(/carousel-art/hall.webp) center/cover;border-color:#d0b07a}
+.belt{border-color:#2b2b30;box-shadow:inset 0 0 0 2px #c9ced8,0 0 0 2px #c9ced8,0 4px 10px #0006}
+.belt:after{border-color:#45454d;opacity:.8}
+.island{background:radial-gradient(circle,#f39a2b88 0 2.5px,#0000 3.5px) 0 0/26px 26px,radial-gradient(circle at 50% 40%,#3f8a4c,#2b6b3a);border:3px solid #d6b47a;color:#fff6dc;text-shadow:0 1px 2px #000a}
+.load{color:#1f2a5c;text-shadow:0 0 3px #fff}
+.bx{background:none!important;box-shadow:none;height:58px;min-width:50px;padding:36px 2px 0}
+.bx:before,.bx:after{display:none!important}
+.bx.small{height:54px;padding-top:33px}.bx.big{height:62px;padding-top:39px}
+.bim{position:absolute;left:50%;top:0;height:38px;width:auto;transform:translateX(-50%);z-index:0;filter:drop-shadow(0 3px 2px #0007);pointer-events:none}
+.bx.small .bim{height:34px}.bx.big .bim{height:42px}
+.bx span{background:#fff8e6;border:1.5px solid #b98a4a;border-radius:5px;box-shadow:0 1px 2px #0005;font-size:12px}
+.bag.sel .bx{outline:none;box-shadow:none}.bag.sel .bim{filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 6px #ffd36b)}
+.chute2{background:#1f2a5c;border-color:#d6b47a}
+.floor{background:url(/carousel-art/hall.webp) center 80%/cover}
+.floor .dIn,.floor .dOut{padding:2px 8px 2px 34px;background-repeat:no-repeat;background-position:3px center;background-size:auto 15px;box-shadow:0 1px 3px #0006}
+.floor .dIn{background-image:url(/carousel-art/gate-arrive.webp)}
+.floor .dOut{background-image:url(/carousel-art/gate-exit.webp)}
+.ppl .pim{height:30px;width:auto;filter:drop-shadow(0 2px 1px #0005)}
+.ppl.n9 .pim{height:22px}.ppl.n27 .pim{height:19px}
+.pc{background:#ffffffb8;border-radius:12px}
+.hero{margin:-16px -16px 10px;height:118px;border-radius:18px 18px 0 0;background:url(/carousel-art/title.webp) center 55%/cover;box-shadow:inset 0 -30px 30px -10px var(--card)}
+.card .hero~.cl{background:#0009;border-radius:50%;width:30px;height:30px;line-height:28px;top:8px;color:#fff}
 </style>
 <script defer src="/shared/notice.js"></script>
 </head>
@@ -138,7 +163,7 @@ body.playing .chips,body.playing .foot{display:none}
  <div class="floor"><span class="dIn">⇢ आगमनम् · from flights</span><span class="dOut">निर्गमः · EXIT ⇢</span><div class="pax" id="pax"></div></div>
  <div class="tip" id="tip">Each party's sign says which forms it is waiting for — one traveller, three, a family of 9 or a tour group of 27. Tap a bag, then the party it belongs to.</div>
  </div></div>
- <div class="foot">© संस्कृतमन्थनम् · Concept: Dr. Mantha Srinivasu · forms by the Vidyut engine (MIT) · <a href="airport.html" style="color:#9fd0ff">✈ Departures</a></div>
+ <div class="foot">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI) · forms by the Vidyut engine (MIT) · <a href="airport.html" style="color:#9fd0ff">✈ Departures</a></div>
 </div>
 <div class="toast" id="toast"></div>
 <div class="modal" id="modal"><div class="card"></div></div>
@@ -174,7 +199,8 @@ function formsOf(r,lak){const p=rootParts(r);return DH[p.dh].f[lak].map(a=>a.map
 // ---- sound
 let AC=null;function beep(f,d,t,v){if(!sv.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t||'sine';o.frequency.value=f;o.connect(g);g.connect(AC.destination);const n=AC.currentTime;g.gain.setValueAtTime(v||.05,n);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.start(n);o.stop(n+d)}catch(e){}}
 const S={ok:()=>{beep(988,.1);setTimeout(()=>beep(1318,.14),90)},no:()=>beep(200,.3,'sawtooth',.06),pick:()=>beep(700,.05,'square',.03),done:()=>{beep(784,.12);setTimeout(()=>beep(988,.12),110);setTimeout(()=>beep(1318,.2),220)}};
-function paxSVG(c){return `<svg viewBox="0 0 14 24"><path d="M2 23v-8a5 5 0 0 1 10 0v8z" fill="${c}"/><circle cx="7" cy="5" r="4.4" fill="#f1c27d" stroke="#7a5530" stroke-width=".6"/><circle cx="5.5" cy="4.6" r=".6" fill="#2a1a0a"/><circle cx="8.5" cy="4.6" r=".6" fill="#2a1a0a"/><path d="M5.3 6.8c1 .9 2.4 .9 3.4 0" stroke="#5a2a0a" stroke-width=".6" fill="none"/></svg>`}
+function paxSVG(c){return `<img class="pim" src="/airport-art/pax${Math.max(0,BODY.indexOf(c))%5}.webp" alt="">`}
+function paxSVG_old(c){return `<svg viewBox="0 0 14 24"><path d="M2 23v-8a5 5 0 0 1 10 0v8z" fill="${c}"/><circle cx="7" cy="5" r="4.4" fill="#f1c27d" stroke="#7a5530" stroke-width=".6"/><circle cx="5.5" cy="4.6" r=".6" fill="#2a1a0a"/><circle cx="8.5" cy="4.6" r=".6" fill="#2a1a0a"/><path d="M5.3 6.8c1 .9 2.4 .9 3.4 0" stroke="#5a2a0a" stroke-width=".6" fill="none"/></svg>`}
 const BODY=['#5f7be0','#e0795f','#4caf8a','#b35fe0','#e0b85f','#5fb8e0','#e05f9a'],BAGC=['#e05f5f','#5f9ae0','#e0b04a','#4caf7a','#a05fe0','#e07a3a','#3ab0b0','#c05f9a'];
 // ---- state
 const JK='journey.v1';function jLoad(){try{return JSON.parse(localStorage.getItem(JK)||'[]').filter(f=>DH[f.dh])}catch(e){return []}}
@@ -224,6 +250,7 @@ function pos(s){const g=geom();let d=((s%1)+1)%1*g.P;const cxL=g.x0+g.r,cxR=g.x1
  if(d<g.st)return {x:cxR-d,y:g.y1};d-=g.st;
  const a=Math.PI/2+d/g.r;return {x:cxL+g.r*Math.cos(a),y:cy+g.r*Math.sin(a)}}
 const BT=['hard','duffel','back','trolley','box','hard','duffel'],BS=['small','','','big'],FC=['#1f6fd1','#e0473a'];
+const BIMG=b=>'/carousel-art/bag-'+({hard:(BAGC.indexOf(b.c)%2?'blue':'saffron'),duffel:'green',back:'purple',trolley:'pink',box:'tan'}[b.ty]||'saffron')+'.webp';
 function chuteS(k){const g=geom();const d=k===0?g.st*.18:2*g.st+Math.PI*g.r-g.st*.18;return d/g.P}
 function spawnBag(s0,ch){const lv=G.lv;let root,lak,i,decoy=false,form;
  const needy=[];G.pax.forEach(p=>{if(p&&!p.leaving)p.rem.forEach(x=>{if(!x.pend)needy.push([p,x])})});
@@ -238,7 +265,7 @@ function unpend(b){G.pax.forEach(p=>{if(!p)return;const x=p.rem.find(y=>y.pend&&
 function slip(k,cs){const b=spawnBag(cs,k);if(!b)return;G.bags=G.bags.filter(x=>x!==b);
  unpend(b);
  G.score-=1;G.slipped++;const q=pos(cs),h=$('hall');const e=document.createElement('div');e.className='slip';e.style.left=(q.x-28)+'px';e.style.top=(q.y-15)+'px';e.style.setProperty('--sx',(k===0?-30:30)+'px');
- e.innerHTML=`<div class="bx ${b.ty}" style="background:${b.c}"><span>${b.form}</span></div>`;h.appendChild(e);setTimeout(()=>e.remove(),1000);
+ e.innerHTML=`<div class="bx ${b.ty}" style="background:${b.c}"><img class="bim" src="${BIMG(b)}" alt=""><span>${b.form}</span></div>`;h.appendChild(e);setTimeout(()=>e.remove(),1000);
  beep(160,.3,'triangle',.06);pa(`🧳 ${b.form} — belt full, the bag slipped off · −1`);pts(e,'−1','r')}
 function bagOwnerOK(b,p){return !!slotFor(p,b.form)}
 function deliver(b,p){const pe=document.querySelector('.pc[data-id="'+p.id+'"]');if(p.leaving)return;
@@ -276,8 +303,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&G.runni
 // ---- render
 function render(){$('sc').textContent=G.score;$('tm').textContent=fmt(G.time);$('tmb').classList.toggle('low',G.time<=30);$('bg').textContent=G.delivered;$('dn').textContent=G.done;
  const h=$('hall');const gg=geom();$('ld').style.width=Math.min(100,100*G.bags.length*80/gg.P)+'%';
- G.bags.forEach(b=>{if(!b.el){const e=document.createElement('div');e.className='bag'+(b.drop?' drop':'');e.innerHTML=`<div class="bx ${b.ty} ${b.sz}" style="background:${b.c}"><span>${b.form}</span>${G.lv.ch>1?`<i class="ft" style="background:${FC[b.ch]}">${b.ch+1}</i>`:''}</div>`;e.style.setProperty('--dx','0px');e.style.setProperty('--dy',(b.ch===1?'-34px':'34px'));e.onclick=()=>tapBag(b);h.appendChild(e);b.el=e}
-  const q=pos(b.s);b.el.style.transform=`translate(${q.x-b.el.offsetWidth/2}px,${q.y-15}px)`;b.el.classList.toggle('sel',G.selB===b.id);
+ G.bags.forEach(b=>{if(!b.el){const e=document.createElement('div');e.className='bag'+(b.drop?' drop':'');e.innerHTML=`<div class="bx ${b.ty} ${b.sz}" style="background:${b.c}"><img class="bim" src="${BIMG(b)}" alt=""><span>${b.form}</span>${G.lv.ch>1?`<i class="ft" style="background:${FC[b.ch]}">${b.ch+1}</i>`:''}</div>`;e.style.setProperty('--dx','0px');e.style.setProperty('--dy',(b.ch===1?'-34px':'34px'));e.onclick=()=>tapBag(b);h.appendChild(e);b.el=e}
+  const q=pos(b.s);b.el.style.transform=`translate(${q.x-b.el.offsetWidth/2}px,${q.y-34}px)`;b.el.classList.toggle('sel',G.selB===b.id);
   if(b.loops&&!b.lpS){b.lpS=b.loops}if(b.loops>=2&&!b.el.querySelector('.lp')){const t=document.createElement('i');t.className='lp';t.textContent='!';b.el.appendChild(t)}})}
 function partyHTML(p,newId){const n=p.size,fig=Math.min(n,n===27?7:9);
  const people=(n===27?'<span class="flag">🚩</span>':'')+Array.from({length:fig},(_,k)=>paxSVG(BODY[(p.id+k)%BODY.length])).join('')+(n===27?'<span class="cnt">×27</span>':'');
@@ -292,7 +319,7 @@ function pa(m,say){$('pa').innerHTML='<span>🔊 '+m+'</span>';if(say)speak(say)
 function pts(el,txt,c){if(!el)return;const r=el.getBoundingClientRect();const d=document.createElement('div');d.className='pts '+c;d.textContent=txt;d.style.left=(r.left+r.width/2)+'px';d.style.top=(r.top+r.height/3)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1200)}
 // ---- modals
 function modal(html){const m=$('modal');m.querySelector('.card').innerHTML=html;m.classList.add('show');m.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{m.classList.remove('show');const a=b.dataset.x;if(a==='start')start();if(a==='again'){newGame();intro()}if(a==='next'){L=Math.min(L+1,LV.length-1);sv.cur=L;save();levels();newGame();intro()}if(a==='intro')intro()})}
-function intro(){const lv=curLV();modal(`<button class="cl" data-x="">×</button><h2>${lv.journey?'':'स्तरः '+(L+1)+' · '}${lv.t}</h2><div style="color:var(--mut)">${lv.e}</div>
+function intro(){const lv=curLV();modal(`<div class="hero"></div><button class="cl" data-x="">×</button><h2>${lv.journey?'':'स्तरः '+(L+1)+' · '}${lv.t}</h2><div style="color:var(--mut)">${lv.e}</div>
  <div class="lvinfo">Roots: <span class="sk">${lv.roots.map(rootLabel).join(', ')}</span><br>Lakāras: <span class="sk">${lv.lak.map(l=>LAKN[l]).join(', ')}</span></div>
  <div style="font-size:12.5px;color:#cfd3f5">⏱ 5 min · right bag +1 · wrong −2 · a party leaves when it has all its bags: single +1, three +2, family of 9 +5, tour group of 27 +15 · a bag left 3 rounds goes to Lost & Found (−1)${lv.decoy?' · some bags belong to nobody here — let them ride':''}${lv.ch>1?' · <b>two flights unload at once</b> (✈1 and ✈2 भारोद्गमौ)':''}${lv.slip?' · <b>keep the belt clear</b>: if the भारोद्गमः finds no space, the bag slips off the belt (−1)':''}.<br>★ ${lv.tg[0]} · ★★ ${lv.tg[1]} · ★★★ ${lv.tg[2]}${sv.best[L]!=null?' · best: '+sv.best[L]:''}</div>
  <div class="btns"><button class="btn" id="hh">How to play</button><button class="btn pri" data-x="start">🧳 Start</button></div>`);$('hh').onclick=help}
