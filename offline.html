@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saved games · क्रीडालोकः</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0b0d26"><link rel="apple-touch-icon" href="/app/apple-touch-icon.png"><script defer src="/shared/app.js"></script>
+<style>
+:root{--ink:#eef0ff;--muted:#aab0d8;--line:#2a3170;--gold:#ffd76b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#0b0d26;color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif}
+.top{display:flex;justify-content:center;padding:12px;border-bottom:1px solid #ffffff12}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
+.logo img{width:30px;height:30px;border-radius:9px}
+.logo b{font-size:20px}
+main{max-width:760px;margin:0 auto;padding:22px 16px 40px}
+h1{font-size:22px;margin:0 0 6px}
+p{color:var(--muted);margin:.4em 0}
+.st{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12.5px;border:1px solid var(--line);margin-bottom:10px}
+.st.off{color:#ffb3a8;border-color:#7a3040}.st.on{color:#8fe0a0;border-color:#2f6a40}
+ul{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+li a{display:block;padding:12px 14px;background:#121738;border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none}
+li a:hover{border-color:var(--gold)}
+li small{display:block;color:var(--muted);font-size:12px}
+.empty{padding:18px;border:1px dashed var(--line);border-radius:14px}
+.btn{display:inline-block;margin-top:8px;padding:9px 16px;border-radius:12px;background:var(--gold);color:#120c2a;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="/"><img src="/app/icon-96.png" alt=""><b>क्रीडालोकः</b></a></header>
+<main>
+  <span class="st" id="st"></span>
+  <h1>Saved games</h1>
+  <p>Every game you open is saved on this device and can be played again without a connection. Your stars and progress stay on this device too.</p>
+  <ul id="list"></ul>
+  <a class="btn" href="/">All games</a>
+</main>
+<script>
+"use strict";
+function status(){const s=document.getElementById("st");s.className="st "+(navigator.onLine?"on":"off");s.textContent=navigator.onLine?"Online":"Offline: showing the games saved on this device";}
+addEventListener("online",status);addEventListener("offline",status);status();
+(async()=>{
+  const list=document.getElementById("list");
+  if(!("caches" in window)){list.innerHTML='<li class="empty">This browser cannot save games for offline play.</li>';return;}
+  const out=[],seen=new Set();
+  for(const name of ["kl-games"]){
+    const c=await caches.open(name);
+    for(const req of await c.keys()){
+      const u=new URL(req.url),p=u.pathname;if(u.origin!==location.origin)continue;
+      if(/\.(webp|png|jpe?g|svg|js|css|json|mp3|ogg|woff2?)$/i.test(p)||p==="/"||p.startsWith("/offline"))continue;
+      const key=p.replace(/(\/index)?\.html$/,"").replace(/\/$/,"");if(seen.has(key))continue;
+      const res=await c.match(req);const ct=res&&res.headers.get("content-type")||"";if(!ct.includes("html"))continue;
+      seen.add(key);
+      const m=(await res.text()).match(/<title>([^<]*)<\/title>/i);
+      const t=(m?m[1]:p).split(/\s*·\s*/).filter(x=>!/^(Krīḍālokaḥ|क्रीडालोकः|Sanskrit Manthan|Sanskrit grammar games)$/i.test(x.trim()));
+      out.push({href:p,sa:t[0],en:t.slice(1).join(" · ")});
+    }
+  }
+  out.sort((a,b)=>(a.en||a.sa).localeCompare(b.en||b.sa));
+  const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  list.innerHTML=out.length?out.map(g=>`<li><a href="${esc(g.href)}">${esc(g.sa)}${g.en?`<small>${esc(g.en)}</small>`:""}</a></li>`).join("")
+    :'<li class="empty">No games saved yet. Open any game while online and it will be kept here.</li>';
+})();
+</script>
+</body>
+</html>
