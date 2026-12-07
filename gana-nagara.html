@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="sa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>गणनगरम् · Gaṇa Nagara · क्रीडालोकः</title>
+<meta name="description" content="Gaṇa Nagara: travellers arrive at the city gate carrying a dhātu and its present form. Send each one to its district, one of the ten verb classes (gaṇas), and light up its vikaraṇa.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@600;800&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<!-- Concept and game design (c) Dr. Mantha Srinivasu. Game engine and code by Claude (Anthropic); artwork by ChatGPT (OpenAI). Dhātu list and forms: Vidyut engine (MIT licence). -->
+<script defer src="/shared/notice.js"></script>
+<style>
+:root{--ink:#3a2410;--card:#fff8ec}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:Inter,'Noto Serif Devanagari',sans-serif;color:#fff;user-select:none;background:#2f4a1a;min-height:100vh}
+#app{max-width:1100px;margin:0 auto;padding:6px 8px 16px}
+#hud{display:flex;align-items:center;gap:8px;padding:4px 0 8px}
+#hud a,#hud button,.pill{border:0;background:#2a1a0ad8;color:#fff;border-radius:12px;height:36px;min-width:36px;padding:0 10px;font:700 14px Inter;display:flex;align-items:center;justify-content:center;text-decoration:none}
+#lvname{font:800 16px 'Noto Serif Devanagari';line-height:1.15;background:#2a1a0ad8;padding:4px 10px;border-radius:12px}
+#lvname small{display:block;font:600 11px Inter;opacity:.85}
+@media(max-width:480px){#lvname small{display:none}}
+.sp{flex:1}#hearts i{opacity:.3;font-style:normal}
+#ticket{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff8ecf2;color:var(--ink);border-radius:16px;padding:6px 14px;box-shadow:0 6px 14px #0007;margin-bottom:8px}
+#ticket img{height:58px}
+#ticket .f{font:800 clamp(26px,7vw,38px) 'Noto Serif Devanagari';color:#8a3a0a;line-height:1.1}
+#ticket .r{font:700 13px 'Noto Serif Devanagari';color:#6a4a2a}
+#ticket .r small{font:600 11px Inter;color:#8a7a6a}
+#map{position:relative;width:min(100%,calc((100vh - 200px)*1.5));margin:0 auto;aspect-ratio:1536/1024;background:url(/gana-art/map.webp) center/100% 100% no-repeat;border-radius:14px;box-shadow:0 10px 24px #0009;overflow:hidden}
+.dist{position:absolute;width:13%;transform:translate(-50%,-62%);border:0;background:none;padding:0;cursor:pointer;transition:transform .15s,filter .2s}
+.dist img.b{width:100%;display:block;filter:drop-shadow(0 4px 4px #0007)}
+.dist .sg{position:absolute;left:50%;bottom:-2%;transform:translateX(-50%);width:62%;aspect-ratio:242/140;background:url(/gana-art/sign.webp) center/100% 100% no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink);font:800 clamp(7px,1.5vw,14px)/1.05 'Noto Serif Devanagari'}
+.dist .sg small{font:700 clamp(6px,1.1vw,11px) 'Noto Serif Devanagari';color:#8a3a0a}
+.dist.on .sg{background-image:url(/gana-art/sign-on.webp)}.dist.bad .sg{background-image:url(/gana-art/sign-bad.webp);color:#fff}
+.dist:hover{transform:translate(-50%,-64%) scale(1.05)}
+.dist.off{filter:grayscale(.85) brightness(.75);pointer-events:none}
+#gate{position:absolute;left:50.5%;bottom:-1%;width:17%;transform:translateX(-50%);pointer-events:none}
+#trav{position:absolute;width:5.5%;transform:translate(-50%,-90%);transition:left 1s ease-in-out,top 1s ease-in-out;pointer-events:none;z-index:5;filter:drop-shadow(0 3px 3px #0008)}
+.puff{position:absolute;width:8%;transform:translate(-50%,-50%);pointer-events:none;z-index:6;animation:fade .9s forwards}@keyframes fade{to{opacity:0;transform:translate(-50%,-90%) scale(1.4)}}
+.coin{position:absolute;width:4%;transform:translate(-50%,-50%);pointer-events:none;z-index:6;animation:rise 1s forwards}@keyframes rise{to{opacity:0;transform:translate(-50%,-260%)}}
+#guide{position:absolute;right:1%;bottom:1%;height:34%;pointer-events:none;z-index:4;filter:drop-shadow(0 4px 6px #0008)}
+#btns{display:grid;max-width:760px;margin-left:auto;margin-right:auto;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:8px}
+@media(min-width:900px){#btns{display:none}}
+#btns button{border:0;border-radius:10px;background:#fff8ecee;color:var(--ink);font:800 13px 'Noto Serif Devanagari';padding:6px 2px;line-height:1.1}
+#btns button small{display:block;font:700 10.5px 'Noto Serif Devanagari';color:#8a3a0a}
+#btns button.off{opacity:.35;pointer-events:none}
+.msg{max-width:860px;margin-left:auto;margin-right:auto;min-height:44px;background:#2a1a0ae0;border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.5;text-align:center;margin-top:8px}
+.msg b{color:#ffd76a;font-family:'Noto Serif Devanagari';font-size:16px}.msg .no{color:#ffb3a8}.msg small{opacity:.85}
+/* overlay */
+#ov{position:fixed;inset:0;z-index:40;display:flex;justify-content:center;align-items:flex-start;background:#1a2a0acc;overflow:auto;padding:14px}
+#ov.hide{display:none}
+.card{background:var(--card);color:var(--ink);border-radius:20px;max-width:660px;width:100%;padding:0 0 16px;box-shadow:0 20px 50px #0009;overflow:hidden;margin:auto}
+.card .hero{aspect-ratio:16/8;background:url(/gana-art/title.webp) center 45%/cover}
+.card .in{padding:12px 18px 0}
+.card h1{margin:0;font:800 30px 'Noto Serif Devanagari';color:#3a6a1a}.card h1 small{display:block;font:700 13px Inter;letter-spacing:2px;color:#c67a12}
+.card h2{margin:6px 0 4px;font:800 24px 'Noto Serif Devanagari';color:#3a6a1a;text-align:center}
+.card p{margin:6px 0;font-size:14px;line-height:1.55;color:#4a4030}
+.lvls{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}
+@media(max-width:460px){.lvls{grid-template-columns:1fr}}
+.lv{display:flex;align-items:center;gap:8px;text-align:left;border:2px solid #dde8c8;background:#fff;border-radius:14px;padding:8px;font:inherit;color:var(--ink);cursor:pointer}
+.lv img{height:38px;width:38px;object-fit:contain}.lv b{display:block;font:800 16px 'Noto Serif Devanagari'}.lv small{font-size:11.5px;color:#6a6050;line-height:1.3;display:block}
+.lv .st{margin-left:auto;font-size:13px;color:#d49a00;white-space:nowrap}
+.lv.lock{opacity:.45;pointer-events:none}
+.btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.btn{border:0;border-radius:14px;padding:11px 20px;font:800 16px Inter;background:#ecf2dc;color:#3a6a1a;cursor:pointer}
+.btn.pri{background:linear-gradient(#ffb43a,#e0800a);color:#fff;box-shadow:0 4px 0 #a05a08}
+.big{font:800 40px Inter;color:#3a6a1a;text-align:center;margin:4px 0}
+.stars{text-align:center;font-size:34px;letter-spacing:6px;color:#e0a526}
+.res{display:flex;justify-content:center;align-items:flex-end;gap:6px;margin-top:10px}.res img{height:110px}
+.tbl{font-size:13px;border-collapse:collapse;width:100%;margin:6px 0}.tbl td,.tbl th{border:1px solid #e0e8d0;padding:3px 6px;font-family:'Noto Serif Devanagari'}.tbl th{background:#eef4e2}
+.cred{font-size:11.5px!important;color:#9a8470!important;text-align:center;margin-top:14px!important}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="hud">
+    <a href="/" title="All games">←</a>
+    <div id="lvname">गणनगरम्<small>Gaṇa Nagara</small></div>
+    <span class="sp"></span>
+    <div class="pill" id="hearts"></div>
+    <div class="pill" id="score">०</div>
+    <button id="menuB" title="Levels">☰</button>
+  </div>
+  <div id="ticket"></div>
+  <div id="map"><img id="gate" src="/gana-art/gate-open.webp" alt=""><img id="trav" src="/gana-art/t0.webp" alt=""><img id="guide" src="/gana-art/gd-read.webp" alt=""></div>
+  <div id="btns"></div>
+  <div class="msg" id="msg"></div>
+</div>
+<div id="ov"></div>
+<script>
+'use strict';
+const DH=[[1,"भू","सत्तायाम्","भवति"],[1,"पठँ","व्यक्तायां वाचि","पठति"],[1,"गमॢँ","गतौ","गच्छति"],[1,"वदँ","व्यक्तायां वाचि","वदति"],[1,"डुपचँष्","पाके","पचति"],[1,"णीञ्","प्रापणे","नयति"],[1,"जि","जये","जयति"],[1,"स्मृ","आध्याने","स्मरति"],[1,"पा","पाने","पिबति"],[1,"ष्ठा","गतिनिवृत्तौ","तिष्ठति"],[2,"अदँ","भक्षणे","अत्ति"],[2,"असँ","भुवि","अस्ति"],[2,"इण्","गतौ","एति"],[2,"या","प्रापणे","याति"],[2,"ष्टुञ्","स्तुतौ","स्तौति"],[2,"ब्रूञ्","व्यक्तायां वाचि","ब्रवीति"],[2,"रुदिँर्","अश्रुविमोचने","रोदिति"],[2,"ञिष्वपँ","शये","स्वपिति"],[2,"हनँ","हिंसागत्योः","हन्ति"],[2,"विदँ","ज्ञाने","वेत्ति"],[2,"शीङ्","स्वप्ने","शेते"],[2,"आसँ","उपवेशने","आस्ते"],[3,"हु","दानादानयोः आदाने प्रीणने च","जुहोति"],[3,"डुदाञ्","दाने","ददाति"],[3,"डुधाञ्","धारणपोषणयोः","दधाति"],[3,"ञिभी","भये","बिभेति"],[3,"डुभृञ्","धारणपोषणयोः","बिभर्ति"],[3,"ओँहाक्","त्यागे","जहाति"],[4,"दिवुँ","क्रीडाविजिगीषाव्यवहारद्युतिस्तुतिमोदमदस्वप्नकान्तिगतिषु","दीव्यति"],[4,"नृतीँ","गात्रविक्षेपे","नृत्यति"],[4,"णशँ","अदर्शने","नश्यति"],[4,"कुपँ","क्रोधे","कुप्यति"],[4,"तुषँ","प्रीतौ","तुष्यति"],[4,"क्रुधँ","क्रोधे","क्रुध्यति"],[4,"पुषँ","पुष्टौ","पुष्यति"],[4,"शमुँ","उपशमे","शाम्यति"],[4,"मनँ","ज्ञाने","मन्यते"],[4,"जनीँ","प्रादुर्भावे","जायते"],[5,"षुञ्","अभिषवे","सुनोति"],[5,"आपॢँ","व्याप्तौ","आप्नोति"],[5,"शकॢँ","शक्तौ","शक्नोति"],[5,"चिञ्","चयने","चिनोति"],[5,"वृञ्","वरणे","वृणोति"],[6,"तुदँ","व्यथने","तुदति"],[6,"लिखँ","अक्षरविन्यासे","लिखति"],[6,"स्पृशँ","संस्पर्शने","स्पृशति"],[6,"इषुँ","इच्छायाम्","इच्छति"],[6,"विशँ","प्रवेशने","विशति"],[6,"मुचॢँ","मोक्षणे","मुञ्चति"],[6,"सृजँ","विसर्गे","सृजति"],[6,"क्षिपँ","प्रेरणे","क्षिपति"],[6,"प्रछँ","ज्ञीप्सायाम्","पृच्छति"],[7,"रुधिँर्","आवरणे","रुणद्धि"],[7,"भिदिँर्","विदारणे","भिनत्ति"],[7,"छिदिँर्","द्वैधीकरणे","छिनत्ति"],[7,"युजिँर्","योगे","युनक्ति"],[7,"भुजँ","पालनाभ्यवहारयोः","भुनक्ति"],[7,"पिषॢँ","सञ्चूर्णने हिंसायाम् च","पिनष्टि"],[7,"हिसिँ","हिंसायाम्","हिनस्ति"],[8,"तनुँ","विस्तारे","तनोति"],[8,"डुकृञ्","करणे","करोति"],[8,"मनुँ","अवबोधने","मनुते"],[8,"षणुँ","दाने","सनोति"],[9,"डुक्रीञ्","द्रव्यविनिमये","क्रीणाति"],[9,"ज्ञा","अवबोधने","जानाति"],[9,"ग्रहँ","उपादाने","गृह्णाति"],[9,"बन्धँ","बन्धने","बध्नाति"],[9,"अशँ","भोजने","अश्नाति"],[9,"पूञ्","पवने","पुनाति"],[9,"लूञ्","छेदने","लुनाति"],[10,"चुरँ","स्तेये","चोरयति"],[10,"कथ","वाक्यप्रबन्धे","कथयति"],[10,"गण","सङ्ख्याने","गणयति"],[10,"चितिँ","स्मृत्याम्","चिन्तयति"],[10,"पूजँ","पूजायाम्","पूजयति"],[10,"भक्षँ","अदने","भक्षयति"],[10,"तडँ","आघाते","ताडयति"],[10,"रच","प्रतियत्ने","रचयति"]]; // [gaṇa, upadeśa, meaning, present 3sg]
+const GN={1:['भ्वादिः','शप्','अ','कर्तरि शप् (३.१.६८)'],2:['अदादिः','लुक्','—','अदिप्रभृतिभ्यः शपः (२.४.७२): शप् is dropped'],3:['जुहोत्यादिः','श्लुः','— (doubling)','जुहोत्यादिभ्यः श्लुः (२.४.७५): शप् dropped, root doubled'],
+ 4:['दिवादिः','श्यन्','य','दिवादिभ्यः श्यन् (३.१.६९)'],5:['स्वादिः','श्नु','नु','स्वादिभ्यः श्नुः (३.१.७३)'],6:['तुदादिः','श','अ (no guṇa)','तुदादिभ्यः शः (३.१.७७)'],
+ 7:['रुधादिः','श्नम्','न inside the root','रुधादिभ्यः श्नम् (३.१.७८)'],8:['तनादिः','उ','उ','तनादिकृञ्भ्य उः (३.१.७९)'],9:['क्र्यादिः','श्ना','ना','क्र्यादिभ्यः श्ना (३.१.८१)'],10:['चुरादिः','णिच्','अय','… चुरादिभ्यो णिच् (३.१.२५)']};
+/* plots on the map (percent of width/height), gaṇa 1–5 top row, 6–10 bottom row */
+const PLOT={1:[22,29],2:[36.7,29.1],3:[51.4,29],4:[65.9,29.1],5:[80.4,29.3],6:[21.9,52.5],7:[36.8,52.4],8:[51.5,52.4],9:[66.5,52.5],10:[81.3,52.5]};
+const GATE=[50.5,90];
+const LV=[
+ {sa:'अ-विकरणाः',en:'भ्वादि, दिवादि, तुदादि, चुरादि: four look-alikes',gs:[1,4,6,10],n:10},
+ {sa:'नु-ना-उ',en:'स्वादि, तनादि, क्र्यादि (with भ्वादि)',gs:[5,8,9,1],n:10},
+ {sa:'लुक् श्लु श्नम्',en:'अदादि, जुहोत्यादि, रुधादि (with भ्वादि)',gs:[2,3,7,1],n:10},
+ {sa:'दश गणाः',en:'All ten districts',gs:[1,2,3,4,5,6,7,8,9,10],n:14},
+ {sa:'रूपमात्रम्',en:'Only the form is shown: find its district',gs:[1,2,3,4,5,6,7,8,9,10],n:14,hide:1},
+ {sa:'अनन्तं नगरम्',en:'Endless city',gs:[1,2,3,4,5,6,7,8,9,10],n:Infinity,endless:1,hide:1}
+];
+const $=id=>document.getElementById(id),rnd=a=>a[(Math.random()*a.length)|0],DN=n=>String(n).replace(/\d/g,d=>'०१२३४५६७८९'[d]);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const SAVE=(()=>{try{return JSON.parse(localStorage.getItem('kl-gana')||'{}')}catch(e){return{}}})();SAVE.st=SAVE.st||{};
+const save=()=>{try{localStorage.setItem('kl-gana',JSON.stringify(SAVE))}catch(e){}};
+let AC=null;function tone(f,d,type='sine',v=.13){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d);}catch(e){}}
+let G=null;
+function gd(p,ms){$('guide').src='/gana-art/gd-'+p+'.webp';clearTimeout(gd.t);if(ms)gd.t=setTimeout(()=>$('guide').src='/gana-art/gd-read.webp',ms);}
+function hud(){$('score').textContent=DN(G.score);$('hearts').innerHTML='♥'.repeat(Math.max(0,G.lives))+'<i>'+'♥'.repeat(Math.max(0,3-G.lives))+'</i>';}
+function build(){
+  const map=$('map');map.querySelectorAll('.dist,.puff,.coin').forEach(e=>e.remove());
+  for(let g=1;g<=10;g++){const [x,y]=PLOT[g];const b=document.createElement('button');b.className='dist'+(G.lv.gs.includes(g)?'':' off');b.dataset.g=g;b.style.left=x+'%';b.style.top=y+'%';
+    b.innerHTML=`<img class="b" src="/gana-art/d${g}.webp" alt=""><span class="sg">${GN[g][0]}<small>${DN(g)}</small></span>`;b.onclick=()=>send(g);map.appendChild(b);}
+  $('btns').innerHTML=Object.keys(GN).map(g=>`<button data-g="${g}" class="${G.lv.gs.includes(+g)?'':'off'}">${GN[g][0]}<small>${DN(g)}</small></button>`).join('');
+  $('btns').querySelectorAll('button').forEach(b=>b.onclick=()=>send(+b.dataset.g));
+}
+function place(x,y){const t=$('trav');t.style.left=x+'%';t.style.top=y+'%';}
+function round(){
+  if(G.done>=G.lv.n)return end(true);
+  if(!G.bag.length)G.bag=shuffle(DH.filter(d=>G.lv.gs.includes(d[0])));const it=G.bag.pop();G.cur=it;G.busy=false;
+  document.querySelectorAll('.dist').forEach(d=>d.classList.remove('on','bad'));
+  const t=$('trav');t.style.transition='none';place(...GATE);t.src='/gana-art/t'+((Math.random()*8)|0)+'.webp';void t.offsetWidth;t.style.transition='';
+  $('ticket').innerHTML=`<img src="${t.src}" alt=""><div><div class="f">${it[3]}</div><div class="r">${G.lv.hide?'<small>which district?</small>':`√${it[1]} · ${it[2]} <small>· present, 3rd sg</small>`}</div></div>`;
+  $('msg').innerHTML='Send the traveller to the district of this verb’s gaṇa.';gd('read');
+}
+function send(g){
+  if(!G||G.busy||G.state!=='play')return;G.busy=true;const it=G.cur,[x,y]=PLOT[g],d=document.querySelector(`.dist[data-g="${g}"]`);
+  place(x,y+4);tone(500,.08);
+  setTimeout(()=>{
+    if(g===it[0]){
+      d.classList.add('on');G.done++;G.score+=10;hud();[660,880,1175].forEach((f,i)=>setTimeout(()=>tone(f,.15),i*80));gd('cheer',1300);
+      const c=document.createElement('img');c.className='coin';c.src='/gana-art/coin-g.webp';c.style.left=x+'%';c.style.top=(y-6)+'%';$('map').appendChild(c);setTimeout(()=>c.remove(),1100);
+      $('msg').innerHTML=`✓ <b>√${it[1]} → ${it[3]}</b> lives in <b>${GN[g][0]}</b> · vikaraṇa <b>${GN[g][1]}</b> (${GN[g][2]})<br><small>${GN[g][3]}</small>`;
+      setTimeout(round,1900);
+    }else{
+      d.classList.add('bad');G.lives--;G.miss.push(it);tone(150,.35,'triangle',.18);gd('puzzled',1300);
+      const p=document.createElement('img');p.className='puff';p.src='/gana-art/puff.webp';p.style.left=x+'%';p.style.top=y+'%';$('map').appendChild(p);setTimeout(()=>p.remove(),950);
+      $('msg').innerHTML=`<span class="no">✗ Not ${GN[g][0]}.</span> <b>${it[3]}</b> (√${it[1]}) is a <b>${GN[it[0]][0]}</b> verb · vikaraṇa ${GN[it[0]][1]}.`;hud();
+      setTimeout(()=>{const [cx,cy]=PLOT[it[0]];place(cx,cy+4);document.querySelector(`.dist[data-g="${it[0]}"]`).classList.add('on');},700);
+      if(G.lives<=0)return setTimeout(()=>end(false),1500);
+      setTimeout(round,2600);
+    }
+  },1000);
+}
+function start(i){const lv=LV[i];G={i,lv,score:0,done:0,lives:3,miss:[],bag:[],state:'play'};$('lvname').innerHTML=`${lv.sa}<small>${DN(i+1)} · ${lv.en}</small>`;$('ov').classList.add('hide');build();hud();round();}
+function end(win){
+  G.state='end';const i=G.i,lv=G.lv;let stars=0;
+  if(lv.endless){SAVE.best=Math.max(SAVE.best||0,G.score);stars=G.done>=30?3:G.done>=15?2:G.done>=6?1:0;}else if(win)stars=G.lives;
+  if(stars>(SAVE.st[i]||0))SAVE.st[i]=stars;if(win&&!lv.endless)SAVE.open=Math.max(SAVE.open||0,i+1);save();
+  const seen=[...new Map(G.miss.map(m=>[m[3],m])).values()].slice(0,8);
+  $('ov').innerHTML=`<div class="card"><div class="in"><div class="res"><img src="/gana-art/gd-${win||stars?'cheer':'puzzled'}.webp" alt=""><img src="/gana-art/pouch.webp" alt="" style="height:70px"></div>
+   <h2>${lv.endless?'अनन्तं नगरम्':win?'साधु! Every traveller is home!':'पुनः प्रयतस्व · Try again'}</h2>
+   <div class="big">${DN(G.score)}</div><div class="stars">${'★'.repeat(stars)}<span style="opacity:.25">${'★'.repeat(3-stars)}</span></div>
+   ${lv.endless?`<p style="text-align:center">${DN(G.done)} travellers · best ${DN(SAVE.best)}</p>`:''}
+   ${seen.length?`<p><b>Look again at:</b> ${seen.map(m=>`<b style="font-family:'Noto Serif Devanagari'">${m[3]}</b> (${GN[m[0]][0]})`).join(', ')}</p>`:''}
+   <div class="btns"><button class="btn" data-a="menu">Levels</button><button class="btn" data-a="again">Again</button>${win&&LV[i+1]?`<button class="btn pri" data-a="next">Next level →</button>`:''}</div></div></div>`;
+  $('ov').classList.remove('hide');
+  $('ov').querySelector('[data-a=menu]').onclick=menu;$('ov').querySelector('[data-a=again]').onclick=()=>start(i);const n=$('ov').querySelector('[data-a=next]');if(n)n.onclick=()=>start(i+1);
+}
+function menu(){
+  if(G)G.state='menu';const open=SAVE.open||0,ic=['d1','d5','d7','i-map','i-compass','i-trophy'];
+  $('ov').innerHTML=`<div class="card"><div class="hero"></div><div class="in">
+   <h1>गणनगरम्<small>GAṆA NAGARA</small></h1>
+   <p>The walled city has ten districts, one for each <b>gaṇa</b> of the Dhātupāṭha. Travellers arrive at the gate carrying a dhātu and its present form (भवति, अत्ति, जुहोति, दीव्यति, सुनोति, तुदति, रुणद्धि, तनोति, क्रीणाति, चोरयति …). <b>Tap the district where the verb belongs.</b> Its sign lights up with the vikaraṇa that marks the gaṇa. Look at the form: what comes between the root and ति tells you the way home.</p>
+   <table class="tbl"><tr><th>गणः</th><th>विकरणः</th><th>e.g.</th></tr>${Object.entries(GN).map(([g,v])=>`<tr><td>${DN(g)} · ${v[0]}</td><td>${v[1]} (${v[2]})</td><td>${(DH.find(d=>d[0]==g)||[])[3]||''}</td></tr>`).join('')}</table>
+   <div class="lvls">${LV.map((l,i)=>`<button class="lv ${i>open?'lock':''}" data-i="${i}"><img src="/gana-art/${ic[i]}.webp" alt=""><div><b>${DN(i+1)} · ${l.sa}</b><small>${l.en}</small></div><span class="st">${i>open?'🔒':'★'.repeat(SAVE.st[i]||0)}</span></button>`).join('')}</div>
+   <p class="cred">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI) · dhātus and forms from the Vidyut engine (MIT)</p>
+  </div></div>`;
+  $('ov').classList.remove('hide');$('ov').querySelectorAll('.lv').forEach(b=>b.onclick=()=>start(+b.dataset.i));
+}
+$('menuB').onclick=menu;menu();
+window.__GN={DH,LV,state:()=>G,start,send};
+</script>
+</body>
+</html>
