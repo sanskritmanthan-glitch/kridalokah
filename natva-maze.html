@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="sa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>णत्व-षत्व-भूलभुलैया · Ṇatva-Ṣatva Maze · क्रीडालोकः</title>
+<meta name="description" content="Ṇatva-Ṣatva Maze: walk a palace garden maze and at every gate choose the right door: न or ण, स or ष, by the rules of the Aṣṭādhyāyī (8.4.1–2, 8.3.57–65).">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@600;800&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<!-- Concept and game design (c) Dr. Mantha Srinivasu. Game engine and code by Claude (Anthropic); artwork by ChatGPT (OpenAI). -->
+<script defer src="/shared/notice.js"></script>
+<style>
+:root{--ink:#3a2410;--card:#fff8ec}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:Inter,'Noto Serif Devanagari',sans-serif;color:#fff;user-select:none;background:#2f4a1e url(/maze-art/hedge.webp) 0 0/180px}
+#hud{position:fixed;left:0;right:0;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:8px 10px}
+#hud a,#hud button,.pill{border:0;background:#2a1a0ad0;color:#fff;border-radius:12px;height:36px;min-width:36px;padding:0 10px;font:700 14px Inter;display:flex;align-items:center;justify-content:center;text-decoration:none}
+#lvname{font:800 16px 'Noto Serif Devanagari';line-height:1.15;background:#2a1a0ad0;padding:4px 10px;border-radius:12px}
+#lvname small{display:block;font:600 11px Inter;opacity:.85}
+@media(max-width:480px){#lvname small{display:none}}
+.sp{flex:1}#hearts i{opacity:.3;font-style:normal}
+#cv{position:fixed;left:0;top:52px;display:block}
+#gp{position:fixed;left:0;right:0;bottom:0;z-index:25;display:none;flex-direction:column;align-items:center;padding:8px 10px 12px;background:linear-gradient(#0000,#1a120ae6 22%)}
+#gp.on{display:flex}
+#word{background:#fff8ecf5;color:var(--ink);border-radius:16px;padding:8px 18px;text-align:center;box-shadow:0 6px 16px #0007;margin-bottom:6px;max-width:94vw}
+#word .w{font:800 clamp(26px,6vw,36px) 'Noto Serif Devanagari';letter-spacing:1px}
+#word .w i{font-style:normal;color:#c0620a}
+#word small{display:block;font:600 12.5px Inter;color:#7a5a3a}
+#gate{position:relative;width:min(78vw,33vh,300px);aspect-ratio:1}
+#gate img.g{width:100%;height:100%;filter:drop-shadow(0 8px 14px #000a)}
+.plq{position:absolute;width:21%;aspect-ratio:1;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;font:800 clamp(26px,7vw,40px) 'Noto Serif Devanagari';color:var(--ink);background:center/100% 100% no-repeat}
+.plq.l{left:33.4%;top:32%}.plq.r{left:66.8%;top:32%}
+.plq.gold{background-image:url(/maze-art/pl-gold.webp)}.plq.ok{background-image:url(/maze-art/pl-ok.webp)}.plq.bad{background-image:url(/maze-art/pl-bad.webp)}
+.door{position:absolute;top:48%;height:50%;width:30%;border:0;background:none;cursor:pointer;border-radius:40% 40% 4px 4px}
+.door.l{left:19%}.door.r{left:52%}
+.door:hover{box-shadow:inset 0 0 0 3px #ffd36b99}
+#de{position:absolute;inset:0;display:none;align-items:flex-end;justify-content:center;gap:4px;pointer-events:none}
+#de img{height:36%;filter:drop-shadow(0 4px 6px #0009)}
+#whyrow{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:6px;flex-wrap:wrap}
+#why{min-height:40px;max-width:min(94vw,560px);text-align:center;font-size:14px;line-height:1.45;background:#2a1a0ad9;border-radius:12px;padding:6px 12px}
+#why b{color:#ffd76a;font-family:'Noto Serif Devanagari'}#why .no{color:#ffb3a8}
+#go{display:none;white-space:nowrap}
+/* overlay */
+#ov{position:fixed;inset:0;z-index:40;display:flex;justify-content:center;align-items:flex-start;background:#1a2a10cc;overflow:auto;padding:14px}
+#ov.hide{display:none}
+.card{background:var(--card);color:var(--ink);border-radius:20px;max-width:620px;width:100%;padding:0 0 16px;box-shadow:0 20px 50px #0009;overflow:hidden;margin:auto}
+.card .hero{aspect-ratio:16/8;background:url(/maze-art/title.webp) center 45%/cover}
+.card .in{padding:12px 18px 0}
+.card h1{margin:0;font:800 28px 'Noto Serif Devanagari';color:#2f6a1e}.card h1 small{display:block;font:700 13px Inter;letter-spacing:2px;color:#c67a12}
+.card h2{margin:6px 0 4px;font:800 24px 'Noto Serif Devanagari';color:#2f6a1e;text-align:center}
+.card p{margin:6px 0;font-size:14px;line-height:1.55;color:#5a4030}
+.lvls{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}
+@media(max-width:460px){.lvls{grid-template-columns:1fr}}
+.lv{display:flex;align-items:center;gap:8px;text-align:left;border:2px solid #dde8c8;background:#fff;border-radius:14px;padding:8px;font:inherit;color:var(--ink);cursor:pointer}
+.lv img{height:34px;width:34px;object-fit:contain}.lv b{display:block;font:800 16px 'Noto Serif Devanagari'}.lv small{font-size:11.5px;color:#6a6050;line-height:1.3;display:block}
+.lv .st{margin-left:auto;font-size:13px;color:#d49a00;white-space:nowrap}
+.lv.lock{opacity:.45;pointer-events:none}
+.btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.btn{border:0;border-radius:14px;padding:11px 20px;font:800 16px Inter;background:#ecf2dc;color:#2f6a1e;cursor:pointer}
+.btn.pri{background:linear-gradient(#ffb43a,#e0800a);color:#fff;box-shadow:0 4px 0 #a05a08}
+.big{font:800 40px Inter;color:#2f6a1e;text-align:center;margin:4px 0}
+.stars{text-align:center;font-size:34px;letter-spacing:6px;color:#e0a526}
+.res{display:flex;justify-content:center;gap:10px;align-items:flex-end;margin-top:10px}.res img{height:110px}
+.sut{background:#fbf1dc;border:1px dashed #d9b77a;border-radius:12px;padding:8px 12px;margin:8px 0;font-size:13.5px;line-height:1.6}
+.sut b{font-family:'Noto Serif Devanagari';color:#8a4a0a}
+.list{columns:2;font-size:14px;margin:8px 0;padding-left:18px}.list li{margin:2px 0;break-inside:avoid}.list b{font-family:'Noto Serif Devanagari'}
+.cred{font-size:11.5px!important;color:#9a8470!important;text-align:center;margin-top:14px!important}
+</style>
+</head>
+<body>
+<div id="hud">
+  <a href="/" title="All games">←</a>
+  <div id="lvname">णत्व-षत्व-भूलभुलैया<small>Ṇatva-Ṣatva Maze</small></div>
+  <span class="sp"></span>
+  <div class="pill" id="hearts"></div>
+  <div class="pill" id="gates"></div>
+  <button id="menuB" title="Levels">☰</button>
+</div>
+<canvas id="cv"></canvas>
+<div id="gp">
+  <div id="word"></div>
+  <div id="gate"><img class="g" id="gimg" src="/maze-art/gate.webp" alt="">
+    <div class="plq l" id="pl0"></div><div class="plq r" id="pl1"></div>
+    <button class="door l" data-d="0" aria-label="left door"></button><button class="door r" data-d="1" aria-label="right door"></button>
+    <div id="de"><img src="/maze-art/stone.webp" alt=""><img src="/maze-art/peacock.webp" alt=""></div>
+  </div>
+  <div id="whyrow"><div id="why"></div><button class="btn pri" id="go">Walk on →</button></div>
+</div>
+<div id="ov"></div>
+<script>
+'use strict';
+/* word, index of the न/ण or स/ष letter, right letter, reason. The letter is replaced by ◌ on screen. */
+const N=[ // ṇatva: right letter and reason
+ ['रामेण','ण','र, then only vowels, म (pa-group) → ण'],['कर्णः','ण','र immediately before → ण'],['पूर्णः','ण','र immediately before → ण'],['वर्णः','ण','र immediately before → ण'],['तृणम्','ण','ऋ immediately before → ण'],['ऋणम्','ण','ऋ immediately before → ण'],
+ ['कृष्णः','ण','ष immediately before → ण'],['विष्णुः','ण','ष immediately before → ण'],['उष्णम्','ण','ष immediately before → ण'],['हरिणा','ण','र, then only a vowel → ण'],['गुरुणा','ण','र, then only a vowel → ण'],['करणम्','ण','र, then only a vowel → ण'],
+ ['प्रमाणम्','ण','र, then vowels and म (pa-group) → ण'],['दर्पणम्','ण','र, then प (pa-group) and a vowel → ण'],['श्रवणम्','ण','र, then vowels and व (aṭ) → ण'],['पुराणम्','ण','र, then only a vowel → ण'],['गृहाणि','ण','ऋ, then ह (aṭ) and vowels → ण'],['ग्रहणम्','ण','र, then ह (aṭ) and vowels → ण'],['ब्राह्मणः','ण','र, then ह, म and vowels (all allowed) → ण'],['प्राणः','ण','र, then only a vowel → ण'],
+ ['अर्चनम्','न','च (ca-group) stands between र and न → stays न'],['रचना','न','च (ca-group) blocks → न'],['रसना','न','स blocks → न'],['रटनम्','न','ट (ṭa-group) blocks → न'],['दर्शनम्','न','श blocks → न'],['कीर्तनम्','न','त (ta-group) blocks → न'],
+ ['रथेन','न','थ (ta-group) blocks → न'],['गर्जनम्','न','ज (ca-group) blocks → न'],['मार्जनम्','न','ज (ca-group) blocks → न'],['रत्नानि','न','त blocks → न'],['अर्थेन','न','थ blocks → न'],['रोदनम्','न','द (ta-group) blocks → न'],['रामान्','न','न at the end of a word stays न (पदान्तस्य, ८.४.३७)'],['वनेन','न','no र, ऋ or ष before it → न'],['गजेन','न','no र, ऋ or ष before it → न']
+].map(([w,r,y])=>{const i=Math.max(w.lastIndexOf('ण'),w.lastIndexOf('न'));return{w,i,r,y,k:'n'}});
+const S=[ // ṣatva
+ ['रामेषु','ष','स of the suffix सु after ए (iṇ) → ष'],['हरिषु','ष','स of सु after इ (iṇ) → ष'],['गुरुषु','ष','स of सु after उ (iṇ) → ष'],['नदीषु','ष','स of सु after ई (iṇ) → ष'],['वधूषु','ष','स of सु after ऊ (iṇ) → ष'],['पितृषु','ष','स of सु after ऋ (iṇ) → ष'],
+ ['करिष्यति','ष','स of स्य after इ (iṇ) → ष'],['भविष्यति','ष','स of स्य after इ (iṇ) → ष'],['नेष्यति','ष','स of स्य after ए (iṇ) → ष'],['जेष्यति','ष','स of स्य after ए (iṇ) → ष'],
+ ['निषीदति','ष','नि + सद्: सदिरप्रतेः (८.३.६६) → ष'],['अभिषेकः','ष','अभि + सिच् (८.३.६५) → ष'],['अनुष्ठानम्','ष','अनु + स्था (८.३.६५) → ष'],['प्रतिष्ठा','ष','प्रति + स्था (८.३.६५) → ष'],['निषेधः','ष','नि + सिध् (८.३.६५) → ष'],
+ ['रमासु','स','स of सु after आ: आ is not iṇ → स'],['लतासु','स','स of सु after आ → stays स'],['रामस्य','स','स of स्य after अ → stays स'],['दास्यति','स','स of स्य after आ → stays स'],['पास्यति','स','स of स्य after आ → stays स'],['स्थास्यति','स','स of स्य after आ → stays स'],
+ ['अनुसरति','स','सृ is not in the list of ८.३.६५ → स'],['विस्मयः','स','स्मि is not in the list of ८.३.६५ → स'],['विसर्गः','स','सृज् is not in the list → स'],['कुसुमम्','स','root स, not a suffix or substitute → स'],['बिसम्','स','root स, not a suffix or substitute → स']
+].map(([w,r,y])=>{const i=Math.max(w.lastIndexOf('ष'),w.lastIndexOf('स'));return{w,i,r,y,k:'s'}});
+/* special: in अनुष्ठानम्/प्रतिष्ठा/निषीदति/निषेधः the first ष/स is the one asked */
+S.forEach(x=>{if(/अनुष्ठानम्|प्रतिष्ठा|निषीदति|निषेधः|अभिषेकः/.test(x.w))x.i=x.w.indexOf('ष');});
+const LV=[
+ {sa:'णत्व-द्वारम्',en:'न or ण? · the triggers',pool:()=>N.filter((x,i)=>i<12||/वनेन|गजेन|रसना|रचना|अर्चनम्|रामान्|रथेन/.test(x.w)),g:6},
+ {sa:'विघ्नाः',en:'न or ण? · what blocks the change',pool:()=>N,g:8},
+ {sa:'षत्व-द्वारम्',en:'स or ष? · suffixes after iṇ',pool:()=>S.filter(x=>!/नि|अभि|अनु|प्रति|वि/.test(x.w.slice(0,3))||/रामस्य/.test(x.w)),g:6},
+ {sa:'उपसर्गाः',en:'स or ष? · after prefixes',pool:()=>S,g:8},
+ {sa:'महाभूलभुलैया',en:'Both rules mixed',pool:()=>N.concat(S),g:10},
+ {sa:'अनन्ता वीथिः',en:'Endless mazes',pool:()=>N.concat(S),g:Infinity,endless:1}
+];
+const $=id=>document.getElementById(id),rnd=a=>a[(Math.random()*a.length)|0],DN=n=>String(n).replace(/\d/g,d=>'०१२३४५६७८९'[d]);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const SAVE=(()=>{try{return JSON.parse(localStorage.getItem('kl-maze')||'{}')}catch(e){return{}}})();SAVE.st=SAVE.st||{};
+const save=()=>{try{localStorage.setItem('kl-maze',JSON.stringify(SAVE))}catch(e){}};
+let AC=null;function tone(f,d,type='sine',v=.13){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d);}catch(e){}}
+/* ---------- images ---------- */
+const IM={};['floor','hedge','gate','gate-l','gate-r','chest','chest-open','stone','peacock','ex-up','ex-down','ex-left','ex-cheer'].forEach(n=>{const i=new Image();i.src='/maze-art/'+n+'.webp';i.onload=()=>draw();IM[n]=i;});
+/* ---------- maze ---------- */
+const cv=$('cv'),cx=cv.getContext('2d');let G=null,BS=24,OX=0,OY=0;
+function makeMaze(cols,rows){
+  const W=2*cols+1,H=2*rows+1,g=Array.from({length:H},()=>Array(W).fill(1));
+  const st=[[0,0]],seen=new Set(['0,0']);g[1][1]=0;
+  while(st.length){const [c,r]=st[st.length-1];const nb=shuffle([[1,0],[-1,0],[0,1],[0,-1]]).map(([dx,dy])=>[c+dx,r+dy]).filter(([a,b])=>a>=0&&b>=0&&a<cols&&b<rows&&!seen.has(a+','+b));
+    if(!nb.length){st.pop();continue}const [a,b]=nb[0];seen.add(a+','+b);g[2*b+1][2*a+1]=0;g[r+b+1][c+a+1]=0;st.push([a,b]);}
+  // solve with BFS on blocks
+  const start=[1,1],end=[W-2,H-2],prev={},q=[start],key=p=>p[0]+','+p[1];prev[key(start)]=null;
+  while(q.length){const p=q.shift();if(p[0]===end[0]&&p[1]===end[1])break;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const n=[p[0]+dx,p[1]+dy];if(g[n[1]]&&g[n[1]][n[0]]===0&&!(key(n) in prev)){prev[key(n)]=p;q.push(n);}}}
+  const path=[];let p=end;while(p){path.unshift(p);p=prev[key(p)];}
+  // dead ends for decoration
+  const dead=[];for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++)if(!g[y][x]){let n=0;[[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>{if(!g[y+dy][x+dx])n++});if(n===1&&!(x===1&&y===1)&&!(x===W-2&&y===H-2)&&!path.some(q=>q[0]===x&&q[1]===y))dead.push([x,y]);}
+  return {g,W,H,path,dead:shuffle(dead).slice(0,4)};
+}
+function layout(){
+  const vw=innerWidth,vh=innerHeight-52;cv.width=vw*devicePixelRatio;cv.height=vh*devicePixelRatio;cv.style.width=vw+'px';cv.style.height=vh+'px';
+  if(!G)return;BS=Math.floor(Math.min(vw/G.m.W,vh/G.m.H));OX=(vw-BS*G.m.W)/2;OY=(vh-BS*G.m.H)/2;draw();
+}
+function draw(){
+  if(!G||!G.m)return;const c=cx,m=G.m,d=devicePixelRatio;c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,cv.width,cv.height);
+  const fp=IM.floor.complete&&IM.floor.naturalWidth?c.createPattern(IM.floor,'repeat'):'#e8c896',hp=IM.hedge.complete&&IM.hedge.naturalWidth?c.createPattern(IM.hedge,'repeat'):'#3f7a2a';
+  const sc=BS/64;if(fp.setTransform)fp.setTransform(new DOMMatrix().scale(sc*0.5));if(hp.setTransform)hp.setTransform(new DOMMatrix().scale(sc*0.5));
+  c.fillStyle=hp;c.fillRect(OX,OY,BS*m.W,BS*m.H);
+  c.fillStyle=fp;for(let y=0;y<m.H;y++)for(let x=0;x<m.W;x++)if(!m.g[y][x])c.fillRect(OX+x*BS,OY+y*BS,BS+.5,BS+.5);
+  // hedge shading
+  c.fillStyle='#0003';for(let y=0;y<m.H;y++)for(let x=0;x<m.W;x++)if(!m.g[y][x]&&m.g[y-1]&&m.g[y-1][x])c.fillRect(OX+x*BS,OY+y*BS,BS,BS*.18);
+  // walked trail
+  c.fillStyle='#ffd36b55';for(let k=0;k<=G.pos;k++){const [x,y]=m.path[k];c.fillRect(OX+x*BS+BS*.35,OY+y*BS+BS*.35,BS*.3,BS*.3);}
+  const spr=(im,x,y,s,yo=0)=>{if(!im||!im.complete||!im.naturalWidth)return;const h=BS*s,w=h*im.naturalWidth/im.naturalHeight;c.drawImage(im,OX+x*BS+BS/2-w/2,OY+y*BS+BS/2-h/2+yo*BS,w,h);};
+  m.dead.forEach(([x,y],i)=>spr(i%2?IM.peacock:IM.stone,x,y,1.1));
+  G.gates.forEach((gi,k)=>{const [x,y]=m.path[gi];spr(k<G.passed?IM['gate-l']:IM.gate,x,y,1.5,-.15);});
+  const [ex,ey]=m.path[m.path.length-1];spr(G.won?IM['chest-open']:IM.chest,ex,ey,1.4);
+  const [px,py]=m.path[G.pos];const im=G.won?IM['ex-cheer']:IM['ex-'+(G.dir==='right'?'left':G.dir)];
+  if(im&&im.complete&&im.naturalWidth){const h=BS*1.7,w=h*im.naturalWidth/im.naturalHeight;c.save();c.translate(OX+px*BS+BS/2,OY+py*BS+BS/2-BS*.35);if(G.dir==='right')c.scale(-1,1);c.drawImage(im,-w/2,-h/2,w,h);c.restore();}
+}
+/* ---------- play ---------- */
+function hud(){$('hearts').innerHTML='♥'.repeat(Math.max(0,G.lives))+'<i>'+'♥'.repeat(3-Math.max(0,G.lives))+'</i>';$('gates').innerHTML='🚪 '+DN(G.passed)+(G.lv.endless?'':' / '+DN(G.gates.length));}
+function newMaze(){
+  const port=innerHeight>innerWidth,ng=G.lv.endless?6:G.lv.g;
+  let cols=port?7:11,rows=port?10:7,m;
+  for(let t=0;t<30;t++){m=makeMaze(cols,rows);if(m.path.length>ng*4+8)break;if(t%5===4){cols++;rows++;}}
+  G.m=m;G.pos=0;G.dir='down';G.passed=0;G.won=false;
+  const L=m.path.length,gates=[];for(let k=1;k<=ng;k++)gates.push(Math.round(k*(L-2)/(ng+1)));G.gates=gates;
+  layout();hud();walk();
+}
+function walk(){
+  clearInterval(G.walker);const target=G.passed<G.gates.length?G.gates[G.passed]-1:G.m.path.length-1;
+  G.walker=setInterval(()=>{
+    if(G.pos>=target){clearInterval(G.walker);if(G.passed<G.gates.length)ask();else win();return;}
+    const a=G.m.path[G.pos],b=G.m.path[G.pos+1];G.dir=b[1]<a[1]?'up':b[1]>a[1]?'down':b[0]<a[0]?'left':'right';G.pos++;draw();tone(900+Math.random()*80,.03,'square',.02);
+  },110);
+}
+function blank(it){const w=it.w;return w.slice(0,it.i)+'<i>◌</i>'+w.slice(it.i+1);}
+function ask(){
+  if(!G.bag||!G.bag.length)G.bag=shuffle(G.lv.pool().slice());const it=G.bag.pop();G.cur=it;G.ans=false;
+  const pair=it.k==='n'?['न','ण']:['स','ष'];const sw=Math.random()<.5;G.pair=sw?[pair[1],pair[0]]:pair;
+  $('word').innerHTML=`<div class="w">${blank(it)}</div><small>${it.k==='n'?'न or ण? Pick the door.':'स or ष? Pick the door.'}</small>`;
+  $('pl0').textContent=G.pair[0];$('pl1').textContent=G.pair[1];$('pl0').className='plq l';$('pl1').className='plq r';
+  $('gimg').src='/maze-art/gate.webp';$('de').style.display='none';$('why').innerHTML='Which door follows the rule?';$('go').style.display='none';
+  $('gp').classList.add('on');
+}
+function door(d){
+  if(!G||G.ans||!$('gp').classList.contains('on'))return;G.ans=true;const it=G.cur,pick=G.pair[d],ok=pick===it.r,rd=G.pair.indexOf(it.r);
+  $('word').querySelector('.w').innerHTML=it.w.slice(0,it.i)+`<i style="color:${ok?'#1d7a3a':'#c0320a'}">${it.r}</i>`+it.w.slice(it.i+1);
+  $('pl'+rd).className='plq '+(rd?'r':'l')+' ok';
+  if(ok){$('gimg').src='/maze-art/gate-'+(d?'r':'l')+'.webp';G.score+=10;[660,880].forEach((f,i)=>setTimeout(()=>tone(f,.2),i*90));
+    $('why').innerHTML=`✓ <b>${it.w}</b> · ${it.y}`;setTimeout(passGate,1500);}
+  else{$('pl'+d).className='plq '+(d?'r':'l')+' bad';$('de').style.display='flex';G.lives--;G.miss.push(it);tone(150,.35,'triangle',.18);
+    $('why').innerHTML=`<span class="no">✗ A dead end!</span> It is <b>${it.w}</b> · ${it.y}`;hud();
+    if(G.lives<=0){setTimeout(()=>{$('gp').classList.remove('on');end(false)},1800);return;}
+    $('go').style.display='inline-block';}
+}
+function passGate(){$('gp').classList.remove('on');G.passed++;G.pos++;hud();draw();walk();}
+$('go').onclick=()=>{$('gimg').src='/maze-art/gate-'+(G.pair.indexOf(G.cur.r)?'r':'l')+'.webp';setTimeout(passGate,500);};
+document.querySelectorAll('.door').forEach(b=>b.onclick=()=>door(+b.dataset.d));
+function win(){
+  G.won=true;draw();[523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,.3),i*120));
+  if(G.lv.endless){G.mazes++;G.score+=50;setTimeout(()=>{if(G.state==='play')newMaze()},1600);return;}
+  setTimeout(()=>end(true),1300);
+}
+function start(i){
+  const lv=LV[i];if(G)clearInterval(G.walker);
+  G={i,lv,lives:3,score:0,miss:[],state:'play',bag:null,mazes:0};
+  $('lvname').innerHTML=`${lv.sa}<small>${DN(i+1)} · ${lv.en}</small>`;$('ov').classList.add('hide');$('gp').classList.remove('on');newMaze();
+}
+function end(win){
+  G.state='end';clearInterval(G.walker);const i=G.i,lv=G.lv;let stars=0;
+  if(lv.endless){SAVE.best=Math.max(SAVE.best||0,G.score);stars=G.mazes>=4?3:G.mazes>=2?2:G.mazes>=1?1:0;}else if(win)stars=G.lives;
+  if(stars>(SAVE.st[i]||0))SAVE.st[i]=stars;if(win&&!lv.endless)SAVE.open=Math.max(SAVE.open||0,i+1);save();
+  const seen=[...new Map(G.miss.map(w=>[w.w,w])).values()].slice(0,8);
+  $('ov').innerHTML=`<div class="card"><div class="in"><div class="res"><img src="/maze-art/ex-${win||stars?'cheer':'down'}.webp" alt=""><img src="/maze-art/${win||stars?'chest-open':'chest'}.webp" alt=""></div>
+   <h2>${lv.endless?'अनन्ता वीथिः':win?'साधु! The treasure is yours!':'पुनः प्रयतस्व · Try again'}</h2>
+   <div class="big">${DN(G.score)}</div><div class="stars">${'★'.repeat(stars)}<span style="opacity:.25">${'★'.repeat(3-stars)}</span></div>
+   ${lv.endless?`<p style="text-align:center">${DN(G.mazes)} mazes · best ${DN(SAVE.best)}</p>`:''}
+   ${win?SUT:''}
+   ${seen.length?`<p><b>Look again at these:</b></p><ul class="list">${seen.map(w=>`<li><b>${w.w}</b> · ${w.y}</li>`).join('')}</ul>`:''}
+   <div class="btns"><button class="btn" data-a="menu">Levels</button><button class="btn" data-a="again">Again</button>${win&&LV[i+1]?`<button class="btn pri" data-a="next">Next level →</button>`:''}</div></div></div>`;
+  $('ov').classList.remove('hide');
+  $('ov').querySelector('[data-a=menu]').onclick=menu;$('ov').querySelector('[data-a=again]').onclick=()=>start(i);const n=$('ov').querySelector('[data-a=next]');if(n)n.onclick=()=>start(i+1);
+}
+const SUT=`<div class="sut"><b>The palm-leaf in the chest:</b><br>
+ <b>रषाभ्यां नो णः समानपदे (८.४.१)</b>: न becomes ण after र or ष in the same word (ऋ counts as र).<br>
+ <b>अट्कुप्वाङ्नुम्व्यवायेऽपि (८.४.२)</b>: even with vowels, ह य व र, the ka-group, the pa-group, आङ् or नुम् in between.<br>
+ Any other consonant in between (च, ट, त, श, स …) blocks it; a word-final न stays (८.४.३७).<br>
+ <b>इण्कोः (८.३.५७) · आदेशप्रत्यययोः (८.३.५९)</b>: स of a suffix or substitute becomes ष after इ, उ, ऋ, ए, ओ, ऐ, औ or the ka-group.<br>
+ <b>उपसर्गात् सुनोति… (८.३.६५)</b>: after prefixes like नि, अभि, अनु, प्रति, roots such as सद्, सिच्, स्था, सिध् take ष.</div>`;
+function menu(){
+  if(G){G.state='menu';clearInterval(G.walker);}$('gp').classList.remove('on');const open=SAVE.open||0,ic=['i-lantern','i-feet','i-key','i-map','i-star','i-glass'];
+  $('ov').innerHTML=`<div class="card"><div class="hero"></div><div class="in">
+   <h1>णत्व-षत्व-भूलभुलैया<small>ṆATVA-ṢATVA MAZE</small></h1>
+   <p>The explorer walks the palace maze on her own. At every gate a word waits with one letter missing: <b>न or ण? स or ष?</b> The plaques over the two doors show the choices. Pick the door that follows Pāṇini's rule. A wrong door is a dead end and costs a heart. Pass every gate to open the treasure chest at the centre.</p>
+   <div class="lvls">${LV.map((l,i)=>`<button class="lv ${i>open?'lock':''}" data-i="${i}"><img src="/maze-art/${ic[i]}.webp" alt=""><div><b>${DN(i+1)} · ${l.sa}</b><small>${l.en}</small></div><span class="st">${i>open?'🔒':'★'.repeat(SAVE.st[i]||0)}</span></button>`).join('')}</div>
+   <details><summary style="cursor:pointer;font-weight:700;color:#2f6a1e">The rules (sūtras)</summary>${SUT}</details>
+   <p class="cred">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI)</p>
+  </div></div>`;
+  $('ov').classList.remove('hide');$('ov').querySelectorAll('.lv').forEach(b=>b.onclick=()=>start(+b.dataset.i));
+}
+$('menuB').onclick=menu;addEventListener('resize',layout);layout();menu();
+window.__NM={N,S,LV,state:()=>G,start,door};
+</script>
+</body>
+</html>
