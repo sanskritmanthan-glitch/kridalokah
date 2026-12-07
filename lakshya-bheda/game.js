@@ -202,5 +202,5 @@
   $("pause").onclick = pauseGame;
   document.addEventListener("visibilitychange", () => { if (document.hidden) pauseGame(); });
   soundLabel(); renderMap(); show("intro"); requestAnimationFrame(frame);
-  window.__lv = () => ({ seg, target, state, hits, arrows, L, facingIndex, loose, setAngleTo: i => { angle = ((180 - i * 45) % 360 + 360) % 360; }, targetIndex: () => seg.findIndex(s => s.f === target.form) });
+  window.__lv = () => ({ seg, target, state, hits, arrows, L, facingIndex, loose, setAngleTo: i => { angle = ((180 - i * 45) % 360 + 360) % 360; }, aimAt: i => { angle = ((180 - i * 45 - speed * FLIGHT) % 360 + 360) % 360; }, KEYIX, targetIndex: () => seg.findIndex(s => s.f === target.form) });
 })();

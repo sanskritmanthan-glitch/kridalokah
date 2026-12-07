@@ -342,7 +342,7 @@ function levels(){const nj=jLoad().length;$('lvls').innerHTML=(nj?`<button class
  const on=$('lvls').querySelector('.on');if(on)on.scrollIntoView({inline:'center',block:'nearest'})}
 $('help').onclick=help;$('snd').onclick=()=>{sv.snd=sv.snd?0:1;save();$('snd').textContent=sv.snd?'🔊':'🔇'};$('snd').textContent=sv.snd?'🔊':'🔇';
 window.addEventListener('resize',()=>{if(G){render();placeChutes()}});
-if(/[?&]debug/.test(location.search))window.__S={get G(){return G}};
+if(/[?&]debug/.test(location.search))window.__S={get G(){return G},get sv(){return sv},LV,deliver,slotFor,newGame,start,setL(i){L=i}};
 if(L!==JL&&!unlocked(L))L=0;levels();newGame();intro();
 })();
 </script>

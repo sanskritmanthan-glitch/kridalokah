@@ -71,6 +71,7 @@
   }
   // Opens the card; calls done(correct) when the player continues.
   function ask(q, label, done, host) {
+    window.__tyq = q;  // for the automated tests
     const frame = host ? buildInline(host) : null;
     const el = id => host ? frame.querySelector("." + id) : $(id);
     const wrap = host ? frame : $("qcard");

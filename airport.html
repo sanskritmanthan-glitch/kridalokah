@@ -621,7 +621,7 @@ function curLv(){return SPECIAL?SPECIAL.lv:LV[L]}
 function newGame(){const lv=curLv();RNG=SPECIAL&&SPECIAL.seed?mulberry(SPECIAL.seed):Math.random;
  G={mistakes:[],guided:!SPECIAL&&L<2&&!(sv.guided&&sv.guided[L]>=3),gcount:0,coach:false,lv,score:0,rank0:sv.total||0,okc:0,time:lv.untimed?Infinity:(lv.time||GAME_TIME),boarded:0,wrong:0,lost:0,flights:0,full:0,streak:0,best:0,lounge:[],storm:null,stormT:45+RNG()*25,gq:{},planes:[],queue:[],desk:new Array(lv.cn).fill(null),ac:0,walkers:[],sel:-1,mode:'gate',row:-1,running:false,over:false,manif:[],spawnT:0};
  for(let g=0;g<lv.gates;g++)G.planes.push(null);
- $('apron').querySelectorAll('.pl,.bridge,.walker,.scan').forEach(e=>e.remove());$('egate').className='egate';flap(false);$('rain').classList.remove('on');CAB={uid:0,key:'',g:-1};$('tscene').innerHTML='';$('apron').querySelectorAll('.glng').forEach(e=>e.remove());$('tks').dataset.sig='';G.egBusy=0;$('term').innerHTML='';$('mani').classList.remove('show');
+ $('apron').querySelectorAll('.pl,.bridge,.walker,.scan:not(#egate)').forEach(e=>e.remove());$('egate').className='egate';flap(false);$('rain').classList.remove('on');CAB={uid:0,key:'',g:-1};$('tscene').innerHTML='';$('apron').querySelectorAll('.glng').forEach(e=>e.remove());$('tks').dataset.sig='';G.egBusy=0;$('term').innerHTML='';$('mani').classList.remove('show');
  buildTerminal();
  for(let g=0;g<lv.gates;g++){spawnPlane(g,true)}
  fillQueue();render();renderSeats();renderKeys();}
@@ -1065,7 +1065,7 @@ document.addEventListener('keydown',e=>{if(!G||!G.running)return;const k=e.key.t
  if(/^[1-9]$/.test(k)){const i=+k-1;if(G.mode==='gate'){const pl=G.planes[i];if(pl&&pl.state==='board')pressGate(i)}else if(G.mode==='row'){pressRow(i)}}
  else if('ABC'.includes(k)&&k.length===1&&G.mode==='col')pressCol('ABC'.indexOf(k));
  else if(k==='BACKSPACE')back();else if(k==='N'&&G.lv.decoy)noFlight()});
-if(/[?&]debug/.test(location.search))window.__V={get G(){return G},canSeat,depart,setL(i){L=i}};
+if(/[?&]debug/.test(location.search))window.__V={get G(){return G},get sv(){return sv},LV,canSeat,depart,cur,answerFor,issue,noFlight,newGame,start,setL(i){L=i}};
 if(!unlocked(L))L=0;
 (function(){const q=new URLSearchParams(location.search);if(q.get('class')){const dh=q.get('class').split(',').filter(d=>DH[d]);const lak=(q.get('lak')||'lat').split(',').filter(l=>LAKN[l]);if(dh.length&&lak.length){startClass(dh,lak,q.get('walk')?1:0);return}}
  renderLevels();newGame();openIntro()})();

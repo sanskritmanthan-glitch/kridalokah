@@ -290,5 +290,5 @@
   window.addEventListener("resize", fit);
   document.addEventListener("visibilitychange", () => { if (document.hidden) pauseGame(); });
   soundLabel(); renderMap(); show("intro"); requestAnimationFrame(frame);
-  window.__pc = () => ({ tiles, orders, served, hearts, state, L });
+  window.__pc = () => ({ tiles, orders, served, hearts, state, L, merge, deliver });
 })();

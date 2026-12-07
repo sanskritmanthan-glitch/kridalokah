@@ -226,5 +226,5 @@ document.addEventListener('keydown',e=>{if(!G||!G.running)return;const k=e.key.t
 window.addEventListener('resize',()=>{if(G&&!G.running)buildScene()});
 if(L>0&&!unlocked(L))L=0;
 levels();newGame();if(sv.seen)intro();else{sv.seen=1;save();help()}
-if(/[?&]debug/.test(location.search))window.__Y2={get G(){return G},issue,noVeh,targets,setL(i){L=i;newGame()}};
+if(/[?&]debug/.test(location.search))window.__Y2={get G(){return G},get sv(){return sv},LV,issue,noVeh,targets,newGame,start,setL(i){L=i;newGame()}};
 })();

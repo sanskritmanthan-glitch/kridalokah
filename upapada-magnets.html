@@ -109,7 +109,7 @@ body{font-family:Inter,'Noto Serif Devanagari',sans-serif;color:#fff;user-select
 /* ---------- nouns: forms in vibhakti 1..7 (singular) ---------- */
 const N={};
 function A(st,mean,nat,neu){const e=nat?'ेण':'ेन';N[st]={m:mean,f:[neu?st+'म्':st+'ः',st+'म्',st+e,st+'ाय',st+'ात्',st+'स्य',st+'े']};}
-A('राम','Rāma',1);A('कृष्ण','Kṛṣṇa',1);A('शिव','Śiva',0);A('देव','god',0);A('ग्राम','village',1);A('इन्द्र','Indra',1);A('सूर्य','the Sun',1);
+A('राम','Rāma',1);A('कृष्ण','Kṛṣṇa',0);A('शिव','Śiva',0);A('देव','god',0);A('ग्राम','village',1);A('इन्द्र','Indra',1);A('सूर्य','the Sun',1);
 A('वृक्ष','tree',1);A('समुद्र','sea',1);A('विद्यालय','school',0);A('छात्र','student',1);A('दुर्जन','wicked man',0);A('चौर','thief',1);
 A('वन','forest',0,1);A('नगर','city',1,1);A('गृह','house',1,1);A('मन्दिर','temple',1,1);A('शास्त्र','śāstra',1,1);A('गान','singing',0,1);
 A('ज्ञान','knowledge',0,1);A('जल','water',0,1);A('बाल्य','childhood',0,1);A('प्रभात','dawn',0,1);

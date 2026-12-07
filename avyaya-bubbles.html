@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>अव्ययबुद्बुदाः · Avyaya Bubble Pop · क्रीडालोकः</title>
-<meta name="description" content="Avyaya Bubble Pop: word-bubbles rise from a lotus pond. Pop the indeclinables (avyaya and nipāta) and let the declined words float away.">
+<meta name="description" content="Avyaya Bubble Pop: word-bubbles rise from a lotus pond. Pop the indeclinables (avyaya and nipāta) and let the inflected words (declined nouns, conjugated verbs) float away.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@600;800&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
@@ -101,7 +101,7 @@ const AV=[
  ['शनैः','M','slowly'],['उच्चैः','M','loudly, high'],['नीचैः','M','softly, low'],['सहसा','M','suddenly'],['वृथा','M','in vain'],['मुधा','M','in vain'],['मिथ्या','M','falsely'],['सम्यक्','M','properly'],['इत्थम्','M','in this way'],['एवम्','M','thus'],['कथम्','M','how?'],['यथा','M','as'],['तथा','M','so'],['पृथक्','M','separately'],['तूष्णीम्','M','silently'],['ईषत्','M','slightly'],['अतीव','M','very much'],['झटिति','M','quickly'],['अवश्यम्','M','certainly'],['मुहुः','M','again and again'],
  ['च','N','and'],['वा','N','or'],['अपि','N','also, even'],['एव','N','only, indeed'],['इति','N','thus (ends a quote)'],['तु','N','but'],['हि','N','for, indeed'],['खलु','N','indeed'],['किल','N','they say'],['ननु','N','surely?'],['यदि','N','if'],['चेत्','N','if'],['न','N','not'],['मा','N','do not'],['इव','N','like'],['अथ','N','now, then'],['अतः','N','therefore'],['अहो','N','oh!'],['हन्त','N','alas'],['धिक्','N','fie!'],['स्वस्ति','N','may it be well'],['नमः','N','salutation'],['नूनम्','N','surely']
 ].map(([w,k,e])=>({w,k,e,av:1}));
-const DEC=['रामः','वनम्','गच्छति','फलानि','बालकः','सीता','जलम्','पुस्तकम्','सुन्दरः','नदी','अहम्','त्वम्','सः','पठति','लिखति','मित्रम्','देवाः','कविः','गुरुः','नगरम्','वृक्षः','पुष्पम्','मधुरम्','खादति','धावति','हसति','माता','पिता','अश्वः','गजः','सूर्यः','चन्द्रः','ग्रामम्','रथेन','हस्तेन','छात्रः','कन्या','लता','मुनिः','धनम्','अन्नम्','जनाः','वदति','पश्यति','शृणोति','बालिका','नृपः','सिंहः'].map(w=>({w,e:'declined word',av:0}));
+const DEC=['रामः','वनम्','गच्छति','फलानि','बालकः','सीता','जलम्','पुस्तकम्','सुन्दरः','नदी','अहम्','त्वम्','सः','पठति','लिखति','मित्रम्','देवाः','कविः','गुरुः','नगरम्','वृक्षः','पुष्पम्','मधुरम्','खादति','धावति','हसति','माता','पिता','अश्वः','गजः','सूर्यः','चन्द्रः','ग्रामम्','रथेन','हस्तेन','छात्रः','कन्या','लता','मुनिः','धनम्','अन्नम्','जनाः','वदति','पश्यति','शृणोति','बालिका','नृपः','सिंहः'].map(w=>({w,e:'inflected word',av:0}));
 /* look-alikes: declined words that mean almost the same as an avyaya */
 const LOOK=[['प्रभाते','in the morning (locative of प्रभात)','प्रातः'],['रात्रौ','at night (locative of रात्रि)','नक्तम्'],['दिवसे','in the day (locative of दिवस)','दिवा'],['सन्ध्यायाम्','in the evening (locative of सन्ध्या)','सायम्'],['गृहे','in the house (locative)','अत्र'],['समीपे','near (locative of समीप)','अभितः'],['वेगेन','with speed (instrumental)','झटिति'],['मौनेन','in silence (instrumental)','तूष्णीम्'],['दिने','on the day (locative)','अद्य'],['अग्रे','in front (locative of अग्र)','पुरतः'],['पृष्ठे','on the back (locative)','पृष्ठतः'],['मध्ये','in the middle (locative)','अन्तः']].map(([w,e,p])=>({w,e:e+' · avyaya: '+p,av:0,look:1}));
 const LV=[
@@ -159,7 +159,7 @@ function place(b){b.el.style.transform=`translate(${b.x+Math.sin(b.ph)*10}px,${b
 /* ---------- hits ---------- */
 function fx(x,y,frames,ms,cls){const f=document.createElement('img');f.className='fx'+(cls?' '+cls:'');f.style.left=x+'px';f.style.top=y+'px';pond.appendChild(f);let i=0;const step=()=>{if(i>=frames.length){f.remove();return}f.src='/avyaya-art/'+frames[i++]+'.webp';setTimeout(step,ms)};step();}
 function gloss(x,y,html,no){const g=document.createElement('div');g.className='gloss'+(no?' no':'');g.style.left=Math.max(80,Math.min(pond.clientWidth-80,x))+'px';g.style.top=y+'px';g.innerHTML=html;pond.appendChild(g);setTimeout(()=>g.remove(),1400);}
-function kindOf(it){return it.av?K[it.k].en.replace(/s$/,''):(it.look?'look-alike, declined':'declined word');}
+function kindOf(it){return it.av?K[it.k].en.replace(/s$/,''):(it.look?'look-alike, declined':'inflected word: it changes its form');}
 function hit(b){
   if(b.dead||G.state!=='play')return;b.dead=1;const x=b.x+Math.sin(b.ph)*10,y=b.y,it=b.it;
   if(isTarget(it)){
@@ -217,7 +217,7 @@ function menu(){
   const open=SAVE.open||0,icon=l=>l.t==='all'||l.t==='cycle'?'i-star':'bg'+K[l.t].b;
   ov.innerHTML=`<div class="card"><div class="hero"></div><div class="in">
     <h1>अव्ययबुद्बुदाः<small>AVYAYA BUBBLE POP</small></h1>
-    <p>Word-bubbles rise from the lotus pond. <b>Pop the avyayas</b>, the words that never change their form (अद्य, अत्र, शनैः, च, अपि …), and let the declined words (रामः, वनम्, गच्छति …) float away. A wrong pop costs a heart. Three pops in a row light the flame for bonus points, and gold bubbles count double.</p>
+    <p>Word-bubbles rise from the lotus pond. <b>Pop the avyayas</b>, the words that never change their form (अद्य, अत्र, शनैः, च, अपि …), and let the inflected words float away: declined nouns (रामः, वनम्) and conjugated verbs (गच्छति). A wrong pop costs a heart. Three pops in a row light the flame for bonus points, and gold bubbles count double.</p>
     <div class="legend">${['T','D','M','N'].map(k=>`<span><img src="/avyaya-art/bg${K[k].b}.webp" alt="">${K[k].sa} · ${K[k].en}</span>`).join('')}</div>
     <div class="lvls">${LV.map((l,i)=>`<button class="lv ${i>open?'lock':''}" data-i="${i}"><img src="/avyaya-art/${icon(l)}.webp" alt=""><div><b>${DN(i+1)} · ${l.sa}</b><small>${l.en}</small></div><span class="st">${i>open?'🔒':'★'.repeat(SAVE.st[i]||0)}</span></button>`).join('')}</div>
     <p class="cred">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI)</p>
