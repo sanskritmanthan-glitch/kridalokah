@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="sa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>स्त्रीसंयोगः · Strī Merge · क्रीडालोकः</title>
+<meta name="description" content="Strī Merge: at the bangle-maker's stall, join each stem-bead to the right feminine-suffix charm (टाप्, ङीप्, ङीष्, ङीन्, ऊङ्, ति) and make a bangle with its feminine form.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@600;800&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<!-- Concept and game design (c) Dr. Mantha Srinivasu. Game engine and code by Claude (Anthropic); artwork by ChatGPT (OpenAI). Examples follow the strī-pratyaya sūtras of the Aṣṭādhyāyī (4.1.3–4.1.77). -->
+<script defer src="/shared/notice.js"></script>
+<style>
+:root{--ink:#3a1d10;--card:#fff8ec;--gold:#e0a526}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:Inter,'Noto Serif Devanagari',sans-serif;color:#fff;user-select:none;-webkit-user-select:none;background:#1f3b36 url(/stri-art/bg.webp) center/cover fixed;min-height:100vh;touch-action:manipulation}
+body:before{content:"";position:fixed;inset:0;background:#12241f55;pointer-events:none}
+#app{position:relative;max-width:1100px;margin:0 auto;padding:6px 10px 16px}
+#hud{display:flex;align-items:center;gap:8px;padding:4px 0 8px}
+#hud a,#hud button,.pill{border:0;background:#2a140acc;color:#fff;border-radius:12px;height:36px;min-width:36px;padding:0 10px;font:700 14px Inter;display:flex;align-items:center;justify-content:center;text-decoration:none}
+#lvname{font:800 16px 'Noto Serif Devanagari';line-height:1.15;background:#2a140acc;padding:4px 10px;border-radius:12px}
+#lvname small{display:block;font:600 11px Inter;opacity:.85}
+@media(max-width:480px){#lvname small{display:none}}
+.sp{flex:1}#hearts i{opacity:.3;font-style:normal}
+#stage{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:900px){#stage{grid-template-columns:minmax(380px,500px) 1fr;gap:20px;align-items:start}}
+#boardwrap{position:relative;width:min(94vw,48vh,500px);aspect-ratio:1;margin:0 auto}
+@media(min-width:900px){#boardwrap{width:min(44vw,76vh,500px)}}
+#board{position:absolute;inset:0;background:url(/stri-art/board.webp) center/100% 100% no-repeat;filter:drop-shadow(0 10px 18px #000a)}
+.bead{position:absolute;width:14.5%;height:14.5%;transform:translate(-50%,-50%);cursor:grab;touch-action:none;transition:transform .15s,left .25s,top .25s}
+.bead img{width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 3px 3px #0007)}
+.bead span{position:absolute;left:50%;top:66%;transform:translateX(-50%);background:#fff8ecf2;color:var(--ink);border-radius:8px;padding:1px 6px;font:800 clamp(11px,2.6vw,15px)/1.25 'Noto Serif Devanagari';white-space:nowrap;box-shadow:0 2px 4px #0006;pointer-events:none}
+.bead.sel{transform:translate(-50%,-50%) scale(1.14);z-index:5}.bead.sel img{filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 10px #ffd36b)}
+.bead.shk img{animation:shk .5s}@keyframes shk{20%,60%{transform:translateX(-12%);filter:drop-shadow(0 0 8px #ff3b2f)}40%,80%{transform:translateX(12%);filter:drop-shadow(0 0 8px #ff3b2f)}}
+.bead.in{animation:drop .35s ease-out}@keyframes drop{0%{transform:translate(-50%,-120%) scale(.4);opacity:0}}
+.ghost{position:fixed;z-index:30;pointer-events:none;width:64px;height:64px;transform:translate(-50%,-50%)}
+.ghost img{width:100%;height:100%}
+#panel{display:flex;flex-direction:column;gap:8px}
+#charms{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+@media(min-width:900px){#charms{grid-template-columns:repeat(3,1fr);gap:10px}}
+.ch{border:2px solid #e8c88a66;background:#2a140acc;border-radius:14px;padding:6px 2px 6px;color:#fff;display:flex;flex-direction:column;align-items:center;cursor:pointer;font:inherit;transition:transform .12s,border-color .2s}
+.ch img{height:clamp(30px,8vw,52px);filter:drop-shadow(0 3px 3px #0008)}
+.ch b{font:800 clamp(13px,3.4vw,18px) 'Noto Serif Devanagari';margin-top:2px}
+.ch small{font:600 clamp(9px,2.2vw,11.5px) Inter;opacity:.8}
+.ch.hot{border-color:#ffd36b;transform:scale(1.05);box-shadow:0 0 14px #ffd36b88}
+.ch.off{display:none}
+.ch .cnt{font:700 11px Inter;color:#ffd36b;min-height:13px}
+.msg{min-height:48px;background:#2a140ad9;border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.45;text-align:center}
+.msg b{color:#ffd76a;font-family:'Noto Serif Devanagari';font-size:16px}.msg .no{color:#ffb3a8}.msg small{opacity:.8}
+#rackwrap{display:flex;align-items:flex-end;gap:8px}
+#artisan{height:110px;filter:drop-shadow(0 4px 6px #0008)}
+@media(max-width:899px){#artisan{height:84px}}
+#rack{flex:1;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-end;min-height:84px;background:#2a140a99;border-radius:14px;padding:6px}
+.bg{display:flex;flex-direction:column;align-items:center;width:62px;animation:pop .4s}
+.bg img{width:48px}.bg span{font:800 13px 'Noto Serif Devanagari';color:#fff;text-shadow:0 1px 2px #000;white-space:nowrap}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.15)}}
+.fx{position:fixed;z-index:31;pointer-events:none;width:150px;height:150px;transform:translate(-50%,-50%)}
+/* overlay */
+#ov{position:fixed;inset:0;z-index:40;display:flex;justify-content:center;align-items:flex-start;background:#12241fcc;overflow:auto;padding:14px}
+#ov.hide{display:none}
+.card{background:var(--card);color:var(--ink);border-radius:20px;max-width:620px;width:100%;padding:0 0 16px;box-shadow:0 20px 50px #0009;overflow:hidden;margin:auto}
+.card .hero{aspect-ratio:16/8;background:url(/stri-art/title.webp) center 45%/cover}
+.card .in{padding:12px 18px 0}
+.card h1{margin:0;font:800 30px 'Noto Serif Devanagari';color:#a0341a}.card h1 small{display:block;font:700 13px Inter;letter-spacing:2px;color:#c67a12}
+.card h2{margin:6px 0 4px;font:800 24px 'Noto Serif Devanagari';color:#a0341a;text-align:center}
+.card p{margin:6px 0;font-size:14px;line-height:1.55;color:#5a3a2a}
+.lvls{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}
+@media(max-width:460px){.lvls{grid-template-columns:1fr}}
+.lv{display:flex;align-items:center;gap:8px;text-align:left;border:2px solid #ecd2b4;background:#fff;border-radius:14px;padding:8px;font:inherit;color:var(--ink);cursor:pointer}
+.lv .ics{display:flex;gap:1px}.lv .ics img{height:22px}
+.lv b{display:block;font:800 16px 'Noto Serif Devanagari'}.lv small{font-size:11.5px;color:#7a5a4a;line-height:1.3;display:block}
+.lv .st{margin-left:auto;font-size:13px;color:#d49a00;white-space:nowrap}
+.lv.lock{opacity:.45;pointer-events:none}
+.btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.btn{border:0;border-radius:14px;padding:11px 20px;font:800 16px Inter;background:#f6e6d2;color:#a0341a;cursor:pointer}
+.btn.pri{background:linear-gradient(#ff8a5a,#d0402a);color:#fff;box-shadow:0 4px 0 #8a2a1a}
+.big{font:800 40px Inter;color:#a0341a;text-align:center;margin:4px 0}
+.stars{text-align:center;font-size:34px;letter-spacing:6px;color:#e0a526}
+.res-a{display:block;margin:10px auto 0;height:120px}
+.rules{font-size:13px;margin:8px 0;border-collapse:collapse;width:100%}
+.rules td{padding:4px 6px;border-bottom:1px solid #f0dcc6;vertical-align:top}.rules td:first-child{white-space:nowrap}.rules td:first-child img{height:20px;vertical-align:middle}
+.rules b{font-family:'Noto Serif Devanagari'}
+.list{columns:2;font-size:14px;margin:8px 0;padding-left:18px}.list li{margin:2px 0;break-inside:avoid}.list b{font-family:'Noto Serif Devanagari'}
+.cred{font-size:11.5px!important;color:#9a8470!important;text-align:center;margin-top:14px!important}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="hud">
+    <a href="/" title="All games">←</a>
+    <div id="lvname">स्त्रीसंयोगः<small>Strī Merge</small></div>
+    <span class="sp"></span>
+    <div class="pill" id="hearts"></div>
+    <div class="pill" id="score">०</div>
+    <button id="snd" title="Sound">🔊</button>
+    <button id="menuB" title="Levels">☰</button>
+  </div>
+  <div id="stage">
+    <div id="boardwrap"><div id="board"></div><div id="beads"></div></div>
+    <div id="panel">
+      <div id="charms"></div>
+      <div class="msg" id="msg"></div>
+      <div id="rackwrap"><img id="artisan" src="/stri-art/art-hold.webp" alt=""><div id="rack"></div></div>
+    </div>
+  </div>
+</div>
+<div id="ov"></div>
+<script>
+'use strict';
+/* six charms = six feminine suffixes */
+const SUF=[
+ {id:'tap',n:'टाप्',v:'-आ',img:'ch0',sut:'अजाद्यतष्टाप् (४.१.४)'},
+ {id:'nip',n:'ङीप्',v:'-ई',img:'ch1',sut:'ऋन्नेभ्यो ङीप् (४.१.५) · उगितश्च (४.१.६) · वयसि प्रथमे (४.१.२०)'},
+ {id:'nis',n:'ङीष्',v:'-ई',img:'ch2',sut:'षिद्गौरादिभ्यश्च (४.१.४१) · इन्द्रवरुण… आनुक् (४.१.४९)'},
+ {id:'nin',n:'ङीन्',v:'-ई',img:'ch3',sut:'शार्ङ्गरवाद्यञो ङीन् (४.१.७३)'},
+ {id:'un',n:'ऊङ्',v:'-ऊ',img:'ch4',sut:'ऊङुतः (४.१.६६) · ४.१.६८–७०'},
+ {id:'ti',n:'ति',v:'-ति',img:'ch5',sut:'यूनस्तिः (४.१.७७)'}
+];
+/* stem, feminine, suffix, short reason, group */
+const W=[
+ ['अज','अजा','tap','in the अजादि list','a'],['अश्व','अश्वा','tap','in the अजादि list','a'],['बाल','बाला','tap','in the अजादि list','a'],['वत्स','वत्सा','tap','in the अजादि list','a'],['कोकिल','कोकिला','tap','in the अजादि list','a'],['चटक','चटका','tap','in the अजादि list','a'],
+ ['प्रिय','प्रिया','tap','अ-ending adjective','a'],['कान्त','कान्ता','tap','अ-ending adjective','a'],['सुत','सुता','tap','अ-ending stem','a'],['छात्र','छात्रा','tap','अ-ending stem','a'],
+ ['बालक','बालिका','tap','-क stem: अ before क becomes इ (७.३.४४)','k'],['पाचक','पाचिका','tap','-अक (ण्वुल्) stem → -इका (७.३.४४)','k'],['सेवक','सेविका','tap','-अक stem → -इका (७.३.४४)','k'],['गायक','गायिका','tap','-अक stem → -इका (७.३.४४)','k'],['अध्यापक','अध्यापिका','tap','-अक stem → -इका (७.३.४४)','k'],['नायक','नायिका','tap','-अक stem → -इका (७.३.४४)','k'],
+ ['कुमार','कुमारी','nip','first stage of life (वयसि प्रथमे)','a'],['किशोर','किशोरी','nip','first stage of life (वयसि प्रथमे)','a'],
+ ['कर्तृ','कर्त्री','nip','ऋ-ending stem','r'],['दातृ','दात्री','nip','ऋ-ending stem','r'],['नेतृ','नेत्री','nip','ऋ-ending stem','r'],['धातृ','धात्री','nip','ऋ-ending stem','r'],
+ ['राजन्','राज्ञी','nip','न्-ending stem','r'],['दण्डिन्','दण्डिनी','nip','न्-ending stem','r'],['गुणिन्','गुणिनी','nip','न्-ending stem','r'],['तपस्विन्','तपस्विनी','nip','न्-ending stem','r'],
+ ['भवत्','भवती','nip','उगित् stem (-वत्/-मत्)','u'],['श्रीमत्','श्रीमती','nip','उगित् stem (-मत्)','u'],['बुद्धिमत्','बुद्धिमती','nip','उगित् stem (-मत्)','u'],['धनवत्','धनवती','nip','उगित् stem (-वत्)','u'],['गच्छत्','गच्छन्ती','nip','उगित् (शतृ) stem, with नुम्','u'],['पचत्','पचन्ती','nip','उगित् (शतृ) stem, with नुम्','u'],
+ ['गौर','गौरी','nis','in the गौरादि list','g'],['नर्तक','नर्तकी','nis','षित् suffix (ष्वुन्)','g'],['रजक','रजकी','nis','षित् suffix (ष्वुन्)','g'],['खनक','खनकी','nis','षित् suffix (ष्वुन्)','g'],
+ ['इन्द्र','इन्द्राणी','nis','wife of: ङीष् with आनुक् (४.१.४९)','i'],['वरुण','वरुणानी','nis','wife of: ङीष् with आनुक् (४.१.४९)','i'],['भव','भवानी','nis','wife of: ङीष् with आनुक् (४.१.४९)','i'],['रुद्र','रुद्राणी','nis','wife of: ङीष् with आनुक् (४.१.४९)','i'],['मृड','मृडानी','nis','wife of: ङीष् with आनुक् (४.१.४९)','i'],['मातुल','मातुलानी','nis','wife of: ङीष् with आनुक् (४.१.४९)','i'],
+ ['शार्ङ्गरव','शार्ङ्गरवी','nin','in the शार्ङ्गरवादि list','n'],['गौतम','गौतमी','nin','in the शार्ङ्गरवादि list','n'],['ब्राह्मण','ब्राह्मणी','nin','in the शार्ङ्गरवादि list','n'],['नर','नारी','nin','शार्ङ्गरवादि, with वृद्धि (नृनरयोर्वृद्धिश्च)','n'],
+ ['कुरु','कुरूः','un','उ-ending name of a people (ऊङुतः)','o'],['ब्रह्मबन्धु','ब्रह्मबन्धूः','un','उ-ending stem (ऊङुतः)','o'],['श्वशुर','श्वश्रूः','un','श्वशुरस्योकाराकारलोपश्च (४.१.६८)','o'],['करभोरु','करभोरूः','un','-ऊरु in a comparison (४.१.६९)','o'],['वामोरु','वामोरूः','un','वाम + ऊरु (४.१.७०)','o'],
+ ['युवन्','युवतिः','ti','यूनस्तिः: युवन् takes ति','t']
+].map(([s,f,x,why,g])=>({s,f,x,why,g}));
+const LV=[
+ {sa:'प्रथमा दीपिका',en:'टाप् or ङीप्?',sx:['tap','nip'],gs:['a','r'],n:12},
+ {sa:'इका वा ई ?',en:'बालिका or नर्तकी? · टाप्, ङीष्',sx:['tap','nip','nis'],gs:['k','g','a'],n:12},
+ {sa:'मत्-वत्-इन्',en:'भवती, गुणिनी, इन्द्राणी …',sx:['nip','nis','tap'],gs:['u','r','i','k'],n:12},
+ {sa:'विरलाः प्रत्ययाः',en:'ङीन्, ऊङ्, ति',sx:['nin','un','ti','tap','nip'],gs:['n','o','t','a'],n:12},
+ {sa:'सर्वे षट्',en:'All six charms',sx:['tap','nip','nis','nin','un','ti'],gs:null,n:16},
+ {sa:'अनन्तः आपणः',en:'Endless stall',sx:['tap','nip','nis','nin','un','ti'],gs:null,n:Infinity,endless:1}
+];
+const HOLES=[];for(let r=0;r<5;r++)for(let c=0;c<5;c++)HOLES.push([19.2+15.3*c,18.5+15.7*r]);
+const $=id=>document.getElementById(id),rnd=a=>a[(Math.random()*a.length)|0],DN=n=>String(n).replace(/\d/g,d=>'०१२३४५६७८९'[d]);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const SAVE=(()=>{try{return JSON.parse(localStorage.getItem('kl-stri')||'{}')}catch(e){return{}}})();SAVE.st=SAVE.st||{};if(SAVE.snd===undefined)SAVE.snd=1;
+const save=()=>{try{localStorage.setItem('kl-stri',JSON.stringify(SAVE))}catch(e){}};
+let AC=null;function tone(f,d,type='sine',v=.14){if(!SAVE.snd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d);}catch(e){}}
+const sOk=()=>[660,880,1320].forEach((f,i)=>setTimeout(()=>tone(f,.25),i*80)),sBad=()=>tone(150,.35,'triangle',.18),sTri=()=>[523,659,784,1046,1318].forEach((f,i)=>setTimeout(()=>tone(f,.3),i*90));
+let G=null;
+const sufOf=id=>SUF.find(s=>s.id===id);
+function artisan(p,ms){$('artisan').src='/stri-art/art-'+p+'.webp';clearTimeout(artisan.t);if(ms)artisan.t=setTimeout(()=>$('artisan').src='/stri-art/art-hold.webp',ms);}
+function hud(){$('score').textContent=DN(G.score);$('hearts').innerHTML='♥'.repeat(Math.max(0,G.lives))+'<i>'+'♥'.repeat(3-Math.max(0,G.lives))+'</i>';}
+function fx(x,y,frames,ms){const f=document.createElement('img');f.className='fx';f.style.left=x+'px';f.style.top=y+'px';document.body.appendChild(f);let i=0;const st=()=>{if(i>=frames.length){f.remove();return}f.src='/stri-art/'+frames[i++]+'.webp';setTimeout(st,ms)};st();}
+/* ---------- board ---------- */
+function pool(){const lv=G.lv;return W.filter(w=>lv.sx.includes(w.x)&&(!lv.gs||lv.gs.includes(w.g)));}
+function nextWord(){if(!G.bag.length)G.bag=shuffle(pool().slice());let w=G.bag.pop(),n=0;while(G.on.some(b=>b.w===w)&&n++<10){G.bag.unshift(w);w=G.bag.pop();}return w;}
+function fill(){
+  const want=Math.min(9,G.lv.endless?9:G.lv.n-G.done-G.on.length+G.on.length);
+  while(G.on.length<Math.min(9,G.lv.endless?9:G.lv.n-G.done)){
+    const free=HOLES.map((h,i)=>i).filter(i=>!G.on.some(b=>b.h===i));const h=rnd(free),w=nextWord();
+    const el=document.createElement('div');el.className='bead in';el.style.left=HOLES[h][0]+'%';el.style.top=HOLES[h][1]+'%';
+    const col=(Math.random()*6)|0;el.innerHTML=`<img src="/stri-art/bd${col}.webp" alt=""><span>${w.s}</span>`;
+    const b={el,w,h,col};G.on.push(b);$('beads').appendChild(el);bindBead(b);
+  }
+}
+function bindBead(b){
+  b.el.addEventListener('pointerdown',e=>{
+    if(G.state!=='play')return;e.preventDefault();select(b);
+    const sx=e.clientX,sy=e.clientY;let gh=null,moved=false;
+    const mv=ev=>{if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>8){moved=true;gh=document.createElement('div');gh.className='ghost';gh.innerHTML=`<img src="/stri-art/bd${b.col}.webp" alt="">`;document.body.appendChild(gh);}
+      if(gh){gh.style.left=ev.clientX+'px';gh.style.top=ev.clientY+'px';const t=document.elementFromPoint(ev.clientX,ev.clientY);document.querySelectorAll('.ch').forEach(c=>c.classList.toggle('hot',!!t&&c.contains(t)));}};
+    const up=ev=>{window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);
+      if(gh){gh.remove();const t=document.elementFromPoint(ev.clientX,ev.clientY);const c=t&&t.closest&&t.closest('.ch');document.querySelectorAll('.ch').forEach(x=>x.classList.remove('hot'));if(c)attempt(c.dataset.x,ev.clientX,ev.clientY);}};
+    window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
+  });
+}
+function select(b){G.sel=b;G.on.forEach(x=>x.el.classList.toggle('sel',x===b));$('msg').innerHTML=`<b>${b.w.s}</b> · which charm makes it feminine?`;}
+function attempt(x,cx,cy){
+  const b=G.sel;if(!b||G.state!=='play')return;const ok=b.w.x===x;
+  const ch=document.querySelector(`.ch[data-x="${x}"]`).getBoundingClientRect();if(cx==null){cx=ch.left+ch.width/2;cy=ch.top+ch.height/2;}
+  if(ok){
+    G.done++;G.combo++;G.cnt[x]=(G.cnt[x]||0)+1;let pts=10+Math.min(20,(G.combo-1)*2);G.score+=pts;
+    b.el.remove();G.on=G.on.filter(o=>o!==b);G.sel=null;
+    fx(cx,cy,['mg1','mg2','mg3','mg4'],80);sOk();artisan('cheer',900);
+    const bg=document.createElement('div');bg.className='bg';bg.innerHTML=`<img src="/stri-art/bn${b.col}.webp" alt=""><span>${b.w.f}</span>`;$('rack').prepend(bg);
+    while($('rack').children.length>12)$('rack').lastChild.remove();
+    let tri='';if(G.cnt[x]%3===0){G.score+=30;tri=' · <b>त्रिकम्!</b> three bangles of '+sufOf(x).n+' +३०';setTimeout(sTri,250);}
+    $('msg').innerHTML=`✓ <b>${b.w.s} + ${sufOf(x).n} → ${b.w.f}</b><br><small>${b.w.why}</small>${tri}`;
+    document.querySelector(`.ch[data-x="${x}"] .cnt`).textContent='◯'.repeat(G.cnt[x]%3)||'';
+    hud();if(G.done>=G.lv.n)return setTimeout(()=>end(true),900);setTimeout(fill,300);
+  }else{
+    G.combo=0;G.lives--;G.miss.push(b.w);sBad();artisan('wow',1000);
+    b.el.classList.remove('sel');b.el.classList.remove('shk');void b.el.offsetWidth;b.el.classList.add('shk');G.sel=null;
+    $('msg').innerHTML=`<span class="no">✗ <b>${b.w.s}</b> does not take ${sufOf(x).n}.</span> <small>Try another charm.</small>`;
+    hud();if(G.lives<=0)setTimeout(()=>end(false),900);
+  }
+}
+/* ---------- screens ---------- */
+function start(i){
+  const lv=LV[i];$('beads').innerHTML='';$('rack').innerHTML='';
+  G={i,lv,score:0,done:0,lives:3,combo:0,cnt:{},on:[],bag:[],sel:null,state:'play',miss:[]};
+  $('charms').innerHTML=SUF.map(s=>`<button class="ch ${lv.sx.includes(s.id)?'':'off'}" data-x="${s.id}"><img src="/stri-art/${s.img}.webp" alt=""><b>${s.n}</b><small>${s.v}</small><span class="cnt"></span></button>`).join('');
+  document.querySelectorAll('.ch').forEach(c=>c.onclick=()=>attempt(c.dataset.x));
+  $('lvname').innerHTML=`${lv.sa}<small>${DN(i+1)} · ${lv.en}</small>`;$('msg').innerHTML='Tap a bead, then the charm it takes (or drag the bead onto the charm).';
+  artisan('hold');$('ov').classList.add('hide');hud();fill();
+}
+function end(win){
+  G.state='end';const i=G.i,lv=G.lv;let stars=0;
+  if(lv.endless){SAVE.best=Math.max(SAVE.best||0,G.score);stars=G.done>=40?3:G.done>=20?2:G.done>=8?1:0;}else if(win)stars=G.lives;
+  if(stars>(SAVE.st[i]||0))SAVE.st[i]=stars;if(win&&!lv.endless)SAVE.open=Math.max(SAVE.open||0,i+1);save();
+  const seen=[...new Map(G.miss.map(w=>[w.s,w])).values()].slice(0,8);
+  $('ov').innerHTML=`<div class="card"><div class="in"><img class="res-a" src="/stri-art/art-${win||stars?'cheer':'think'}.webp" alt="">
+   <h2>${lv.endless?'अनन्तः आपणः':win?'साधु! A full rack of bangles!':'पुनः प्रयतस्व · Try again'}</h2>
+   <div class="big">${DN(G.score)}</div><div class="stars">${'★'.repeat(stars)}<span style="opacity:.25">${'★'.repeat(3-stars)}</span></div>
+   ${lv.endless?`<p style="text-align:center">${DN(G.done)} bangles · best ${DN(SAVE.best)}</p>`:''}
+   ${seen.length?`<p><b>Look again at these:</b></p><ul class="list">${seen.map(w=>`<li><b>${w.s} + ${sufOf(w.x).n} → ${w.f}</b></li>`).join('')}</ul>`:''}
+   <div class="btns"><button class="btn" data-a="menu">Levels</button><button class="btn" data-a="again">Again</button>${win&&LV[i+1]?`<button class="btn pri" data-a="next">Next level →</button>`:''}</div></div></div>`;
+  $('ov').classList.remove('hide');
+  $('ov').querySelector('[data-a=menu]').onclick=menu;$('ov').querySelector('[data-a=again]').onclick=()=>start(i);const n=$('ov').querySelector('[data-a=next]');if(n)n.onclick=()=>start(i+1);
+}
+function menu(){
+  if(G&&G.state==='play')G.state='menu';const open=SAVE.open||0;
+  $('ov').innerHTML=`<div class="card"><div class="hero"></div><div class="in">
+   <h1>स्त्रीसंयोगः<small>STRĪ MERGE</small></h1>
+   <p>Welcome to the bangle stall! Every glass <b>bead is a stem</b> (अज, कुमार, कर्तृ, नर्तक …) and every <b>charm is a feminine suffix</b>. Join each bead to the charm it takes and it becomes a bangle with its feminine form: अज + टाप् → अजा, कुमार + ङीप् → कुमारी. A wrong charm cracks the bead and costs a heart. Three bangles on one charm make a <b>त्रिकम्</b> for bonus points.</p>
+   <div class="lvls">${LV.map((l,i)=>`<button class="lv ${i>open?'lock':''}" data-i="${i}"><div class="ics">${l.sx.slice(0,3).map(x=>`<img src="/stri-art/${sufOf(x).img}.webp" alt="">`).join('')}</div><div><b>${DN(i+1)} · ${l.sa}</b><small>${l.en}</small></div><span class="st">${i>open?'🔒':'★'.repeat(SAVE.st[i]||0)}</span></button>`).join('')}</div>
+   <details><summary style="cursor:pointer;font-weight:700;color:#a0341a">The six charms and their sūtras</summary>
+   <table class="rules">${SUF.map(s=>`<tr><td><img src="/stri-art/${s.img}.webp" alt=""> <b>${s.n}</b> ${s.v}</td><td>${s.sut}<br><span style="color:#8a6a5a">e.g. ${W.filter(w=>w.x===s.id).slice(0,4).map(w=>w.f).join(', ')}</span></td></tr>`).join('')}</table>
+   <p style="font-size:12.5px">Forms are shown in their dictionary shape (अजा, कुमारी, कुरूः, युवतिः). Examples follow the Aṣṭādhyāyī and the Siddhāntakaumudī.</p></details>
+   <p class="cred">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI)</p>
+  </div></div>`;
+  $('ov').classList.remove('hide');$('ov').querySelectorAll('.lv').forEach(b=>b.onclick=()=>start(+b.dataset.i));
+}
+$('menuB').onclick=menu;
+const sndB=()=>{$('snd').textContent=SAVE.snd?'🔊':'🔇'};$('snd').onclick=()=>{SAVE.snd=SAVE.snd?0:1;save();sndB();};sndB();
+menu();
+window.__SM={W,SUF,LV,state:()=>G,start,attempt};
+</script>
+</body>
+</html>
