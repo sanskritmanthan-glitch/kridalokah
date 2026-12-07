@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="sa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>वाक्यपाकशाला · Vākya Kitchen · क्रीडालोकः</title>
+<meta name="description" content="Vākya Kitchen: read the recipe card, then drop the right form of each word into Grandma's pot: subject in प्रथमा, object in द्वितीया, place, tool, recipient or source in the right case, and a verb that agrees.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@600;800&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<!-- Concept and game design (c) Dr. Mantha Srinivasu. Game engine and code by Claude (Anthropic); artwork by ChatGPT (OpenAI). Verb forms: Vidyut derivation engine (MIT licence). -->
+<script defer src="/shared/notice.js"></script>
+<style>
+:root{--ink:#3a2410;--card:#fff8ec}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:Inter,'Noto Serif Devanagari',sans-serif;color:#fff;user-select:none;min-height:100vh;background:#4a2a12}
+body:before{content:"";position:fixed;inset:-20px;background:url(/kitchen-art/bg.webp) center/cover;filter:blur(5px) brightness(.8);z-index:-1}
+#app{max-width:980px;margin:0 auto;padding:6px 10px 16px}
+#hud{display:flex;align-items:center;gap:8px;padding:4px 0 8px}
+#hud a,#hud button,.pill{border:0;background:#2a180ad8;color:#fff;border-radius:12px;height:36px;min-width:36px;padding:0 10px;font:700 14px Inter;display:flex;align-items:center;justify-content:center;text-decoration:none}
+#lvname{font:800 16px 'Noto Serif Devanagari';line-height:1.15;background:#2a180ad8;padding:4px 10px;border-radius:12px}
+#lvname small{display:block;font:600 11px Inter;opacity:.85}
+@media(max-width:480px){#lvname small{display:none}}
+.sp{flex:1}#hearts i{opacity:.3;font-style:normal}
+#recipe{background:url(/kitchen-art/recipe.webp) center/100% 100% no-repeat;color:var(--ink);padding:14px 40px;text-align:center;filter:drop-shadow(0 6px 10px #0007);min-height:70px;display:flex;flex-direction:column;justify-content:center}
+#recipe.done{background-image:url(/kitchen-art/recipe-on.webp)}
+#recipe .en{font:700 clamp(15px,3.8vw,19px) Inter}
+#recipe small{font:600 11.5px Inter;color:#7a5a3a}
+#sent{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0 4px}
+.slot{min-width:70px;padding:6px 10px;border-radius:12px;background:#2a180ad0;border:2px dashed #e8c07a88;text-align:center;font:800 clamp(17px,4.4vw,22px) 'Noto Serif Devanagari';color:#fff}
+.slot small{display:block;font:600 10.5px Inter;color:#e8c07a;opacity:.9}
+.slot.cur{border-style:solid;border-color:#ffd36b;box-shadow:0 0 12px #ffd36b88}
+.slot.ok{background:#1f5a2ad8;border:2px solid #7ad08a}
+#kitchen{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:4px;height:min(32vh,300px);margin-top:4px}
+#pot{height:100%;filter:drop-shadow(0 10px 14px #0009)}
+#cook{position:absolute;left:0;bottom:0;height:88%;filter:drop-shadow(0 4px 8px #0008)}
+#dish{position:absolute;right:0;bottom:6%;height:52%;opacity:0;transform:scale(.4);transition:all .5s cubic-bezier(.3,1.6,.5,1);filter:drop-shadow(0 6px 10px #0008)}
+#dish.on{opacity:1;transform:scale(1)}
+#bowls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.bowl{position:relative;width:min(30vw,190px);aspect-ratio:260/181;border:0;background:center/100% 100% no-repeat;cursor:pointer;filter:drop-shadow(0 5px 6px #0008);transition:transform .15s}
+.bowl:active{transform:scale(.95)}
+.bowl span{position:absolute;left:50%;top:62%;transform:translate(-50%,-50%);font:800 clamp(15px,4vw,20px) 'Noto Serif Devanagari';color:var(--ink);white-space:nowrap;background:#fff8ecf5;border:2px solid #c9922e;border-radius:10px;padding:2px 10px;box-shadow:0 2px 5px #0006}
+.bowl.fly{animation:fly .55s ease-in forwards}@keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(-60deg) scale(.4);opacity:0}}
+.bowl.no{animation:shk .45s}@keyframes shk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.msg{min-height:44px;background:#2a180ae0;border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.5;text-align:center;margin-top:8px}
+.msg b{color:#ffd76a;font-family:'Noto Serif Devanagari';font-size:16px}.msg .no{color:#ffb3a8}.msg small{opacity:.85}
+#next{display:none;margin:8px auto 0}
+/* overlay */
+#ov{position:fixed;inset:0;z-index:40;display:flex;justify-content:center;align-items:flex-start;background:#1a0f06cc;overflow:auto;padding:14px}
+#ov.hide{display:none}
+.card{background:var(--card);color:var(--ink);border-radius:20px;max-width:620px;width:100%;padding:0 0 16px;box-shadow:0 20px 50px #0009;overflow:hidden;margin:auto}
+.card .hero{aspect-ratio:16/8;background:url(/kitchen-art/title.webp) center 45%/cover}
+.card .in{padding:12px 18px 0}
+.card h1{margin:0;font:800 30px 'Noto Serif Devanagari';color:#8a4a0a}.card h1 small{display:block;font:700 13px Inter;letter-spacing:2px;color:#c67a12}
+.card h2{margin:6px 0 4px;font:800 24px 'Noto Serif Devanagari';color:#8a4a0a;text-align:center}
+.card p{margin:6px 0;font-size:14px;line-height:1.55;color:#5a4030}
+.lvls{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}
+@media(max-width:460px){.lvls{grid-template-columns:1fr}}
+.lv{display:flex;align-items:center;gap:8px;text-align:left;border:2px solid #ecd9b4;background:#fff;border-radius:14px;padding:8px;font:inherit;color:var(--ink);cursor:pointer}
+.lv img{height:34px;width:34px;object-fit:contain}.lv b{display:block;font:800 16px 'Noto Serif Devanagari'}.lv small{font-size:11.5px;color:#7a6050;line-height:1.3;display:block}
+.lv .st{margin-left:auto;font-size:13px;color:#d49a00;white-space:nowrap}
+.lv.lock{opacity:.45;pointer-events:none}
+.btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.btn{border:0;border-radius:14px;padding:11px 20px;font:800 16px Inter;background:#f4e6d2;color:#8a4a0a;cursor:pointer}
+.btn.pri{background:linear-gradient(#ffb43a,#e0800a);color:#fff;box-shadow:0 4px 0 #a05a08}
+.big{font:800 40px Inter;color:#8a4a0a;text-align:center;margin:4px 0}
+.stars{text-align:center;font-size:34px;letter-spacing:6px;color:#e0a526}
+.res{display:flex;justify-content:center;align-items:flex-end;gap:6px;margin-top:10px}.res img{height:110px}
+.rules{font-size:13px;margin:8px 0;border-collapse:collapse;width:100%}.rules td{padding:3px 6px;border-bottom:1px solid #f0e2c6}.rules td:first-child{font:800 14px 'Noto Serif Devanagari';color:#8a4a0a;white-space:nowrap}
+.cred{font-size:11.5px!important;color:#9a8470!important;text-align:center;margin-top:14px!important}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="hud">
+    <a href="/" title="All games">←</a>
+    <div id="lvname">वाक्यपाकशाला<small>Vākya Kitchen</small></div>
+    <span class="sp"></span>
+    <div class="pill" id="hearts"></div>
+    <div class="pill" id="score">०</div>
+    <button id="menuB" title="Levels">☰</button>
+  </div>
+  <div id="recipe"></div>
+  <div id="sent"></div>
+  <div id="kitchen"><img id="cook" src="/kitchen-art/ck-stir.webp" alt=""><img id="pot" src="/kitchen-art/pot0.webp" alt=""><img id="dish" src="/kitchen-art/dish0.webp" alt=""></div>
+  <div id="bowls"></div>
+  <div class="msg" id="msg"></div>
+  <div style="text-align:center"><button class="btn pri" id="next">Next recipe →</button></div>
+</div>
+<div id="ov"></div>
+<script>
+'use strict';
+const VL={"पठ्":["पठति","पठतः","पठन्ति","पठसि","पठथः","पठथ","पठामि","पठावः","पठामः"],"लिख्":["लिखति","लिखतः","लिखन्ति","लिखसि","लिखथः","लिखथ","लिखामि","लिखावः","लिखामः"],"खाद्":["खादति","खादतः","खादन्ति","खादसि","खादथः","खादथ","खादामि","खादावः","खादामः"],"पा":["पिबति","पिबतः","पिबन्ति","पिबसि","पिबथः","पिबथ","पिबामि","पिबावः","पिबामः"],"गम्":["गच्छति","गच्छतः","गच्छन्ति","गच्छसि","गच्छथः","गच्छथ","गच्छामि","गच्छावः","गच्छामः"],"दृश्":["पश्यति","पश्यतः","पश्यन्ति","पश्यसि","पश्यथः","पश्यथ","पश्यामि","पश्यावः","पश्यामः"],"वद्":["वदति","वदतः","वदन्ति","वदसि","वदथः","वदथ","वदामि","वदावः","वदामः"],"श्रु":["शृणोति","शृणुतः","शृण्वन्ति","शृणोषि","शृणुथः","शृणुथ","शृणोमि","शृणुवः","शृणुमः"],"दा":["ददाति","दत्तः","ददति","ददासि","दत्थः","दत्थ","ददामि","दद्वः","दद्मः"],"क्रीड्":["क्रीडति","क्रीडतः","क्रीडन्ति","क्रीडसि","क्रीडथः","क्रीडथ","क्रीडामि","क्रीडावः","क्रीडामः"],"पत्":["पतति","पततः","पतन्ति","पतसि","पतथः","पतथ","पतामि","पतावः","पतामः"]};
+const PAT={
+ am:{cut:'',e:['ः','ौ','ाः','म्','ौ','ान्','ेN','ाभ्याम्','ैः','ाय','ाभ्याम्','ेभ्यः','ात्','ाभ्याम्','ेभ्यः','स्य','योः','ाNाम्','े','योः','ेषु']},
+ an:{cut:'',e:['म्','े','ाNि','म्','े','ाNि','ेN','ाभ्याम्','ैः','ाय','ाभ्याम्','ेभ्यः','ात्','ाभ्याम्','ेभ्यः','स्य','योः','ाNाम्','े','योः','ेषु']},
+ af:{cut:'ा',e:['ा','े','ाः','ाम्','े','ाः','या','ाभ्याम्','ाभिः','ायै','ाभ्याम्','ाभ्यः','ायाः','ाभ्याम्','ाभ्यः','ायाः','योः','ाNाम्','ायाम्','योः','ासु']},
+ im:{cut:'ि',e:['िः','ी','यः','िम्','ी','ीन्','िNा','िभ्याम्','िभिः','ये','िभ्याम्','िभ्यः','ेः','िभ्याम्','िभ्यः','ेः','्योः','ीNाम्','ौ','्योः','िषु']},
+ if:{cut:'ी',e:['ी','्यौ','्यः','ीम्','्यौ','ीः','्या','ीभ्याम्','ीभिः','्यै','ीभ्याम्','ीभ्यः','्याः','ीभ्याम्','ीभ्यः','्याः','्योः','ीNाम्','्याम्','्योः','ीषु']},
+ um:{cut:'ु',e:['ुः','ू','वः','ुम्','ू','ून्','ुNा','ुभ्याम्','ुभिः','वे','ुभ्याम्','ुभ्यः','ोः','ुभ्याम्','ुभ्यः','ोः','्वोः','ूNाम्','ौ','्वोः','ुषु']}
+};
+function decl(s,p,nat){const P=PAT[p],b=P.cut&&s.endsWith(P.cut)?s.slice(0,-P.cut.length):s;return [...Array(7)].map((_,v)=>[0,1,2].map(n=>b+P.e[v*3+n].replace('N',nat?'ण':'न')));}
+/* nouns: stem, pattern, ṇatva, English sg, English pl */
+const NN={};[['बालक','am',0,'boy','boys'],['बालिका','af',0,'girl','girls'],['छात्र','am',1,'student','students'],['कवि','im',0,'poet','poets'],['गुरु','um',1,'teacher','teachers'],['मुनि','im',0,'sage','sages'],
+ ['पुस्तक','an',0,'a book','books'],['पत्र','an',1,'a letter','letters'],['फल','an',0,'a fruit','fruits'],['जल','an',0,'water','water'],['कथा','af',0,'a story','stories'],['चन्द्र','am',1,'the moon','the moon'],['सत्य','an',0,'the truth','the truth'],['ग्राम','am',1,'the village','the villages'],
+ ['विद्यालय','am',0,'the school'],['गृह','an',1,'home'],['उद्यान','an',0,'the garden'],['आकाश','am',0,'the sky'],['हस्त','am',0,'the hand'],['रथ','am',0,'a chariot'],['लेखनी','if',0,'a pen'],['वृक्ष','am',1,'the tree'],['पर्ण','an',0,'a leaf','leaves']
+].forEach(([s,p,n,e1,e2])=>NN[s]={s,F:decl(s,p,n),e1,e2:e2||e1});
+const PRON={1:[['अहम्','I'],['आवाम्','we two'],['वयम्','we']],2:[['त्वम्','you'],['युवाम्','you two'],['यूयम्','you all']]};
+/* verbs: root, object stem (or null), object number fixed?, extra slot [stem, vibhakti, English], English (3sg, base) */
+const VB=[
+ {r:'पठ्',o:'पुस्तक',x:['विद्यालय',6,'in the school'],e:['reads','read']},
+ {r:'लिख्',o:'पत्र',x:['लेखनी',2,'with a pen'],e:['writes','write']},
+ {r:'खाद्',o:'फल',x:['हस्त',2,'with the hand'],e:['eats','eat']},
+ {r:'पा',o:'जल',os:1,x:['गृह',6,'at home'],e:['drinks','drink']},
+ {r:'गम्',o:'ग्राम',x:['रथ',2,'by chariot'],e:['goes to','go to']},
+ {r:'दृश्',o:'चन्द्र',os:1,x:['आकाश',6,'in the sky'],e:['sees','see']},
+ {r:'वद्',o:'सत्य',os:1,x:null,e:['speaks','speak']},
+ {r:'श्रु',o:'कथा',x:['गृह',6,'at home'],e:['hears','hear']},
+ {r:'दा',o:'फल',x:['गुरु',3,'to the teacher'],e:['gives','give']},
+ {r:'क्रीड्',o:null,x:['उद्यान',6,'in the garden'],e:['plays','play']},
+ {r:'पत्',o:null,x:['वृक्ष',4,'from the tree'],e:['falls','fall'],subj:['पर्ण']}
+];
+const VIB=['प्रथमा','द्वितीया','तृतीया','चतुर्थी','पञ्चमी','षष्ठी','सप्तमी'],VAC=['एक','द्वि','बहु'];
+const ROLE={0:'कर्ता',1:'कर्म',2:'करणम्',3:'सम्प्रदानम्',4:'अपादानम्',6:'अधिकरणम्'};
+const RULE=[['कर्ता · प्रथमा','the doer of the action (with an active verb)'],['कर्म · द्वितीया','what the action is done to (कर्मणि द्वितीया २.३.२)'],['करणम् · तृतीया','the tool or means (कर्तृकरणयोस्तृतीया २.३.१८)'],['सम्प्रदानम् · चतुर्थी','the receiver of a gift (चतुर्थी सम्प्रदाने २.३.१३)'],['अपादानम् · पञ्चमी','the fixed point something moves away from (अपादाने पञ्चमी २.३.२८)'],['अधिकरणम् · सप्तमी','the place where it happens (सप्तम्यधिकरणे च २.३.३६)'],['क्रिया','agrees with the कर्ता in person and number']];
+const LV=[
+ {sa:'प्रथमः पाकः',en:'कर्ता, कर्म, क्रिया',xs:false,pers:[3],nums:[0,2],n:6},
+ {sa:'स्थानं करणं च',en:'Add place (सप्तमी) and tool (तृतीया)',xs:[6,2],pers:[3],nums:[0,1,2],n:6},
+ {sa:'दानम् अपादानम्',en:'Add receiver (चतुर्थी) and source (पञ्चमी)',xs:[3,4,6,2],pers:[3],nums:[0,1,2],n:6},
+ {sa:'अहं त्वं च',en:'I, you, we: the verb agrees',xs:[6,2,3],pers:[1,2,3],nums:[0,1,2],n:6},
+ {sa:'महाभोजः',en:'Everything mixed',xs:[6,2,3,4],pers:[1,2,3],nums:[0,1,2],n:8},
+ {sa:'अनन्ता पाकशाला',en:'Endless kitchen',xs:[6,2,3,4],pers:[1,2,3],nums:[0,1,2],n:Infinity,endless:1}
+];
+const $=id=>document.getElementById(id),rnd=a=>a[(Math.random()*a.length)|0],DN=n=>String(n).replace(/\d/g,d=>'०१२३४५६७८९'[d]);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const SAVE=(()=>{try{return JSON.parse(localStorage.getItem('kl-kitchen')||'{}')}catch(e){return{}}})();SAVE.st=SAVE.st||{};
+const save=()=>{try{localStorage.setItem('kl-kitchen',JSON.stringify(SAVE))}catch(e){}};
+let AC=null;function tone(f,d,type='sine',v=.13){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d);}catch(e){}}
+let G=null;
+function cook(p,ms){$('cook').src='/kitchen-art/ck-'+p+'.webp';clearTimeout(cook.t);if(ms)cook.t=setTimeout(()=>$('cook').src='/kitchen-art/ck-stir.webp',ms);}
+function hud(){$('score').textContent=DN(G.score);$('hearts').innerHTML='♥'.repeat(Math.max(0,G.lives))+'<i>'+'♥'.repeat(Math.max(0,3-G.lives))+'</i>';}
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+/* ---------- build one recipe ---------- */
+function makeRecipe(){
+  const lv=G.lv;let vb;
+  vb=rnd(VB.filter(v=>v.o||(v.x&&lv.xs&&lv.xs.includes(v.x[1]))));
+  const useX=vb.x&&lv.xs&&lv.xs.includes(vb.x[1]);
+  let per=rnd(vb.subj?[3]:lv.pers),num=rnd(lv.nums),slots=[],en='';
+  // subject
+  let sEn,verbIdx;
+  if(per===3){const st=vb.subj?rnd(vb.subj):rnd(['बालक','बालिका','छात्र','कवि','गुरु','मुनि']);const N=NN[st];
+    slots.push({role:'कर्ता',v:0,n:num,N,form:N.F[0][num]});
+    const base=N.e1.replace(/^an? /,''),pl=N.e2;sEn=num===0?`The ${base}`:num===1?`The two ${pl}`:`The ${pl}`;verbIdx=num;}
+  else{const [f,e]=PRON[per][num];slots.push({role:'कर्ता',pron:per,n:num,form:f});sEn=cap(e);verbIdx=(per===2?3:6)+num;}
+  const vEn=(per===3&&num===0)?vb.e[0]:vb.e[1];
+  let oEn='';
+  if(vb.o){const N=NN[vb.o],on=vb.os?0:rnd([0,2]);slots.push({role:'कर्म',v:1,n:on,N,form:N.F[1][on]});oEn=on===0?N.e1:N.e2;}
+  let xEn='';
+  if(useX){const N=NN[vb.x[0]];slots.push({role:ROLE[vb.x[1]],v:vb.x[1],n:0,N,form:N.F[vb.x[1]][0]});xEn=vb.x[2];}
+  const verb={role:'क्रिया',r:vb.r,idx:verbIdx,form:VL[vb.r][verbIdx]};
+  // Sanskrit order: कर्ता, extra, कर्म, क्रिया
+  const sk=[slots[0]];if(useX)sk.push(slots[slots.length-1]);if(vb.o)sk.push(slots[1]);sk.push(verb);
+  en=`${sEn} ${vEn}${oEn?' '+oEn:''}${xEn?' '+xEn:''}.`.replace(' go to home',' go home');
+  return {en,slots:sk,root:vb.r};
+}
+function opts(s){
+  const set=new Set([s.form]),o=[s.form];
+  const add=f=>{if(f&&!set.has(f)&&o.length<3){set.add(f);o.push(f)}};
+  if(s.role==='क्रिया'){const F=VL[s.r],i=s.idx,p=(i/3)|0,n=i%3;shuffle([p*3+(n+1)%3,p*3+(n+2)%3,((p+1)%3)*3+n,((p+2)%3)*3+n]).forEach(j=>add(F[j]));}
+  else if(s.pron){const L=PRON[s.pron];add(L[(s.n+1)%3][0]);add(L[(s.n+2)%3][0]);add(PRON[s.pron===1?2:1][s.n][0]);}
+  else{const F=s.N.F;shuffle([[s.v===0?1:0,s.n],[s.v===1?0:1,s.n],[s.v,(s.n+1)%3],[(s.v+2)%7,s.n],[s.v,(s.n+2)%3]]).forEach(([v,n])=>add(F[v][n]));}
+  return shuffle(o);
+}
+function round(){
+  if(G.done>=G.lv.n)return end(true);
+  const R=makeRecipe();G.R=R;G.k=0;G.wrong=0;
+  $('recipe').className='';$('recipe').innerHTML=`<small>Grandma's recipe card</small><div class="en">${R.en}</div>`;
+  $('dish').classList.remove('on');$('pot').src='/kitchen-art/pot0.webp';$('next').style.display='none';
+  drawSent();bowls();$('msg').innerHTML=`Fill the <b>${R.slots[0].role}</b> first.`;cook('stir');
+}
+function drawSent(){const R=G.R;$('sent').innerHTML=R.slots.map((s,i)=>`<div class="slot ${i<G.k?'ok':i===G.k?'cur':''}">${i<G.k?s.form:'…'}<small>${s.role}${s.v>0&&s.v!==undefined?' · '+VIB[s.v]:s.role==='कर्ता'?' · प्रथमा':''}</small></div>`).join('');}
+function bowls(){
+  const s=G.R.slots[G.k];const o=opts(s);
+  $('bowls').innerHTML=o.map((f,i)=>`<button class="bowl" style="background-image:url(/kitchen-art/b${(G.k*2+i)%6}.webp)" data-f="${f}"><span>${f}</span></button>`).join('');
+  $('bowls').querySelectorAll('.bowl').forEach(b=>b.onclick=()=>pick(b));
+}
+function pick(b){
+  if(G.state!=='play'||G.k>=G.R.slots.length)return;const s=G.R.slots[G.k],f=b.dataset.f;
+  if(f===s.form){
+    const pr=$('pot').getBoundingClientRect(),br=b.getBoundingClientRect();b.style.setProperty('--dx',(pr.left+pr.width/2-br.left-br.width/2)+'px');b.style.setProperty('--dy',(pr.top+pr.height*.6-br.top-br.height/2)+'px');b.classList.add('fly');
+    tone(700,.1);setTimeout(()=>tone(1050,.12),80);G.k++;G.score+=5;
+    const last=G.k>=G.R.slots.length;$('pot').src='/kitchen-art/pot'+(last?2:1)+'.webp';cook('taste',700);
+    setTimeout(()=>{drawSent();if(last)finish();else{bowls();$('msg').innerHTML=`✓ <b>${f}</b>. Next: the <b>${G.R.slots[G.k].role}</b>.`;}},450);hud();
+  }else{
+    b.classList.remove('no');void b.offsetWidth;b.classList.add('no');G.lives--;G.wrong++;G.miss.push(s.form);$('pot').src='/kitchen-art/pot3.webp';setTimeout(()=>{if(G.state==='play')$('pot').src='/kitchen-art/pot'+(G.k?1:0)+'.webp'},900);
+    tone(150,.35,'triangle',.18);cook('shock',1000);$('msg').innerHTML=`<span class="no">✗ ${f} boils over!</span> ${why(s,f)}`;hud();
+    if(G.lives<=0)setTimeout(()=>end(false),1200);
+  }
+}
+function why(s,f){
+  if(s.role==='क्रिया')return `The verb must agree with the कर्ता <b>${G.R.slots[0].form}</b>.`;
+  if(s.pron)return `The subject here is a different person or number.`;
+  return `The ${s.role} needs the ${VIB[s.v]} ${VAC[s.n]}वचनम्.`;
+}
+function finish(){
+  G.done++;G.score+=G.wrong?10:20;hud();$('recipe').className='done';[523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,.22),i*90));cook('cheer',1500);
+  $('dish').src='/kitchen-art/dish'+(G.done%3)+'.webp';$('dish').classList.add('on');$('bowls').innerHTML='';
+  $('msg').innerHTML=`✓ Served! <b>${G.R.slots.map(s=>s.form).join(' ')} ।</b><br><small>${G.R.en}</small>`;$('next').style.display='inline-block';
+}
+$('next').onclick=()=>round();
+function start(i){const lv=LV[i];G={i,lv,score:0,done:0,lives:3,miss:[],state:'play'};$('lvname').innerHTML=`${lv.sa}<small>${DN(i+1)} · ${lv.en}</small>`;$('ov').classList.add('hide');hud();round();}
+function end(win){
+  G.state='end';const i=G.i,lv=G.lv;let stars=0;
+  if(lv.endless){SAVE.best=Math.max(SAVE.best||0,G.score);stars=G.done>=20?3:G.done>=10?2:G.done>=4?1:0;}else if(win)stars=G.lives;
+  if(stars>(SAVE.st[i]||0))SAVE.st[i]=stars;if(win&&!lv.endless)SAVE.open=Math.max(SAVE.open||0,i+1);save();
+  const seen=[...new Set(G.miss)].slice(0,8);
+  $('ov').innerHTML=`<div class="card"><div class="in"><div class="res"><img src="/kitchen-art/ck-${win||stars?'cheer':'shock'}.webp" alt=""><img src="/kitchen-art/dish${i%3}.webp" alt=""></div>
+   <h2>${lv.endless?'अनन्ता पाकशाला':win?'साधु! A feast of sentences!':'पुनः प्रयतस्व · Try again'}</h2>
+   <div class="big">${DN(G.score)}</div><div class="stars">${'★'.repeat(stars)}<span style="opacity:.25">${'★'.repeat(3-stars)}</span></div>
+   ${lv.endless?`<p style="text-align:center">${DN(G.done)} dishes · best ${DN(SAVE.best)}</p>`:''}
+   ${seen.length?`<p><b>Forms to remember:</b> ${seen.map(f=>`<b style="font-family:'Noto Serif Devanagari'">${f}</b>`).join(', ')}</p>`:''}
+   <div class="btns"><button class="btn" data-a="menu">Levels</button><button class="btn" data-a="again">Again</button>${win&&LV[i+1]?`<button class="btn pri" data-a="next">Next level →</button>`:''}</div></div></div>`;
+  $('ov').classList.remove('hide');
+  $('ov').querySelector('[data-a=menu]').onclick=menu;$('ov').querySelector('[data-a=again]').onclick=()=>start(i);const n=$('ov').querySelector('[data-a=next]');if(n)n.onclick=()=>start(i+1);
+}
+function menu(){
+  if(G)G.state='menu';const open=SAVE.open||0,ic=['g-tomato','g-chilli','g-onion','g-rice','g-dal','i-spice'];
+  $('ov').innerHTML=`<div class="card"><div class="hero"></div><div class="in">
+   <h1>वाक्यपाकशाला<small>VĀKYA KITCHEN</small></h1>
+   <p>Grandma's recipe card gives a meaning: "The boys read books in the school." Each word waits in three bowls, in three different forms. <b>Drop the right form of each word into the pot</b>, one by one: the doer, the place or tool, the object, and last the verb, which must agree with the doer. The right bowl makes the pot bubble; a wrong one boils over and costs a heart.</p>
+   <div class="lvls">${LV.map((l,i)=>`<button class="lv ${i>open?'lock':''}" data-i="${i}"><img src="/kitchen-art/${ic[i]}.webp" alt=""><div><b>${DN(i+1)} · ${l.sa}</b><small>${l.en}</small></div><span class="st">${i>open?'🔒':'★'.repeat(SAVE.st[i]||0)}</span></button>`).join('')}</div>
+   <details><summary style="cursor:pointer;font-weight:700;color:#8a4a0a">Which case for which role (kāraka)</summary><table class="rules">${RULE.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table></details>
+   <p class="cred">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI) · verb forms by the Vidyut engine (MIT)</p>
+  </div></div>`;
+  $('ov').classList.remove('hide');$('ov').querySelectorAll('.lv').forEach(b=>b.onclick=()=>start(+b.dataset.i));
+}
+$('menuB').onclick=menu;menu();
+window.__VK={NN,VB,LV,state:()=>G,start,pick,makeRecipe:()=>makeRecipe()};
+</script>
+</body>
+</html>
