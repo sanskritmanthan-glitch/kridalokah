@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="sa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>रत्नविच्छेदः · Ratna-viccheda · क्रीडालोकः</title>
+<meta name="description" content="Ratna-viccheda: every fused gem is a sandhi word. Choose the right split and the gem-cutter's chisel splits it into its two parts: सूर्योदयः = सूर्य + उदयः.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@600;800&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<!-- Concept and game design (c) Dr. Mantha Srinivasu. Game engine and code by Claude (Anthropic); artwork by ChatGPT (OpenAI). -->
+<script defer src="/shared/notice.js"></script>
+<style>
+:root{--ink:#3a1d10;--card:#fff8ec}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:Inter,'Noto Serif Devanagari',sans-serif;color:#fff;user-select:none;background:#2a0f14 url(/ratna-art/bg.webp) center/cover fixed;min-height:100vh}
+#app{max-width:1000px;margin:0 auto;padding:6px 10px 14px}
+#hud{display:flex;align-items:center;gap:8px;padding:4px 0 6px}
+#hud a,#hud button,.pill{border:0;background:#2a0f0ad0;color:#fff;border-radius:12px;height:36px;min-width:36px;padding:0 10px;font:700 14px Inter;display:flex;align-items:center;justify-content:center;text-decoration:none}
+#lvname{font:800 16px 'Noto Serif Devanagari';line-height:1.15;background:#2a0f0ad0;padding:4px 10px;border-radius:12px}
+#lvname small{display:block;font:600 11px Inter;opacity:.85}
+@media(max-width:480px){#lvname small{display:none}}
+.sp{flex:1}#hearts i{opacity:.3;font-style:normal}
+#stage{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:900px){#stage{grid-template-columns:1fr 1fr;gap:18px;align-items:center;min-height:calc(100vh - 170px)}}
+#bench{position:relative;height:min(42vh,340px);display:flex;align-items:center;justify-content:center}
+#gem{position:relative;height:88%;aspect-ratio:240/300;transition:transform .3s}
+#gem img{width:100%;height:100%;filter:drop-shadow(0 12px 18px #000c)}
+#gem .lbl,.half .lbl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff8ecf2;color:var(--ink);border-radius:12px;padding:4px 12px;font:800 clamp(22px,5.4vw,32px) 'Noto Serif Devanagari';white-space:nowrap;box-shadow:0 4px 10px #0007}
+#gem.shake{animation:shk .5s}@keyframes shk{20%,60%{transform:translateX(-14px) rotate(-3deg)}40%,80%{transform:translateX(14px) rotate(3deg)}}
+.half{position:absolute;z-index:4;transition:transform .8s cubic-bezier(.2,1.4,.4,1),opacity .4s}
+.half img{height:100%;width:auto;display:block;filter:drop-shadow(0 10px 14px #000b)}
+.half .lbl{font-size:clamp(17px,4.4vw,24px);top:auto;bottom:-6%}
+#chisel{position:absolute;left:50%;top:-4%;height:38%;transform:translate(-50%,-120%);opacity:0;transition:transform .35s ease-in,opacity .2s;filter:drop-shadow(2px 4px 4px #0008)}
+#chisel.strike{transform:translate(-50%,10%);opacity:1}
+.fx{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:90%;pointer-events:none;z-index:5}
+@media(max-width:600px){#cr{height:36%!important;right:-4%!important}}
+#cr{position:absolute;right:0;bottom:0;height:46%;z-index:3;filter:drop-shadow(0 4px 6px #0009)}
+#panel{display:flex;flex-direction:column;gap:8px}
+.ask{background:#2a0f0ad9;border-radius:14px;padding:8px 12px;text-align:center;font-size:14px}
+.ask b{font-family:'Noto Serif Devanagari';color:#ffd76a}
+.opts{display:grid;grid-template-columns:1fr;gap:8px}
+.opt{border:0;background:url(/ratna-art/card.webp) center/100% 100% no-repeat;color:var(--ink);font:800 clamp(19px,4.6vw,24px) 'Noto Serif Devanagari';padding:15px 24px;cursor:pointer;filter:drop-shadow(0 4px 6px #0007);transition:transform .1s}
+.opt:active{transform:scale(.97)}.opt.ok{background-image:url(/ratna-art/card-on.webp);color:#1d6a30}.opt.no{opacity:.45;filter:grayscale(.7)}
+.opt span{color:#b0721a;margin:0 6px}
+.msg{min-height:48px;background:#2a0f0ad9;border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.5;text-align:center}
+.msg b{color:#ffd76a;font-family:'Noto Serif Devanagari';font-size:16px}.msg .no{color:#ffb3a8}.msg small{opacity:.85}
+#traywrap{position:relative;width:min(96vw,560px);aspect-ratio:1000/179;margin:4px auto 0;background:url(/ratna-art/tray.webp) center/100% 100% no-repeat;filter:drop-shadow(0 6px 10px #0009)}
+.slot{position:absolute;top:50%;transform:translate(-50%,-50%);height:62%;display:flex;align-items:center;gap:2px}
+.slot img{height:100%}
+.slot.pop{animation:pop .5s}@keyframes pop{0%{transform:translate(-50%,-50%) scale(.3)}70%{transform:translate(-50%,-50%) scale(1.15)}}
+/* overlay */
+#ov{position:fixed;inset:0;z-index:40;display:flex;justify-content:center;align-items:flex-start;background:#1a080acc;overflow:auto;padding:14px}
+#ov.hide{display:none}
+.card{background:var(--card);color:var(--ink);border-radius:20px;max-width:620px;width:100%;padding:0 0 16px;box-shadow:0 20px 50px #0009;overflow:hidden;margin:auto}
+.card .hero{aspect-ratio:16/8;background:url(/ratna-art/title.webp) center 45%/cover}
+.card .in{padding:12px 18px 0}
+.card h1{margin:0;font:800 30px 'Noto Serif Devanagari';color:#8a1a3a}.card h1 small{display:block;font:700 13px Inter;letter-spacing:2px;color:#c67a12}
+.card h2{margin:6px 0 4px;font:800 24px 'Noto Serif Devanagari';color:#8a1a3a;text-align:center}
+.card p{margin:6px 0;font-size:14px;line-height:1.55;color:#5a3a3a}
+.lvls{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}
+@media(max-width:460px){.lvls{grid-template-columns:1fr}}
+.lv{display:flex;align-items:center;gap:8px;text-align:left;border:2px solid #ecd2c4;background:#fff;border-radius:14px;padding:8px;font:inherit;color:var(--ink);cursor:pointer}
+.lv img{height:38px}.lv b{display:block;font:800 16px 'Noto Serif Devanagari'}.lv small{font-size:11.5px;color:#7a5a5a;line-height:1.3;display:block}
+.lv .st{margin-left:auto;font-size:13px;color:#d49a00;white-space:nowrap}
+.lv.lock{opacity:.45;pointer-events:none}
+.btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.btn{border:0;border-radius:14px;padding:11px 20px;font:800 16px Inter;background:#f6e2dc;color:#8a1a3a;cursor:pointer}
+.btn.pri{background:linear-gradient(#ff7aa0,#c0305a);color:#fff;box-shadow:0 4px 0 #7a1a3a}
+.big{font:800 40px Inter;color:#8a1a3a;text-align:center;margin:4px 0}
+.stars{text-align:center;font-size:34px;letter-spacing:6px;color:#e0a526}
+.res{display:block;margin:10px auto 0;height:120px}
+.rules{font-size:13px;margin:8px 0;border-collapse:collapse;width:100%}
+.rules td{padding:4px 6px;border-bottom:1px solid #f0dcd2;vertical-align:top}.rules td:first-child{font:800 14px 'Noto Serif Devanagari';white-space:nowrap;color:#8a1a3a}
+.list{columns:2;font-size:14px;margin:8px 0;padding-left:18px}.list li{margin:2px 0;break-inside:avoid}.list b{font-family:'Noto Serif Devanagari'}
+.cred{font-size:11.5px!important;color:#9a8470!important;text-align:center;margin-top:14px!important}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="hud">
+    <a href="/" title="All games">←</a>
+    <div id="lvname">रत्नविच्छेदः<small>Ratna-viccheda</small></div>
+    <span class="sp"></span>
+    <div class="pill" id="hearts"></div>
+    <div class="pill" id="score">०</div>
+    <button id="menuB" title="Levels">☰</button>
+  </div>
+  <div id="stage">
+    <div id="bench"><div id="gem"></div><img id="chisel" src="/ratna-art/chisel.webp" alt=""><img id="cr" src="/ratna-art/cr-hold.webp" alt=""></div>
+    <div id="panel">
+      <div class="ask" id="ask"></div>
+      <div class="opts" id="opts"></div>
+      <div class="msg" id="msg"></div>
+    </div>
+  </div>
+  <div id="traywrap"></div>
+</div>
+<div id="ov"></div>
+<script>
+'use strict';
+const T={
+ D:{n:'दीर्घसन्धिः',s:'अकः सवर्णे दीर्घः (६.१.१०१)',e:'like vowels join into one long vowel'},
+ G:{n:'गुणसन्धिः',s:'आद्गुणः (६.१.८७)',e:'अ/आ + इ/उ/ऋ → ए/ओ/अर्'},
+ V:{n:'वृद्धिसन्धिः',s:'वृद्धिरेचि (६.१.८८)',e:'अ/आ + ए/ऐ/ओ/औ → ऐ/औ'},
+ Y:{n:'यण्सन्धिः',s:'इको यणचि (६.१.७७)',e:'इ/उ/ऋ before an unlike vowel → य्/व्/र्'},
+ A:{n:'अयादिसन्धिः',s:'एचोऽयवायावः (६.१.७८)',e:'ए/ओ/ऐ/औ before a vowel → अय्/अव्/आय्/आव्'},
+ P:{n:'पूर्वरूपसन्धिः',s:'एङः पदान्तादति (६.१.१०९)',e:'word-final ए/ओ + अ → the अ merges (ऽ)'},
+ X:{n:'विसर्गसन्धिः',s:'ससजुषो रुः (८.२.६६) · हशि च (६.१.११४) · विसर्जनीयस्य सः (८.३.३४)',e:'visarga becomes ओ, र्, स्/श् or drops'},
+ J:{n:'व्यञ्जनसन्धिः',s:'झलां जशोऽन्ते (८.२.३९) · स्तोः श्चुना श्चुः (८.४.४०) · यरोऽनुनासिके… (८.४.४५)',e:'consonants change before other sounds'}
+};
+/* word, right split, two wrong splits, type, note */
+const D=`D|देवालयः|देव + आलयः|देवे + आलयः|देव + एलयः|अ + आ → आ
+D|विद्यालयः|विद्या + आलयः|विद्या + ओलयः|विद्य + एलयः|आ + आ → आ
+D|हिमालयः|हिम + आलयः|हिमा + एलयः|हिमो + आलयः|अ + आ → आ
+D|कवीन्द्रः|कवि + इन्द्रः|कवे + इन्द्रः|कव + इन्द्रः|इ + इ → ई
+D|गिरीशः|गिरि + ईशः|गिर + ईशः|गिरु + ईशः|इ + ई → ई
+D|भानूदयः|भानु + उदयः|भान + उदयः|भानि + उदयः|उ + उ → ऊ
+D|विद्यार्थी|विद्या + अर्थी|विद्या + इर्थी|विद्यु + अर्थी|आ + अ → आ
+D|महीशः|मही + ईशः|मह + ईशः|महि + एशः|ई + ई → ई
+G|सूर्योदयः|सूर्य + उदयः|सूर्य + ओदयः|सूर्य + इदयः|अ + उ → ओ
+G|गणेशः|गण + ईशः|गण + ऐशः|गण + उशः|अ + ई → ए
+G|महेशः|महा + ईशः|महा + ऐशः|महि + ईशः|आ + ई → ए
+G|नरेन्द्रः|नर + इन्द्रः|नर + ऐन्द्रः|नरि + इन्द्रः|अ + इ → ए
+G|महोत्सवः|महा + उत्सवः|महा + औत्सवः|महु + उत्सवः|आ + उ → ओ
+G|देवर्षिः|देव + ऋषिः|देवर + षिः|देवि + ऋषिः|अ + ऋ → अर्
+G|गङ्गोदकम्|गङ्गा + उदकम्|गङ्गा + औदकम्|गङ्गा + इदकम्|आ + उ → ओ
+G|यथेष्टम्|यथा + इष्टम्|यथा + ऐष्टम्|यथि + इष्टम्|आ + इ → ए
+G|हितोपदेशः|हित + उपदेशः|हित + औपदेशः|हित + इपदेशः|अ + उ → ओ
+V|सदैव|सदा + एव|सदा + इव|सदा + ओव|आ + ए → ऐ
+V|मतैक्यम्|मत + ऐक्यम्|मत + इक्यम्|मते + क्यम्|अ + ऐ → ऐ
+V|वनौषधिः|वन + ओषधिः|वन + उषधिः|वन + ऐषधिः|अ + ओ → औ
+V|महौषधिः|महा + ओषधिः|महा + उषधिः|महा + ऐषधिः|आ + ओ → औ
+V|तवैव|तव + एव|तव + इव|तव + ओव|अ + ए → ऐ
+V|एकैकः|एक + एकः|एक + इकः|एक + ओकः|अ + ए → ऐ
+V|गङ्गौघः|गङ्गा + ओघः|गङ्गा + उघः|गङ्गा + ऐघः|आ + ओ → औ
+V|महैश्वर्यम्|महा + ऐश्वर्यम्|महा + इश्वर्यम्|महा + औश्वर्यम्|आ + ऐ → ऐ
+Y|इत्यादि|इति + आदि|इत + यादि|इते + आदि|इ + आ → या
+Y|यद्यपि|यदि + अपि|यद + यपि|यदु + अपि|इ + अ → य
+Y|प्रत्येकम्|प्रति + एकम्|प्रत + एकम्|प्रतु + एकम्|इ + ए → ये
+Y|अत्युत्तमः|अति + उत्तमः|अत + उत्तमः|अते + उत्तमः|इ + उ → यु
+Y|स्वागतम्|सु + आगतम्|स + आगतम्|सि + आगतम्|उ + आ → वा
+Y|अन्वयः|अनु + अयः|अन + अयः|अनि + अयः|उ + अ → व
+Y|पित्राज्ञा|पितृ + आज्ञा|पित + आज्ञा|पिता + राज्ञा|ऋ + आ → रा
+Y|इत्युक्त्वा|इति + उक्त्वा|इत + उक्त्वा|इतु + उक्त्वा|इ + उ → यु
+A|नयनम्|ने + अनम्|ना + अनम्|नि + अनम्|ए + अ → अय
+A|भवनम्|भो + अनम्|भा + अनम्|भु + अनम्|ओ + अ → अव
+A|पावकः|पौ + अकः|पो + अकः|पु + अकः|औ + अ → आव
+A|नायकः|नै + अकः|ने + अकः|नि + अकः|ऐ + अ → आय
+A|गायकः|गै + अकः|गे + अकः|गि + अकः|ऐ + अ → आय
+A|पवनः|पो + अनः|पौ + अनः|पु + अनः|ओ + अ → अव
+A|भावुकः|भौ + उकः|भो + उकः|भु + उकः|औ + उ → आवु
+P|हरेऽव|हरे + अव|हर + एव|हरि + अव|ए + अ → एऽ
+P|विष्णोऽव|विष्णो + अव|विष्ण + ओव|विष्णु + अव|ओ + अ → ओऽ
+P|वनेऽस्मिन्|वने + अस्मिन्|वन + एस्मिन्|वनि + अस्मिन्|ए + अ → एऽ
+P|सर्वेऽपि|सर्वे + अपि|सर्व + एपि|सर्वि + अपि|ए + अ → एऽ
+P|लोकेऽस्मिन्|लोके + अस्मिन्|लोक + एस्मिन्|लोकि + अस्मिन्|ए + अ → एऽ
+P|ग्रामेऽस्ति|ग्रामे + अस्ति|ग्राम + एस्ति|ग्रामि + अस्ति|ए + अ → एऽ
+X|रामोऽस्ति|रामः + अस्ति|राम + ओस्ति|रामा + अस्ति|अः + अ → ओऽ
+X|नमस्ते|नमः + ते|नम + ते|नमो + ते|ः before त् → स्
+X|मनोरथः|मनः + रथः|मन + ओरथः|मनु + रथः|अः before a soft consonant → ओ
+X|निर्धनः|निः + धनः|नी + धनः|निर + धनः|इः before a soft consonant → इर्
+X|दुर्जनः|दुः + जनः|दु + जनः|दूर + जनः|उः before a soft consonant → उर्
+X|पुनरपि|पुनः + अपि|पुनो + अपि|पुना + अपि|ः (र्) before a vowel → र
+X|रामश्च|रामः + च|रामो + च|रामा + च|ः before च् → श्
+X|यशोदा|यशः + दा|यश + ओदा|यशा + दा|अः before a soft consonant → ओ
+J|जगन्नाथः|जगत् + नाथः|जगत + नाथः|जगन् + आथः|त् before न् → न्
+J|वागीशः|वाक् + ईशः|वाक + ईशः|वाग + ईशः|क् → ग् before a vowel
+J|सज्जनः|सत् + जनः|सत + जनः|सद् + अनः|त् → द् → ज् before ज्
+J|उच्चारणम्|उत् + चारणम्|उत + चारणम्|उच् + आरणम्|त् before च् → च्
+J|षडाननः|षट् + आननः|षो + आननः|षट् + अननः|ट् → ड् before a vowel
+J|दिग्गजः|दिक् + गजः|दिक + गजः|दिग + गजः|क् → ग् before ग्
+J|तच्च|तत् + च|तत + च|तच + च|त् before च् → च्
+J|तन्मयः|तत् + मयः|तत + मयः|तन् + अयः|त् before म् → न्`.split('\n').map(l=>{const [t,w,r,a,b,y]=l.split('|');return{t,w,r,o:[r,a,b],y}});
+const LV=[
+ {sa:'दीर्घः गुणः च',en:'Long vowels and guṇa',ts:['D','G'],n:10},
+ {sa:'वृद्धिः यण् च',en:'Vṛddhi and yaṇ',ts:['V','Y'],n:10},
+ {sa:'अयादिः पूर्वरूपम्',en:'Ayādi and pūrvarūpa',ts:['A','P'],n:10},
+ {sa:'विसर्गाः',en:'Visarga sandhi',ts:['X'],n:8},
+ {sa:'व्यञ्जनानि',en:'Consonant sandhi',ts:['J'],n:8},
+ {sa:'सर्वरत्नानि',en:'All kinds mixed',ts:Object.keys(T),n:16},
+ {sa:'अनन्तः कोशः',en:'Endless treasury',ts:Object.keys(T),n:Infinity,endless:1}
+];
+const $=id=>document.getElementById(id),rnd=a=>a[(Math.random()*a.length)|0],DN=n=>String(n).replace(/\d/g,d=>'०१२३४५६७८९'[d]);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const SAVE=(()=>{try{return JSON.parse(localStorage.getItem('kl-ratna')||'{}')}catch(e){return{}}})();SAVE.st=SAVE.st||{};
+const save=()=>{try{localStorage.setItem('kl-ratna',JSON.stringify(SAVE))}catch(e){}};
+let AC=null;function tone(f,d,type='sine',v=.13){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d);}catch(e){}}
+let G=null;
+function cr(p,ms){$('cr').src='/ratna-art/cr-'+p+'.webp';clearTimeout(cr.t);if(ms)cr.t=setTimeout(()=>$('cr').src='/ratna-art/cr-hold.webp',ms);}
+function hud(){$('score').textContent=DN(G.score);$('hearts').innerHTML='♥'.repeat(Math.max(0,G.lives))+'<i>'+'♥'.repeat(3-Math.max(0,G.lives))+'</i>';}
+function fx(frames,ms){const f=document.createElement('img');f.className='fx';$('bench').appendChild(f);let i=0;const st=()=>{if(i>=frames.length){f.remove();return}f.src='/ratna-art/'+frames[i++]+'.webp';setTimeout(st,ms)};st();}
+function round(){
+  if(G.done>=G.lv.n)return end(true);
+  if(!G.bag.length)G.bag=shuffle(D.filter(d=>G.lv.ts.includes(d.t)));
+  const it=G.bag.pop();G.cur=it;G.ans=false;G.col=(Math.random()*5)|0;
+  $('bench').querySelectorAll('.half').forEach(h=>h.remove());
+  $('gem').style.display='';$('gem').innerHTML=`<img src="/ratna-art/g${G.col}.webp" alt=""><div class="lbl">${it.w}</div>`;
+  $('ask').innerHTML=`Where does <b>${it.w}</b> split?`;
+  $('opts').innerHTML=shuffle(it.o.slice()).map(o=>`<button class="opt" data-o="${o}">${o.replace(' + ','<span>+</span>')}</button>`).join('');
+  $('opts').querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(b));
+  $('msg').innerHTML=G.lv.ts.length>2?'Choose the split.':`Today's gems: ${G.lv.ts.map(t=>T[t].n).join(' · ')}`;cr('lens',900);
+}
+function pick(b){
+  if(G.ans||G.state!=='play')return;const it=G.cur,o=b.dataset.o;
+  if(o===it.r){
+    G.ans=true;b.classList.add('ok');$('opts').querySelectorAll('.opt').forEach(x=>{if(x!==b)x.classList.add('no')});
+    G.done++;G.score+=G.miss1?5:10;G.miss1=false;
+    const ch=$('chisel');ch.classList.add('strike');tone(1400,.08,'square',.06);
+    setTimeout(()=>{ch.classList.remove('strike');fx(['cut1','cut2','cut3','cut4'],80);[880,1320,1760].forEach((f,i)=>setTimeout(()=>tone(f,.2),i*70));
+      const [l,r]=it.r.split(' + ');const W=$('gem').getBoundingClientRect(),bw=$('bench').getBoundingClientRect();$('gem').style.display='none';
+      ['l','r'].forEach((s,k)=>{const h=document.createElement('div');h.className='half';h.innerHTML=`<img src="/ratna-art/h${G.col}${s}.webp" alt=""><div class="lbl">${k?r:l}</div>`;
+        h.style.top=(W.top-bw.top)+'px';h.style.height=W.height+'px';if(k)h.style.left=(W.left-bw.left+W.width/2)+'px';else h.style.right=(bw.right-W.left-W.width/2)+'px';$('bench').appendChild(h);requestAnimationFrame(()=>requestAnimationFrame(()=>h.style.transform=`translateX(${k?40:-40}px) rotate(${k?8:-8}deg)`));});
+      cr('cheer',1200);slot();
+    },330);
+    $('msg').innerHTML=`✓ <b>${it.w} = ${it.r}</b><br><small>${T[it.t].n} · ${it.y} · ${T[it.t].s}</small>`;hud();
+    setTimeout(round,2300);
+  }else{
+    b.classList.add('no');G.lives--;G.miss1=true;G.miss.push(it);tone(150,.35,'triangle',.18);cr('wince',1100);
+    const g=$('gem');g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake');fx(['dust'],500);
+    $('msg').innerHTML=`<span class="no">✗ ${o} would not give ${it.w}.</span> <small>The gem chipped. Try again.</small>`;hud();
+    if(G.lives<=0){G.ans=true;setTimeout(()=>end(false),1200);}
+  }
+}
+function slot(){const i=G.tray.length%6;if(i===0&&G.tray.length){$('traywrap').innerHTML='';}G.tray.push(G.col);
+  const X=[10.4,27,42.7,58.2,73.7,89.7],s=document.createElement('div');s.className='slot pop';s.style.left=X[i]+'%';s.innerHTML=`<img src="/ratna-art/h${G.col}l.webp" alt=""><img src="/ratna-art/h${G.col}r.webp" alt="">`;$('traywrap').appendChild(s);}
+function start(i){const lv=LV[i];G={i,lv,score:0,done:0,lives:3,bag:[],miss:[],tray:[],state:'play'};$('traywrap').innerHTML='';
+  $('lvname').innerHTML=`${lv.sa}<small>${DN(i+1)} · ${lv.en}</small>`;$('ov').classList.add('hide');hud();round();}
+function end(win){
+  G.state='end';const i=G.i,lv=G.lv;let stars=0;
+  if(lv.endless){SAVE.best=Math.max(SAVE.best||0,G.score);stars=G.done>=30?3:G.done>=15?2:G.done>=6?1:0;}else if(win)stars=G.lives;
+  if(stars>(SAVE.st[i]||0))SAVE.st[i]=stars;if(win&&!lv.endless)SAVE.open=Math.max(SAVE.open||0,i+1);save();
+  const seen=[...new Map(G.miss.map(w=>[w.w,w])).values()].slice(0,8);
+  $('ov').innerHTML=`<div class="card"><div class="in"><img class="res" src="/ratna-art/cr-${win||stars?'cheer':'wince'}.webp" alt="">
+   <h2>${lv.endless?'अनन्तः कोशः':win?'साधु! A tray of perfect gems!':'पुनः प्रयतस्व · Try again'}</h2>
+   <div class="big">${DN(G.score)}</div><div class="stars">${'★'.repeat(stars)}<span style="opacity:.25">${'★'.repeat(3-stars)}</span></div>
+   ${lv.endless?`<p style="text-align:center">${DN(G.done)} gems split · best ${DN(SAVE.best)}</p>`:''}
+   ${seen.length?`<p><b>Look again at these:</b></p><ul class="list">${seen.map(w=>`<li><b>${w.w} = ${w.r}</b></li>`).join('')}</ul>`:''}
+   <div class="btns"><button class="btn" data-a="menu">Levels</button><button class="btn" data-a="again">Again</button>${win&&LV[i+1]?`<button class="btn pri" data-a="next">Next level →</button>`:''}</div></div></div>`;
+  $('ov').classList.remove('hide');
+  $('ov').querySelector('[data-a=menu]').onclick=menu;$('ov').querySelector('[data-a=again]').onclick=()=>start(i);const n=$('ov').querySelector('[data-a=next]');if(n)n.onclick=()=>start(i+1);
+}
+function menu(){
+  if(G)G.state='menu';const open=SAVE.open||0;
+  $('ov').innerHTML=`<div class="card"><div class="hero"></div><div class="in">
+   <h1>रत्नविच्छेदः<small>RATNA-VICCHEDA</small></h1>
+   <p>In the old gem-cutter's workshop every <b>fused two-coloured gem is a sandhi word</b>. Choose the right split and the chisel parts it into two shining halves: सूर्योदयः = सूर्य + उदयः. A wrong split chips the gem and costs a heart. Each split gem goes into the tray.</p>
+   <div class="lvls">${LV.map((l,i)=>`<button class="lv ${i>open?'lock':''}" data-i="${i}"><img src="/ratna-art/g${i%5}.webp" alt=""><div><b>${DN(i+1)} · ${l.sa}</b><small>${l.en}</small></div><span class="st">${i>open?'🔒':'★'.repeat(SAVE.st[i]||0)}</span></button>`).join('')}</div>
+   <details><summary style="cursor:pointer;font-weight:700;color:#8a1a3a">The eight kinds of sandhi in this game</summary>
+   <table class="rules">${Object.values(T).map(t=>`<tr><td>${t.n}</td><td>${t.e}<br><span style="color:#9a7a6a">${t.s}</span></td></tr>`).join('')}</table></details>
+   <p class="cred">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI)</p>
+  </div></div>`;
+  $('ov').classList.remove('hide');$('ov').querySelectorAll('.lv').forEach(b=>b.onclick=()=>start(+b.dataset.i));
+}
+$('menuB').onclick=menu;menu();
+window.__RV={D,LV,state:()=>G,start,pick};
+</script>
+</body>
+</html>
