@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="sa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>अव्ययबुद्बुदाः · Avyaya Bubble Pop · क्रीडालोकः</title>
+<meta name="description" content="Avyaya Bubble Pop: word-bubbles rise from a lotus pond. Pop the indeclinables (avyaya and nipāta) and let the declined words float away.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@600;800&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<!-- Concept and game design (c) Dr. Mantha Srinivasu. Game engine and code by Claude (Anthropic); artwork by ChatGPT (OpenAI). -->
+<script defer src="/shared/notice.js"></script>
+<style>
+:root{--ink:#1d2a3a;--gold:#ffc93c;--card:#fffaf0;--deep:#0c3b4a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:Inter,'Noto Serif Devanagari',sans-serif;color:#fff;background:#0c3b4a;user-select:none}
+#pond{position:fixed;inset:0;background:url(/avyaya-art/bg-wide.webp) center/cover;overflow:hidden}
+@media (max-aspect-ratio:1/1){#pond{background-image:url(/avyaya-art/bg-portrait.webp)}}
+#hud{position:absolute;left:0;right:0;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:8px 10px;background:linear-gradient(#0c3b4acc,#0c3b4a00)}
+#hud a,#hud button{border:0;background:#ffffff26;color:#fff;border-radius:12px;height:36px;min-width:36px;padding:0 10px;font:700 14px Inter;display:flex;align-items:center;justify-content:center;text-decoration:none;backdrop-filter:blur(4px)}
+#hud img{height:22px}
+#hud .sp{flex:1}
+#lvname{font:800 15px 'Noto Serif Devanagari';text-shadow:0 1px 3px #000a;line-height:1.1}
+#lvname small{display:block;font:600 11px Inter;opacity:.85}
+@media(max-width:480px){#lvname small{display:none}#lvname{font-size:14px}#hud{gap:5px}#hud button{min-width:32px;padding:0 6px}}
+#hearts{display:flex;gap:2px}#hearts img{height:20px}#hearts img.off{filter:grayscale(1) opacity(.35)}
+#score{font:800 18px Inter;text-shadow:0 1px 3px #000a;min-width:44px;text-align:right}
+#task{position:absolute;left:50%;top:54px;transform:translateX(-50%);z-index:19;display:flex;align-items:center;gap:8px;background:#fffaf0ee;color:var(--ink);padding:5px 14px 5px 6px;border-radius:30px;box-shadow:0 4px 14px #0005;font:800 15px 'Noto Serif Devanagari';white-space:nowrap}
+#task img{height:30px}#task small{font:600 11px Inter;color:#5a6b7a;display:block;margin-top:-2px}
+#bar{position:absolute;left:12%;right:12%;top:100px;height:8px;border-radius:6px;background:#ffffff40;z-index:19;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd54a,#ff9f1c);transition:width .3s}
+.bub{position:absolute;z-index:10;width:104px;height:104px;margin:-52px 0 0 -52px;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation}
+.bub img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.bub span{position:relative;font:800 21px 'Noto Serif Devanagari';color:#10324a;text-shadow:0 0 4px #fff,0 0 8px #fff,0 0 2px #fff;padding:0 6px;text-align:center;line-height:1.1;pointer-events:none}
+.bub.sm{width:92px;height:92px;margin:-46px 0 0 -46px}.bub.sm span{font-size:18px}
+.fx{position:absolute;z-index:12;pointer-events:none;width:120px;height:120px;margin:-60px 0 0 -60px}
+.gloss{position:absolute;z-index:13;pointer-events:none;transform:translate(-50%,-50%);background:#fffaf0;color:var(--ink);border-radius:12px;padding:4px 10px;font:700 13px Inter;box-shadow:0 4px 12px #0006;white-space:nowrap;animation:up 1.4s ease-out forwards;text-align:center}
+.gloss b{font:800 15px 'Noto Serif Devanagari';display:block}
+.gloss.no{background:#ffe1dc;color:#8a1c12}
+@keyframes up{0%{opacity:0;transform:translate(-50%,-30%)}15%{opacity:1;transform:translate(-50%,-60%)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-140%)}}
+#lotusL,#lotusR{position:absolute;bottom:-10px;z-index:8;width:150px;pointer-events:none;filter:drop-shadow(0 4px 6px #0004)}
+#lotusL{left:-20px}#lotusR{right:-20px;transform:scaleX(-1)}
+#kf{position:absolute;right:14px;bottom:74px;z-index:15;height:96px;pointer-events:none;filter:drop-shadow(0 4px 6px #0005);transition:transform .2s}
+#kf.hop{transform:translateY(-14px)}
+#combo{position:absolute;left:14px;bottom:84px;z-index:15;display:flex;align-items:center;gap:4px;font:800 22px Inter;text-shadow:0 2px 4px #000a;opacity:0;transition:opacity .2s}
+#combo img{height:30px}#combo.on{opacity:1}
+/* overlay */
+#ov{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-start;justify-content:center;background:#062530cc;overflow:auto;padding:14px}
+#ov.hide{display:none}
+.card{background:var(--card);color:var(--ink);border-radius:20px;max-width:560px;width:100%;padding:0 0 16px;box-shadow:0 20px 50px #0008;overflow:hidden;margin:auto}
+.card .hero{aspect-ratio:16/8;background:url(/avyaya-art/title.webp) center 55%/cover}
+.card .in{padding:12px 18px 0}
+.card h1{margin:0;font:800 30px 'Noto Serif Devanagari';color:#0c5f74}.card h1 small{display:block;font:700 13px Inter;letter-spacing:2px;color:#c67a12}
+.card h2{margin:6px 0 4px;font:800 24px 'Noto Serif Devanagari';color:#0c5f74}
+.card p{margin:6px 0;font-size:14px;line-height:1.55;color:#3b4b5a}
+.lvls{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}
+.lv{display:flex;align-items:center;gap:8px;text-align:left;border:2px solid #cfe5ea;background:#fff;border-radius:14px;padding:8px;font:inherit;color:var(--ink);cursor:pointer}
+.lv img{height:38px}.lv b{display:block;font:800 16px 'Noto Serif Devanagari'}.lv small{font-size:11.5px;color:#5a6b7a;line-height:1.3;display:block}
+.lv .st{margin-left:auto;font-size:13px;color:#d49a00;white-space:nowrap}
+.lv.lock{opacity:.45;pointer-events:none}
+.btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.btn{border:0;border-radius:14px;padding:11px 20px;font:800 16px Inter;background:#e8f3f5;color:#0c5f74;cursor:pointer}
+.btn.pri{background:linear-gradient(#ffb43a,#f08a12);color:#fff;box-shadow:0 4px 0 #b0600a}
+.big{font:800 40px Inter;color:#0c5f74;text-align:center;margin:4px 0}
+.stars{text-align:center;font-size:34px;letter-spacing:6px}
+.res-kf{display:block;margin:8px auto 0;height:90px}
+.list{columns:2;font-size:14px;margin:8px 0;padding-left:18px}.list li{margin:2px 0;break-inside:avoid}
+.list b{font-family:'Noto Serif Devanagari'}
+.cred{font-size:11.5px!important;color:#7a8a96!important;text-align:center;margin-top:14px!important}
+.legend{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:6px 0}.legend span{display:flex;align-items:center;gap:4px;font-size:12.5px}.legend img{height:22px}
+</style>
+</head>
+<body>
+<div id="pond">
+  <div id="hud">
+    <a href="/" title="All games">←</a>
+    <div id="lvname">अव्ययबुद्बुदाः<small>Avyaya Bubble Pop</small></div>
+    <span class="sp"></span>
+    <div id="hearts"></div>
+    <div id="score">0</div>
+    <button id="snd" title="Sound"><img src="/avyaya-art/i-sound.webp" alt="sound"></button>
+    <button id="pz" title="Pause"><img src="/avyaya-art/i-pause.webp" alt="pause"></button>
+  </div>
+  <div id="task" style="display:none"></div>
+  <div id="bar" style="display:none"><i></i></div>
+  <img id="lotusL" src="/avyaya-art/lotus.webp" alt="">
+  <img id="lotusR" src="/avyaya-art/lotus.webp" alt="">
+  <img id="kf" src="/avyaya-art/kf-sit.webp" alt="">
+  <div id="combo"><img src="/avyaya-art/i-flame.webp" alt=""><span>×2</span></div>
+</div>
+<div id="ov"></div>
+<script>
+'use strict';
+/* ---------- data: avyayas by kind, with meanings ---------- */
+const K={T:{sa:'कालवाचकम्',en:'time words',b:0},D:{sa:'देशवाचकम्',en:'place words',b:1},M:{sa:'प्रकारवाचकम्',en:'manner words',b:2},N:{sa:'निपाताः',en:'particles',b:3}};
+const AV=[
+ ['अद्य','T','today'],['श्वः','T','tomorrow'],['ह्यः','T','yesterday'],['परश्वः','T','day after tomorrow'],['सदा','T','always'],['सर्वदा','T','at all times'],['कदा','T','when?'],['यदा','T','when (that)'],['तदा','T','then'],['अधुना','T','now'],['इदानीम्','T','now'],['सम्प्रति','T','at present'],['पुरा','T','long ago'],['प्रातः','T','in the morning'],['सायम्','T','in the evening'],['नक्तम्','T','at night'],['दिवा','T','by day'],['चिरम्','T','for a long time'],['सद्यः','T','at once'],['पुनः','T','again'],['कदाचित्','T','once, sometime'],['अचिरम्','T','soon'],['शश्वत्','T','ever, always'],
+ ['अत्र','D','here'],['तत्र','D','there'],['कुत्र','D','where?'],['यत्र','D','where (that)'],['सर्वत्र','D','everywhere'],['अन्यत्र','D','elsewhere'],['इह','D','here, in this world'],['इतः','D','from here'],['कुतः','D','from where?'],['उपरि','D','above'],['अधः','D','below'],['बहिः','D','outside'],['अन्तः','D','inside'],['पुरतः','D','in front'],['पृष्ठतः','D','behind'],['अभितः','D','on both sides'],['परितः','D','all around'],['इतस्ततः','D','here and there'],['दूरतः','D','from afar'],
+ ['शनैः','M','slowly'],['उच्चैः','M','loudly, high'],['नीचैः','M','softly, low'],['सहसा','M','suddenly'],['वृथा','M','in vain'],['मुधा','M','in vain'],['मिथ्या','M','falsely'],['सम्यक्','M','properly'],['इत्थम्','M','in this way'],['एवम्','M','thus'],['कथम्','M','how?'],['यथा','M','as'],['तथा','M','so'],['पृथक्','M','separately'],['तूष्णीम्','M','silently'],['ईषत्','M','slightly'],['अतीव','M','very much'],['झटिति','M','quickly'],['अवश्यम्','M','certainly'],['मुहुः','M','again and again'],
+ ['च','N','and'],['वा','N','or'],['अपि','N','also, even'],['एव','N','only, indeed'],['इति','N','thus (ends a quote)'],['तु','N','but'],['हि','N','for, indeed'],['खलु','N','indeed'],['किल','N','they say'],['ननु','N','surely?'],['यदि','N','if'],['चेत्','N','if'],['न','N','not'],['मा','N','do not'],['इव','N','like'],['अथ','N','now, then'],['अतः','N','therefore'],['अहो','N','oh!'],['हन्त','N','alas'],['धिक्','N','fie!'],['स्वस्ति','N','may it be well'],['नमः','N','salutation'],['नूनम्','N','surely']
+].map(([w,k,e])=>({w,k,e,av:1}));
+const DEC=['रामः','वनम्','गच्छति','फलानि','बालकः','सीता','जलम्','पुस्तकम्','सुन्दरः','नदी','अहम्','त्वम्','सः','पठति','लिखति','मित्रम्','देवाः','कविः','गुरुः','नगरम्','वृक्षः','पुष्पम्','मधुरम्','खादति','धावति','हसति','माता','पिता','अश्वः','गजः','सूर्यः','चन्द्रः','ग्रामम्','रथेन','हस्तेन','छात्रः','कन्या','लता','मुनिः','धनम्','अन्नम्','जनाः','वदति','पश्यति','शृणोति','बालिका','नृपः','सिंहः'].map(w=>({w,e:'declined word',av:0}));
+/* look-alikes: declined words that mean almost the same as an avyaya */
+const LOOK=[['प्रभाते','in the morning (locative of प्रभात)','प्रातः'],['रात्रौ','at night (locative of रात्रि)','नक्तम्'],['दिवसे','in the day (locative of दिवस)','दिवा'],['सन्ध्यायाम्','in the evening (locative of सन्ध्या)','सायम्'],['गृहे','in the house (locative)','अत्र'],['समीपे','near (locative of समीप)','अभितः'],['वेगेन','with speed (instrumental)','झटिति'],['मौनेन','in silence (instrumental)','तूष्णीम्'],['दिने','on the day (locative)','अद्य'],['अग्रे','in front (locative of अग्र)','पुरतः'],['पृष्ठे','on the back (locative)','पृष्ठतः'],['मध्ये','in the middle (locative)','अन्तः']].map(([w,e,p])=>({w,e:e+' · avyaya: '+p,av:0,look:1}));
+const LV=[
+ {sa:'प्रथमः तडागः',en:'Pop every avyaya',t:'all',need:12,dur:[7.5,6],gap:1.25,decoy:'dec'},
+ {sa:'कालः',en:'Only time words',t:'T',need:12,dur:[7,5.6],gap:1.15,decoy:'mix'},
+ {sa:'देशः',en:'Only place words',t:'D',need:12,dur:[7,5.6],gap:1.15,decoy:'mix'},
+ {sa:'प्रकारः',en:'Only manner words',t:'M',need:12,dur:[6.8,5.4],gap:1.1,decoy:'mix'},
+ {sa:'निपाताः',en:'Only particles',t:'N',need:12,dur:[6.8,5.4],gap:1.1,decoy:'mix'},
+ {sa:'मायाबुद्बुदाः',en:'Avyaya or look-alike?',t:'all',need:14,dur:[7,5.6],gap:1.2,decoy:'look'},
+ {sa:'परिवर्तनम्',en:'The kind changes every 5 pops',t:'cycle',need:20,dur:[6.4,5],gap:1.0,decoy:'mix'},
+ {sa:'अनन्तः तडागः',en:'Endless · speed keeps rising',t:'all',need:Infinity,dur:[7,3.4],gap:1.05,decoy:'all',endless:1}
+];
+/* ---------- state ---------- */
+const $=id=>document.getElementById(id),pond=$('pond'),ov=$('ov');
+const SAVE=(()=>{try{return JSON.parse(localStorage.getItem('kl-avyaya')||'{}')}catch(e){return{}}})();
+SAVE.st=SAVE.st||{};SAVE.snd=SAVE.snd!==0;
+const save=()=>{try{localStorage.setItem('kl-avyaya',JSON.stringify(SAVE))}catch(e){}};
+let G=null,raf=0,last=0;
+const rnd=a=>a[(Math.random()*a.length)|0];
+const DN=n=>String(n).replace(/\d/g,d=>'०१२३४५६७८९'[d]);
+/* ---------- sound ---------- */
+let AC=null;function tone(f,d,type='sine',v=.15){if(!SAVE.snd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,AC.currentTime);o.frequency.exponentialRampToValueAtTime(f*1.6,AC.currentTime+d);g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d);}catch(e){}}
+const sPop=()=>{tone(520,.12);setTimeout(()=>tone(780,.1),60)},sBad=()=>tone(160,.3,'triangle',.18),sWin=()=>[523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,.25),i*120));
+/* ---------- helpers ---------- */
+function isTarget(it){if(!it.av)return false;const t=G.target;return t==='all'||it.k===t;}
+function taskHTML(){const t=G.target;if(t==='all')return `<img src="/avyaya-art/i-star.webp" alt=""><div>सर्वाणि अव्ययानि<small>pop every avyaya</small></div>`;
+  return `<img src="/avyaya-art/bg${K[t].b}.webp" alt=""><div>${K[t].sa}<small>pop only ${K[t].en}</small></div>`;}
+function hearts(){$('hearts').innerHTML=[0,1,2].map(i=>`<img src="/avyaya-art/i-heart.webp" class="${i<G.lives?'':'off'}" alt="">`).join('');}
+function kf(p,ms){const k=$('kf');k.src='/avyaya-art/kf-'+p+'.webp';k.classList.toggle('hop',p==='cheer');clearTimeout(kf.t);if(ms)kf.t=setTimeout(()=>{k.src='/avyaya-art/kf-sit.webp';k.classList.remove('hop')},ms);}
+function hud(){$('score').textContent=DN(G.score);$('bar').firstChild.style.width=G.lv.endless?'100%':Math.min(100,G.got/G.lv.need*100)+'%';const c=$('combo');c.classList.toggle('on',G.combo>=3);c.lastChild.textContent='×'+DN(Math.min(5,1+Math.floor(G.combo/3)));}
+/* ---------- spawning ---------- */
+function pickWord(){
+  const lv=G.lv,wantT=Math.random()<(lv.decoy==='look'?0.5:0.45);
+  if(wantT){const pool=AV.filter(isTarget);return rnd(pool);}
+  if(lv.decoy==='look')return Math.random()<.7?rnd(LOOK):rnd(DEC);
+  if(lv.decoy==='dec')return rnd(DEC);
+  const other=AV.filter(a=>!isTarget(a));
+  if(lv.decoy==='all')return Math.random()<.3?rnd(LOOK):Math.random()<.5?rnd(DEC):rnd(other.length?other:DEC);
+  return Math.random()<.5&&other.length?rnd(other):rnd(DEC);
+}
+function spawn(){
+  let it=pickWord(),n=0;while(G.bubs.some(b=>b.it.w===it.w)&&n++<8)it=pickWord();
+  const W=pond.clientWidth,H=pond.clientHeight,sm=W<480;
+  const el=document.createElement('div');el.className='bub'+(sm?' sm':'');
+  const skin=Math.random()<.12?'gold':rnd(['plain','plain','blue','green']);
+  el.innerHTML=`<img src="/avyaya-art/b-${skin}.webp" alt=""><span>${it.w}</span>`;
+  const r=sm?46:52,x=r+8+Math.random()*(W-2*r-16);
+  const prog=G.lv.endless?Math.min(1,G.time/150):Math.min(1,G.got/G.lv.need);
+  const dur=G.lv.dur[0]+(G.lv.dur[1]-G.lv.dur[0])*prog;
+  const b={el,it,x,y:H+r,vy:(H+2*r)/dur,ph:Math.random()*6.28,gold:skin==='gold',dead:0};
+  el.addEventListener('pointerdown',e=>{e.preventDefault();hit(b);});
+  pond.appendChild(el);G.bubs.push(b);place(b);
+}
+function place(b){b.el.style.transform=`translate(${b.x+Math.sin(b.ph)*10}px,${b.y}px)`;}
+/* ---------- hits ---------- */
+function fx(x,y,frames,ms,cls){const f=document.createElement('img');f.className='fx'+(cls?' '+cls:'');f.style.left=x+'px';f.style.top=y+'px';pond.appendChild(f);let i=0;const step=()=>{if(i>=frames.length){f.remove();return}f.src='/avyaya-art/'+frames[i++]+'.webp';setTimeout(step,ms)};step();}
+function gloss(x,y,html,no){const g=document.createElement('div');g.className='gloss'+(no?' no':'');g.style.left=Math.max(80,Math.min(pond.clientWidth-80,x))+'px';g.style.top=y+'px';g.innerHTML=html;pond.appendChild(g);setTimeout(()=>g.remove(),1400);}
+function kindOf(it){return it.av?K[it.k].en.replace(/s$/,''):(it.look?'look-alike, declined':'declined word');}
+function hit(b){
+  if(b.dead||G.state!=='play')return;b.dead=1;const x=b.x+Math.sin(b.ph)*10,y=b.y,it=b.it;
+  if(isTarget(it)){
+    G.combo++;const mult=Math.min(5,1+Math.floor(G.combo/3))*(b.gold?2:1);G.score+=10*mult;G.got++;
+    b.el.remove();fx(x,y,['pop1','pop2','pop3','pop4'],70);sPop();kf('cheer',700);
+    gloss(x,y-10,`<b>${it.w}</b>${it.e}${b.gold?' · ★×2':''}`);
+    if(G.lv.t==='cycle'&&G.got%5===0&&G.got<G.lv.need){const ks=['T','D','M','N'].filter(k=>k!==G.target);G.target=rnd(ks);$('task').innerHTML=taskHTML();$('task').animate([{transform:'translateX(-50%) scale(1.25)'},{transform:'translateX(-50%) scale(1)'}],{duration:400});}
+  }else{
+    G.combo=0;G.lives--;G.miss.push(it);
+    b.el.querySelector('img').src='/avyaya-art/b-crack.webp';b.el.animate([{transform:b.el.style.transform+' scale(1)'},{transform:b.el.style.transform+' scale(1.15)',opacity:0}],{duration:450,fill:'forwards'});setTimeout(()=>b.el.remove(),460);
+    fx(x,y+20,['sp1','sp2','sp3'],80);sBad();kf('sad',900);
+    gloss(x,y-10,`<b>${it.w}</b>${it.av?'avyaya, but a '+kindOf(it):it.e}`,1);
+    hearts();
+  }
+  hud();
+  if(G.lives<=0)return setTimeout(()=>end(false),500);
+  if(G.got>=G.lv.need)return setTimeout(()=>end(true),400);
+}
+/* ---------- loop ---------- */
+function loop(t){
+  raf=requestAnimationFrame(loop);if(!G||G.state!=='play'){last=t;return}
+  const dt=Math.min(.05,(t-(last||t))/1000);last=t;G.time+=dt;G.next-=dt;
+  const gap=G.lv.endless?Math.max(.55,G.lv.gap-G.time/300):G.lv.gap;
+  if(G.next<=0){spawn();G.next=gap*(0.8+Math.random()*0.4);}
+  for(const b of G.bubs){if(b.dead)continue;b.y-=b.vy*dt;b.ph+=dt*1.6;place(b);
+    if(b.y<70){b.dead=1;b.el.animate([{opacity:1},{opacity:0}],{duration:250,fill:'forwards'});setTimeout(()=>b.el.remove(),260);if(isTarget(b.it)){G.combo=0;G.escaped.push(b.it);hud();}}}
+  G.bubs=G.bubs.filter(b=>!b.dead);
+}
+/* ---------- screens ---------- */
+function clear(){if(G)G.bubs.forEach(b=>b.el.remove());pond.querySelectorAll('.bub,.fx,.gloss').forEach(e=>e.remove());}
+function start(i){
+  clear();const lv=LV[i];G={i,lv,target:lv.t==='cycle'?'T':lv.t,score:0,got:0,lives:3,combo:0,bubs:[],next:.4,time:0,state:'play',miss:[],escaped:[]};
+  $('lvname').innerHTML=`${lv.sa}<small>${DN(i+1)} · ${lv.en}</small>`;$('task').innerHTML=taskHTML();$('task').style.display='';$('bar').style.display='';
+  hearts();hud();kf('sit');ov.classList.add('hide');
+}
+function end(win){
+  G.state='end';const lv=G.lv,i=G.i;let stars=0;
+  if(lv.endless){SAVE.best=Math.max(SAVE.best||0,G.score);stars=G.score>=600?3:G.score>=300?2:G.score>=120?1:0;}
+  else if(win){stars=G.lives;}
+  if(stars>(SAVE.st[i]||0))SAVE.st[i]=stars;if(win&&!lv.endless)SAVE.open=Math.max(SAVE.open||0,i+1);save();
+  if(win||lv.endless)sWin();kf(win||stars?'cheer':'sad');
+  const seen=[...new Map([...G.miss,...G.escaped].map(x=>[x.w,x])).values()].slice(0,8);
+  ov.innerHTML=`<div class="card"><div class="in">
+    <img class="res-kf" src="/avyaya-art/kf-${win||stars?'cheer':'sad'}.webp" alt="">
+    <h2 style="text-align:center">${lv.endless?'अनन्तः तडागः':win?'साधु! Well popped!':'पुनः प्रयतस्व · Try again'}</h2>
+    <div class="big">${DN(G.score)}</div><div class="stars">${'★'.repeat(stars)}<span style="opacity:.25">${'★'.repeat(3-stars)}</span></div>
+    ${lv.endless?`<p style="text-align:center">Best: <b>${DN(SAVE.best)}</b></p>`:''}
+    ${seen.length?`<p><b>Look again at these:</b></p><ul class="list">${seen.map(x=>`<li><b>${x.w}</b> · ${x.av?K[x.k].en.replace(/s$/,'')+' avyaya, '+x.e:x.e}</li>`).join('')}</ul>`:''}
+    <div class="btns"><button class="btn" data-a="menu">Levels</button><button class="btn" data-a="again">Again</button>${win&&LV[i+1]?`<button class="btn pri" data-a="next">Next level →</button>`:''}</div></div></div>`;
+  ov.classList.remove('hide');
+  ov.querySelector('[data-a=menu]').onclick=menu;ov.querySelector('[data-a=again]').onclick=()=>start(i);const n=ov.querySelector('[data-a=next]');if(n)n.onclick=()=>start(i+1);
+}
+function menu(){
+  if(G){G.state='menu';clear();}$('task').style.display='none';$('bar').style.display='none';$('lvname').innerHTML='अव्ययबुद्बुदाः<small>Avyaya Bubble Pop</small>';
+  const open=SAVE.open||0,icon=l=>l.t==='all'||l.t==='cycle'?'i-star':'bg'+K[l.t].b;
+  ov.innerHTML=`<div class="card"><div class="hero"></div><div class="in">
+    <h1>अव्ययबुद्बुदाः<small>AVYAYA BUBBLE POP</small></h1>
+    <p>Word-bubbles rise from the lotus pond. <b>Pop the avyayas</b>, the words that never change their form (अद्य, अत्र, शनैः, च, अपि …), and let the declined words (रामः, वनम्, गच्छति …) float away. A wrong pop costs a heart. Three pops in a row light the flame for bonus points, and gold bubbles count double.</p>
+    <div class="legend">${['T','D','M','N'].map(k=>`<span><img src="/avyaya-art/bg${K[k].b}.webp" alt="">${K[k].sa} · ${K[k].en}</span>`).join('')}</div>
+    <div class="lvls">${LV.map((l,i)=>`<button class="lv ${i>open?'lock':''}" data-i="${i}"><img src="/avyaya-art/${icon(l)}.webp" alt=""><div><b>${DN(i+1)} · ${l.sa}</b><small>${l.en}</small></div><span class="st">${i>open?'🔒':'★'.repeat(SAVE.st[i]||0)}</span></button>`).join('')}</div>
+    <p class="cred">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI)</p>
+  </div></div>`;
+  ov.classList.remove('hide');ov.querySelectorAll('.lv').forEach(b=>b.onclick=()=>start(+b.dataset.i));
+}
+function pause(){
+  if(!G||G.state==='menu'||G.state==='end')return menu();
+  G.state='pause';ov.innerHTML=`<div class="card"><div class="in" style="padding-top:18px;text-align:center"><img class="res-kf" src="/avyaya-art/kf-sit.webp" alt=""><h2>विरामः · Paused</h2><div class="btns"><button class="btn pri" data-a="go">Continue</button><button class="btn" data-a="menu">Levels</button></div></div></div>`;
+  ov.classList.remove('hide');ov.querySelector('[data-a=go]').onclick=()=>{G.state='play';ov.classList.add('hide')};ov.querySelector('[data-a=menu]').onclick=menu;
+}
+$('pz').onclick=pause;
+const sndBtn=()=>{$('snd').style.opacity=SAVE.snd?1:.45};$('snd').onclick=()=>{SAVE.snd=!SAVE.snd;save();sndBtn();};sndBtn();
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&G.state==='play')pause();});
+menu();raf=requestAnimationFrame(loop);
+window.__AV={AV,DEC,LOOK,LV,state:()=>G,start};
+</script>
+</body>
+</html>
