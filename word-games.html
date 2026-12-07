@@ -60,6 +60,34 @@ em{color:var(--mut);font-size:13px}small{color:var(--mut)}
 .story{background:#fff;border:1.5px dashed var(--line);border-radius:12px;padding:8px 12px;margin-top:14px;line-height:1.9;font-size:15.5px}.story h3{margin:2px 0 4px;color:var(--acc);font-size:15px}
 .blank{color:var(--acc);font-weight:600;white-space:nowrap;cursor:pointer}.story b.ok,.st b.ok{color:var(--ok)}b.given{color:var(--mut)}
 .story-card{max-height:86vh;overflow:auto;text-align:left}.story-card .big{text-align:center}.story-card h3{color:var(--acc);font-size:16px;margin:6px 0}.story-card .st{line-height:1.8;font-size:16px}.story-card .en{font-size:13.5px;color:var(--mut);line-height:1.5}
+
+/* ===== painted art kit (artwork by ChatGPT, OpenAI) ===== */
+body{background:linear-gradient(#fbf6ec99,#fbf6ecd9),url(/wordgames-art/bg.webp) center/cover fixed,var(--bg)}
+#app{background:#fbf6ecd0;border-radius:18px;box-shadow:0 8px 30px #6b3a1c33;margin-top:10px;margin-bottom:20px}
+.wgtitle{aspect-ratio:16/8;border-radius:14px;margin:2px 0 4px;background:url(/wordgames-art/title.webp) center 55%/cover;border:2px solid #c9922e;box-shadow:0 6px 16px #6b3a1c55}
+.wgcard{aspect-ratio:16/6;border-radius:12px;margin:4px 0 10px;background:center 55%/cover;border:2px solid #c9922e88}
+.wgcred{opacity:.85}
+.seg button,.row button,.ctl button{background:url(/wordgames-art/tab.webp) center/100% 100% no-repeat;border:0;color:var(--ink)}
+.seg button.on{background:url(/wordgames-art/tab-on.webp) center/100% 100% no-repeat;color:var(--acc);font-weight:700;filter:drop-shadow(0 0 5px #f2c94c)}
+.seg button.on small{color:var(--mut)}
+button.pri,.row button.pri,.ctl button.pri{background:url(/wordgames-art/tab-on.webp) center/100% 100% no-repeat;color:var(--acc);font-weight:800;filter:drop-shadow(0 0 4px #f2c94c)}
+.wheel{background:url(/wordgames-art/wheel.webp) center/100% 100% no-repeat;border:0;filter:drop-shadow(0 6px 10px #6b3a1c66)}
+.tile{background:url(/wordgames-art/d-norm.webp) center/100% 100% no-repeat;color:#5a2e0e;box-shadow:none}
+.tile.used{background-image:url(/wordgames-art/d-used.webp);color:#eee}
+.tile:active{background-image:url(/wordgames-art/d-sel.webp)}
+.cell{background:url(/wordgames-art/c-empty.webp) center/100% 100% no-repeat;border:0;color:#3a2208}
+.cell.hl{background-image:url(/wordgames-art/c-active.webp)}
+.cell.fill{background:url(/wordgames-art/c-ok.webp) center/100% 100% no-repeat;border:0;color:#fff;text-shadow:0 1px 2px #0007}
+.cell.fill.hl{background-image:url(/wordgames-art/c-active.webp);color:#3a2208;text-shadow:none}
+.cell.bad{background-image:url(/wordgames-art/c-bad.webp);color:#fff}
+.cell.cur{box-shadow:none;filter:drop-shadow(0 0 4px #b5531c)}
+.cell.gold,.cell.th{box-shadow:none;filter:drop-shadow(0 0 3px #f2c94c)}
+.grid.full>div:not(.cell){background:url(/wordgames-art/c-block.webp) center/100% 100% no-repeat}
+.grid.full>div:not(.cell)::after{display:none}
+.key{background:url(/wordgames-art/c-empty.webp) center/100% 100% no-repeat;border:0}
+.wclue p,.active{background:url(/wordgames-art/panel.webp) center/100% 100% no-repeat;border:0;padding:10px 26px}
+.play{background:linear-gradient(#c9922e,#9a4c16);box-shadow:0 4px 0 #6b3a1c}
+.cell,.tile,.key,.seg button,.row button,.ctl button,.wclue p,.active,.grid.full>div:not(.cell){background-size:100% 100%!important;background-repeat:no-repeat!important;background-position:center!important;background-color:transparent!important}
 </style><script defer src="/shared/notice.js"></script>
 </head><body><div id="app"></div><div id="toast"></div><script>
 const BANDHAS = [
@@ -115,7 +143,7 @@ function grid(set, i) {
 // ---------- home ----------
 function home() {
   stopTimer();
-  const game = store.get("game", "wheel");
+  let game = store.get("game", "wheel");if(game==="bandha"){game="wheel";store.set&&store.set("game","wheel");}
   let set = store.get("set." + game, game === "cross" ? "cb" : game === "katha" ? "kr" : "b2");
   if (game !== "bandha" && !ORDERS[game].includes(set)) set = ORDERS[game][0];
   const done = store.get("done", {});
@@ -143,15 +171,14 @@ function home() {
       : `<div class="nums">${list.map((_, i) => `<button class="${done[game + set + i] ? "done" : ""}" data-i="${i}">${NUM(i + 1)}</button>`).join("")}</div>`}`;
   }
   app.innerHTML = `
-    <div class="hero"><h1>शब्दक्रीडा</h1><p>Sanskrit word games · संस्कृतप्रेमिभ्यः · <b>गुणाः <span id="sc">${NUM(store.get("score", 0))}</span></b></p></div>
+    <div class="wgtitle"></div><div class="hero"><h1>शब्दक्रीडा</h1><p>Sanskrit word games · संस्कृतप्रेमिभ्यः · <b>गुणाः <span id="sc">${NUM(store.get("score", 0))}</span></b></p></div>
     <div class="seg" id="g">
       <button data-g="wheel" class="${game === "wheel" ? "on" : ""}">शब्दचक्रम्<small>Word builder</small></button>
       <button data-g="cross" class="${game === "cross" ? "on" : ""}">पदजालम्<small>Crossword</small></button>
       <button data-g="katha" class="${game === "katha" ? "on" : ""}">कथाजालम्<small>Story & śāstra</small></button>
-      <button data-g="bandha" class="${game === "bandha" ? "on" : ""}">बन्धः<small>Citra-bandha</small></button>
-      <a href="/turaga.html" style="display:inline-flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 12px;border-radius:10px;border:1px solid currentColor;color:inherit;text-decoration:none;opacity:.9">तुरगबन्धः<small>Knight's verse ↗</small></a>
-    </div>${body}
-    <p class="foot">Words and clues come from the Amarakośa (stems, प्रातिपदिकम्). Every grid cell holds one akṣara. Any other real word you can make from the letters also earns points.</p>`;
+    </div><div class="wgcard" style="background-image:url(/wordgames-art/${{wheel:"wheel",cross:"cross",katha:"story"}[game]||"wheel"}-card.webp)"></div>${body}
+    <p class="foot">Words and clues come from the Amarakośa (stems, प्रातिपदिकम्). Every grid cell holds one akṣara. Any other real word you can make from the letters also earns points.</p>
+    <p class="foot wgcred">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI)</p>`;
   app.querySelectorAll("[data-g]").forEach((b) => (b.onclick = () => { store.set("game", b.dataset.g); home(); }));
   app.querySelectorAll("[data-l]").forEach((b) => (b.onclick = () => { const k = b.dataset.l; store.set("set." + game, game === "cross" ? { basic: "cb", medium: "cm", advanced: "ca", varga: "cv" }[k] : (k === "basic" ? "b2" : k)); home(); }));
   app.querySelectorAll("[data-s]").forEach((b) => (b.onclick = () => { store.set("set." + game, b.dataset.s); home(); }));
