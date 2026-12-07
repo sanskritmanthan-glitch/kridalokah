@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="sa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>गुणशाला · Guṇa Forge · क्रीडालोकः</title>
+<meta name="description" content="Guṇa Forge: at the village blacksmith's, give each word's vowel the right heat: none, one (guṇa) or two (vṛddhi). नी + तृच् → नेता, कृ + ण्वुल् → कारकः, शिव + अण् → शैवः, कृ + क्त → कृतः.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@600;800&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<!-- Concept and game design (c) Dr. Mantha Srinivasu. Game engine and code by Claude (Anthropic); artwork by ChatGPT (OpenAI). -->
+<script defer src="/shared/notice.js"></script>
+<style>
+:root{--ink:#3a2410;--card:#fff8ec}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:Inter,'Noto Serif Devanagari',sans-serif;color:#fff;user-select:none;background:#3a2010 url(/forge-art/bg.webp) center top/cover fixed;min-height:100vh}
+#app{max-width:980px;margin:0 auto;padding:6px 10px 16px}
+#hud{display:flex;align-items:center;gap:8px;padding:4px 0 8px}
+#hud a,#hud button,.pill{border:0;background:#2a140ad8;color:#fff;border-radius:12px;height:36px;min-width:36px;padding:0 10px;font:700 14px Inter;display:flex;align-items:center;justify-content:center;text-decoration:none}
+#lvname{font:800 16px 'Noto Serif Devanagari';line-height:1.15;background:#2a140ad8;padding:4px 10px;border-radius:12px}
+#lvname small{display:block;font:600 11px Inter;opacity:.85}
+@media(max-width:480px){#lvname small{display:none}}
+.sp{flex:1}#hearts i{opacity:.3;font-style:normal}
+#ask{background:#2a140ad8;border-radius:14px;padding:6px 12px;text-align:center;font-size:13.5px}
+#anvil{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:10px}
+#bar{position:relative;width:min(88vw,520px);aspect-ratio:4/1;background:url(/forge-art/bar0.webp) center/100% 100% no-repeat;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 8px 10px #000a);transition:transform .15s}
+#bar .w{font:800 clamp(24px,6.6vw,40px) 'Noto Serif Devanagari';color:#fff;text-shadow:0 2px 4px #000,0 0 2px #000;white-space:nowrap}
+#bar .w i{font-style:normal;color:#ffe066;text-shadow:0 0 8px #ff9a1c,0 2px 3px #000}
+#bar.hit{animation:hit .25s}@keyframes hit{50%{transform:scale(1.04) translateY(4px)}}
+#bar.bad{animation:shk .45s}@keyframes shk{25%{transform:translateX(-10px) rotate(-2deg)}75%{transform:translateX(10px) rotate(2deg)}}
+#res{min-height:48px;margin-top:6px;font:800 clamp(24px,6.4vw,38px) 'Noto Serif Devanagari';color:#ffe9b0;text-shadow:0 2px 6px #000;text-align:center}
+#res small{display:block;font:600 13px Inter;color:#fff;opacity:.9}
+.fx{position:absolute;left:50%;top:-10%;transform:translateX(-50%);height:140%;pointer-events:none;z-index:4}
+#heats{display:flex;gap:10px;justify-content:center;margin-top:8px}
+.heat{border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff;font:800 14px 'Noto Serif Devanagari';text-shadow:0 1px 3px #000;transition:transform .1s}
+.heat img{width:clamp(64px,17vw,96px);filter:drop-shadow(0 5px 6px #0009)}
+.heat small{font:600 11px Inter;opacity:.9}
+.heat:active{transform:scale(.93)}.heat.off{opacity:.35;pointer-events:none}
+#crew{display:flex;justify-content:space-between;align-items:flex-end;height:min(26vh,200px);margin-top:6px}
+#crew img{height:100%;filter:drop-shadow(0 4px 8px #0009)}
+#crew #ap{height:86%}
+.msg{min-height:44px;background:#2a140ae0;border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.5;text-align:center;margin-top:8px}
+.msg b{color:#ffd76a;font-family:'Noto Serif Devanagari';font-size:16px}.msg .no{color:#ffb3a8}.msg small{opacity:.85}
+#next{display:none;margin:8px auto 0}
+#shelf{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;min-height:40px;margin-top:6px}
+#shelf img{height:38px;filter:drop-shadow(0 3px 3px #0008);animation:pop .4s}@keyframes pop{0%{transform:scale(.2)}70%{transform:scale(1.2)}}
+/* overlay */
+#ov{position:fixed;inset:0;z-index:40;display:flex;justify-content:center;align-items:flex-start;background:#1a0a04cc;overflow:auto;padding:14px}
+#ov.hide{display:none}
+.card{background:var(--card);color:var(--ink);border-radius:20px;max-width:640px;width:100%;padding:0 0 16px;box-shadow:0 20px 50px #0009;overflow:hidden;margin:auto}
+.card .hero{aspect-ratio:16/8;background:url(/forge-art/title.webp) center 45%/cover}
+.card .in{padding:12px 18px 0}
+.card h1{margin:0;font:800 30px 'Noto Serif Devanagari';color:#8a3a0a}.card h1 small{display:block;font:700 13px Inter;letter-spacing:2px;color:#c67a12}
+.card h2{margin:6px 0 4px;font:800 24px 'Noto Serif Devanagari';color:#8a3a0a;text-align:center}
+.card p{margin:6px 0;font-size:14px;line-height:1.55;color:#5a4030}
+.lvls{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}
+@media(max-width:460px){.lvls{grid-template-columns:1fr}}
+.lv{display:flex;align-items:center;gap:8px;text-align:left;border:2px solid #ecd9b4;background:#fff;border-radius:14px;padding:8px;font:inherit;color:var(--ink);cursor:pointer}
+.lv img{height:36px;width:36px;object-fit:contain}.lv b{display:block;font:800 16px 'Noto Serif Devanagari'}.lv small{font-size:11.5px;color:#7a6050;line-height:1.3;display:block}
+.lv .st{margin-left:auto;font-size:13px;color:#d49a00;white-space:nowrap}
+.lv.lock{opacity:.45;pointer-events:none}
+.btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.btn{border:0;border-radius:14px;padding:11px 20px;font:800 16px Inter;background:#f4e2d2;color:#8a3a0a;cursor:pointer}
+.btn.pri{background:linear-gradient(#ffb43a,#e0800a);color:#fff;box-shadow:0 4px 0 #a05a08}
+.big{font:800 40px Inter;color:#8a3a0a;text-align:center;margin:4px 0}
+.stars{text-align:center;font-size:34px;letter-spacing:6px;color:#e0a526}
+.res{display:flex;justify-content:center;align-items:flex-end;gap:6px;margin-top:10px}.res img{height:110px}
+.tbl{font-size:13px;border-collapse:collapse;width:100%;margin:6px 0}.tbl td,.tbl th{border:1px solid #ecd9c4;padding:3px 6px;text-align:center;font-family:'Noto Serif Devanagari'}.tbl th{background:#f8ead8}
+.cred{font-size:11.5px!important;color:#9a8470!important;text-align:center;margin-top:14px!important}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="hud">
+    <a href="/" title="All games">←</a>
+    <div id="lvname">गुणशाला<small>Guṇa Forge</small></div>
+    <span class="sp"></span>
+    <div class="pill" id="hearts"></div>
+    <div class="pill" id="score">०</div>
+    <button id="menuB" title="Levels">☰</button>
+  </div>
+  <div id="ask"></div>
+  <div id="anvil"><div id="bar"><span class="w" id="word"></span></div><div id="res"></div></div>
+  <div id="heats">
+    <button class="heat" data-h="0"><img src="/forge-art/h0.webp" alt=""><span>न तापः</span><small>no change</small></button>
+    <button class="heat" data-h="1"><img src="/forge-art/h1.webp" alt=""><span>गुणः</span><small>one heat</small></button>
+    <button class="heat" data-h="2"><img src="/forge-art/h2.webp" alt=""><span>वृद्धिः</span><small>two heats</small></button>
+  </div>
+  <div class="msg" id="msg"></div>
+  <div style="text-align:center"><button class="btn pri" id="next">Next bar →</button></div>
+  <div id="shelf"></div>
+  <div id="crew"><img id="ap" src="/forge-art/ap-pump.webp" alt=""><img id="sm" src="/forge-art/sm-raise.webp" alt=""></div>
+</div>
+<div id="ov"></div>
+<script>
+'use strict';
+const R={
+ g4:'सार्वधातुकार्धधातुकयोः (७.३.८४): guṇa of a final इक् vowel before a sārvadhātuka or ārdhadhātuka suffix',
+ g6:'पुगन्तलघूपधस्य च (७.३.८६): guṇa of a light penultimate इक् vowel',
+ k:'क्ङिति च (१.१.५): a kit or ṅit suffix blocks guṇa and vṛddhi',
+ a:'अ needs no heat: guṇa of अ is अ itself (अदेङ् गुणः)',
+ v5:'अचो ञ्णिति (७.२.११५): vṛddhi of a final vowel before a ञित् or णित् suffix',
+ v6:'अत उपधायाः (७.२.११६): vṛddhi of a penultimate अ before a ञित् or णित् suffix',
+ v7:'तद्धितेष्वचामादेः (७.२.११७): vṛddhi of the first vowel before a ञित्/णित् taddhita'
+};
+/* base (the vowel to heat in [ ]) | suffix | heat | result | change | rule | group */
+const W=`[नी] | तृच् | 1 | नेता | ई → ए | g4 | g
+[भू] | तृच् | 1 | भविता | ऊ → ओ (→ अव्) | g4 | g
+[कृ] | तृच् | 1 | कर्ता | ऋ → अर् | g4 | g
+[हृ] | तृच् | 1 | हर्ता | ऋ → अर् | g4 | g
+[जि] | तृच् | 1 | जेता | इ → ए | g4 | g
+[श्रु] | तृच् | 1 | श्रोता | उ → ओ | g4 | g
+[स्तु] | तृच् | 1 | स्तोता | उ → ओ | g4 | g
+[नी] | अनीयर् | 1 | नयनीयम् | ई → ए (→ अय्) | g4 | g
+[भू] | शप् + तिप् | 1 | भवति | ऊ → ओ (→ अव्) | g4 | g
+[जि] | शप् + तिप् | 1 | जयति | इ → ए (→ अय्) | g4 | g
+[बु]ध् | तृच् | 1 | बोद्धा | उ → ओ | g6 | g
+[भि]द् | तृच् | 1 | भेत्ता | इ → ए | g6 | g
+[छि]द् | तृच् | 1 | छेत्ता | इ → ए | g6 | g
+[बु]ध् | शप् + तिप् | 1 | बोधति | उ → ओ | g6 | g
+[कृ] | क्त | 0 | कृतः | no change | k | n
+[भू] | क्त | 0 | भूतः | no change | k | n
+[नी] | क्त | 0 | नीतः | no change | k | n
+[श्रु] | क्त | 0 | श्रुतः | no change | k | n
+[बु]ध् | क्त | 0 | बुद्धः | no change | k | n
+[जि] | क्त्वा | 0 | जित्वा | no change | k | n
+[कृ] | क्त्वा | 0 | कृत्वा | no change | k | n
+[भि]द् | क्त | 0 | भिन्नः | no change | k | n
+[प]ठ् | तृच् | 0 | पठिता | no change | a | n
+[कृ] | ण्वुल् | 2 | कारकः | ऋ → आर् | v5 | v
+[नी] | ण्वुल् | 2 | नायकः | ई → ऐ (→ आय्) | v5 | v
+[कृ] | णिच् + शप् + तिप् | 2 | कारयति | ऋ → आर् | v5 | v
+[भू] | णिच् + शप् + तिप् | 2 | भावयति | ऊ → औ (→ आव्) | v5 | v
+[श्रु] | णिच् + शप् + तिप् | 2 | श्रावयति | उ → औ (→ आव्) | v5 | v
+[कृ] | घञ् | 2 | कारः | ऋ → आर् | v5 | v
+[प]ठ् | णिच् + शप् + तिप् | 2 | पाठयति | अ → आ | v6 | v
+[प]च् | घञ् | 2 | पाकः | अ → आ | v6 | v
+[शि]व | अण् | 2 | शैवः | इ → ऐ | v7 | t
+[उ]पगु | अण् | 2 | औपगवः | उ → औ | v7 | t
+[कु]रु | अण् | 2 | कौरवः | उ → औ | v7 | t
+[व]सुदेव | अण् | 2 | वासुदेवः | अ → आ | v7 | t
+[द]शरथ | इञ् | 2 | दाशरथिः | अ → आ | v7 | t
+[सु]न्दर | ष्यञ् | 2 | सौन्दर्यम् | उ → औ | v7 | t
+[दि]ति | ण्य | 2 | दैत्यः | इ → ऐ | v7 | t
+[म]नु | अण् | 2 | मानवः | अ → आ | v7 | t`.split('\n').map(l=>{const [b,s,h,r,c,k,g]=l.split('|').map(x=>x.trim());return{b,s,h:+h,r,c,k,g}});
+/* the [ ] in the base marks the syllable whose vowel is heated */
+const LV=[
+ {sa:'प्रथमा भट्टी',en:'One heat or none? (guṇa vs kit)',gs:['g','n'],n:10},
+ {sa:'द्विगुणा भट्टी',en:'Add two heats: ञित्/णित् vṛddhi',gs:['g','n','v'],n:10},
+ {sa:'तद्धित-भट्टी',en:'Taddhita vṛddhi: शैवः, कौरवः, दाशरथिः',gs:['t','g','v'],n:10},
+ {sa:'महाभट्टी',en:'Everything mixed',gs:['g','n','v','t'],n:14},
+ {sa:'अनन्ता भट्टी',en:'Endless forge',gs:['g','n','v','t'],n:Infinity,endless:1}
+];
+const $=id=>document.getElementById(id),DN=n=>String(n).replace(/\d/g,d=>'०१२३४५६७८९'[d]);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const SAVE=(()=>{try{return JSON.parse(localStorage.getItem('kl-forge')||'{}')}catch(e){return{}}})();SAVE.st=SAVE.st||{};
+const save=()=>{try{localStorage.setItem('kl-forge',JSON.stringify(SAVE))}catch(e){}};
+let AC=null;function tone(f,d,type='sine',v=.13){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d);}catch(e){}}
+const clang=()=>{tone(1800,.25,'triangle',.12);tone(2700,.18,'sine',.06)};
+let G=null;
+function sm(p,ms){$('sm').src='/forge-art/sm-'+p+'.webp';clearTimeout(sm.t);if(ms)sm.t=setTimeout(()=>$('sm').src='/forge-art/sm-raise.webp',ms);}
+function ap(p,ms){$('ap').src='/forge-art/ap-'+p+'.webp';clearTimeout(ap.t);if(ms)ap.t=setTimeout(()=>$('ap').src='/forge-art/ap-pump.webp',ms);}
+function hud(){$('score').textContent=DN(G.score);$('hearts').innerHTML='♥'.repeat(Math.max(0,G.lives))+'<i>'+'♥'.repeat(Math.max(0,3-G.lives))+'</i>';}
+const show=b=>b.replace(/\[(.*?)\]/,'<i>$1</i>');
+function fx(frames,ms){const f=document.createElement('img');f.className='fx';$('anvil').appendChild(f);let k=0;const st=()=>{if(k>=frames.length){f.remove();return}f.src='/forge-art/'+frames[k++]+'.webp';setTimeout(st,ms)};st();}
+function round(){
+  if(G.done>=G.lv.n)return end(true);
+  if(!G.bag.length)G.bag=shuffle(W.filter(x=>G.lv.gs.includes(x.g)));const it=G.bag.pop();G.cur=it;G.busy=false;G.wrong=0;
+  $('bar').style.backgroundImage='url(/forge-art/bar0.webp)';$('word').innerHTML=`${show(it.b)} + ${it.s}`;$('res').innerHTML='';
+  $('ask').innerHTML='How much heat does the <b style="color:#ffe066">glowing vowel</b> need?';
+  document.querySelectorAll('.heat').forEach(b=>b.classList.remove('off'));$('msg').innerHTML='Choose: no heat, one heat (गुणः) or two heats (वृद्धिः).';$('next').style.display='none';sm('raise');ap('pump');
+}
+function heat(h){
+  if(!G||G.busy||G.state!=='play')return;const it=G.cur;G.busy=true;
+  $('bar').style.backgroundImage=`url(/forge-art/bar${h}.webp)`;tone(220+h*120,.4,'sawtooth',.04);ap('pump');
+  setTimeout(()=>{
+    if(h===it.h){
+      sm('strike',600);$('bar').classList.remove('hit');void $('bar').offsetWidth;$('bar').classList.add('hit');fx(['sp1','sp2','sp3','sp4'],80);clang();
+      G.done++;G.score+=G.wrong?10:20;hud();
+      setTimeout(()=>{sm('thumb',1400);ap('cheer',1400);$('bar').style.backgroundImage=`url(/forge-art/bar${Math.max(1,h)}.webp)`;$('word').innerHTML=`${show(it.b)} + ${it.s}`;
+        $('res').innerHTML=`${it.r}<small>${it.c}</small>`;
+        const img=document.createElement('img');img.src='/forge-art/it'+(G.done%6)+'.webp';$('shelf').appendChild(img);while($('shelf').children.length>12)$('shelf').firstChild.remove();
+        $('msg').innerHTML=`✓ <b>${it.b.replace(/[\[\]]/g,'')} + ${it.s} → ${it.r}</b><br><small>${R[it.k]}</small>`;$('next').style.display='inline-block';
+        document.querySelectorAll('.heat').forEach(b=>b.classList.add('off'));},350);
+    }else{
+      G.lives--;G.wrong++;G.miss.push(it.r);$('bar').style.backgroundImage='url(/forge-art/bar3.webp)';$('bar').classList.remove('bad');void $('bar').offsetWidth;$('bar').classList.add('bad');
+      tone(140,.4,'triangle',.18);sm('oops',1200);ap('ears',1200);
+      const nm=['no heat','one heat (guṇa)','two heats (vṛddhi)'];
+      $('msg').innerHTML=`<span class="no">✗ The bar cracked! ${nm[h]} is wrong here.</span> <small>Try again.</small>`;hud();
+      document.querySelector(`.heat[data-h="${h}"]`).classList.add('off');
+      if(G.lives<=0)return setTimeout(()=>end(false),1200);
+      setTimeout(()=>{$('bar').style.backgroundImage='url(/forge-art/bar0.webp)';G.busy=false;},900);
+    }
+  },420);
+}
+document.querySelectorAll('.heat').forEach(b=>b.onclick=()=>heat(+b.dataset.h));
+$('next').onclick=()=>round();
+function start(i){const lv=LV[i];G={i,lv,score:0,done:0,lives:3,miss:[],bag:[],state:'play'};$('shelf').innerHTML='';$('lvname').innerHTML=`${lv.sa}<small>${DN(i+1)} · ${lv.en}</small>`;$('ov').classList.add('hide');hud();round();}
+function end(win){
+  G.state='end';const i=G.i,lv=G.lv;let stars=0;
+  if(lv.endless){SAVE.best=Math.max(SAVE.best||0,G.score);stars=G.done>=30?3:G.done>=15?2:G.done>=6?1:0;}else if(win)stars=G.lives;
+  if(stars>(SAVE.st[i]||0))SAVE.st[i]=stars;if(win&&!lv.endless)SAVE.open=Math.max(SAVE.open||0,i+1);save();
+  const seen=[...new Set(G.miss)].slice(0,8);
+  $('ov').innerHTML=`<div class="card"><div class="in"><div class="res"><img src="/forge-art/sm-${win||stars?'thumb':'oops'}.webp" alt=""><img src="/forge-art/ap-${win||stars?'cheer':'ears'}.webp" alt=""></div>
+   <h2>${lv.endless?'अनन्ता भट्टी':win?'साधु! Well forged!':'पुनः प्रयतस्व · Try again'}</h2>
+   <div class="big">${DN(G.score)}</div><div class="stars">${'★'.repeat(stars)}<span style="opacity:.25">${'★'.repeat(3-stars)}</span></div>
+   ${lv.endless?`<p style="text-align:center">${DN(G.done)} bars · best ${DN(SAVE.best)}</p>`:''}
+   ${seen.length?`<p><b>Look again at:</b> ${seen.map(f=>`<b style="font-family:'Noto Serif Devanagari'">${f}</b>`).join(', ')}</p>`:''}
+   <div class="btns"><button class="btn" data-a="menu">Levels</button><button class="btn" data-a="again">Again</button>${win&&LV[i+1]?`<button class="btn pri" data-a="next">Next level →</button>`:''}</div></div></div>`;
+  $('ov').classList.remove('hide');
+  $('ov').querySelector('[data-a=menu]').onclick=menu;$('ov').querySelector('[data-a=again]').onclick=()=>start(i);const n=$('ov').querySelector('[data-a=next]');if(n)n.onclick=()=>start(i+1);
+}
+function menu(){
+  if(G)G.state='menu';const open=SAVE.open||0,ic=['h0','h1','h2','i-hammer','i-trophy'];
+  $('ov').innerHTML=`<div class="card"><div class="hero"></div><div class="in">
+   <h1>गुणशाला<small>GUṆA FORGE</small></h1>
+   <p>At the village forge every word arrives as a cool iron bar: a root or stem, a suffix, and one <b>glowing vowel</b>. Give that vowel the heat it needs. <b>No heat</b>: it stays (a kit suffix like क्त blocks the change). <b>One heat, गुणः</b>: इ→ए, उ→ओ, ऋ→अर्. <b>Two heats, वृद्धिः</b>: इ→ऐ, उ→औ, ऋ→आर्, अ→आ. The right heat and the smith hammers out the word; the wrong heat cracks the bar.</p>
+   <table class="tbl"><tr><th></th><th>अ</th><th>इ ई</th><th>उ ऊ</th><th>ऋ ॠ</th></tr><tr><th>गुणः</th><td>अ</td><td>ए</td><td>ओ</td><td>अर्</td></tr><tr><th>वृद्धिः</th><td>आ</td><td>ऐ</td><td>औ</td><td>आर्</td></tr></table>
+   <div class="lvls">${LV.map((l,i)=>`<button class="lv ${i>open?'lock':''}" data-i="${i}"><img src="/forge-art/${ic[i]}.webp" alt=""><div><b>${DN(i+1)} · ${l.sa}</b><small>${l.en}</small></div><span class="st">${i>open?'🔒':'★'.repeat(SAVE.st[i]||0)}</span></button>`).join('')}</div>
+   <details><summary style="cursor:pointer;font-weight:700;color:#8a3a0a">The sūtras of the forge</summary><p>${Object.values(R).map(r=>'• '+r).join('<br>')}</p></details>
+   <p class="cred">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI)</p>
+  </div></div>`;
+  $('ov').classList.remove('hide');$('ov').querySelectorAll('.lv').forEach(b=>b.onclick=()=>start(+b.dataset.i));
+}
+$('menuB').onclick=menu;menu();
+window.__GF={W,LV,state:()=>G,start,heat};
+</script>
+</body>
+</html>
