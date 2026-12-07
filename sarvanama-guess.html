@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="sa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>सर्वनामपरिचयः · Sarvanāma Guess-Who · क्रीडालोकः</title>
+<meta name="description" content="Sarvanāma Guess-Who: the storyteller gives clues (stem, gender, case, number); flip down every face that no longer fits until one pronoun form is left: तस्याम्, येन, अस्मै, युष्माकम् …">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@600;800&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<!-- Concept and game design (c) Dr. Mantha Srinivasu. Game engine and code by Claude (Anthropic); artwork by ChatGPT (OpenAI). -->
+<script defer src="/shared/notice.js"></script>
+<style>
+:root{--ink:#3a1d10;--card:#fff8ec}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:Inter,'Noto Serif Devanagari',sans-serif;color:#fff;user-select:none;background:#3a1a10 url(/sarvanama-art/bg.webp) center top/cover fixed;min-height:100vh}
+#app{max-width:1000px;margin:0 auto;padding:6px 10px 16px}
+#hud{display:flex;align-items:center;gap:8px;padding:4px 0 8px}
+#hud a,#hud button,.pill{border:0;background:#2a120ad8;color:#fff;border-radius:12px;height:36px;min-width:36px;padding:0 10px;font:700 14px Inter;display:flex;align-items:center;justify-content:center;text-decoration:none}
+#lvname{font:800 16px 'Noto Serif Devanagari';line-height:1.15;background:#2a120ad8;padding:4px 10px;border-radius:12px}
+#lvname small{display:block;font:600 11px Inter;opacity:.85}
+@media(max-width:480px){#lvname small{display:none}}
+.sp{flex:1}#hearts i{opacity:.3;font-style:normal}
+#stage{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:900px){#stage{grid-template-columns:240px 1fr;gap:14px;align-items:start}}
+#side{display:flex;flex-direction:column;align-items:center;gap:6px}
+@media(max-width:899px){#side{flex-direction:row;align-items:flex-end}}
+#st{height:min(22vh,220px);filter:drop-shadow(0 4px 8px #0008)}
+@media(max-width:899px){#st{height:110px}}
+#clues{display:flex;flex-direction:column;gap:4px;width:100%}
+.clue{background:url(/sarvanama-art/clue.webp) center/100% 100% no-repeat;color:var(--ink);padding:9px 22px;font:700 13px Inter;text-align:center;min-height:38px;display:flex;align-items:center;justify-content:center;gap:4px;filter:drop-shadow(0 3px 4px #0006)}
+.clue b{font:800 16px 'Noto Serif Devanagari'}
+.clue.new{background-image:url(/sarvanama-art/clue-on.webp);animation:pop .4s}
+.clue.hid{opacity:.45}
+@keyframes pop{0%{transform:scale(.8)}70%{transform:scale(1.06)}}
+#board{background:#5a2e14d8;border:5px solid #c08a3a;border-radius:14px;padding:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;box-shadow:0 10px 24px #0009}
+@media(min-width:600px){#board{grid-template-columns:repeat(8,1fr)}}
+.face{position:relative;aspect-ratio:188/250;perspective:600px;cursor:pointer}
+.face .in{position:absolute;inset:0;transition:transform .45s;transform-style:preserve-3d}
+.face.down .in{transform:rotateX(180deg)}
+.face .fr,.face .bk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face .fr img,.face .bk img{width:100%;height:100%}
+.face .bk{transform:rotateX(180deg)}
+.face .lbl{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);background:#fff8ecf2;color:var(--ink);border-radius:8px;padding:1px 6px;font:800 clamp(12px,3.2vw,16px) 'Noto Serif Devanagari';white-space:nowrap;box-shadow:0 2px 4px #0006}
+.face.bad{animation:shk .45s}@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.face .mk{position:absolute;right:-6%;top:-6%;width:44%;opacity:0;transition:opacity .2s;pointer-events:none}
+.face.ok .mk.ok,.face.no .mk.no{opacity:1}
+.face.hint .fr{box-shadow:0 0 0 3px #ffd36b,0 0 14px #ffd36b}
+#ctl{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.btn{border:0;border-radius:14px;padding:10px 18px;font:800 15px Inter;background:#f4e2d2;color:#8a3a1a;cursor:pointer}
+.btn.pri{background:linear-gradient(#ffb43a,#e0800a);color:#fff;box-shadow:0 4px 0 #a05a08}
+.btn:disabled{opacity:.45}
+.msg{min-height:42px;background:#2a120ae0;border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.5;text-align:center;margin-top:8px}
+.msg b{color:#ffd76a;font-family:'Noto Serif Devanagari';font-size:16px}.msg .no{color:#ffb3a8}.msg small{opacity:.85}
+/* overlay */
+#ov{position:fixed;inset:0;z-index:40;display:flex;justify-content:center;align-items:flex-start;background:#1a0a06cc;overflow:auto;padding:14px}
+#ov.hide{display:none}
+.card{background:var(--card);color:var(--ink);border-radius:20px;max-width:640px;width:100%;padding:0 0 16px;box-shadow:0 20px 50px #0009;overflow:hidden;margin:auto}
+.card .hero{aspect-ratio:16/8;background:url(/sarvanama-art/title.webp) center 45%/cover}
+.card .in{padding:12px 18px 0}
+.card h1{margin:0;font:800 30px 'Noto Serif Devanagari';color:#8a2a1a}.card h1 small{display:block;font:700 13px Inter;letter-spacing:2px;color:#c67a12}
+.card h2{margin:6px 0 4px;font:800 24px 'Noto Serif Devanagari';color:#8a2a1a;text-align:center}
+.card p{margin:6px 0;font-size:14px;line-height:1.55;color:#5a3a2a}
+.lvls{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}
+@media(max-width:460px){.lvls{grid-template-columns:1fr}}
+.lv{display:flex;align-items:center;gap:8px;text-align:left;border:2px solid #ecd2c4;background:#fff;border-radius:14px;padding:8px;font:inherit;color:var(--ink);cursor:pointer}
+.lv img{height:40px;border-radius:4px}.lv b{display:block;font:800 16px 'Noto Serif Devanagari'}.lv small{font-size:11.5px;color:#7a5a4a;line-height:1.3;display:block}
+.lv .st{margin-left:auto;font-size:13px;color:#d49a00;white-space:nowrap}
+.lv.lock{opacity:.45;pointer-events:none}
+.btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.big{font:800 40px Inter;color:#8a2a1a;text-align:center;margin:4px 0}
+.stars{text-align:center;font-size:34px;letter-spacing:6px;color:#e0a526}
+.res{display:flex;justify-content:center;align-items:flex-end;gap:6px;margin-top:10px}.res img{height:120px}
+.tbl{font-size:12.5px;border-collapse:collapse;width:100%;margin:6px 0}.tbl td,.tbl th{border:1px solid #ecd9c4;padding:2px 4px;text-align:center;font-family:'Noto Serif Devanagari'}.tbl th{background:#f8ead8}
+.cred{font-size:11.5px!important;color:#9a8470!important;text-align:center;margin-top:14px!important}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="hud">
+    <a href="/" title="All games">←</a>
+    <div id="lvname">सर्वनामपरिचयः<small>Sarvanāma Guess-Who</small></div>
+    <span class="sp"></span>
+    <div class="pill" id="hearts"></div>
+    <div class="pill" id="score">०</div>
+    <button id="menuB" title="Levels">☰</button>
+  </div>
+  <div id="stage">
+    <div id="side"><img id="st" src="/sarvanama-art/st-clue.webp" alt=""><div id="clues"></div></div>
+    <div>
+      <div id="board"></div>
+      <div id="ctl"><button class="btn" id="hintB">💡 Hint</button><button class="btn pri" id="nextB">Next clue →</button></div>
+      <div class="msg" id="msg"></div>
+    </div>
+  </div>
+</div>
+<div id="ov"></div>
+<script>
+'use strict';
+/* forms by vibhakti (7) × vacana (3); neuter differs only in प्रथमा and द्वितीया */
+const R=(s)=>s.split('|').map(r=>r.trim().split(' '));
+const TB={
+ 'तद्':{m:R('सः तौ ते|तम् तौ तान्|तेन ताभ्याम् तैः|तस्मै ताभ्याम् तेभ्यः|तस्मात् ताभ्याम् तेभ्यः|तस्य तयोः तेषाम्|तस्मिन् तयोः तेषु'),
+        f:R('सा ते ताः|ताम् ते ताः|तया ताभ्याम् ताभिः|तस्यै ताभ्याम् ताभ्यः|तस्याः ताभ्याम् ताभ्यः|तस्याः तयोः तासाम्|तस्याम् तयोः तासु'),nt:['तत् ते तानि','तत् ते तानि']},
+ 'यद्':{m:R('यः यौ ये|यम् यौ यान्|येन याभ्याम् यैः|यस्मै याभ्याम् येभ्यः|यस्मात् याभ्याम् येभ्यः|यस्य ययोः येषाम्|यस्मिन् ययोः येषु'),
+        f:R('या ये याः|याम् ये याः|यया याभ्याम् याभिः|यस्यै याभ्याम् याभ्यः|यस्याः याभ्याम् याभ्यः|यस्याः ययोः यासाम्|यस्याम् ययोः यासु'),nt:['यत् ये यानि','यत् ये यानि']},
+ 'किम्':{m:R('कः कौ के|कम् कौ कान्|केन काभ्याम् कैः|कस्मै काभ्याम् केभ्यः|कस्मात् काभ्याम् केभ्यः|कस्य कयोः केषाम्|कस्मिन् कयोः केषु'),
+        f:R('का के काः|काम् के काः|कया काभ्याम् काभिः|कस्यै काभ्याम् काभ्यः|कस्याः काभ्याम् काभ्यः|कस्याः कयोः कासाम्|कस्याम् कयोः कासु'),nt:['किम् के कानि','किम् के कानि']},
+ 'एतद्':{m:R('एषः एतौ एते|एतम् एतौ एतान्|एतेन एताभ्याम् एतैः|एतस्मै एताभ्याम् एतेभ्यः|एतस्मात् एताभ्याम् एतेभ्यः|एतस्य एतयोः एतेषाम्|एतस्मिन् एतयोः एतेषु'),
+        f:R('एषा एते एताः|एताम् एते एताः|एतया एताभ्याम् एताभिः|एतस्यै एताभ्याम् एताभ्यः|एतस्याः एताभ्याम् एताभ्यः|एतस्याः एतयोः एतासाम्|एतस्याम् एतयोः एतासु'),nt:['एतत् एते एतानि','एतत् एते एतानि']},
+ 'सर्व':{m:R('सर्वः सर्वौ सर्वे|सर्वम् सर्वौ सर्वान्|सर्वेण सर्वाभ्याम् सर्वैः|सर्वस्मै सर्वाभ्याम् सर्वेभ्यः|सर्वस्मात् सर्वाभ्याम् सर्वेभ्यः|सर्वस्य सर्वयोः सर्वेषाम्|सर्वस्मिन् सर्वयोः सर्वेषु'),
+        f:R('सर्वा सर्वे सर्वाः|सर्वाम् सर्वे सर्वाः|सर्वया सर्वाभ्याम् सर्वाभिः|सर्वस्यै सर्वाभ्याम् सर्वाभ्यः|सर्वस्याः सर्वाभ्याम् सर्वाभ्यः|सर्वस्याः सर्वयोः सर्वासाम्|सर्वस्याम् सर्वयोः सर्वासु'),nt:['सर्वम् सर्वे सर्वाणि','सर्वम् सर्वे सर्वाणि']},
+ 'इदम्':{m:R('अयम् इमौ इमे|इमम् इमौ इमान्|अनेन आभ्याम् एभिः|अस्मै आभ्याम् एभ्यः|अस्मात् आभ्याम् एभ्यः|अस्य अनयोः एषाम्|अस्मिन् अनयोः एषु'),
+        f:R('इयम् इमे इमाः|इमाम् इमे इमाः|अनया आभ्याम् आभिः|अस्यै आभ्याम् आभ्यः|अस्याः आभ्याम् आभ्यः|अस्याः अनयोः आसाम्|अस्याम् अनयोः आसु'),nt:['इदम् इमे इमानि','इदम् इमे इमानि']},
+ 'अस्मद्':{x:R('अहम् आवाम् वयम्|माम् आवाम् अस्मान्|मया आवाभ्याम् अस्माभिः|मह्यम् आवाभ्याम् अस्मभ्यम्|मत् आवाभ्याम् अस्मत्|मम आवयोः अस्माकम्|मयि आवयोः अस्मासु')},
+ 'युष्मद्':{x:R('त्वम् युवाम् यूयम्|त्वाम् युवाम् युष्मान्|त्वया युवाभ्याम् युष्माभिः|तुभ्यम् युवाभ्याम् युष्मभ्यम्|त्वत् युवाभ्याम् युष्मत्|तव युवयोः युष्माकम्|त्वयि युवयोः युष्मासु')}
+};
+const GN={m:'पुंलिङ्गम्',f:'स्त्रीलिङ्गम्',n:'नपुंसकलिङ्गम्',x:'no gender (a person pronoun)'},GE={m:'masculine',f:'feminine',n:'neuter',x:'no gender'};
+const VIB=['प्रथमा','द्वितीया','तृतीया','चतुर्थी','पञ्चमी','षष्ठी','सप्तमी'],VAC=['एकवचनम्','द्विवचनम्','बहुवचनम्'];
+const CELLS=[];
+for(const [p,t] of Object.entries(TB)){
+  if(t.x){t.x.forEach((r,v)=>r.forEach((f,n)=>CELLS.push({p,g:'x',v,n,f})));continue;}
+  t.m.forEach((r,v)=>r.forEach((f,n)=>CELLS.push({p,g:'m',v,n,f})));
+  t.f.forEach((r,v)=>r.forEach((f,n)=>CELLS.push({p,g:'f',v,n,f})));
+  t.m.forEach((r,v)=>r.forEach((f,n)=>CELLS.push({p,g:'n',v,n,f:v<2?t.nt[v].split(' ')[n]:f})));
+}
+const ANAL=f=>CELLS.filter(c=>c.f===f);
+const LV=[
+ {sa:'सः यः कः',en:'तद्, यद्, किम् · masculine',ps:['तद्','यद्','किम्'],gs:['m'],cards:12},
+ {sa:'त्रीणि लिङ्गानि',en:'तद्, यद्, किम् · all genders',ps:['तद्','यद्','किम्'],gs:['m','f','n'],cards:16},
+ {sa:'एषः सर्वः',en:'एतद् and सर्व join',ps:['तद्','यद्','किम्','एतद्','सर्व'],gs:['m','f','n'],cards:16},
+ {sa:'अयम् अहम् त्वम्',en:'इदम्, अस्मद्, युष्मद्',ps:['इदम्','अस्मद्','युष्मद्','तद्'],gs:['m','f','n','x'],cards:16},
+ {sa:'त्वरितः',en:'All clues at once · tap the face',ps:Object.keys(TB),gs:['m','f','n','x'],cards:12,fast:1},
+ {sa:'अनन्तः मेला',en:'Endless fair · all clues at once',ps:Object.keys(TB),gs:['m','f','n','x'],cards:12,fast:1,endless:1}
+];
+const $=id=>document.getElementById(id),rnd=a=>a[(Math.random()*a.length)|0],DN=n=>String(n).replace(/\d/g,d=>'०१२३४५६७८९'[d]);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const SAVE=(()=>{try{return JSON.parse(localStorage.getItem('kl-sarvanama')||'{}')}catch(e){return{}}})();SAVE.st=SAVE.st||{};
+const save=()=>{try{localStorage.setItem('kl-sarvanama',JSON.stringify(SAVE))}catch(e){}};
+let AC=null;function tone(f,d,type='sine',v=.13){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d);}catch(e){}}
+let G=null;
+function st(p,ms){$('st').src='/sarvanama-art/st-'+p+'.webp';clearTimeout(st.t);if(ms)st.t=setTimeout(()=>$('st').src='/sarvanama-art/st-clue.webp',ms);}
+function hud(){$('score').textContent=DN(G.score);$('hearts').innerHTML='♥'.repeat(Math.max(0,G.lives))+'<i>'+'♥'.repeat(Math.max(0,3-G.lives))+'</i>';}
+const pool=()=>CELLS.filter(c=>G.lv.ps.includes(c.p)&&G.lv.gs.includes(c.g));
+/* a card fits the revealed clues if any of its analyses (within the level) matches them all */
+function fits(f){const sh=G.clues.slice(0,G.shown);return ANAL(f).filter(c=>G.lv.ps.includes(c.p)&&G.lv.gs.includes(c.g)).some(c=>sh.every(k=>c[k]===G.T[k]));}
+function newRound(){
+  const P=pool(),T=rnd(P);G.T=T;G.round++;
+  const want=G.lv.cards,forms=new Set([T.f]);
+  const near=shuffle(P.filter(c=>c.f!==T.f&&((c.p===T.p)+(c.v===T.v)+(c.n===T.n)+(c.g===T.g))>=2));
+  for(const c of near){if(forms.size>=Math.ceil(want*0.6))break;forms.add(c.f);}
+  for(const c of shuffle(P.slice())){if(forms.size>=want)break;forms.add(c.f);}
+  const keys=['p','g','v','n'].filter(k=>!(k==='g'&&G.lv.gs.length===1));
+  G.clues=shuffle(keys);G.shown=G.lv.fast?G.clues.length:1;
+  // the target must be the only full match
+  G.cards=shuffle([...forms]).map((f,i)=>({f,down:false,pic:i%16}));
+  const portraits=shuffle([...Array(16).keys()]);G.cards.forEach((c,i)=>c.pic=portraits[i%16]);
+  draw();clues();
+  $('msg').innerHTML=G.lv.fast?'All the clues are out. Tap the one face that fits them all.':'Flip down every face that does <b>not</b> fit the clue so far.';
+  st('clue');upd();
+}
+function clueText(k){const T=G.T;return k==='p'?`I come from <b>${T.p}</b>`:k==='g'?`I am <b>${GN[T.g]}</b>`:k==='v'?`I am in the <b>${VIB[T.v]}</b>`:`I am <b>${VAC[T.n]}</b>`;}
+function clues(){$('clues').innerHTML=G.clues.map((k,i)=>`<div class="clue ${i<G.shown?(i===G.shown-1&&!G.lv.fast?'new':''):'hid'}">${i<G.shown?clueText(k):'?'}</div>`).join('');}
+function draw(){
+  $('board').innerHTML=G.cards.map((c,i)=>`<div class="face ${c.down?'down':''}" data-i="${i}"><div class="in"><div class="fr"><img src="/sarvanama-art/p${String(c.pic).padStart(2,'0')}.webp" alt=""><span class="lbl">${c.f}</span></div><div class="bk"><img src="/sarvanama-art/back.webp" alt=""></div></div><img class="mk ok" src="/sarvanama-art/m-ok.webp" alt=""><img class="mk no" src="/sarvanama-art/m-no.webp" alt=""></div>`).join('');
+  $('board').querySelectorAll('.face').forEach(el=>el.onclick=()=>tap(+el.dataset.i,el));
+}
+function left(){return G.cards.filter(c=>!c.down&&!fits(c.f)).length;}
+function upd(){
+  const all=G.shown>=G.clues.length,n=left();
+  $('nextB').style.display=all?'none':'';$('hintB').style.display=all&&G.lv.fast?'none':'';
+  $('nextB').disabled=n>0;$('nextB').textContent=n>0?`${DN(n)} more to flip`:'Next clue →';
+  if(all&&!G.lv.fast&&n===0)$('msg').innerHTML='Only faces that fit every clue are left. <b>Tap the answer!</b>';
+}
+function tap(i,el){
+  if(!G||G.state!=='play')return;const c=G.cards[i];if(c.down)return;
+  const all=G.shown>=G.clues.length,stillFits=fits(c.f);
+  if(all&&left()===0||G.lv.fast){ // answer phase
+    if(c.f===G.T.f){el.classList.add('ok');G.score+=G.lv.fast?15:20;G.done++;tone(880,.15);setTimeout(()=>tone(1320,.2),100);st('laugh',1400);
+      const an=ANAL(c.f).filter(x=>!(x.p===G.T.p&&x.g===G.T.g&&x.v===G.T.v&&x.n===G.T.n));
+      $('msg').innerHTML=`✓ <b>${c.f}</b> = ${G.T.p} · ${GE[G.T.g]} · ${VIB[G.T.v]} · ${VAC[G.T.n]}${an.length?`<br><small>The same form is also: ${an.slice(0,4).map(x=>x.p+' '+GE[x.g]+' '+VIB[x.v]+' '+VAC[x.n]).join(' · ')}</small>`:''}`;hud();
+      G.cards.forEach((x,j)=>{if(j!==i)x.down=true});setTimeout(()=>{draw();const e=$('board').querySelector(`[data-i="${i}"]`);e.classList.add('ok');},300);
+      setTimeout(()=>{if(G.state!=='play')return;if(!G.lv.endless&&G.done>=G.lv.rounds)end(true);else newRound();},2400);
+    }else{wrong(el,c,`${c.f} does not fit all the clues.`);if(G.lv.fast){c.down=true;setTimeout(()=>{el.classList.add('down')},450);}}
+    return;
+  }
+  if(stillFits){wrong(el,c,`${c.f} still fits: ${anyFitWhy(c.f)}. Keep it up.`);return;}
+  c.down=true;el.classList.add('down');G.score+=2;tone(600+Math.random()*200,.06,'square',.04);hud();upd();
+}
+function anyFitWhy(f){const a=ANAL(f).find(c=>G.lv.ps.includes(c.p)&&G.lv.gs.includes(c.g)&&G.clues.slice(0,G.shown).every(k=>c[k]===G.T[k]));return a?`${a.p} · ${GE[a.g]} · ${VIB[a.v]} · ${VAC[a.n]}`:'';}
+function wrong(el,c,txt){el.classList.remove('bad');void el.offsetWidth;el.classList.add('bad','no');setTimeout(()=>el.classList.remove('no'),900);G.lives--;G.miss.push(c.f);tone(150,.35,'triangle',.18);st('oops',1000);$('msg').innerHTML=`<span class="no">✗ ${txt}</span>`;hud();if(G.lives<=0)setTimeout(()=>end(false),1200);}
+$('nextB').onclick=()=>{if(!G||left()>0)return;G.shown++;clues();st('point',800);tone(520,.1);$('msg').innerHTML=G.shown>=G.clues.length?'The last clue! Flip what no longer fits, then tap the answer.':'A new clue. Flip down what no longer fits.';upd();};
+$('hintB').onclick=()=>{if(!G||G.state!=='play')return;const i=G.cards.findIndex(c=>!c.down&&!fits(c.f));if(i<0){$('msg').innerHTML='Every face left fits the clues so far.';return}G.score=Math.max(0,G.score-3);hud();const el=$('board').querySelector(`[data-i="${i}"]`);el.classList.add('hint');setTimeout(()=>el.classList.remove('hint'),1500);};
+function start(i){const lv=LV[i];lv.rounds=lv.rounds||(lv.fast?8:5);G={i,lv,score:0,done:0,lives:3,miss:[],state:'play',round:0};$('lvname').innerHTML=`${lv.sa}<small>${DN(i+1)} · ${lv.en}</small>`;$('ov').classList.add('hide');hud();newRound();}
+function end(win){
+  G.state='end';const i=G.i,lv=G.lv;let stars=0;
+  if(lv.endless){SAVE.best=Math.max(SAVE.best||0,G.score);stars=G.done>=20?3:G.done>=10?2:G.done>=4?1:0;}else if(win)stars=G.lives;
+  if(stars>(SAVE.st[i]||0))SAVE.st[i]=stars;if(win&&!lv.endless)SAVE.open=Math.max(SAVE.open||0,i+1);save();
+  const seen=[...new Set(G.miss)].slice(0,8);
+  $('ov').innerHTML=`<div class="card"><div class="in"><div class="res"><img src="/sarvanama-art/st-${win||stars?'laugh':'oops'}.webp" alt=""><img src="/sarvanama-art/pup-${win||stars?'queen':'king'}.webp" alt=""></div>
+   <h2>${lv.endless?'अनन्तः मेला':win?'साधु! You know them all!':'पुनः प्रयतस्व · Try again'}</h2>
+   <div class="big">${DN(G.score)}</div><div class="stars">${'★'.repeat(stars)}<span style="opacity:.25">${'★'.repeat(3-stars)}</span></div>
+   ${lv.endless?`<p style="text-align:center">${DN(G.done)} found · best ${DN(SAVE.best)}</p>`:''}
+   ${seen.length?`<p><b>Look again at:</b> ${seen.map(f=>`<b style="font-family:'Noto Serif Devanagari'">${f}</b>`).join(', ')}</p>`:''}
+   <div class="btns"><button class="btn" data-a="menu">Levels</button><button class="btn" data-a="again">Again</button>${win&&LV[i+1]?`<button class="btn pri" data-a="next">Next level →</button>`:''}</div></div></div>`;
+  $('ov').classList.remove('hide');
+  $('ov').querySelector('[data-a=menu]').onclick=menu;$('ov').querySelector('[data-a=again]').onclick=()=>start(i);const n=$('ov').querySelector('[data-a=next]');if(n)n.onclick=()=>start(i+1);
+}
+function table(p){const t=TB[p];const g=t.x?[['x',t.x]]:[['m',t.m]];return `<table class="tbl"><tr><th></th><th>एक</th><th>द्वि</th><th>बहु</th></tr>${g[0][1].map((r,v)=>`<tr><th>${VIB[v]}</th>${r.map(f=>`<td>${f}</td>`).join('')}</tr>`).join('')}</table>`;}
+function menu(){
+  if(G)G.state='menu';const open=SAVE.open||0;
+  $('ov').innerHTML=`<div class="card"><div class="hero"></div><div class="in">
+   <h1>सर्वनामपरिचयः<small>SARVANĀMA GUESS-WHO</small></h1>
+   <p>Every face at the fair hides a pronoun form. The storyteller gives one clue at a time: its stem (तद्, यद्, किम् …), its gender, its case and its number. <b>Flip down every face that no longer fits</b>, then ask for the next clue. The last face standing is the answer. Flipping one that still fits costs a heart. Forms that belong to several cells (ते, तयोः, तस्याः …) count as fitting if any of their meanings fits.</p>
+   <div class="lvls">${LV.map((l,i)=>`<button class="lv ${i>open?'lock':''}" data-i="${i}"><img src="/sarvanama-art/p${String(i*2).padStart(2,'0')}.webp" alt=""><div><b>${DN(i+1)} · ${l.sa}</b><small>${l.en}</small></div><span class="st">${i>open?'🔒':'★'.repeat(SAVE.st[i]||0)}</span></button>`).join('')}</div>
+   <details><summary style="cursor:pointer;font-weight:700;color:#8a2a1a">Tables: तद् (masculine), इदम् (masculine), अस्मद्, युष्मद्</summary>${['तद्','इदम्','अस्मद्','युष्मद्'].map(p=>`<p style="margin:8px 0 0"><b>${p}</b></p>`+table(p)).join('')}</details>
+   <p class="cred">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI)</p>
+  </div></div>`;
+  $('ov').classList.remove('hide');$('ov').querySelectorAll('.lv').forEach(b=>b.onclick=()=>start(+b.dataset.i));
+}
+$('menuB').onclick=menu;menu();
+window.__SG={CELLS,TB,LV,state:()=>G,start,tap,fits,left};
+</script>
+</body>
+</html>
