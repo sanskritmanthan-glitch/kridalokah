@@ -16,6 +16,13 @@ const BODY=['#e0473a','#1f6fd1','#38a169','#d69e2e','#805ad5','#dd6b20','#319795
 let AC=null;function beep(f,d,t,v){if(!sv.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t||'sine';o.frequency.value=f;o.connect(g);g.connect(AC.destination);const n=AC.currentTime;g.gain.setValueAtTime(v||.05,n);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.start(n);o.stop(n+d)}catch(e){}}
 const S={key:()=>beep(880,.05,'square',.03),ok:()=>{beep(988,.1);setTimeout(()=>beep(1318,.14),90)},no:()=>beep(200,.3,'sawtooth',.06),scan:()=>{beep(1400,.06,'square',.03);setTimeout(()=>beep(1700,.08,'square',.03),110)},
  go:()=>{beep(330,.25,'square',.04);setTimeout(()=>beep(440,.3,'square',.04),260)},chime:()=>{beep(784,.35,'sine',.05);setTimeout(()=>beep(622,.5,'sine',.05),330)}};
+if(window.SMAudio){const sync=()=>SMAudio.setOn(!!sv.snd);sync();setInterval(sync,700);
+ const P=(n,v,r)=>{sync();sv.snd&&SMAudio.play(n,v||.8,0,r||1)};
+ const win=()=>{sync();setTimeout(()=>SMAudio.event(G.score>=((G.lv&&G.lv.tg)?G.lv.tg[0]:1)?'win':'lose'),80)};
+ const BUS=(window.YANA_CFG||{}).kind==='bus';
+ S.key=()=>P('tap',.35);S.ok=()=>{sync();SMAudio.event('right')};S.no=()=>{sync();SMAudio.event('wrong')};S.scan=()=>P('tick',.6);
+ S.go=()=>P(BUS?'bushorn':'engine',.8);S.chime=()=>P('airportchime',.7);
+ window.__smWin=win;}
 let VOICE=null;function speak(t){if(!sv.snd||sv.voice===0)return;try{const ss=window.speechSynthesis;if(!ss)return;if(!VOICE){VOICE=ss.getVoices().find(x=>/^(sa|hi)/i.test(x.lang))||null}
  const u=new SpeechSynthesisUtterance(t.replace(/[·—]/g,','));u.lang=VOICE?VOICE.lang:'hi-IN';if(VOICE)u.voice=VOICE;u.rate=.92;ss.cancel();ss.speak(u)}catch(e){}}
 function pa(m,say){$('pa').innerHTML='<span>🔊 '+m+'</span>';if(say){S.chime();setTimeout(()=>speak(say),900)}}
@@ -202,7 +209,7 @@ function modal(h){const m=$('modal');m.querySelector('.card').innerHTML=h;m.clas
 function catList(cats){return cats.map(c=>`<li><span class="sk">${CAT[c][0]}</span> — <small>${CAT[c][1]}</small><br>${CAT[c][2]}</li>`).join('')}
 function intro(){const lv=LV[L];modal(`${ART&&ART.hero?'<div class="hero"></div>':''}<h2>${CFG.words.level} ${L+1} · ${lv.t}</h2><div>${lv.e}</div><ul>${catList(lv.cats)}</ul>${lv.walk?`<div>🚶 ${CFG.words.walkNote}</div>`:''}${lv.nf?`<div>✕ ${CFG.words.nfNote}</div>`:''}<div class="btns"><button class="btn" id="hx">?</button><button class="btn pri" data-x="start">${CFG.words.start}</button></div>`);const hx=$('hx');if(hx)hx.onclick=help}
 function help(){pause();modal(CFG.help+`<h3>अङ्काः · Points</h3><ul><li>Correct +1 · wrong −2 and a red face (2nd try) · wrong again −3 and ${CFG.words.lost}.</li><li>A full ${CFG.words.vehEn} ${CFG.words.goneEn}: +${CFG.bonus}.</li><li>🔥 5 in a row +2 · 👑 VIP: +2 more if served within 20 s · 💡 hint shows the answer but earns no point.</li><li>From the level marked 🚶 every ${CFG.words.figEn} passes the ${CFG.words.chkEn}: a wrong pass is stopped there and comes back red to the counter.</li><li>★ score targets; ★★ also needs 75% accuracy, ★★★ 90%. A shift with no mistake (10+ correct) earns the gold निर्दोष-पाली stamp.</li><li>🎯 Smart queue: the rules you get wrong come back more often until you master them.</li><li>🎖 Career: ${RANKS.map(r=>r[1]).join(' → ')}.</li><li>Keys: 1–9 choose, N = ${CFG.words.nfShort}, H = hint.</li></ul><div class="btns"><button class="btn pri" data-x="${G&&G.started&&!G.over?'start':'intro'}">ठीकम् · OK</button></div>`)}
-function end(){G.running=false;G.over=true;document.body.classList.remove('playing');cancelAnimationFrame(raf);raf=0;const lv=G.lv;
+function end(){window.__smWin&&__smWin();G.running=false;G.over=true;document.body.classList.remove('playing');cancelAnimationFrame(raf);raf=0;const lv=G.lv;
  const ok=G.okc,acc=ok+G.wrong?ok/(ok+G.wrong):0;let n=G.score>=lv.tg[2]?3:G.score>=lv.tg[1]?2:G.score>=lv.tg[0]?1:0;if(n===3&&acc<.9)n=2;if(n>=2&&acc<.75)n=1;
  const flaw=G.wrong===0&&ok>=10,r0=rankOf(G.rank0),r1=rankOf(sv.total);
  if(n>(sv.stars[L]||0))sv.stars[L]=n;if(sv.best[L]==null||G.score>sv.best[L])sv.best[L]=G.score;save();levels();

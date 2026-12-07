@@ -413,7 +413,8 @@ body.night:before{opacity:.06}
 .card .hero~.cl{background:#0009;border-radius:50%;width:30px;height:30px;line-height:28px;top:8px}
 .hero{margin:-16px -16px 10px;height:118px;border-radius:18px 18px 0 0;background:url(airport-art/title.webp) center 72%/cover;box-shadow:inset 0 -30px 30px -10px var(--card)}
 </style>
-<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0b0d26"><link rel="apple-touch-icon" href="/app/apple-touch-icon.png"><script defer src="/shared/app.js"></script>
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0b0d26"><link rel="apple-touch-icon" href="/app/apple-touch-icon.png"><script src="/shared/music.js"></script>
+<script defer src="/shared/app.js"></script>
 <script defer src="/shared/notice.js"></script>
 </head>
 <body>
@@ -595,6 +596,11 @@ const S={key:()=>beep(880,.05,'square',.03),print:()=>{beep(1200,.06,'square',.0
  ok:()=>{beep(988,.1);setTimeout(()=>beep(1318,.14),90)},no:()=>{beep(220,.25,'sawtooth',.06)},
  go:()=>{if(!sv.snd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type='sawtooth';const t=AC.currentTime;o.frequency.setValueAtTime(80,t);o.frequency.exponentialRampToValueAtTime(260,t+1.6);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.05,t+.4);g.gain.exponentialRampToValueAtTime(.0001,t+1.8);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+1.8)}catch(e){}},
  call:()=>{beep(660,.15,'triangle',.05);setTimeout(()=>beep(520,.2,'triangle',.05),160)}};
+if(window.SMAudio){const sync=()=>SMAudio.setOn(!!sv.snd);sync();setInterval(sync,700);
+ const P=(n,v,r)=>{sync();sv.snd&&SMAudio.play(n,v||.8,0,r||1)};
+ const win=()=>{sync();setTimeout(()=>SMAudio.event(G.score>=((G.lv&&G.lv.tg)?G.lv.tg[0]:1)?'win':'lose'),80)};
+ S.key=()=>P('tap',.35);S.print=()=>P('stamp',.6);S.ok=()=>{sync();SMAudio.event('right')};S.no=()=>{sync();SMAudio.event('wrong')};S.go=()=>P('plane',.9);S.call=()=>P('airportchime',.7);
+ window.__smWin=win;}
 
 const DEST=[['सोमनाथः','सोमनाथम्','SMN'],['श्रीशैलम्','श्रीशैलम्','SRS'],['उज्जयिनी','उज्जयिनीम्','UJN'],['ओङ्कारेश्वरः','ओङ्कारेश्वरम्','OMK'],['केदारनाथः','केदारनाथम्','KDR'],['भीमाशङ्करः','भीमाशङ्करम्','BHM'],['काशी','काशीम्','KSI'],['त्र्यम्बकम्','त्र्यम्बकम्','TRY'],['वैद्यनाथः','वैद्यनाथम्','VDN'],['द्वारका','द्वारकाम्','DWK'],['रामेश्वरम्','रामेश्वरम्','RMS'],['घृष्णेश्वरः','घृष्णेश्वरम्','GHR'],
  ['तिरुमला','तिरुमलाम्','TIR'],['पुरी','पुरीम्','PUR'],['बदरीनाथः','बदरीनाथम्','BDR'],['अयोध्या','अयोध्याम्','AYD'],['मथुरा','मथुराम्','MTR'],['काञ्ची','काञ्चीम्','KNC'],['मधुरा','मधुराम्','MDU'],['शृङ्गगिरिः','शृङ्गगिरिम्','SRG'],['गया','गयाम्','GAY'],['प्रयागः','प्रयागम्','PRY'],['हरिद्वारम्','हरिद्वारम्','HDW'],['कुरुक्षेत्रम्','कुरुक्षेत्रम्','KRK'],['पुष्करम्','पुष्करम्','PSK'],['कामाख्या','कामाख्याम्','KMK'],['अरुणाचलः','अरुणाचलम्','ARN'],['चिदम्बरम्','चिदम्बरम्','CDM'],['कोणार्कः','कोणार्कम्','KNK'],['गोकर्णम्','गोकर्णम्','GKN'],['उडुपी','उडुपीम्','UDP'],['सिंहाचलम्','सिंहाचलम्','SMC'],['भद्राचलम्','भद्राचलम्','BDC'],['शबरिगिरिः','शबरिगिरिम्','SBR'],['नालन्दा','नालन्दाम्','NLD'],['तक्षशिला','तक्षशिलाम्','TXL'],['अमरनाथः','अमरनाथम्','AMR'],['कन्याकुमारी','कन्याकुमारीम्','KYK']];
@@ -996,7 +1002,7 @@ function openPause(){modal(`<h2>विरामः · Paused</h2><div class="btn
 function openHelp(){pause();modal(`<button class="cl" data-x="${G&&!G.over&&G.started?'resume':'intro'}">×</button><h2>कथं क्रीडनीयम्? · ${T('how')}</h2>
  ${HELP[LANG]||HELP.en}
  <div class="btns"><button class="btn pri" data-x="${G&&!G.over&&G.started?'resume':'intro'}">ठीकम् · OK</button></div><div style="text-align:center;font-size:12px;margin-top:8px"><a href="airport-forms.html" target="_blank" style="color:#9fd0ff">📋 All forms in this game (teachers' review list)</a> · <a href="dhatu-carousel.html" style="color:#9fd0ff">🧳 Dhātu Carousel: baggage belt</a></div>`);sv.seenHelp=1;save()}
-function endGame(){save();G.running=false;document.body.classList.remove('playing');G.over=true;cancelAnimationFrame(raf);raf=0;const lv=G.lv;
+function endGame(){window.__smWin&&__smWin();save();G.running=false;document.body.classList.remove('playing');G.over=true;cancelAnimationFrame(raf);raf=0;const lv=G.lv;
  if(SPECIAL){endSpecial();return}
  const ok=G.okc||0,acc=ok+G.wrong?ok/(ok+G.wrong):0;let n=G.score>=lv.tg[2]?3:G.score>=lv.tg[1]?2:G.score>=lv.tg[0]?1:0;
  if(n===3&&acc<.9)n=2;if(n>=2&&acc<.75)n=1;const flawless=G.wrong===0&&ok>=10;
@@ -1072,5 +1078,6 @@ if(!unlocked(L))L=0;
 })();
 </script>
 <script>try{if(/[?&]lite/.test(location.search))document.body.classList.add('lite');if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(function(){})}catch(e){}</script>
+<script>SMAudio.auto('yaman',72,{preload:['plane','airportchime','stamp'],announce:['a-air1','a-air2','a-air3','a-air4'],chime:'airportchime',min:22,max:40});</script>
 </body>
 </html>

@@ -409,7 +409,7 @@ function tap(i){
   const a=S.sel;S.sel=-1;
   if(S.tubes[i].length>=S.cap){render();$('board').querySelectorAll('.tube')[i].classList.add('shake');return}
   if(!S.t0)S.t0=Date.now();
-  S.tubes[i].push(S.tubes[a].pop());S.hist.push([a,i]);S.moves++;S.last=i;S.bad=null;$('info').textContent='';
+  S.tubes[i].push(S.tubes[a].pop());S.hist.push([a,i]);S.moves++,window.SMAudio&&SMAudio.play('coin',.45);S.last=i;S.bad=null;$('info').textContent='';
   render();
 }
 function check(){
@@ -417,12 +417,12 @@ function check(){
   S.checks++;const bad=new Set();
   for(let ti=0;ti<S.k;ti++)S.tubes[ti].forEach(ii=>{if(!S.items[ii].cats.includes(ti))bad.add(ii)});
   if(!bad.size){win();return}
-  S.bad=bad;const N=S.items.length;
+  window.SMAudio&&SMAudio.event('wrong');S.bad=bad;const N=S.items.length;
   $('info').innerHTML=`${N-bad.size} / ${N} correct — red coins are in the wrong tube. Keep going.`;
   render();
 }
 function win(){
-  S.done=true;S.t1=Date.now();const lv=LEVELS[L],N=S.items.length,ms=S.t1-(S.t0||S.t1);
+  window.SMAudio&&SMAudio.event('win');S.done=true;S.t1=Date.now();const lv=LEVELS[L],N=S.items.length,ms=S.t1-(S.t0||S.t1);
   let stars=S.moves<=Math.ceil(N*1.6)?3:S.moves<=N*2.5?2:1;
   stars=Math.max(1,stars-(S.checks-1));
   const key='best_'+lv.key+(hard?'_h':''),best=store.get(key,null);
@@ -444,7 +444,7 @@ function win(){
   $('again').onclick=()=>newGame();
   const nx=$('next');if(nx)nx.onclick=()=>{L++;store.set('lvl',L);newGame()};
 }
-$('undo').onclick=()=>{if(S.done||!S.hist.length)return;const [a,b]=S.hist.pop();S.tubes[a].push(S.tubes[b].pop());S.moves++;S.sel=-1;S.bad=null;$('info').textContent='';render()};
+$('undo').onclick=()=>{if(S.done||!S.hist.length)return;const [a,b]=S.hist.pop();S.tubes[a].push(S.tubes[b].pop());S.moves++,window.SMAudio&&SMAudio.play('coin',.45);S.sel=-1;S.bad=null;$('info').textContent='';render()};
 $('chk').onclick=check;
 $('newG').onclick=()=>newGame();
 function setMode(h){hard=h;store.set('hard1',h);$('mode').textContent=h?'◻ Hard':'◻◻ Easy'}
@@ -455,5 +455,7 @@ window.addEventListener('resize',()=>S&&render());
 setStyle(store.get('style','coin'));setMode(store.get('hard1',true));L=Math.min(store.get('lvl',0),LEVELS.length-1);newGame();
 try{document.fonts.ready.then(()=>{for(const k in fc)delete fc[k];if(S)S.dneed=0;render();renderLevels()})}catch(e){}
 </script>
+<script src="/shared/music.js"></script>
+<script>SMAudio.auto('yaman',76,{preload:['coin']});SMAudio.button();</script>
 </body>
 </html>

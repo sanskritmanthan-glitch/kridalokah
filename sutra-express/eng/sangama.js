@@ -105,6 +105,17 @@ const Snd={ac:null,nb:null,
   win(){[523,659,784,1047,1319].forEach((f,i)=>this.tone(f,0.28,'triangle',0.13,i*0.11));},
   tick(){this.tone(1400,0.05,'square',0.035);}
 };
+/* recorded sounds and the Sanskrit voice (shared/music.js), when present; the synth above stays as a fallback */
+if(window.SMAudio){const M=window.SMAudio,sy=()=>M.setOn(!!save.sound),P=(n,v)=>{sy();return save.sound&&M.play(n,v||.8)};
+  const old={whistle:Snd.whistle,crash:Snd.crash,click:Snd.click,tick:Snd.tick};
+  Snd.unlock=(u=>function(){u.call(this);M.unlock();sy();})(Snd.unlock);
+  Snd.whistle=function(){P('trainwhistle',.6)||old.whistle.call(this)};
+  Snd.crash=function(){P('traincrash',1)||old.crash.call(this)};
+  Snd.click=function(){P('tap',.4)||old.click.call(this)};
+  Snd.tick=function(){P('tick',.5)||old.tick.call(this)};
+  Snd.good=function(){sy();M.event('right')};Snd.bad=function(){sy();M.event('wrong')};Snd.win=function(){sy();M.event('win')};
+  window.__seAmb=on=>{sy();if(on){M.ambient('trainchug',.3);M.announce(['a-train1','a-train2'],{chime:'airportchime',min:26,max:44,first:8});}else{M.stopAmbient();M.stopAnnounce();}};
+}
 
 /* ---------- grammar data ---------- */
 const CATS={
@@ -1249,7 +1260,7 @@ function finish(why){
   close();if(cfg.onEnd)cfg.onEnd(r);
 }
 function showResult(why){finish(why);}
-function close(){OPEN=false;cancelAnimationFrame(RAF);document.getElementById('sgm').classList.remove('show');G=null;}
+function close(){OPEN=false;window.__seAmb&&__seAmb(false);cancelAnimationFrame(RAF);document.getElementById('sgm').classList.remove('show');G=null;}
 
 /* ---------- input ---------- */
 function tapAt(x,y){
@@ -1293,7 +1304,7 @@ function frame(now){
 function begin(cfg){
   const el=document.getElementById('sgm');el.classList.add('show');el.classList.toggle('cls',cfg.kind!=='patha');OPEN=true;G=null;
   $('qt').textContent=cfg.kind==='patha'?'':cfg.hint||'';$('qs').style.display='none';$('opts').innerHTML='';$('fb').className='';
-  resize();newGame(cfg,'play');updateHud();
+  resize();newGame(cfg,'play');updateHud();window.__seAmb&&__seAmb(true);
   try{document.fonts.load('800 16px "Noto Sans Devanagari"').then(()=>{if(G)renderBg();}).catch(()=>{});}catch(e){}
   cancelAnimationFrame(RAF);RAF=requestAnimationFrame(t=>{lastT=t;frame(t);});
 }

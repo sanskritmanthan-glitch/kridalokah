@@ -22,7 +22,7 @@
   function show(id) {
     for (const s of ["intro", "help", "play-screen"]) $(s).hidden = s !== id;
     $("home").hidden = id !== "play-screen";
-    if (id !== "play-screen") SMAudio.stop();
+    if (id !== "play-screen") { SMAudio.stop(); SMAudio.stopAmbient(); SMAudio.stopAnnounce(); }
   }
   function renderMap() {
     const map = $("map"); map.replaceChildren(); let fin = 0;
@@ -167,6 +167,7 @@
     got = 0; lost = 0; wrong = 0; streak = 0; best = 0; slips = []; state = "play"; paused = false; gap = 0;
     tutQueue = []; tutOn = false; $("tut").hidden = true; $("end").hidden = true;
     show("play-screen"); buildShelf(); newCustomer(); toast("");
+    SMAudio.unlock(); SMAudio.ambient("market", .35); SMAudio.announce(["a-mkt1", "a-mkt2", "a-mkt3", "a-mkt4", "coin"], { min: 9, max: 18, first: 3 });
     SMAudio.unlock(); SMAudio.start(mode === "test" ? "hamsadhvani" : RAGAS[L.stage], mode === "test" ? 96 : 84 + L.stage * 4);
     if (mode === "level") setTimeout(() => queueTut(L.mode === "say" ? "say" : "start"), 400);
   }
@@ -177,7 +178,7 @@
     L = test.L; begin();
   }
   function finish(kind) {
-    state = kind === "won" ? "won" : "over"; SMAudio.stop(); paused = true;
+    state = kind === "won" ? "won" : "over"; SMAudio.stop(); SMAudio.stopAnnounce(); paused = true;
     const list = $("end-list"); list.replaceChildren();
     for (const s of [...new Set(slips)]) { const li = document.createElement("li"); li.innerHTML = s; list.append(li); }
     let tag, title, copy, stars = "", next;
@@ -202,7 +203,7 @@
     if (paused || $("play-screen").hidden || state !== "play") return; paused = true; SMAudio.stop();
     $("end-tag").textContent = "PAUSED"; $("end-title").textContent = "The stall is shut for a moment."; $("end-stars").textContent = ""; $("end-copy").textContent = "The customer waits while you are away."; $("end-list").replaceChildren();
     $("end-next").textContent = "Resume"; $("end-retry").hidden = false; $("end").hidden = false;
-    $("end-next").onclick = () => { $("end").hidden = true; paused = false; SMAudio.start(RAGAS[L.stage], 86); };
+    $("end-next").onclick = () => { $("end").hidden = true; paused = false; SMAudio.start(RAGAS[L.stage], 86); SMAudio.announce(["a-mkt1", "a-mkt2", "a-mkt3", "a-mkt4", "coin"], { min: 9, max: 18, first: 3 }); };
     $("end-retry").onclick = () => mode === "test" ? startTest() : startLevel(lv); $("end-map").onclick = () => { $("end").hidden = true; toMap(); };
   }
   function frame(now) {

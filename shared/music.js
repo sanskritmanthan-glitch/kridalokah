@@ -234,6 +234,8 @@ const SMAudio = (() => {
     play, say, event, bubble, ambient, stopAmbient, announce, stopAnnounce,
     preload(list) { if (ensure()) (list || []).forEach(load); },
     musicOn: () => musicOn, setMusic,
+    // A game with its own sound switch: follow it without changing the saved choice elsewhere.
+    setOn(v) { v = !!v; if (v === on) return; on = v; if (ctx) master.gain.setTargetAtTime(on ? 1 : 0, ctx.currentTime, .05); },
     // Music on from the player's first tap (phones allow sound only after a tap); a scene sound and announcements if given.
     auto(raga, tempo, opts = {}) {
       const go = () => {
@@ -264,3 +266,4 @@ const SMAudio = (() => {
     }
   };
 })();
+window.SMAudio = SMAudio;

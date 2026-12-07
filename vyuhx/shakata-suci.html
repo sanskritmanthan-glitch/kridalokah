@@ -103,6 +103,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:url(/vyuhx/a
 </div></div>
 <div id="toast"></div>
 
+<script src="/shared/music.js"></script>
 <script>
 'use strict';
 /* ---------- levels ---------- */
@@ -341,6 +342,7 @@ function toast(t){const e=$('toast');e.innerHTML=t;e.classList.add('on');clearTi
 let AC=null;function ac(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();return AC}catch(e){return null}}
 function tone(f,d=.12,v=.08,type='sine',at=0){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,c.currentTime+at);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+at+d);o.connect(g).connect(c.destination);o.start(c.currentTime+at);o.stop(c.currentTime+at+d+.02)}
 const SND={move:()=>tone(330,.08,.06,'triangle'),shoot:()=>{tone(1400,.08,.06,'sawtooth');tone(300,.12,.05,'square',.06)},ecl:()=>[392,330,262].forEach((f,i)=>tone(f,.4,.07,'sine',i*.15)),lose:()=>[300,220,160].forEach((f,i)=>tone(f,.3,.09,'sawtooth',i*.15)),win:()=>[523,659,784,1046,1318].forEach((f,i)=>tone(f,.3,.09,'triangle',i*.13))};
+if(window.SMAudio){const _P=(n,v,r,d)=>SMAudio.play(n,v||.8,d||0,r||1);Object.assign(SND,{step:()=>_P('tap',.3),roll:()=>_P('dice',.8),cap:()=>{_P('anvil',.45,1.3);_P('arrowhit',.6,1,.05)},win:()=>{_P('conch',.7);SMAudio.event('win')},move:()=>_P('cart',.6),shoot:()=>{_P('bow',.8);_P('arrowhit',.6,1,.25)},ecl:()=>_P('templebell',.6,.7),lose:()=>SMAudio.event('lose')});}
 function act(a){
   if(OVER)return;HIST.push(S);
   const n=step(S,a);
@@ -429,5 +431,7 @@ window.__levels=LEVELS;window.__load=loadLevel;window.__solve=()=>solve(S,LV.sun
 // continue where the player stopped: the first level not yet won (or the last level)
 (function(){const st=store.get('ss_stars')||{};let i=0;while(i<LEVELS.length-1&&st[i])i++;loadLevel(i)})();
 </script>
+<script>SMAudio.auto('durga',100,{preload:['conch', 'dice', 'anvil', 'arrowhit', 'wardrum', 'a-war1', 'a-war2', 'a-war3', 'tap', 'cart', 'bow'],announce:['wardrum','a-war1','a-war2','wardrum'],min:25,max:45,first:14});SMAudio.button();
+addEventListener('pointerdown',function f(){removeEventListener('pointerdown',f,true);setTimeout(()=>{SMAudio.play('conch',.8);SMAudio.play('a-war3',1,1.8)},900)},true);</script>
 </body>
 </html>

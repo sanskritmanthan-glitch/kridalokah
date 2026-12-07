@@ -145,6 +145,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:url(/vyuhx/a
 </div></div>
 <div id="toast"></div>
 
+<script src="/shared/music.js"></script>
 <script>
 'use strict';
 const BODY=43,J0=44,J1=49,MANI=50,LEGS=[10,19,28,37],TAIL=5,NW=3;
@@ -347,6 +348,7 @@ const SND={step:()=>tone(620,.05,.04,'triangle'),roll:()=>{for(let i=0;i<5;i++)t
  snap:()=>{tone(90,.35,.18,'sawtooth');tone(60,.4,.15,'square',.05)},lash:()=>{for(let i=0;i<6;i++)tone(900-i*120,.06,.06,'sawtooth',i*.04)},
  cap:()=>{tone(150,.25,.12,'sawtooth')},mani:()=>[523,659,784,1046].forEach((f,i)=>tone(f,.25,.08,'triangle',i*.1)),
  win:()=>[523,659,784,1046,784,1046].forEach((f,i)=>tone(f,.3,.09,'triangle',i*.14))};
+if(window.SMAudio){const _P=(n,v,r,d)=>SMAudio.play(n,v||.8,d||0,r||1);Object.assign(SND,{step:()=>_P('tap',.3),roll:()=>_P('dice',.8),cap:()=>{_P('anvil',.45,1.3);_P('arrowhit',.6,1,.05)},win:()=>{_P('conch',.7);SMAudio.event('win')},snap:()=>{_P('splash',.8);_P('roar',.4,1.2,.1)},lash:()=>_P('splash',.6,.8),mani:()=>{_P('gem',.8);SMAudio.event('great')}});}
 
 /* ---------- flow ---------- */
 function save(){if(G&&!G.over)store.set('mk_game',G);else store.del('mk_game')}
@@ -437,5 +439,7 @@ SAMPLES=computeCells();
 G=newGame({seats:['human','cpu','cpu','off'],ai:'hard',spd:'1'});drawBoard();drawTokens();updateSide();showDice();
 openSetup();
 </script>
+<script>SMAudio.auto('bhupali',92,{preload:['conch', 'dice', 'anvil', 'arrowhit', 'wardrum', 'a-war1', 'a-war2', 'a-war3', 'tap', 'splash', 'roar'],announce:['wardrum','a-war1','a-war2','wardrum'],min:25,max:45,first:14});SMAudio.button();
+addEventListener('pointerdown',function f(){removeEventListener('pointerdown',f,true);setTimeout(()=>{SMAudio.play('conch',.8);SMAudio.play('a-war3',1,1.8)},900)},true);</script>
 </body>
 </html>

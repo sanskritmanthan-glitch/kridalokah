@@ -318,6 +318,7 @@ function commit(word,silent){const gs=seg(word),r=score(gs,G.ans.s);G.rows.push(
   gs.forEach((a,i)=>{const v=parts(a).v;const st=av.has(v)?'in':'out';if(G.keys['v'+v]!=='ok')G.keys['v'+v]=st;
     if(r[i].s==='g'){const p=parts(a);[...p.c].forEach(ch=>{if(isC(ch))G.keys[ch]='ok'});G.keys['v'+v]='ok'}});
   if(word===G.ans.w){G.done=true;G.won=true}else if(G.rows.length>=6){G.done=true;G.won=false}
+  if(!silent&&window.SMAudio&&1)SMAudio.event(G.won?'win':G.done?'lose':'cardflip');
   if(!silent)save();
 }
 function save(){if(G.day===null)return;store.set('d'+G.day,{w:G.ans.w,rows:G.rows.map(r=>r.w),done:G.done,won:G.won,hint:G.hint});
@@ -397,5 +398,7 @@ if(!store.get('seenHelp',false)){store.set('seenHelp',true);$('mHelp').classList
 try{document.fonts.ready.then(()=>render())}catch(e){}
 </script>
 <p class="dcred" style="max-width:520px;margin:0 auto 24px;color:#fff;opacity:.8">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI)</p>
+<script src="/shared/music.js"></script>
+<script>SMAudio.auto('durga',76,{preload:['cardflip']});SMAudio.button();</script>
 </body>
 </html>

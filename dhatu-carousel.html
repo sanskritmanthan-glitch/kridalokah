@@ -149,7 +149,8 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:url(/airport
 .hero{margin:-16px -16px 10px;height:118px;border-radius:18px 18px 0 0;background:url(/carousel-art/title.webp) center 55%/cover;box-shadow:inset 0 -30px 30px -10px var(--card)}
 .card .hero~.cl{background:#0009;border-radius:50%;width:30px;height:30px;line-height:28px;top:8px;color:#fff}
 </style>
-<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0b0d26"><link rel="apple-touch-icon" href="/app/apple-touch-icon.png"><script defer src="/shared/app.js"></script>
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0b0d26"><link rel="apple-touch-icon" href="/app/apple-touch-icon.png"><script src="/shared/music.js"></script>
+<script defer src="/shared/app.js"></script>
 <script defer src="/shared/notice.js"></script>
 </head>
 <body>
@@ -200,6 +201,11 @@ function formsOf(r,lak){const p=rootParts(r);return DH[p.dh].f[lak].map(a=>a.map
 // ---- sound
 let AC=null;function beep(f,d,t,v){if(!sv.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t||'sine';o.frequency.value=f;o.connect(g);g.connect(AC.destination);const n=AC.currentTime;g.gain.setValueAtTime(v||.05,n);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.start(n);o.stop(n+d)}catch(e){}}
 const S={ok:()=>{beep(988,.1);setTimeout(()=>beep(1318,.14),90)},no:()=>beep(200,.3,'sawtooth',.06),pick:()=>beep(700,.05,'square',.03),done:()=>{beep(784,.12);setTimeout(()=>beep(988,.12),110);setTimeout(()=>beep(1318,.2),220)}};
+if(window.SMAudio){const sync=()=>SMAudio.setOn(!!sv.snd);sync();setInterval(sync,700);
+ const P=(n,v,r)=>{sync();sv.snd&&SMAudio.play(n,v||.8,0,r||1)};
+ const win=()=>{sync();setTimeout(()=>SMAudio.event(G.score>=((G.lv&&G.lv.tg)?G.lv.tg[0]:1)?'win':'lose'),80)};
+ S.pick=()=>P('tap',.4);S.ok=()=>{sync();SMAudio.event('right')};S.no=()=>{sync();SMAudio.event('wrong')};S.done=()=>{sync();SMAudio.event('great')};
+ window.__smWin=win;}
 function paxSVG(c){return `<img class="pim" src="/airport-art/pax${Math.max(0,BODY.indexOf(c))%5}.webp" alt="">`}
 function paxSVG_old(c){return `<svg viewBox="0 0 14 24"><path d="M2 23v-8a5 5 0 0 1 10 0v8z" fill="${c}"/><circle cx="7" cy="5" r="4.4" fill="#f1c27d" stroke="#7a5530" stroke-width=".6"/><circle cx="5.5" cy="4.6" r=".6" fill="#2a1a0a"/><circle cx="8.5" cy="4.6" r=".6" fill="#2a1a0a"/><path d="M5.3 6.8c1 .9 2.4 .9 3.4 0" stroke="#5a2a0a" stroke-width=".6" fill="none"/></svg>`}
 const BODY=['#5f7be0','#e0795f','#4caf8a','#b35fe0','#e0b85f','#5fb8e0','#e05f9a'],BAGC=['#e05f5f','#5f9ae0','#e0b04a','#4caf7a','#a05fe0','#e07a3a','#3ab0b0','#c05f9a'];
@@ -329,7 +335,7 @@ function help(){pause();modal(`<button class="cl" data-x="${G&&!G.over&&G.time<G
  <h3>Deliver</h3><div>Tap a bag, then the passenger it belongs to (or the passenger first, then the bag). <span class="sk">बभूव</span> → <span class="sk">भू</span>; <span class="sk">अगच्छत्</span> → <span class="sk">गम्</span>; <span class="sk">पश्यति</span> → <span class="sk">दृश्</span>.</div>
  <h3>Points</h3><ul><li>Right bag +1; wrong −2.</li><li>Passengers come in parties, each with a sign: a <b>single traveller</b> wants 1 bag (one exact form, e.g. भू · लट् · प्रथमपुरुषः · एकवचनम् = भवति); a <b>party of three</b> wants one puruṣa row (भवति, भवतः, भवन्ति); a <b>family of 9</b> wants the whole lakāra; a <b>tour group of 27</b> (🚩) wants three lakāras. When a party has all its bags it loads the trolley and walks out to the निर्गमः exit (single +1, three +2, family +5, group +15), and a new party walks in.</li><li>A bag that rides 3 rounds unclaimed goes to Lost & Found: −1 (it gets a red ! on the second round).</li><li>The belt is the <b>धातुभ्रमिः</b> (the dhātu carousel: bags rise and circle on it, each carrying a verb form). Bags come up through a <b>भारोद्गमः</b> (the rising of loads, a bag gate) from inside the belt island. From level 5 two flights unload at once, from both sides of the same end (✈1 top, ✈2 bottom).</li><li>From level 4: if the belt is crowded and the भारोद्गमः finds no space, the new bag slips off the belt: −1. Clear bags fast! The BELT meter shows how full it is.</li><li>Later levels: some bags belong to nobody waiting — leave them alone.</li><li>Upasarga level: <span class="sk">अनुभवति</span> belongs to an <span class="sk">अनु-भू</span> party, not a <span class="sk">भू</span> party.</li><li>A bag goes only to a party that still needs that exact form: <span class="sk">भवतः</span> does not go to a single traveller who wants भवति.</li></ul>
  <div class="btns"><button class="btn pri" data-x="${G&&!G.over&&G.time<GAME_TIME?'start':'intro'}">OK</button></div>`)}
-function endGame(){G.running=false;G.over=true;document.body.classList.remove('playing');cancelAnimationFrame(raf);raf=0;const lv=G.lv;
+function endGame(){window.__smWin&&__smWin();G.running=false;G.over=true;document.body.classList.remove('playing');cancelAnimationFrame(raf);raf=0;const lv=G.lv;
  const n=G.score>=lv.tg[2]?3:G.score>=lv.tg[1]?2:G.score>=lv.tg[0]?1:0;if(!lv.journey){if(n>(sv.stars[L]||0))sv.stars[L]=n;if(sv.best[L]==null||G.score>sv.best[L])sv.best[L]=G.score}save();levels();
  const ms=G.mistakes.slice(0,12).map(m=>{const fm=formsOf(m.root,m.lak);return `<details style="background:#0f1436;border-radius:8px;margin:4px 0;padding:4px 8px"><summary><span class="sk">${m.form}</span> — you gave <span class="sk">${m.gave}</span>; it is <b class="sk">${m.right}</b> (${LAKN[m.lak]})</summary><table class="mtab"><tr><th></th>${VA.map(v=>'<th>'+v+'</th>').join('')}</tr>${[0,1,2].map(r=>'<tr><th>'+PU[r]+'</th>'+[0,1,2].map(c=>`<td style="${r*3+c===m.i?'background:#1e7a45;color:#fff':''}">${fm[r*3+c][0]}</td>`).join('')+'</tr>').join('')}</table></details>`}).join('');
  modal(`<h2>${n?'शोभनम्!':'पुनः प्रयत्नः'} · Time up</h2><div class="stars">${'★'.repeat(n)}<s>${'★'.repeat(3-n)}</s></div>
@@ -347,5 +353,6 @@ if(L!==JL&&!unlocked(L))L=0;levels();newGame();intro();
 })();
 </script>
 <script>try{if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(function(){})}catch(e){}</script>
+<script>SMAudio.auto('hamsadhvani',84,{ambient:'conveyor',ambientVol:.35,announce:['a-bag1'],chime:'airportchime',min:25,max:45});</script>
 </body>
 </html>

@@ -69,18 +69,18 @@ function render(){const s=K.$('solved');s.innerHTML='';P.solved.forEach(gi=>{con
  const gr=K.$('grid');gr.innerHTML='';P.left.forEach((x,i)=>{const b=document.createElement('button');b.className='tile'+(P.sel.includes(i)?' sel':'');b.textContent=x.w;b.style.fontSize=fs(x.w)+'px';b.onclick=()=>tap(i);gr.appendChild(b)});
  K.$('mist').innerHTML='भ्रमाः '+[0,1,2,3].map(k=>`<i class="${k<4-P.miss?'':'off'}"></i>`).join('');
  K.$('sub').disabled=P.sel.length!==4||P.over}
-function tap(i){if(P.over)return;const k=P.sel.indexOf(i);if(k>=0)P.sel.splice(k,1);else if(P.sel.length<4)P.sel.push(i);render()}
+function tap(i){if(P.over)return;window.SMAudio&&SMAudio.play('tap',.35);const k=P.sel.indexOf(i);if(k>=0)P.sel.splice(k,1);else if(P.sel.length<4)P.sel.push(i);render()}
 K.$('shuf').onclick=()=>{const sw=P.sel.map(i=>P.left[i]);K.shuf(P.left);P.sel=sw.map(x=>P.left.indexOf(x));render()};
 K.$('clr').onclick=()=>{P.sel=[];render()};
 K.$('sub').onclick=()=>{if(P.sel.length!==4)return;const key=P.sel.map(i=>P.left[i].w).sort().join('|');
  if(P.tried.includes(key)){K.toast('पूर्वमेव परीक्षितम् · already tried');return}P.tried.push(key);
  const gis=P.sel.map(i=>P.left[i].gi);const cnt={};gis.forEach(g=>cnt[g]=(cnt[g]||0)+1);const best=Math.max(...Object.values(cnt));
  const tiles=[...document.querySelectorAll('.tile.sel')];
- if(best===4){const gi=gis[0];P.left=P.left.filter((_,i)=>!P.sel.includes(i));P.sel=[];P.solved.push(gi);render();
+ if(best===4){const gi=gis[0];P.left=P.left.filter((_,i)=>!P.sel.includes(i));P.sel=[];P.solved.push(gi);render();window.SMAudio&&SMAudio.event(P.solved.length===4?'great':'right');
    if(P.solved.length===4)finish(true);return}
- P.miss++;tiles.forEach(t=>{t.classList.add('shake')});K.toast(best===3?'एकम् अवशिष्टम् · one away!':'न · not a group');
+ P.miss++;window.SMAudio&&SMAudio.event('wrong');tiles.forEach(t=>{t.classList.add('shake')});K.toast(best===3?'एकम् अवशिष्टम् · one away!':'न · not a group');
  if(P.miss>=4){P.over=true;setTimeout(()=>{P.p.g.forEach((g,gi)=>{if(!P.solved.includes(gi))P.solved.push(gi)});P.left=[];render();finish(false)},700)}else setTimeout(render,450)};
-function finish(win){P.over=true;if(win){const d=S.get('done',{});d[ix]=1;S.set('done',d);chips()}
+function finish(win){P.over=true;window.SMAudio&&setTimeout(()=>SMAudio.event(win?'win':'lose'),700);if(win){const d=S.get('done',{});d[ix]=1;S.set('done',d);chips()}
  const em=P.tried.map(k=>k.split('|').map(w=>['🟨','🟩','🟦','🟪'][P.p.g[P.p.g.findIndex(g=>g.w.includes(w))].d]).join('')).join('\n');
  setTimeout(()=>K.open('mRes',`<button class="cl" data-close>×</button><h2>${win?(P.miss?'साधु!':'अद्भुतम्!'):'पुनः प्रयतस्व'}</h2>
  <div class="recap"><div class="t">समूहाः · the groups</div>${P.p.g.map(g=>`<div><b class="dv">${g.t}</b> — <span class="dv">${g.w.join(', ')}</span></div>`).join('')}</div>${P.p.n?`<div class="recap"><div class="t">Remember</div><span class="dv">${P.p.n}</span></div>`:''}
@@ -92,5 +92,7 @@ K.$('helpB').onclick=()=>K.open('mHelp');
 if(!K.store('vc_').get('seen',false)){K.store('vc_').set('seen',true);K.open('mHelp')}
 </script>
 <p class="dcred" style="max-width:520px;margin:0 auto 24px;color:#fff;opacity:.8">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI)</p>
+<script src="/shared/music.js"></script>
+<script>SMAudio.auto('hamsadhvani',80,{preload:['tap']});SMAudio.button();</script>
 </body>
 </html>

@@ -13,7 +13,9 @@
 <script defer src="/shared/notice.js"></script>
 </head>
 <body>
+<script src="/shared/music.js"></script>
 <script src="eng/krida.js"></script>
 <script>KRIDA.open({standalone:true});try{if('serviceWorker' in navigator)navigator.serviceWorker.register('/sutra-express/sw.js',{scope:'/sutra-express/'}).catch(function(){});}catch(e){}</script>
+<script>SMAudio.auto('durga',92,{preload:['trainwhistle','traincrash','amb-trainchug','a-train1','a-train2','airportchime']});</script>
 </body>
 </html>

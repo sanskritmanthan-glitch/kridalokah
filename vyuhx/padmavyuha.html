@@ -142,6 +142,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:url(/vyuhx/a
 </div></div>
 <div id="toast"></div>
 
+<script src="/shared/music.js"></script>
 <script>
 'use strict';
 /* rings: 0 = outer, 2 = inner. sides: 0 in, 1 cw, 2 out, 3 ccw. tile.m = bitmask of open sides */
@@ -303,6 +304,7 @@ const myTurn=()=>G&&!G.over&&G.turn>=0&&G.seats[G.turn].type==='human';
 let AC=null;function ac(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();return AC}catch(e){return null}}
 function tone(f,d=.12,v=.08,type='sine',at=0){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,c.currentTime+at);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+at+d);o.connect(g).connect(c.destination);o.start(c.currentTime+at);o.stop(c.currentTime+at+d+.02)}
 const SND={turn:()=>tone(520,.1,.05,'triangle'),step:()=>tone(640,.05,.04,'triangle'),roll:()=>{for(let i=0;i<5;i++)tone(200+Math.random()*300,.04,.05,'square',i*.06)},cap:()=>tone(150,.25,.12,'sawtooth'),core:()=>[523,659,784].forEach((f,i)=>tone(f,.2,.08,'triangle',i*.09)),win:()=>[523,659,784,1046,784,1046].forEach((f,i)=>tone(f,.3,.09,'triangle',i*.14))};
+if(window.SMAudio){const _P=(n,v,r,d)=>SMAudio.play(n,v||.8,d||0,r||1);Object.assign(SND,{step:()=>_P('tap',.3),roll:()=>_P('dice',.8),cap:()=>{_P('anvil',.45,1.3);_P('arrowhit',.6,1,.05)},win:()=>{_P('conch',.7);SMAudio.event('win')},turn:()=>_P('tap',.4),core:()=>{_P('conch',.7);SMAudio.event('great')}});}
 function updateSide(){
   $('score').innerHTML=G.seats.map((s,si)=>s.type==='off'?'':`<div class="p${si===G.turn?' act':''}" style="border-color:${SEATS[si].c}"><b>${SEATS[si].n}</b> ${s.type==='cpu'?'🤖':'🙂'}<br>in the heart: <b>${s.w.filter(p=>p===CORE_ID).length}</b>/${NW}<br><span style="font-size:11px;color:var(--muted)">steps to heart: ${s.w.filter(p=>p!==CORE_ID).map(p=>{const d=distToCore(G.tiles,p,si);return d>=10?'blocked':d}).join(', ')||'—'}</span></div>`).join('');
   if(G.over)return;
@@ -383,5 +385,7 @@ $('newBtn').onclick=openSetup;$('rulesBtn').onclick=$('rulesBtn2').onclick=()=>{
 window.__start=start;window.__G=()=>G;window.__mov=()=>MOV;window.__phase=()=>phase;window.__tc=t=>t===CORE_ID?[C,C+40]:tileCenter(t);window.__pxy=pieceXY;
 G=newGame({seats:['human','cpu','cpu','cpu'],ai:'hard',spd:'1',lotus:0});drawBoard();draw();updateSide();showDie(0);openSetup();
 </script>
+<script>SMAudio.auto('yaman',88,{preload:['conch', 'dice', 'anvil', 'arrowhit', 'wardrum', 'a-war1', 'a-war2', 'a-war3', 'tap'],announce:['wardrum','a-war1','a-war2','wardrum'],min:25,max:45,first:14});SMAudio.button();
+addEventListener('pointerdown',function f(){removeEventListener('pointerdown',f,true);setTimeout(()=>{SMAudio.play('conch',.8);SMAudio.play('a-war3',1,1.8)},900)},true);</script>
 </body>
 </html>

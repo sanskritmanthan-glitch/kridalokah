@@ -132,6 +132,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:url(/vyuhx/a
 </div></div>
 <div id="toast"></div>
 
+<script src="/shared/music.js"></script>
 <script>
 'use strict';
 let S=11;const CELL=56,OFF=22,NW=3,ROUNDS=25;let SNAKE_STEPS=2,GROW=true;window.setK=(a,b)=>{SNAKE_STEPS=a;GROW=b};
@@ -293,6 +294,7 @@ const myTurn=()=>G&&!G.over&&G.turn>=0&&G.seats[G.turn].type==='human';
 let AC=null;function ac(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();return AC}catch(e){return null}}
 function tone(f,d=.12,v=.08,type='sine',at=0){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,c.currentTime+at);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+at+d);o.connect(g).connect(c.destination);o.start(c.currentTime+at);o.stop(c.currentTime+at+d+.02)}
 const SND={step:()=>tone(600,.05,.04,'triangle'),roll:()=>{for(let i=0;i<5;i++)tone(200+Math.random()*300,.04,.05,'square',i*.06)},head:()=>[880,660,990].forEach((f,i)=>tone(f,.15,.08,'square',i*.06)),cut:()=>tone(420,.15,.08,'sawtooth'),hiss:()=>{for(let i=0;i<6;i++)tone(2000+Math.random()*1500,.05,.02,'sawtooth',i*.03)},bite:()=>{tone(140,.3,.13,'sawtooth')},win:()=>[523,659,784,1046,784,1046].forEach((f,i)=>tone(f,.3,.09,'triangle',i*.14))};
+if(window.SMAudio){const _P=(n,v,r,d)=>SMAudio.play(n,v||.8,d||0,r||1);Object.assign(SND,{step:()=>_P('tap',.3),roll:()=>_P('dice',.8),cap:()=>{_P('anvil',.45,1.3);_P('arrowhit',.6,1,.05)},win:()=>{_P('conch',.7);SMAudio.event('win')},head:()=>_P('hiss',.8),cut:()=>_P('whoosh',.7,1.4),hiss:()=>_P('hiss',.6),bite:()=>{_P('hiss',.8,1.2);_P('arrowhit',.5,1,.1)}});}
 function updateSide(){
   $('score').innerHTML=G.seats.map((s,si)=>s.type==='off'?'':`<div class="p${si===G.turn?' act':''}" style="border-color:${SEATS[si].c}"><b>${SEATS[si].n}</b> ${s.type==='cpu'?'🤖':'🙂'} · <b>${s.score}</b> pts<br><span style="font-size:11px;color:var(--muted)">bitten ${s.bitten}×</span></div>`).join('');
   $('info').textContent=`${FIELDS[FIELD].n} · Round ${G.round} of ${ROUNDS} · Serpents: ${G.snakes.length}, segments: ${segCount(G)}.${[...TER.values()].some(t=>t==='F'||t==='f')?' 🔥 burns on '+(G.round%2?'bright':'dark')+' embers this round.':''}`;
@@ -365,5 +367,7 @@ $('newBtn').onclick=openSetup;$('rulesBtn').onclick=$('rulesBtn2').onclick=()=>{
 window.__start=start;window.__G=()=>G;window.__mov=()=>MOV;window.__cellXY=i=>{const[r,c]=rc(i);return[X(c),Y(r)]};
 G=newGame({seats:['human','cpu','cpu','cpu'],ai:'hard',spd:'1',field:0});drawBoard();draw();updateSide();showDie(0);openSetup();
 </script>
+<script>SMAudio.auto('malkauns',96,{preload:['conch', 'dice', 'anvil', 'arrowhit', 'wardrum', 'a-war1', 'a-war2', 'a-war3', 'tap', 'hiss'],announce:['wardrum','a-war1','a-war2','wardrum'],min:25,max:45,first:14});SMAudio.button();
+addEventListener('pointerdown',function f(){removeEventListener('pointerdown',f,true);setTimeout(()=>{SMAudio.play('conch',.8);SMAudio.play('a-war3',1,1.8)},900)},true);</script>
 </body>
 </html>

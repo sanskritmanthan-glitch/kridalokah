@@ -129,6 +129,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:url(/vyuhx/a
 </div></div>
 <div id="toast"></div>
 
+<script src="/shared/music.js"></script>
 <script>
 'use strict';
 const S=11,C=5,CELL=60,OFF=70,NW=4,TARGET=15;
@@ -265,6 +266,7 @@ const myTurn=()=>G&&!G.over&&G.turn>=0&&G.seats[G.turn].type==='human';
 let AC=null;function ac(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();return AC}catch(e){return null}}
 function tone(f,d=.12,v=.08,type='sine',at=0){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,c.currentTime+at);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+at+d);o.connect(g).connect(c.destination);o.start(c.currentTime+at);o.stop(c.currentTime+at+d+.02)}
 const SND={step:()=>tone(600,.05,.04,'triangle'),roll:()=>{for(let i=0;i<5;i++)tone(200+Math.random()*300,.04,.05,'square',i*.06)},cap:()=>tone(150,.25,.12,'sawtooth'),bell:()=>[784,988,1175].forEach((f,i)=>tone(f,.35,.06,'sine',i*.08)),win:()=>[523,659,784,1046,784,1046].forEach((f,i)=>tone(f,.3,.09,'triangle',i*.14))};
+if(window.SMAudio){const _P=(n,v,r,d)=>SMAudio.play(n,v||.8,d||0,r||1);Object.assign(SND,{step:()=>_P('tap',.3),roll:()=>_P('dice',.8),cap:()=>{_P('anvil',.45,1.3);_P('arrowhit',.6,1,.05)},win:()=>{_P('conch',.7);SMAudio.event('win')},bell:()=>{_P('templebell',.7);SMAudio.event('great')}});}
 function updateSide(){
   $('score').innerHTML=G.seats.map((s,si)=>s.type==='off'?'':`<div class="p${si===G.turn?' act':''}" style="border-color:${SEATS[si].c}"><b>${SEATS[si].n}</b> ${s.type==='cpu'?'🤖':'🙂'} · <b>${s.score}</b>/${TARGET}<br><span style="font-size:11px;color:var(--muted)">in sanctum: ${s.w.filter(p=>p>=0&&inSanctum(p)).length}</span><div class="bar"><i style="width:${Math.min(100,s.score/TARGET*100)}%;background:${SEATS[si].c}"></i></div></div>`).join('');
   $('roundInfo').textContent=`Round ${G.round}. Sanctum scores at the end of every round: centre 2, other sanctum boxes 1.`;
@@ -327,5 +329,7 @@ $('newBtn').onclick=openSetup;$('rulesBtn').onclick=$('rulesBtn2').onclick=()=>{
 window.__start=start;window.__G=()=>G;window.__mov=()=>MOV;window.__wxy=wXY;window.__cell=i=>[X(rc(i)[1]),Y(rc(i)[0])];
 G=newGame({seats:['human','cpu','cpu','cpu'],ai:'hard',spd:'1'});drawBoard();drawPieces();updateSide();showDie(0);openSetup();
 </script>
+<script>SMAudio.auto('hamsadhvani',90,{preload:['conch', 'dice', 'anvil', 'arrowhit', 'wardrum', 'a-war1', 'a-war2', 'a-war3', 'tap', 'templebell'],announce:['wardrum','a-war1','a-war2','wardrum'],min:25,max:45,first:14});SMAudio.button();
+addEventListener('pointerdown',function f(){removeEventListener('pointerdown',f,true);setTimeout(()=>{SMAudio.play('conch',.8);SMAudio.play('a-war3',1,1.8)},900)},true);</script>
 </body>
 </html>
