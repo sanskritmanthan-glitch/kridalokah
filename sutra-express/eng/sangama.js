@@ -994,7 +994,7 @@ function drawCar(c,p,k,t){
   c.save();c.translate(p.x,p.y);c.rotate(p.a);
   c.fillStyle='rgba(0,0,0,.28)';rr(c,-L/2+2,-Wd/2+2,L,Wd,3);c.fill();
   {const nm=k===0?(t.style==='steam'?'steam':'diesel'):'coach';
-   if(ok(nm)&&!(k>0&&t.type==='goods')){const hh=Wd*0.95,LL=L*1.04;if(night)c.filter='brightness(.62)';c.drawImage(ART[nm],-LL/2,-hh/2,LL,hh);c.filter='none';
+   if(ok(nm)&&!(k>0&&t.type==='goods')){const hh=Wd*0.95,LL=L*1.04;c.drawImage(night?darkArt(nm):ART[nm],-LL/2,-hh/2,LL,hh);
      if(k>0){c.fillStyle=C.c;c.globalAlpha=.85;c.fillRect(-L*0.3,-hh*0.08,L*0.6,hh*0.16);c.globalAlpha=1;if(night){c.fillStyle='#ffe58a';c.globalAlpha=.6;c.fillRect(-L*0.32,-hh*0.46,L*0.64,1.4);c.fillRect(-L*0.32,hh*0.46-1.4,L*0.64,1.4);c.globalAlpha=1;}}
      c.restore();return;}}
   if(k===0){
@@ -1138,16 +1138,25 @@ function drawStations(c){
      if(G.portrait){bw=G.g*0.94;bh=clamp(G.SZ*0.44,34,52);bx=cc-bw/2;by=G.fS+G.SZ*0.47+(G.fs1-(G.fS+G.SZ*0.47)-bh)/2;}
      else{bx=G.fS+G.SZ*0.45;bw=G.fs1-bx-2;bh=clamp(G.g*0.74,34,56);by=cc-bh/2;}
      drawBoard(c,st,bx,by,bw,bh,T);}
-    if(G.night){c.save();c.globalCompositeOperation='lighter';const gr=c.createRadialGradient(m.x,m.y,0,m.x,m.y,G.g*0.9);gr.addColorStop(0,'rgba(255,214,120,.28)');gr.addColorStop(1,'rgba(255,214,120,0)');c.fillStyle=gr;c.fillRect(m.x-G.g,m.y-G.g,G.g*2,G.g*2);c.restore();}
+    if(G.night){c.save();c.globalCompositeOperation='lighter';c.drawImage(stationGlow(G.g),m.x-G.g,m.y-G.g,G.g*2,G.g*2);c.restore();}
   }
 }
+// night: a darkened copy of each car picture, made once (a canvas filter on every car, every frame, is very slow on phones)
+const DARK={};
+function darkArt(nm){if(DARK[nm])return DARK[nm];const im=ART[nm],w=im.naturalWidth||im.width,h=im.naturalHeight||im.height;if(!w||!h)return im;
+  const cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-atop';x.fillStyle='rgba(0,0,0,.38)';x.fillRect(0,0,w,h);return DARK[nm]=cv;}
+// night glows painted once per size and stamped each frame (building gradients every frame is slow on phones)
+const GLOW={};
+function stationGlow(g){const k='s'+Math.round(g);if(GLOW[k])return GLOW[k];const n=Math.max(2,Math.round(g*2)),cv=document.createElement('canvas');cv.width=cv.height=n;const x=cv.getContext('2d'),r=n/2;
+  const gr=x.createRadialGradient(r,r,0,r,r,r*0.9);gr.addColorStop(0,'rgba(255,214,120,.28)');gr.addColorStop(1,'rgba(255,214,120,0)');x.fillStyle=gr;x.fillRect(0,0,n,n);return GLOW[k]=cv;}
+function headCone(R){const k='h'+Math.round(R);if(GLOW[k])return GLOW[k];const n=Math.max(2,Math.round(R*2)),cv=document.createElement('canvas');cv.width=cv.height=n;const x=cv.getContext('2d'),r=n/2;
+  const gr=x.createRadialGradient(r,r,0,r,r,r);gr.addColorStop(0,'rgba(255,240,170,.55)');gr.addColorStop(1,'rgba(255,240,170,0)');x.fillStyle=gr;x.beginPath();x.moveTo(r,r);x.arc(r,r,r,-0.42,0.42);x.closePath();x.fill();return GLOW[k]=cv;}
 function drawLights(c){
   if(!G.night)return;
   c.save();c.globalCompositeOperation='lighter';
   for(const t of G.trains){const p=t._ps&&t._ps[0];if(!p||!p.vis)continue;
     const fx=Math.cos(p.a),fy=Math.sin(p.a),hx=p.x+fx*G.carLen*0.45,hy=p.y+fy*G.carLen*0.45,R=G.carLen*2.6;
-    const gr=c.createRadialGradient(hx,hy,0,hx,hy,R);gr.addColorStop(0,'rgba(255,240,170,.55)');gr.addColorStop(1,'rgba(255,240,170,0)');
-    c.fillStyle=gr;c.beginPath();c.moveTo(hx,hy);c.arc(hx,hy,R,p.a-0.42,p.a+0.42);c.closePath();c.fill();}
+    c.save();c.translate(hx,hy);c.rotate(p.a);c.drawImage(headCone(R),-R,-R,R*2,R*2);c.restore();}
   c.restore();
 }
 function drawSmoke(c){
