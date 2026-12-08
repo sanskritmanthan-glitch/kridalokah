@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>क्रीडालोकः · Krīḍālokaḥ · Sanskrit grammar games</title>
-<meta name="description" content="Krīḍālokaḥ, the world of play: painted Sanskrit grammar games. Sandhi Run, Vibhakti Blocks, Sūtra Arrows and more, every move a real Pāṇinian form.">
+<title>क्रीडालोकः · कथालोकः · Sanskrit games and stories</title>
+<meta name="description" content="Two worlds in Sanskrit: Krīḍālokaḥ, painted grammar and strategy games where every move is a real Pāṇinian form, and Kathālokaḥ, one lesser-known story a day from the Vedas, Upaniṣads and Purāṇas.">
 <meta name="theme-color" content="#0b0d26">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;800&family=Noto+Serif+Devanagari:wght@600;800&display=swap" rel="stylesheet">
@@ -29,29 +29,41 @@ a{color:var(--gold)}
 .nav a:hover{background:#ffffff14}
 .nav a.out{border:1px solid var(--line)}
 @media (max-width:620px){.nav a:not(.out){display:none}.logo small{display:none}}
-/* Kathālokaḥ: today's story banner */
+/* Kathālokaḥ header logo */
 .logo.s{margin-left:auto;flex-direction:row-reverse;text-align:right}
 .logo.s i{background:linear-gradient(135deg,#ffd27a,#ff8a3d 45%,#b8323c);color:#2a0d0d;font-size:15px}
-.katha{max-width:1180px;margin:16px auto 0;padding:0 18px}
-.katha a.kb{display:flex;align-items:center;gap:18px;text-decoration:none;color:#fbf2e6;border-radius:22px;overflow:hidden;border:1px solid #ffb36b40;background:linear-gradient(100deg,#3a1418,#5a1d22 45%,#2a1012);box-shadow:0 18px 44px #0008;min-height:150px;position:relative}
-.katha .kl{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 0 16px 20px}
-.katha .kl i{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-style:normal;font-family:"Noto Serif Devanagari";font-weight:800;font-size:24px;color:#2a0d0d;background:linear-gradient(135deg,#ffd27a,#ff8a3d 45%,#b8323c)}
-.katha .kl b{font-family:"Noto Serif Devanagari";font-size:15px}
-.katha .kt{flex:1 1 auto;min-width:0;padding:14px 0}
-.katha .kt br{display:none}
-.katha .kk{display:block;font-size:11.5px;letter-spacing:.18em;color:#ffb36b;font-weight:800}
-.katha .ki{display:block;color:#d9bfa4;font-size:13px;line-height:1.45;margin:3px 0 6px;max-width:640px}
-.katha .ki b{font-family:"Noto Serif Devanagari";color:#ffe3b8;font-weight:700;margin-right:4px}
-.katha .kh{display:block;font-family:"Noto Serif Devanagari";font-size:clamp(22px,3vw,30px);font-weight:800;line-height:1.2;margin:2px 0}
-.katha .ks{display:block;color:#e6cdb3;font-size:14px}
-.katha .km{display:block;color:#ffd77a;font-size:14px;margin-top:4px}
-.katha .kr{display:inline-block;margin-top:8px;background:linear-gradient(#ffd77a,#f0a53a);color:#2a1606;font-weight:800;border-radius:999px;padding:7px 16px;font-size:14px}
-.katha .kp{flex:0 0 auto;align-self:stretch;width:min(36%,330px);position:relative;overflow:hidden}
-.katha .kp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kdrift 16s ease-in-out infinite alternate}
-.katha .kp::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#4a181c,#4a181c00 40%)}
-@keyframes kdrift{from{transform:scale(1)}to{transform:scale(1.08) translate(-2%,-1%)}}
-@media (prefers-reduced-motion:reduce){.katha .kp img{animation:none}}
-@media (max-width:620px){.katha a.kb{gap:12px;min-height:0}.katha .kl{padding-left:14px}.katha .kl i{width:46px;height:46px;font-size:19px}.katha .kl b{display:none}.katha .kp{display:none}.katha .ks{font-size:13px}.katha .kt{padding-right:14px}}
+/* front door: two worlds */
+.door{max-width:1180px;margin:22px auto 0;padding:0 18px;text-align:center}
+.door .dv{font-family:"Noto Serif Devanagari";font-size:clamp(20px,2.6vw,28px);font-weight:800;color:#ffe3a3;line-height:1.4}
+.door p{color:var(--muted);margin:6px auto 0;max-width:720px;font-size:15px;line-height:1.55}
+.world{max-width:1180px;margin:30px auto 0;padding:0 18px}
+.wh{display:flex;align-items:center;gap:14px;margin:0 0 12px}
+.wh i{flex:0 0 auto;width:54px;height:54px;border-radius:15px;display:grid;place-items:center;font-style:normal;font-family:"Noto Serif Devanagari";font-weight:800;font-size:22px;color:#120c2a;background:conic-gradient(from 45deg,#ffd76b,#ff7a59,#c77dff,#59c3ff,#ffd76b)}
+.world.st .wh i{background:linear-gradient(135deg,#ffd27a,#ff8a3d 45%,#b8323c);color:#2a0d0d;font-size:20px}
+.wh .wt{flex:1 1 auto;min-width:0}
+.wh h2{margin:0;font-family:"Noto Serif Devanagari";font-size:clamp(22px,3vw,30px);line-height:1.15}
+.wh h2 small{font-family:system-ui,sans-serif;font-size:11px;letter-spacing:.18em;color:var(--muted);font-weight:700;margin-left:10px}
+.wh p{margin:3px 0 0;color:var(--muted);font-size:14.5px;line-height:1.5}
+.wh p b{font-family:"Noto Serif Devanagari";color:#ffe3a3;font-weight:700}
+.wh .all{flex:0 0 auto;white-space:nowrap}
+.world .hero{margin:0;padding:0}
+.world.st .slides{border-color:#ffb36b33}
+.kcap{display:flex;align-items:center;gap:14px;background:linear-gradient(100deg,#3a1418,#5a1d22 55%,#2a1012);border:1px solid #ffb36b33;border-bottom:0;border-radius:22px 22px 0 0;padding:12px 18px;min-height:74px}
+.kcap .kc{flex:1 1 auto;min-width:0}
+.kcap .kick{font-size:11.5px;letter-spacing:.18em;color:#ffb36b;font-weight:800;text-transform:uppercase}
+.kcap h3{margin:1px 0 0;font-family:"Noto Serif Devanagari";font-size:clamp(21px,2.8vw,28px);line-height:1.2;font-weight:800}
+.kcap h3 span{font-family:system-ui,sans-serif;font-size:.55em;font-weight:600;color:#f0dcc6;margin-left:10px}
+.kcap .btn{flex:0 0 auto}
+.world.st .slides{border-radius:0 0 22px 22px;border-top:0}
+.kslide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;overflow:hidden;background:#1a0d10}
+.kslide.on{opacity:1}
+.kslide .bg{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(22px) brightness(.55) saturate(1.1)}
+.kslide.on .bg{animation:kdrift 14s ease-in-out infinite alternate}
+.kslide .fg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1}
+@keyframes kdrift{from{transform:scale(1)}to{transform:scale(1.1) translate(-2%,-1.5%)}}
+@media (prefers-reduced-motion:reduce){.kslide.on .bg{animation:none}}
+@media (max-width:620px){.kcap h3 span{display:block;margin:2px 0 0}.world.st .slides{min-height:0;height:auto;width:100%;aspect-ratio:16/9}}
+@media (max-width:620px){.wh{flex-wrap:wrap;align-items:flex-start;gap:12px}.wh i{width:44px;height:44px;font-size:18px;border-radius:12px}.world.st .wh i{font-size:16px}.wh .wt{flex:1 1 calc(100% - 60px)}.wh .all{order:3;margin-left:56px;padding:9px 18px}.wh h2 small{display:block;margin:2px 0 0}.kcap .kick{letter-spacing:.12em}}
 /* hero slider */
 .hero{position:relative;max-width:1180px;margin:18px auto 0;padding:0 18px}
 .slides{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:16/7;min-height:340px;box-shadow:0 30px 70px #0009;border:1px solid #ffffff1a}
@@ -155,19 +167,33 @@ footer.kf{margin-top:34px;border-top:1px solid var(--line);font-size:13px;color:
   <a class="logo s" href="/stories" title="Kathālokaḥ · one story a day"><i>कथा</i><span><b>कथालोकः</b><small>KATHĀLOKAḤ · STORIES</small></span></a>
 </div></header>
 
+<section class="door">
+  <div class="dv">क्रीडया वर्धते मतिः, कथया वर्धते संस्कृतिः।</div>
+  <p>Play sharpens the mind; stories grow a culture. Two worlds of Sanskrit for children and families: games where every move is real grammar, and the old stories of India, one a day.</p>
+</section>
+
+<div class="world gm">
+  <div class="wh"><i>क्री</i><div class="wt"><h2>क्रीडालोकः<small>KRĪḌĀLOKAḤ · THE WORLD OF PLAY</small></h2>
+    <p><b>क्रीडया शिक्षते बालः।</b> Painted Sanskrit games for every part of grammar, each move checked against Pāṇini's sūtras, and eight battle-formation strategy games from the Mahābhārata.</p></div>
+    <a class="btn play all" href="/games">All games</a></div>
 <section class="hero" aria-label="Featured games">
   <div class="slides" id="slides"></div>
   <div class="dots" id="dots"></div>
 </section>
+</div>
 
-<section class="katha" aria-label="Today's story">
-  <a class="kb" href="/stories" id="kathaBanner">
-    <span class="kl"><i>कथा</i><b>कथालोकः</b></span>
-    <span class="kt"><span class="kk" id="kKick">TODAY'S STORY · अद्यतनी कथा</span><span class="ki"><b>कथा संस्कृतेः हृदयम्।</b> Stories are the heart and art of India's heritage. Told by grandparents to children, they carry our culture from one generation to the next.</span><span class="kh" id="kTitle">कथालोकः</span><span class="ks" id="kSub">One lesser-known story a day from the Vedas, Upaniṣads and Purāṇas</span><span class="km" id="kMoral"></span><br><span class="kr">Read the story ▸</span></span>
-    <span class="kp"><img id="kImg" alt="" loading="lazy" decoding="async"></span>
-  </a>
-</section>
+<div class="world st">
+  <div class="wh"><i>कथा</i><div class="wt"><h2>कथालोकः<small>KATHĀLOKAḤ · ONE STORY A DAY</small></h2>
+    <p><b>कथा संस्कृतेः हृदयम्।</b> Stories are the heart and art of India's heritage. Told by grandparents to children, they carry our culture from one generation to the next: a lesser-known story each day from the Vedas, Upaniṣads and Purāṇas, in Sanskrit, English and Hindi.</p></div>
+    <a class="btn play all" href="/stories">All stories</a></div>
+  <div class="kcap"><div class="kc"><div class="kick" id="kkick"></div><h3 id="ktitle"></h3></div><a class="btn play" id="kread" href="/stories">Read</a></div>
+  <section class="hero" aria-label="Stories">
+    <div class="slides" id="kslides"></div>
+    <div class="dots" id="kdots"></div>
+  </section>
+</div>
 <script src="/shared/katha.js"></script>
+
 <script>
 (function(){try{const s=KATHA.today(),$=id=>document.getElementById(id);
   $("kKick").textContent=KATHA.started()?"TODAY'S STORY · अद्यतनी कथा":"NEW · 7 STORIES · A NEW ONE DAILY FROM TOMORROW";
@@ -176,39 +202,7 @@ footer.kf{margin-top:34px;border-top:1px solid var(--line);font-size:13px;color:
 </script>
 
 <main class="wrap">
-  <section id="continue-sec" class="hide">
-    <h3 class="sec">पुनरारभस्व <small>CONTINUE PLAYING</small></h3>
-    <div class="cont" id="continue"></div>
-  </section>
-
-  <section id="vyuha">
-    <h3 class="sec">व्यूहX <small>VYUHX · BATTLE-FORMATION GAMES</small></h3>
-    <p class="lead">Eight strategy games from the vyūhas of the Mahābhārata and Kauṭilya's Arthaśāstra: play the computer or friends. <a href="/vyuhx/" style="color:var(--gold)">Guide to all eight →</a></p>
-    <div class="posters vxp" id="vyuhap"></div>
-    <div class="grid" id="vyuhas"></div>
-  </section>
-  <section id="games">
-    <h3 class="sec">क्रीडाः <small>THE GAMES</small></h3>
-    <p class="lead">Every move is a real Sanskrit form, checked against Pāṇini's sūtras. Pick a part of grammar, or play them all.</p>
-    <div class="tabs" id="tabs" role="tablist"></div>
-    <div class="posters" id="flagship"></div>
-  </section>
-
-
-  <section id="workshop">
-    <h3 class="sec">निर्माणशाला <small>IN THE WORKSHOP · COMING SOON</small></h3>
-    <p class="lead">Being painted and built now, one game for each part of grammar.</p>
-    <div class="posters" id="soon"></div>
-  </section>
-
-  <section id="classic">
-    <h3 class="sec">पुरातनक्रीडाः <small>CLASSIC GAMES · TO BE REPAINTED</small></h3>
-    <p class="lead">Our first games: the logic is complete; the paint and motion are coming.</p>
-    <div class="grid" id="classics"></div>
-    <p class="empty hide" id="none">No game in this group yet. More are in the workshop.</p>
-  </section>
-
-  <footer class="kf"><div class="ed"><div class="ed-who"><span class="ed-pic"><img src="/shared/editor.jpg" alt="Dr. Mantha Srinivasu" loading="lazy"></span><div><strong>Dr. Mantha Srinivasu</strong><span>M.A., M.Phil. (Sanskrit), Ph.D. (Education)</span><span>Creator, <a href="https://jnanamanthan.in/" target="_blank" rel="noopener" class="site-j">jnanamanthan.in</a>, <a href="https://sanskritmanthan.in/" target="_blank" rel="noopener" class="site-s">sanskritmanthan.in</a> and <a class="site-k" href="/">kridalokah.in</a></span></div></div><div class="ed-col"><em>Write</em><a href="mailto:sanskritmanthan@gmail.com">sanskritmanthan@gmail.com</a><a href="mailto:jnanmanthan@gmail.com">jnanmanthan@gmail.com</a></div><div class="ed-col"><em>Profiles</em><a href="https://scholar.google.com/citations?user=ObbnuCcAAAAJ" target="_blank" rel="noopener">Google Scholar</a><a href="https://orcid.org/0000-0002-8834-3782" target="_blank" rel="noopener">ORCID 0000-0002-8834-3782</a><a href="https://vidwan.inflibnet.ac.in/profile/753432" target="_blank" rel="noopener">Vidwan 753432</a><a href="https://www.webofscience.com/wos/author/record/RPY-7412-2026" target="_blank" rel="noopener">ResearcherID RPY-7412-2026</a></div><div class="ed-col"><em>Sites</em><a href="https://sanskritmanthan.in/" target="_blank" rel="noopener" class="site-s">sanskritmanthan.in</a><a href="https://jnanamanthan.in/" target="_blank" rel="noopener" class="site-j">jnanamanthan.in</a><a class="site-k" href="/">kridalokah.in</a></div></div><div class="ed-copy">© <span id="fy">2026</span> Dr. Mantha Srinivasu · All rights reserved</div><div class="cred">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI) and Grammar from the vidyut-prakriyā Pāṇinian engine (MIT)</div></footer><script>document.getElementById("fy").textContent=new Date().getFullYear()</script>
+  <footer class="kf"><div class="ed"><div class="ed-who"><span class="ed-pic"><img src="/shared/editor.jpg" alt="Dr. Mantha Srinivasu" loading="lazy"></span><div><strong>Dr. Mantha Srinivasu</strong><span>M.A., M.Phil. (Sanskrit), Ph.D. (Education)</span><span>Creator, <a href="https://jnanamanthan.in/" target="_blank" rel="noopener" class="site-j">jnanamanthan.in</a>, <a href="https://sanskritmanthan.in/" target="_blank" rel="noopener" class="site-s">sanskritmanthan.in</a> and <a class="site-k" href="/">kridalokah.in</a></span></div></div><div class="ed-col"><em>Write</em><a href="mailto:sanskritmanthan@gmail.com">sanskritmanthan@gmail.com</a><a href="mailto:jnanmanthan@gmail.com">jnanmanthan@gmail.com</a></div><div class="ed-col"><em>Profiles</em><a href="https://scholar.google.com/citations?user=ObbnuCcAAAAJ" target="_blank" rel="noopener">Google Scholar</a><a href="https://orcid.org/0000-0002-8834-3782" target="_blank" rel="noopener">ORCID 0000-0002-8834-3782</a><a href="https://vidwan.inflibnet.ac.in/profile/753432" target="_blank" rel="noopener">Vidwan 753432</a><a href="https://www.webofscience.com/wos/author/record/RPY-7412-2026" target="_blank" rel="noopener">ResearcherID RPY-7412-2026</a></div><div class="ed-col"><em>Sites</em><a href="https://sanskritmanthan.in/" target="_blank" rel="noopener" class="site-s">sanskritmanthan.in</a><a href="https://jnanamanthan.in/" target="_blank" rel="noopener" class="site-j">jnanamanthan.in</a><a class="site-k" href="/">kridalokah.in <span style="color:var(--muted);font-weight:400">(Games &amp; Stories)</span></a></div></div><div class="ed-copy">© <span id="fy">2026</span> Dr. Mantha Srinivasu · All rights reserved</div><div class="cred">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI) and Grammar from the vidyut-prakriyā Pāṇinian engine (MIT)</div></footer><script>document.getElementById("fy").textContent=new Date().getFullYear()</script>
 </main>
 
 <script>
@@ -362,7 +356,7 @@ function hero(){
   SL.forEach((o,i)=>{
     const el=document.createElement("div");el.className="slide"+(i?"":" on");let label;
     if(o.g){const g=o.g;label=g.en;el.style.backgroundImage=`url(${g.art})`;
-      el.innerHTML=`<div class="txt"><div class="kick">${g.genre} · ${g.levels}</div><h2>${g.en}<span>${g.sa}</span></h2><p>${g.hero}</p><a class="btn play" href="${g.href}">Play</a> <a class="btn ghost" href="#games">All games</a></div>`;}
+      el.innerHTML=`<div class="txt"><div class="kick">${g.genre} · ${g.levels}</div><h2>${g.en}<span>${g.sa}</span></h2><p>${g.hero}</p><a class="btn play" href="${g.href}">Play</a> <a class="btn ghost" href="/games">All games</a></div>`;}
     else if(o.ban){label="VyuhX";el.classList.add("vxban");
       el.innerHTML=`<div class="vxrow"><div class="vxside">${vy.slice(0,4).map(tile).join("")}</div><div class="vxmid"><div class="kick">Strategy · 8 games</div><h2>व्यूहX</h2><p>Eight battle-formation games from the Mahābhārata and Kauṭilya's Arthaśāstra.</p><a class="btn play" href="#vyuha">See all eight</a></div><div class="vxside">${vy.slice(4).map(tile).join("")}</div></div>`;}
     else{const g=o.v;label=g.en;el.classList.add("vxone");
@@ -425,7 +419,21 @@ function tabs(){
   t.innerHTML=TABS.map(([k,sa,en],i)=>`<button role="tab" data-k="${k}" class="${i?"":"on"}" aria-selected="${!i}"><span>${sa}</span>${en}</button>`).join("");
   t.onclick=e=>{const b=e.target.closest("button");if(!b)return;[...t.children].forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-selected",x===b)});render(b.dataset.k)};
 }
-hero();progress();tabs();render("all");
+hero();stories();
+function stories(){
+  const s=$("kslides"),d=$("kdots");if(!s||!window.KATHA)return;
+  const t=KATHA.today(),L=KATHA.list,k=L.indexOf(t),order=L.slice(k).concat(L.slice(0,k));let c=0,tm=0;
+  const cap=i=>{const x=order[i],today=i===0&&KATHA.started();
+    $("kkick").textContent=(today?"Today's story · अद्यतनी कथा":i===0?"New · a story a day from tomorrow":"From the story shelf")+" · "+x.src;
+    $("ktitle").innerHTML=`${x.sa}<span>${x.en}</span>`;$("kread").href=today?"/stories":"/stories?s="+x.id;};
+  order.forEach((x,i)=>{const el=document.createElement("a");el.className="kslide"+(i?"":" on");el.href=i===0&&KATHA.started()?"/stories":"/stories?s="+x.id;el.setAttribute("aria-label",x.en);
+    const u=`/stories-art/${x.id}-1.webp`,lz=i?'loading="lazy"':'';
+    el.innerHTML=`<img class="bg" src="${u}" alt="" ${lz}><img class="fg" src="${u}" alt="${x.en}" ${lz} decoding="async">`;
+    s.append(el);const b=document.createElement("button");b.setAttribute("aria-label","Show "+x.en);if(!i)b.className="on";
+    b.onclick=()=>{show(i);run()};d.append(b);});
+  const show=i=>{s.children[c].classList.remove("on");d.children[c].classList.remove("on");c=i;s.children[c].classList.add("on");d.children[c].classList.add("on");cap(c)};
+  const run=()=>{clearInterval(tm);tm=setInterval(()=>show((c+1)%order.length),7000)};cap(0);run();
+}
 </script>
 </body>
 </html>

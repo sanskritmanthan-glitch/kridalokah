@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>All games · क्रीडालोकः · Krīḍālokaḥ</title>
+<meta name="description" content="Krīḍālokaḥ, the world of play: painted Sanskrit grammar games. Sandhi Run, Vibhakti Blocks, Sūtra Arrows and more, every move a real Pāṇinian form.">
+<meta name="theme-color" content="#0b0d26">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;800&family=Noto+Serif+Devanagari:wght@600;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/sandhi-run/art/title.webp">
+<style>
+:root{--bg:#0b0d26;--ink:#f2f0ff;--muted:#aab0d8;--card:#151a44;--line:#2c3474;--gold:#ffc93c;--saffron:#ff9f45}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:"Noto Sans Devanagari",system-ui,sans-serif;line-height:1.55;background:radial-gradient(circle at 85% 0,#2a1d5c 0,transparent 45%),radial-gradient(circle at 0 40%,#13245e 0,transparent 45%),var(--bg);min-height:100vh}
+a{color:var(--gold)}
+[lang=sa],.dv{font-family:"Noto Serif Devanagari",serif}
+/* header */
+.top{position:sticky;top:0;z-index:30;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:#0b0d26cc;border-bottom:1px solid #ffffff12}
+.top .in{max-width:1180px;margin:0 auto;padding:8px 18px;display:flex;align-items:center;justify-content:center;gap:18px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo i{width:30px;height:30px;border-radius:9px;background:conic-gradient(from 45deg,#ffd76b,#ff7a59,#c77dff,#59c3ff,#ffd76b);display:grid;place-items:center;font-style:normal;font-family:"Noto Serif Devanagari";font-weight:800;color:#120c2a;font-size:17px}
+.logo b{font-family:"Noto Serif Devanagari";font-size:20px;line-height:1.1}
+.logo small{display:block;font-size:10.5px;letter-spacing:.16em;color:var(--muted);font-family:system-ui}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{color:var(--ink);text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999px}
+.nav a:hover{background:#ffffff14}
+.nav a.out{border:1px solid var(--line)}
+@media (max-width:620px){.nav a:not(.out){display:none}.logo small{display:none}}
+/* Kathālokaḥ header logo */
+.logo.s{margin-left:auto;flex-direction:row-reverse;text-align:right}
+.logo.s i{background:linear-gradient(135deg,#ffd27a,#ff8a3d 45%,#b8323c);color:#2a0d0d;font-size:15px}
+/* hero slider */
+.hero{position:relative;max-width:1180px;margin:18px auto 0;padding:0 18px}
+.slides{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:16/7;min-height:340px;box-shadow:0 30px 70px #0009;border:1px solid #ffffff1a}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;background-size:cover;background-position:center;display:flex;align-items:flex-end}
+.slide.on{opacity:1}
+.slide::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#08091fe6 0,#08091f99 38%,#08091f00 70%),linear-gradient(0deg,#08091fcc 0,transparent 45%)}
+.slide .txt{position:relative;padding:clamp(18px,4vw,44px);max-width:560px}
+.slide .kick{font-size:12px;letter-spacing:.2em;color:var(--gold);font-weight:700;text-transform:uppercase}
+.slide h2{margin:4px 0 6px;font-size:clamp(30px,5vw,52px);line-height:1.15;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:800}
+.slide h2 span{display:block;font-family:"Noto Serif Devanagari";font-size:.5em;color:#ffe3a3;font-weight:600;line-height:1.6}
+.slide p{margin:0 0 16px;color:#e4e3f7;font-size:clamp(14px,1.7vw,16.5px)}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;border-radius:999px;padding:11px 22px;font-size:15px}
+.btn.play{background:linear-gradient(#ffd77a,#f0a53a);color:#2a1606;box-shadow:0 8px 22px #0007}
+.btn.play::before{content:"▶";font-size:12px}
+.btn.ghost{color:var(--ink);border:1px solid #ffffff44;background:#ffffff10}
+.dots{position:absolute;right:34px;bottom:18px;display:flex;gap:8px}
+.dots button{width:10px;height:10px;border-radius:50%;border:0;background:#ffffff55;cursor:pointer;padding:0}
+.dots button.on{background:var(--gold);width:26px;border-radius:6px}
+@media (max-width:700px){.slides{aspect-ratio:auto;height:440px}.slide::before{background:linear-gradient(0deg,#08091ff0 0,#08091fb0 55%,#08091f33 100%)}.dots{right:auto;left:50%;transform:translateX(-50%);bottom:12px}}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 50px}
+/* continue */
+.cont{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:10px}
+.ci{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:#141942;border:1px solid var(--line);border-radius:16px;padding:10px}
+.ci img{width:58px;height:58px;border-radius:12px;object-fit:cover}
+.ci b{display:block;font-size:15px}
+.bar{height:7px;border-radius:5px;background:#ffffff18;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd76b,#ff8a4c)}
+.ci small{color:var(--muted);font-size:12px}
+/* section heads + tabs */
+h3.sec{font-family:"Noto Serif Devanagari";font-size:clamp(22px,3.6vw,30px);margin:38px 0 4px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+h3.sec small{font-family:system-ui;font-size:13px;color:var(--muted);font-weight:400;letter-spacing:.04em}
+.lead{color:var(--muted);margin:0 0 12px;font-size:14.5px;max-width:760px}
+.tabs{position:sticky;top:52px;z-index:20;display:flex;gap:6px;overflow-x:auto;padding:10px 0;margin:6px 0 4px;background:linear-gradient(var(--bg) 70%,transparent);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;font:inherit;font-size:14px;color:var(--ink);background:#151a44;border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;white-space:nowrap}
+.tabs button span{font-family:"Noto Serif Devanagari";margin-right:6px;color:#ffe3a3}
+.tabs button.on{background:var(--gold);color:#1d1404;border-color:var(--gold)}
+.tabs button.on span{color:#5a3a00}
+/* poster cards */
+.posters{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.poster{position:relative;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .18s,border-color .18s,box-shadow .18s}
+.poster:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 18px 40px #0008}
+.poster .art{aspect-ratio:16/9;background-size:cover;background-position:center;position:relative}
+.poster .art::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#151a44 0,transparent 45%)}
+.poster .badge{position:absolute;top:10px;left:10px;z-index:1;font-size:11px;font-weight:800;letter-spacing:.06em;background:var(--gold);color:#1d1404;border-radius:8px;padding:2px 8px}
+.poster .body{padding:4px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.poster b{font-family:"Noto Serif Devanagari";font-size:21px;line-height:1.35}
+.poster b small{display:block;font-family:system-ui;font-size:13px;color:var(--gold);font-weight:700;letter-spacing:.04em}
+.poster p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5;flex:1}
+.poster .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.poster .meta em{font-style:normal;font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:#cfd3f5}
+.poster.soon{pointer-events:none}
+.poster.soon .art{display:grid;place-items:center;font-family:"Noto Serif Devanagari";font-size:64px;font-weight:800;color:#ffffffd0;text-shadow:0 6px 24px #0008}
+.poster.soon .badge{background:#3c447f;color:#fff}
+.poster.soon p{opacity:.85}
+/* classic cards */
+.card .ic.vx{background:none}.card .ic.vx img{width:58px;height:58px;border-radius:14px;object-fit:cover;border:1px solid #f2c14e88}.card .ic.vx svg{width:58px;height:58px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.card{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink);background:#121738;border:1px solid var(--line);border-radius:16px;padding:12px;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--gold)}
+.card .ic{flex:0 0 58px;height:58px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.card b{display:block;font-family:"Noto Serif Devanagari";font-size:18px}
+.card span{display:block;font-size:12.5px;color:var(--muted);line-height:1.4}
+.card .tag{display:inline-block;font-size:10.5px;color:#cfd3f5;border:1px dashed #4a52b0;border-radius:6px;padding:0 6px;margin-top:4px}
+.hide{display:none!important}
+.empty{color:var(--muted);font-size:14px;padding:6px 0}
+/* about */
+.about{margin-top:46px;display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
+.panel{background:#121738;border:1px solid var(--line);border-radius:20px;padding:20px}
+.verse-card{grid-column:span 2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#121738;border:1px solid var(--line);border-radius:20px;padding:24px 20px}
+.verse-card p{color:var(--muted);font-size:15px;line-height:1.65;margin:.8em 0 0}
+@media (max-width:620px){.verse-card{grid-column:auto}}
+.verse{font-family:"Noto Serif Devanagari";font-size:clamp(17px,2.4vw,21px);color:#ffe3a3;line-height:1.8}
+.panel p{color:var(--muted);font-size:14px;margin:.4em 0}
+@media (max-width:800px){.about{grid-template-columns:1fr}}
+footer.kf{margin-top:34px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);text-align:left}footer.kf .ed{display:grid;grid-template-columns:1.5fr 1fr 1.1fr 1fr;gap:14px 28px;padding:18px 0 12px}footer.kf .ed-who{display:flex;gap:12px;align-items:center}footer.kf .ed-who strong{display:block;font-size:15px;color:var(--ink)}footer.kf .ed-who span{display:block;line-height:1.5}footer.kf .ed-pic{flex:0 0 58px;width:58px;height:58px;border-radius:50%;border:2px solid var(--gold);overflow:hidden}footer.kf .ed-pic img{width:100%;height:100%;object-fit:cover;display:block}footer.kf .ed-col{display:flex;flex-direction:column;gap:3px}footer.kf .ed-col em{font-style:normal;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#7f86b8}footer.kf a{color:var(--ink);text-decoration:none}footer.kf a:hover{color:var(--gold)}footer.kf .site-j{color:#ff9f45!important;font-weight:700}footer.kf .site-s{color:#3ecf5a!important;font-weight:700}footer.kf .site-k{color:#8fb0ff!important;font-weight:700}footer.kf .ed-copy{text-align:center;font-size:12px;border-top:1px solid var(--line);padding:10px 0 4px}footer.kf .cred{text-align:center;font-size:11.5px;opacity:.8;padding-bottom:6px}@media(max-width:820px){footer.kf .ed{grid-template-columns:1fr 1fr}footer.kf .ed-who{grid-column:1/-1}}@media(max-width:480px){footer.kf .ed{grid-template-columns:1fr}}
+
+.slide.vxban{align-items:center;justify-content:center;background:radial-gradient(circle at 50% 50%,#3b2152,#120a1c 75%)}
+.slide.vxban::before{background:linear-gradient(0deg,#08091faa,#08091f55)}
+.vxrow{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(8px,2vw,26px);width:100%;padding:0 clamp(10px,3vw,36px)}
+.vxside{display:grid;grid-template-columns:1fr 1fr;gap:clamp(6px,1.2vw,14px)}
+.vxside a{display:block;aspect-ratio:16/10;border-radius:14px;overflow:hidden;border:2px solid #f2c14e88;background:#1d1030 center/cover;position:relative;box-shadow:0 8px 20px #0008;transition:transform .2s}
+.vxside a:hover{transform:scale(1.05)}
+.vxside a svg{position:absolute;inset:12%;width:76%;height:76%}
+.vxside a b{position:absolute;left:0;right:0;bottom:0;padding:2px 4px;font:600 clamp(10px,1.1vw,13px)/1.3 "Noto Serif Devanagari";color:#ffe3a3;background:linear-gradient(0deg,#000c,#0000);text-align:center}
+.vxmid{text-align:center;max-width:300px}
+.vxmid h2{margin:0;font-size:clamp(34px,5vw,58px)}
+.vxmid p{margin:6px 0 14px}
+.slide.vxone .vxem{position:absolute;right:6%;top:50%;transform:translateY(-50%);width:min(34%,300px);opacity:.95}
+@media (max-width:700px){.vxrow{grid-template-columns:1fr;gap:8px}.vxside{grid-template-columns:repeat(4,1fr)}.vxmid{order:-1;max-width:none}.vxmid p{display:none}.slide.vxone .vxem{top:18%;width:40%}}
+.dots{flex-wrap:wrap;max-width:60%;justify-content:flex-end}.dots button{width:7px;height:7px}
+@media (max-width:700px){.dots{max-width:94%;gap:4px;justify-content:center;flex-wrap:nowrap}.dots button{width:5px;height:5px}.dots button.on{width:16px}.slide .txt{padding-bottom:34px}}
+.posters.vxp{margin-bottom:14px}
+</style>
+<link rel="canonical" href="https://kridalokah.in/games"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/app/apple-touch-icon.png"><script defer src="/shared/app.js"></script>
+
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="/"><i>क्री</i><span><b>क्रीडालोकः</b><small>KRĪḌĀLOKAḤ · THE WORLD OF PLAY</small></span></a>
+  <a class="logo s" href="/stories" title="Kathālokaḥ · one story a day"><i>कथा</i><span><b>कथालोकः</b><small>KATHĀLOKAḤ · STORIES</small></span></a>
+</div></header>
+
+<section class="hero" aria-label="Featured games">
+  <div class="slides" id="slides"></div>
+  <div class="dots" id="dots"></div>
+</section>
+
+<script>
+(function(){try{const s=KATHA.today(),$=id=>document.getElementById(id);
+  $("kKick").textContent=KATHA.started()?"TODAY'S STORY · अद्यतनी कथा":"NEW · 7 STORIES · A NEW ONE DAILY FROM TOMORROW";
+  $("kTitle").textContent=s.sa;$("kSub").textContent=s.en+" · "+s.src;$("kMoral").textContent="✦ "+s.moral;
+  $("kImg").src="/stories-art/"+s.id+"-1.webp";$("kathaBanner").href=KATHA.started()?"/stories":"/stories?s="+s.id;}catch(e){}})();
+</script>
+
+<main class="wrap">
+  <section id="continue-sec" class="hide">
+    <h3 class="sec">पुनरारभस्व <small>CONTINUE PLAYING</small></h3>
+    <div class="cont" id="continue"></div>
+  </section>
+
+  <section id="vyuha">
+    <h3 class="sec">व्यूहX <small>VYUHX · BATTLE-FORMATION GAMES</small></h3>
+    <p class="lead">Eight strategy games from the vyūhas of the Mahābhārata and Kauṭilya's Arthaśāstra: play the computer or friends. <a href="/vyuhx/" style="color:var(--gold)">Guide to all eight →</a></p>
+    <div class="posters vxp" id="vyuhap"></div>
+    <div class="grid" id="vyuhas"></div>
+  </section>
+  <section id="games">
+    <h3 class="sec">क्रीडाः <small>THE GAMES</small></h3>
+    <p class="lead">Every move is a real Sanskrit form, checked against Pāṇini's sūtras. Pick a part of grammar, or play them all.</p>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="posters" id="flagship"></div>
+  </section>
+
+
+  <section id="workshop">
+    <h3 class="sec">निर्माणशाला <small>IN THE WORKSHOP · COMING SOON</small></h3>
+    <p class="lead">Being painted and built now, one game for each part of grammar.</p>
+    <div class="posters" id="soon"></div>
+  </section>
+
+  <section id="classic">
+    <h3 class="sec">पुरातनक्रीडाः <small>CLASSIC GAMES · TO BE REPAINTED</small></h3>
+    <p class="lead">Our first games: the logic is complete; the paint and motion are coming.</p>
+    <div class="grid" id="classics"></div>
+    <p class="empty hide" id="none">No game in this group yet. More are in the workshop.</p>
+  </section>
+
+  <footer class="kf"><div class="ed"><div class="ed-who"><span class="ed-pic"><img src="/shared/editor.jpg" alt="Dr. Mantha Srinivasu" loading="lazy"></span><div><strong>Dr. Mantha Srinivasu</strong><span>M.A., M.Phil. (Sanskrit), Ph.D. (Education)</span><span>Creator, <a href="https://jnanamanthan.in/" target="_blank" rel="noopener" class="site-j">jnanamanthan.in</a>, <a href="https://sanskritmanthan.in/" target="_blank" rel="noopener" class="site-s">sanskritmanthan.in</a> and <a class="site-k" href="/">kridalokah.in</a></span></div></div><div class="ed-col"><em>Write</em><a href="mailto:sanskritmanthan@gmail.com">sanskritmanthan@gmail.com</a><a href="mailto:jnanmanthan@gmail.com">jnanmanthan@gmail.com</a></div><div class="ed-col"><em>Profiles</em><a href="https://scholar.google.com/citations?user=ObbnuCcAAAAJ" target="_blank" rel="noopener">Google Scholar</a><a href="https://orcid.org/0000-0002-8834-3782" target="_blank" rel="noopener">ORCID 0000-0002-8834-3782</a><a href="https://vidwan.inflibnet.ac.in/profile/753432" target="_blank" rel="noopener">Vidwan 753432</a><a href="https://www.webofscience.com/wos/author/record/RPY-7412-2026" target="_blank" rel="noopener">ResearcherID RPY-7412-2026</a></div><div class="ed-col"><em>Sites</em><a href="https://sanskritmanthan.in/" target="_blank" rel="noopener" class="site-s">sanskritmanthan.in</a><a href="https://jnanamanthan.in/" target="_blank" rel="noopener" class="site-j">jnanamanthan.in</a><a class="site-k" href="/">kridalokah.in <span style="color:var(--muted);font-weight:400">(Games &amp; Stories)</span></a></div></div><div class="ed-copy">© <span id="fy">2026</span> Dr. Mantha Srinivasu · All rights reserved</div><div class="cred">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI) and Grammar from the vidyut-prakriyā Pāṇinian engine (MIT)</div></footer><script>document.getElementById("fy").textContent=new Date().getFullYear()</script>
+</main>
+
+<script>
+"use strict";
+const VERSE=`<div class="verse-card"><div class="verse">क्रीडया शिक्षते बालः क्रीडया वर्धते मतिः।<br>क्रीडालोके विहृत्यैव शास्त्रं स्वयमुपैति हि॥</div><p>Through play the child learns,<br>through play the mind grows;<br>wander in the world of play,<br>and the śāstra comes to you by itself.</p></div>`;
+const TABS=[["all","सर्वम्","All"],["sandhi","सन्धिः","Sandhi"],["nouns","सुबन्ताः","Nouns"],["verbs","तिङन्ताः","Verbs"],["prakriya","प्रक्रिया","Derivation"],["words","वर्णाः शब्दाः","Letters & words"],["verse","काव्यम्","Verse & sentence"],["strategy","व्यूहाः","Strategy"]];
+const FLAGSHIP=[
+ {href:"/sandhi-run/",art:"/sandhi-run/art/title.webp",thumb:"/sandhi-run/art/thumb.webp",sa:"सन्धि-धावनम्",en:"Sandhi Run",cat:["sandhi"],levels:"63 levels · 5 worlds",genre:"Runner",
+  desc:"Run through a temple, a river ghāṭ, a forest gurukula, the Himālaya and a royal library, casting each sound at the inscription that makes the right join.",
+  hero:"Run five painted worlds and join sounds by Pāṇini's sūtras: vowel, consonant and visarga sandhi, then joins from the Gītā and Rāmāyaṇa."},
+ {href:"/vibhakti-blocks/",art:"/vibhakti-blocks/art/title.webp",thumb:"/vibhakti-blocks/art/thumb.webp",sa:"विभक्ति-वापी",en:"Vibhakti Blocks",cat:["nouns"],levels:"60 levels · 8 stages",genre:"Block puzzle",
+  desc:"Drop noun forms into the row of their case, प्रथमा to सम्बोधनम्, and wash rows away before the stepwell floods.",
+  hero:"A block puzzle in an ancient stepwell: every block is a noun form, every row a vibhakti. From राम to the pronouns."},
+ {href:"/sutra-arrows/",art:"/sutra-arrows/art/title.webp",thumb:"/sutra-arrows/art/thumb.webp",sa:"सूत्रबाणाः",en:"Sūtra Arrows",cat:["prakriya","nouns","verbs"],levels:"46 levels · 5 stages",genre:"Arrow puzzle",
+  desc:"Every arrow is one step of a real derivation. Loose them in the order the sūtras apply, from राम to रामेण, from भू to अभवत्.",
+  hero:"Every arrow carries one step of a Pāṇinian derivation. Loose them in order and the word builds itself, sūtra by sūtra."},
+ {href:"/rupa-doku/",art:"/rupa-doku/art/title.webp",thumb:"/rupa-doku/art/thumb.webp",sa:"रूप-डोकु",en:"Rūpa-doku",cat:["verbs","nouns"],levels:"40 grids · 5 stages",genre:"Logic grid",
+  desc:"A Sudoku of forms on a starlit observatory: fill verb and noun paradigms so that every row and column agrees, three dhātus at a time.",
+  hero:"A Sudoku of Sanskrit forms under the stars: rows are puruṣa, columns vacana, and three dhātus must each stand once in every row and column."},
+ {href:"/tirtha-yatra/",art:"/tirtha-yatra/art/title.webp",thumb:"/tirtha-yatra/art/thumb.webp",sa:"तीर्थयात्रा",en:"Tīrtha Yātrā",cat:["sandhi","nouns","verbs","prakriya"],levels:"5 journeys · 15 rounds",genre:"Dice journey",
+  desc:"Roll the dice round India's tīrthas by cart, train, ship and plane; every square is a question on sandhi, nouns, verbs or derivation.",
+  hero:"A pilgrimage of grammar: roll the dice from Kedāranātha to Rāmeśvaram, answer a question on every square, and collect the tīrthas."},
+ {href:"/pratyaya-craft/",art:"/pratyaya-craft/art/title.webp",thumb:"/pratyaya-craft/art/thumb.webp",sa:"प्रत्ययशिल्पम्",en:"Pratyaya Craft",cat:["prakriya","words"],levels:"40 levels · 104 words",genre:"Merge",
+  desc:"In a craftsman's workshop, merge dhātus and stems with kṛt and taddhita pratyayas to fill orders: कृ + तुमुन् = कर्तुम्, दशरथ + इञ् = दाशरथिः.",
+  hero:"Merge clay dhātus with copper pratyayas into silver words, fill the orders before they lose patience, and build a collection book of 104 words."},
+ {href:"/amara-mahjong/",art:"/amara-mahjong/art/title.webp",thumb:"/amara-mahjong/art/thumb.webp",sa:"अमरयुग्मम्",en:"Amara Mahjong",cat:["words"],levels:"40 levels · 258 words",genre:"Tile pairs",
+  desc:"Mahjong solitaire in a palace garden: take away two names of the same thing from the Amarakośa, सिंहः + केसरी, गजः + कुञ्जरः.",
+  hero:"Clear stacked tiles in a palace garden by pairing synonyms of the Amarakośa: twenty groups, 258 names, from picture tiles to the lamp test."},
+ {href:"/shabda-wheel/",art:"/shabda-wheel/art/title.webp",thumb:"/shabda-wheel/art/thumb.webp",sa:"शब्दचक्रम्",en:"Śabda Wheel",cat:["words"],levels:"474 wheels · 5 stages",genre:"Word wheel",
+  desc:"Swipe across akṣara discs on a golden plate to spell Amarakośa words and fill the crossword: वा · न · रः → वानरः, नरः, वारः.",
+  hero:"Spell Sanskrit words by swiping across akṣara discs, fill the crossword, earn coins with extra words, and race the sand-glass in the last stage."},
+ {href:"/rupavinyasa.html",art:"/rv-art/title.webp",thumb:"/rv-art/thumb.webp",sa:"रूपविन्यासः",en:"Rūpa-vinyāsa",cat:["nouns","verbs"],levels:"24 levels · coin sort",genre:"Ball sort",
+  desc:"Sort word-form coins into brass tubes on a temple-store shelf: by vacana, vibhakti, liṅga, lakāra, puruṣa, gaṇa, upasarga, pratyaya, sandhi and samāsa.",
+  hero:"A grammar ball-sort on a temple-store shelf: one empty tube, every coin a word form, sorted by its category. Time and moves are your score."},
+ {href:"/dhatu-fort/",art:"/dhatu-fort/art/title.webp",thumb:"/dhatu-fort/art/thumb.webp",sa:"धातुदुर्गम्",en:"Dhātu Fort",cat:["verbs"],levels:"40 levels · 54 dhātus",genre:"Tower defence",
+  desc:"Cloud-imps carry verb forms up the hill to the fort; tap the tower of their lakāra, puruṣa, vacana or pada before they reach the gate.",
+  hero:"Defend the hill fort: every imp carries a verb form, every tower catches only its own lakāra, puruṣa, vacana or pada. All ten lakāras by the end."},
+ {href:"/karaka-escape/",art:"/karaka-escape/art/title.webp",thumb:"/karaka-escape/art/thumb.webp",sa:"कारकमोक्षः",en:"Kāraka Escape",cat:["nouns"],levels:"40 rooms · 80 locks",genre:"Escape room",
+  desc:"Every door of the palace is locked by a sentence; set each noun to its kāraka on the golden lock and turn the key: कर्ता, कर्म, करणम्, सम्प्रदानम्…",
+  hero:"Escape a palace of locked doors: every lock is a Sanskrit sentence, and it opens only when each noun stands in its kāraka role, with the sūtra for every role."},
+ {href:"/pralaya/",art:"/pralaya/art/title.webp",thumb:"/pralaya/art/thumb.webp",sa:"प्रलयः",en:"Pralaya",cat:["nouns"],levels:"40 levels · 42 stems",genre:"Rising flood",
+  desc:"Keep Manu's boat above the rising flood: hop from raft to raft by choosing the noun form the call asks for, राम · चतुर्थी · एकवचनम् → रामाय.",
+  hero:"The flood of the Matsya story is rising: hop Manu's boat from raft to raft by choosing the right noun form, from राम to युष्मद्, before the water reaches it."},
+ {href:"/lakshya-bheda/",art:"/lakshya-bheda/art/title.webp",thumb:"/lakshya-bheda/art/thumb.webp",sa:"लक्ष्यभेदः",en:"Lakṣya-bheda",cat:["verbs"],levels:"40 levels · 8-form wheel",genre:"Archery",
+  desc:"A target wheel of verb forms turns faster and faster; loose the arrow when the form in the called lakāra, puruṣa, vacana or pada faces you.",
+  hero:"An archery contest in the royal arena: the herald calls a lakāra, a puruṣa or one exact form, and you loose the arrow when it swings round to face you."},
+ {href:"/sandhi-pool/",art:"/sandhi-pool/art/title.webp",thumb:"/sandhi-pool/art/thumb.webp",sa:"सन्धिकन्दुकम्",en:"Sandhi Pool",cat:["sandhi"],levels:"40 levels · 125 joins",genre:"Billiards",
+  desc:"Two balls carry two words; strike them into the pocket of their sandhi, दीर्घः, गुणः, जश्त्वम्, उत्वम्…, before the sand-glass runs out.",
+  hero:"The palace games table: every pocket is a sandhi. Strike the two word-balls into the pocket of their true join and they roll in as one word, with the sūtra."},
+ {href:"/davanala/",art:"/davanala/art/title.webp",thumb:"/davanala/art/thumb.webp",sa:"दावानलः",en:"Dāvānala",cat:["prakriya"],levels:"40 levels · 12 kṛt suffixes",genre:"Forest fire",
+  desc:"Fire spreads through the forest; call rain onto the burning tree that carries the kṛt form asked for, कृ + तुमुन् → कर्तुम्, and lead the animals to the āśrama.",
+  hero:"A forest fire spreads tree by tree: rain falls only on the tree whose word is the called kṛt form, from भूतः and गत्वा to कर्तव्यम् and वन्दमानः, each with its sūtra."},
+ {href:"/kaliya/",art:"/kaliya/art/title.webp",thumb:"/kaliya/art/thumb.webp",sa:"कालियः",en:"Kāliya",cat:["prakriya"],levels:"40 levels · 102 taddhita forms",genre:"River chase",
+  desc:"Lotuses float down the Yamunā; pick the one with the taddhita form the call asks for, दशरथ + इञ् → दाशरथिः, before the serpent Kāliya reaches the boat.",
+  hero:"On the Yamunā at Vṛndāvana, gather lotuses that carry taddhita forms, from पार्थः and वैदिकः to तेजस्वी and गरिष्ठः; every slip lets Kāliya swim nearer."},
+ {href:"/rakshasa-chase/",art:"/rakshasa-chase/art/title.webp",thumb:"/rakshasa-chase/art/thumb.webp",sa:"राक्षसपलायनम्",en:"Rākṣasa Chase",cat:["verbs"],levels:"40 levels · 90 upasarga forms",genre:"Maze chase",
+  desc:"A parrot flies through a garden maze with a clumsy rākṣasa behind: at each crossing, fly through the gate whose upasarga gives the called meaning, हृ “to take away” → अपहरति.",
+  hero:"Upasargas bend a dhātu to new meanings: at every gate of the palace maze choose अनुभवति or पराभवति, उपकरोति or अपकरोति, before the comic rākṣasa catches up."},
+ {href:"/dhatu-yantra/",art:"/dhatu-yantra/art/title.webp",thumb:"/dhatu-yantra/art/thumb.webp",sa:"धातुयन्त्रम्",en:"Dhātu Yantra",cat:["verbs","prakriya"],levels:"40 levels · 436 derived verbs",genre:"Factory belt",
+  desc:"Crates of derived verbs ride the belt; send each into its machine, सन्नन्त, णिजन्त, यङन्त or नामधातु, before it falls off the end.",
+  hero:"A workshop of wonderful machines: बुभूषति to wishing, भावयति to causing, बोभूयते to again-and-again, पुत्रीयति to verbs from nouns, on a belt that only speeds up."},
+ {href:"/mirror-palace/",art:"/mirror-palace/art/title.webp",thumb:"/mirror-palace/art/thumb.webp",sa:"दर्पणप्रासादः",en:"Mirror Palace",cat:["verse","verbs"],levels:"40 levels · 245 sentences",genre:"Lamp running out",
+  desc:"In a hall of mirrors every sentence shows its reflection in another voice: रामः ग्रन्थं पठति → रामेण ग्रन्थः पठ्यते. Choose the true one before the lamp burns down.",
+  hero:"Kartari, karmaṇi and bhāve: a thousand mirrors, one true reflection. Watch the doer's case, the object's case and the verb's agreement, before the oil runs out."},
+ {href:"/mokshapata/",art:"/mokshapata/art/title.webp",thumb:"/mokshapata/art/thumb.webp",sa:"मोक्षपटम्",en:"Mokṣapaṭa",cat:["words"],levels:"40 levels · 85 compounds",genre:"Snakes and ladders",
+  desc:"The old Indian game where snakes and ladders began: name the samāsa to climb a ladder, or to slip past a snake, and reach mokṣa on square 100.",
+  hero:"Every ladder and every snake asks a compound: पीताम्बरः, राजपुरुषः, पञ्चवटी, यथाशक्ति. Name its kind, its exact kind or its vigraha, and climb toward mokṣa."},
+ {href:"/sankhya-bazaar/",art:"/sankhya-bazaar/art/title.webp",thumb:"/sankhya-bazaar/art/thumb.webp",sa:"सङ्ख्याहट्टः",en:"Saṅkhyā Bazaar",cat:["nouns","words"],levels:"40 levels · numbers 1–10",genre:"Market stall",
+  desc:"Keep a village stall: customers ask मह्यं त्रीणि आम्राणि देहि; give the right goods in the right number, then say the order back with the numeral agreeing.",
+  hero:"Numbers that agree: त्रयः नारिकेलाः, तिस्रः द्राक्षाः, त्रीणि आम्राणि. Serve the right goods and say them rightly before the customers lose patience."},
+ {href:"/varna-saga/",art:"/varna-saga/art/title.webp",thumb:"/varna-saga/art/thumb.webp",sa:"वर्णसागरः",en:"Varṇa Saga",cat:["words"],levels:"40 levels · 5 sthānas, 5 prayatnas",genre:"Match-3 saga",
+  desc:"Match sweets carrying letters of one place of articulation, कण्ठ्य to ओष्ठ्य, then plain letters, then the 1st to 5th of each varga, along a winding village map.",
+  hero:"A festival tray of sweets, each with a letter: line up क ख ग from the throat, त थ द from the teeth, then match by prayatna, with lamps, conches and a ḍamaru to help."},
+ {href:"/airport.html",art:"/airport-art/title.webp",thumb:"/airport-art/thumb.webp",sa:"विमानपत्तनम्",en:"Airport",cat:["verbs"],levels:"12 levels",genre:"Airport tycoon",
+  desc:"Read each traveller's verb form and send them to the right gate and seat by lakāra, puruṣa and vacana, then wave the planes off the runway.",
+  hero:"Run a painted lotus-roofed airport: check in travellers, scan DigiYatra faces and board every verb form at the gate of its lakāra."},
+ {href:"/bus-stand.html",art:"/bus-art/title.webp",thumb:"/bus-art/thumb.webp",sa:"बसस्थानकम्",en:"Bus Stand",cat:["sandhi"],levels:"9 levels",genre:"Station manager",
+  desc:"Sell the tickets and send each passenger to the bus of the sandhi rule that made their ticket, from town buses to the pilgrim coach.",
+  hero:"Every ticket is a sandhi. Seat each traveller on the bus of its rule and fill the coaches before they pull out."},
+ {href:"/car-park.html",art:"/carpark-art/title.webp",thumb:"/carpark-art/thumb.webp",sa:"वाहनस्थानकम्",en:"Car Park",cat:["words"],levels:"8 levels",genre:"Parking puzzle",
+  desc:"Read each car's vigraha, then park it in the zone of its compound type: tatpuruṣa, karmadhāraya, dvigu, dvandva, bahuvrīhi.",
+  hero:"Every number plate is a vigraha. Park each car in the zone of its samāsa, from tatpuruṣa to bahuvrīhi."},
+ {href:"/seaport.html",art:"/seaport-art/title.webp",thumb:"/seaport-art/thumb.webp",sa:"पण्यपत्तनम्",en:"Seaport",cat:["nouns"],levels:"12 levels",genre:"Harbour tycoon",
+  desc:"Load each noun form into the ship of its vibhakti and vacana, clear customs at the gate, and sail the container ships out past the lighthouse.",
+  hero:"Run a painted harbour: every container is a noun form, every ship a vibhakti. Load them right and send the fleet to sea."},
+ {href:"/dhatu-carousel.html",art:"/carousel-art/title.webp",thumb:"/carousel-art/thumb.webp",sa:"धातुभ्रमिः",en:"Dhātu Carousel",cat:["verbs"],levels:"9 levels",genre:"Baggage carousel",
+  desc:"Bags of verb forms ride the airport carousel. Hand each one to the traveller, family or tour group waiting for that dhātu, lakāra and person.",
+  hero:"The arrivals hall is busy: every bag is a verb form. Read its tag and hand it to the right party before the belt overflows."},
+ {href:"/sutra-express/",art:"/express-art/title.webp",thumb:"/express-art/thumb.webp",sa:"सूत्रयानम्",en:"Sūtra Express",cat:["sandhi","verbs","nouns"],levels:"19 topics · Grand Junction",genre:"Railway points",
+  desc:"Throw the points and send every train to the shed of the right answer: sandhi, kāraka, subanta, tiṅanta, pratyayas and more.",
+  hero:"Every train carries a word. Throw the right points before it reaches the junction, and every word arrives at the shed of its sūtra."},
+ {href:"/daily.html",art:"/daily-art/title.webp",thumb:"/daily-art/thumb.webp",sa:"दैनिकक्रीडा",en:"Daily Puzzles",cat:["words"],levels:"2 puzzles · fresh daily",genre:"Daily word puzzles",
+  desc:"Padavid: guess the day's Sanskrit word in six tries. Four Groups: find the four hidden sets among sixteen words.",
+  hero:"Two quick puzzles every morning: one hidden word, four hidden groups. A good warm-up before the big games."},
+ {href:"/word-games.html",art:"/wordgames-art/title.webp",thumb:"/wordgames-art/thumb.webp",sa:"शब्दक्रीडा",en:"Word Games",cat:["words"],levels:"3 games · hundreds of puzzles",genre:"Word wheel & crosswords",
+  desc:"Spin the akṣara wheel to build words, solve Amarakośa crosswords, and fill story crosswords from the Rāmāyaṇa, Mahābhārata and Tarkasaṅgraha.",
+  hero:"Spin the brass word-wheel, fill the carved crossword, and watch the story appear with your answers in its blanks."},
+ {href:"/avyaya-bubbles.html",art:"/avyaya-art/title.webp",thumb:"/avyaya-art/thumb.webp",sa:"अव्ययबुद्बुदाः",en:"Avyaya Bubble Pop",cat:["words"],levels:"8 levels · endless pond",genre:"Bubble pop",
+  desc:"Word-bubbles rise from a lotus pond: pop the avyayas (time, place, manner words and particles) and let the declined words float away.",
+  hero:"Pop the words that never change! अद्य, अत्र, शनैः, च, अपि … rise in bubbles with रामः and वनम्. Tap only the avyayas before they float away."},
+ {href:"/clock-tower.html",art:"/clock-art/title.webp",thumb:"/clock-art/thumb.webp",sa:"लकारघटिका",en:"Lakāra Clock Tower",cat:["verbs"],levels:"7 levels · all ten lakāras",genre:"Clock puzzle",
+  desc:"Read the time clue (ह्यः, श्वः, पुरा, कृपया …), swing the clock hand to the right lakāra, then pick the right verb form. Forms by the Vidyut engine.",
+  hero:"Ten lakāras on one great clock. Read the clue, swing the hand, ring the bell: ह्यः → लङ्, श्वः → लुट्, पुरा → लिट्."},
+ {href:"/stri-merge.html",art:"/stri-art/title.webp",thumb:"/stri-art/thumb.webp",sa:"स्त्रीसंयोगः",en:"Strī Merge",cat:["nouns"],levels:"6 levels · six suffixes",genre:"Merge puzzle",
+  desc:"At the bangle stall, join each stem-bead to its feminine-suffix charm: अज + टाप् → अजा, कुमार + ङीप् → कुमारी, नर्तक + ङीष् → नर्तकी, युवन् + ति → युवतिः.",
+  hero:"Beads are stems, charms are suffixes. Merge them into bangles: अजा, कुमारी, बालिका, नर्तकी, इन्द्राणी, नारी, कुरूः, युवतिः."},
+ {href:"/natva-maze.html",art:"/maze-art/title.webp",thumb:"/maze-art/thumb.webp",sa:"णत्व-षत्व-भूलभुलैया",en:"Ṇatva-Ṣatva Maze",cat:["sandhi"],levels:"6 levels · fresh maze each time",genre:"Maze adventure",
+  desc:"Walk the palace garden maze; at every gate choose the right door: न or ण, स or ष, by Pāṇini's rules (८.४.१–२, ८.३.५७–६५).",
+  hero:"रामेण or रामेन? रामेषु or रामेसु? At every gate the right door opens and the wrong one is a dead end. Find the treasure at the centre."},
+ {href:"/ratna-viccheda.html",art:"/ratna-art/title.webp",thumb:"/ratna-art/thumb.webp",sa:"रत्नविच्छेदः",en:"Ratna-viccheda",cat:["sandhi"],levels:"7 levels · 8 kinds of sandhi",genre:"Gem splitting",
+  desc:"Every fused gem is a sandhi word. Pick the right split and the gem-cutter's chisel parts it: सूर्योदयः = सूर्य + उदयः, इत्यादि = इति + आदि.",
+  hero:"In the old gem-cutter's workshop every two-coloured gem is a sandhi word. Choose the right split and watch it part into two shining halves."},
+ {href:"/rupa-detective.html",art:"/detective-art/title.webp",thumb:"/detective-art/thumb.webp",sa:"रूपान्वेषी",en:"Rūpa Detective",cat:["nouns","verbs"],levels:"7 levels · nouns and verbs",genre:"Detective cases",
+  desc:"Every case is a word form. Pin up the evidence: stem, vibhakti and vacana for nouns; root, lakāra, person and number for verbs. Then stamp it solved.",
+  hero:"A mysterious form lies on the desk: रामैः? अगच्छत्? Pin up the evidence card by card until the case is stamped solved."},
+ {href:"/sarvanama-guess.html",art:"/sarvanama-art/title.webp",thumb:"/sarvanama-art/thumb.webp",sa:"सर्वनामपरिचयः",en:"Sarvanāma Guess-Who",cat:["nouns"],levels:"6 levels · 8 pronouns",genre:"Guess-Who board",
+  desc:"The storyteller gives clues (stem, gender, case, number); flip down every face that no longer fits until one pronoun form is left: तस्याम्, येन, अस्मै, युष्माकम् …",
+  hero:"Sixteen faces, one hidden pronoun. Clue by clue, flip down those that no longer fit. Who is left: तस्याः? अनेन? युष्माकम्?"},
+ {href:"/vakya-kitchen.html",art:"/kitchen-art/title.webp",thumb:"/kitchen-art/thumb.webp",sa:"वाक्यपाकशाला",en:"Vākya Kitchen",cat:["nouns","verbs"],levels:"6 levels · kāraka and agreement",genre:"Cooking sentences",
+  desc:"Read Grandma's recipe card, then drop the right form of each word into the pot: कर्ता in प्रथमा, कर्म in द्वितीया, place, tool, receiver or source in its case, and a verb that agrees.",
+  hero:"\"The boys read books in the school.\" Drop बालकाः, विद्यालये, पुस्तकानि, पठन्ति into Grandma's pot, and the sentence is served!"},
+ {href:"/itlopa-slingshot.html",art:"/itlopa-art/title.webp",thumb:"/itlopa-art/thumb.webp",sa:"इत्-लोपः",en:"It-lopa Slingshot",cat:["prakriya"],levels:"7 levels · 47 pratyayas and dhātus",genre:"Slingshot targets",
+  desc:"A pratyaya or dhātu stands letter by letter on clay pots. Knock off only the it-letters (हलन्त्यम्, चुटू, लशक्वतद्धिते, आदिर्ञिटुडवः …) and keep the real part.",
+  hero:"ण्वुल् → वु, डुकृञ् → कृ, शतृ → अत्. Aim the slingshot at the it-letters only: but in जस् the स् is not it!"},
+ {href:"/guna-forge.html",art:"/forge-art/title.webp",thumb:"/forge-art/thumb.webp",sa:"गुणशाला",en:"Guṇa Forge",cat:["prakriya"],levels:"5 levels · guṇa and vṛddhi",genre:"Blacksmith forge",
+  desc:"Give each word's glowing vowel the right heat: none, one (guṇa) or two (vṛddhi). नी + तृच् → नेता, कृ + ण्वुल् → कारकः, शिव + अण् → शैवः, कृ + क्त → कृतः.",
+  hero:"One heat for guṇa, two for vṛddhi, none when a kit suffix blocks it. Heat the vowel right and the smith hammers out नेता, कारकः, शैवः!"},
+ {href:"/gana-nagara.html",art:"/gana-art/title.webp",thumb:"/gana-art/thumb.webp",sa:"गणनगरम्",en:"Gaṇa Nagara",cat:["verbs"],levels:"6 levels · ten verb classes",genre:"City map sorting",
+  desc:"Travellers bring a dhātu and its present form to the city gate. Send each to its gaṇa district: भवति, अत्ति, जुहोति, दीव्यति, सुनोति, तुदति, रुणद्धि, तनोति, क्रीणाति, चोरयति.",
+  hero:"Ten districts, ten vikaraṇas. Read what sits between root and ति, and guide every traveller home!"},
+ {href:"/upapada-magnets.html",art:"/upapada-art/title.webp",thumb:"/upapada-art/thumb.webp",sa:"उपपदचुम्बकाः",en:"Upapada Magnets",cat:["nouns"],levels:"6 levels · upapada-vibhakti",genre:"Magnet lab",
+  desc:"Each magnet is a word that pulls one case: रामेण सह, गुरवे नमः, ग्रामात् बहिः, वृक्षस्य उपरि. Stick the right form on, or watch it get repelled.",
+  hero:"सह pulls तृतीया, नमः pulls चतुर्थी, बहिः pulls पञ्चमी. Pick the form each magnet attracts and stick it fast!"}
+];
+const VYUHA=[{"href": "/vyuhx/chakravyuha.html", "hero": "Droṇa's wheel formation: rings within rings, doors that keep moving, seven guardians and a golden core. Three armies race to break it.", "art": "/vyuhx/art/chakra/title.webp", "genre": "Wheel ludo", "meta": "three armies · seven guardians", "thumb": "/vyuhx/art/chakra/thumb.webp", "sa": "चक्रव्यूहः", "en": "Chakravyūha", "desc": "Wheel ludo: three armies of five fight past the seven mahārathīs into the core of a turning wheel.", "ic": "<svg viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"30\" fill=\"#2a1a3a\"/><circle cx=\"32\" cy=\"32\" r=\"24\" fill=\"none\" stroke=\"#f2c14e\" stroke-width=\"3\"/><circle cx=\"32\" cy=\"32\" r=\"16\" fill=\"none\" stroke=\"#f2c14e\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"32\" cy=\"32\" r=\"7\" fill=\"#f2c14e\"/><circle cx=\"32\" cy=\"8\" r=\"4\" fill=\"#e53935\"/><circle cx=\"12\" cy=\"44\" r=\"4\" fill=\"#2e9d48\"/><circle cx=\"52\" cy=\"44\" r=\"4\" fill=\"#1e78d8\"/></svg>", "cat": ["strategy"]},{"href": "/vyuhx/garudavyuha.html", "hero": "Ride a winged racer one lap around the great eagle formation. No dice: steer by speed and line, and do not crash into Garuḍa.", "art": "/vyuhx/art/garuda/title.webp", "genre": "Sky race", "meta": "no dice · pure skill", "thumb": "/vyuhx/art/garuda/thumb.webp", "sa": "गरुडव्यूहः", "en": "Garuḍavyūha", "desc": "The eagle flight: race your formation across the field; the first to reach the goal wins.", "ic": "<svg viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"30\" fill=\"#14233e\"/><path d=\"M32 10 L36 22 L54 20 L40 30 L36 48 L32 42 L28 48 L24 30 L10 20 L28 22Z\" fill=\"#ffcf5a\"/><path d=\"M48 52 L58 46\" stroke=\"#ff5a4f\" stroke-width=\"4\"/></svg>", "cat": ["strategy"]},{"href": "/vyuhx/kraunchavyuha.html", "hero": "Three heron pieces against an army of fifteen. The beak strikes, the wings guard: hunt or be hunted on the heron-shaped field.", "art": "/vyuhx/art/krauncha/title.webp", "pos": "80% top", "genre": "Hunt game", "meta": "no dice · pure strategy", "thumb": "/vyuhx/art/krauncha/thumb.webp", "sa": "क्रौञ्चव्यूहः", "en": "Krauñcavyūha", "desc": "The heron formation: lead the army in the shape of the heron and win the field.", "ic": "<svg viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"30\" fill=\"#1a2140\"/><path d=\"M32 8 L35 20 L56 24 L36 30 L34 52 L32 46 L30 52 L28 30 L8 24 L29 20Z\" fill=\"#cdd6f6\"/><circle cx=\"32\" cy=\"16\" r=\"3\" fill=\"#f2c14e\"/></svg>", "cat": ["strategy"]},{"href": "/vyuhx/makaravyuha.html", "art": "/vyuhx/art/makara/title.webp", "genre": "Race to the jewel", "meta": "2–4 armies · snapping jaws", "thumb": "/vyuhx/art/makara/thumb.webp", "hero": "Climb the crocodile's scaled back from tail to jaws and seize the jewel before the jaws snap shut.", "sa": "मकरव्यूहः", "en": "Makaravyūha", "desc": "The crocodile formation: advance through the jaws; the last step needs an exact roll.", "ic": "<svg viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"30\" fill=\"#132a24\"/><path d=\"M14 44 Q22 30 32 34 T50 22\" stroke=\"#4f9a5c\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M46 18 L58 10 M46 26 L58 26\" stroke=\"#3f8a4f\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M54 15 l4 -6 l2 7z\" fill=\"#7ef0ff\"/></svg>", "cat": ["strategy"]},{"href": "/vyuhx/padmavyuha.html", "hero": "Turn the petals of a living lotus to open a path, gather nectar, and bring your three warriors into the golden heart.", "art": "/vyuhx/art/padma/title.webp", "genre": "Lotus maze", "meta": "ten lotuses · 2–4 armies", "thumb": "/vyuhx/art/padma/thumb.webp", "sa": "पद्मव्यूहः", "en": "Padmavyūha", "desc": "The turning lotus: move through the petals, gather honey and ride the rings that turn by themselves.", "ic": "<svg viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"30\" fill=\"#2c1420\"/><g fill=\"#f08aaf\"><ellipse cx=\"32\" cy=\"14\" rx=\"7\" ry=\"12\"/><ellipse cx=\"32\" cy=\"50\" rx=\"7\" ry=\"12\"/><ellipse cx=\"14\" cy=\"32\" rx=\"12\" ry=\"7\"/><ellipse cx=\"50\" cy=\"32\" rx=\"12\" ry=\"7\"/></g><circle cx=\"32\" cy=\"32\" r=\"9\" fill=\"#f2c14e\"/></svg>", "cat": ["strategy"]},{"href": "/vyuhx/sarpavyuha.html", "art": "/vyuhx/art/sarpa/title.webp", "genre": "Serpent duel", "meta": "2–4 armies · strike the head", "thumb": "/vyuhx/art/sarpa/thumb.webp", "hero": "Wind along the serpent formation's coils; the army with the highest score wins.", "sa": "सर्पव्यूहः", "en": "Sarpavyūha", "desc": "The serpent formation: wind along the serpent's coils; the highest score wins.", "ic": "<svg viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"30\" fill=\"#18261a\"/><path d=\"M12 46 Q20 30 32 40 T50 22\" stroke=\"#c7a12a\" stroke-width=\"9\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"51\" cy=\"20\" r=\"7\" fill=\"#c7a12a\"/><circle cx=\"53\" cy=\"18\" r=\"2\" fill=\"#111\"/></svg>", "cat": ["strategy"]},{"href": "/vyuhx/sarvatobhadra.html", "art": "/vyuhx/art/sarva/title.webp", "genre": "Fortress race", "meta": "2–4 armies · hold the sanctum", "thumb": "/vyuhx/art/sarva/thumb.webp", "hero": "An array auspicious on all sides: hold the sanctum and defend the centre from every direction.", "sa": "सर्वतोभद्रव्यूहः", "en": "Sarvatobhadra", "desc": "Hold the sanctum: an array auspicious on all sides; defend the centre from every direction.", "ic": "<svg viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"30\" fill=\"#2b1d14\"/><rect x=\"12\" y=\"12\" width=\"40\" height=\"40\" fill=\"none\" stroke=\"#f3e2bd\" stroke-width=\"4\"/><rect x=\"22\" y=\"22\" width=\"20\" height=\"20\" fill=\"#f0c86a\"/><path d=\"M32 8v8M32 48v8M8 32h8M48 32h8\" stroke=\"#ffcf3f\" stroke-width=\"4\"/></svg>", "cat": ["strategy"]},{"href": "/vyuhx/shakata-suci.html", "art": "/vyuhx/art/shakata/title.webp", "genre": "Puzzle campaign", "meta": "10 levels · beat the sunset", "thumb": "/vyuhx/art/shakata/thumb.webp", "hero": "Arjuna's fourteenth day: break through the cart and the needle formations to reach Jayadratha.", "sa": "शकटसूचीव्यूहः", "en": "Śakaṭa–Sūcī", "desc": "Arjuna's fourteenth day: break the cart and the needle formations to reach Jayadratha.", "ic": "<svg viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"30\" fill=\"#2a1d12\"/><rect x=\"16\" y=\"26\" width=\"32\" height=\"16\" rx=\"4\" fill=\"#e0a526\"/><circle cx=\"22\" cy=\"44\" r=\"5\" fill=\"#5a3200\" stroke=\"#fff\" stroke-width=\"2\"/><circle cx=\"42\" cy=\"44\" r=\"5\" fill=\"#5a3200\" stroke=\"#fff\" stroke-width=\"2\"/><circle cx=\"46\" cy=\"14\" r=\"7\" fill=\"#ff9a1f\"/></svg>", "cat": ["strategy"]}];
+const SOON=[
+];
+const CLASSICS=[];
+
+const $=id=>document.getElementById(id);
+function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
+// ---- hero ----
+let cur=0,timer=0;
+function hero(){
+  const s=$("slides"),d=$("dots");
+  const az=x=>x.en.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+  const games=FLAGSHIP.slice().sort((a,b)=>az(a).localeCompare(az(b)));
+  const vy=VYUHA.slice().sort((a,b)=>az(a).localeCompare(az(b)));
+  const tile=g=>`<a href="${g.href}" style="${g.thumb?`background-image:url(${g.thumb})`:''}" aria-label="${g.en}">${g.thumb?'':g.ic}<b>${g.sa}</b></a>`;
+  const SL=[{ban:1},...vy.map(g=>({v:g})),...games.map(g=>({g}))];
+  SL.forEach((o,i)=>{
+    const el=document.createElement("div");el.className="slide"+(i?"":" on");let label;
+    if(o.g){const g=o.g;label=g.en;el.style.backgroundImage=`url(${g.art})`;
+      el.innerHTML=`<div class="txt"><div class="kick">${g.genre} · ${g.levels}</div><h2>${g.en}<span>${g.sa}</span></h2><p>${g.hero}</p><a class="btn play" href="${g.href}">Play</a> <a class="btn ghost" href="#games">All games</a></div>`;}
+    else if(o.ban){label="VyuhX";el.classList.add("vxban");
+      el.innerHTML=`<div class="vxrow"><div class="vxside">${vy.slice(0,4).map(tile).join("")}</div><div class="vxmid"><div class="kick">Strategy · 8 games</div><h2>व्यूहX</h2><p>Eight battle-formation games from the Mahābhārata and Kauṭilya's Arthaśāstra.</p><a class="btn play" href="#vyuha">See all eight</a></div><div class="vxside">${vy.slice(4).map(tile).join("")}</div></div>`;}
+    else{const g=o.v;label=g.en;el.classList.add("vxone");
+      if(g.pos)el.style.backgroundPosition=g.pos;if(g.art)el.style.backgroundImage=`url(${g.art})`;else{el.style.background="radial-gradient(circle at 70% 50%,#3b2152,#120a1c 75%)";}
+      el.innerHTML=`${g.art?'':`<div class="vxem">${g.ic}</div>`}<div class="txt"><div class="kick">VyuhX · ${g.genre||"Strategy"} · ${g.meta||"vs computer or friends"}</div><h2>${g.en}<span>${g.sa}</span></h2><p>${g.hero||g.desc}</p><a class="btn play" href="${g.href}">Play</a> <a class="btn ghost" href="/vyuhx/">VyuhX guide</a></div>`;}
+    s.append(el);
+    const b=document.createElement("button");b.setAttribute("aria-label","Show "+label);if(!i)b.className="on";b.onclick=()=>{go(i);restart()};d.append(b);
+  });
+  restart();
+}
+function go(i){const sl=$("slides").children,dt=$("dots").children;sl[cur].classList.remove("on");dt[cur].classList.remove("on");cur=i;sl[cur].classList.add("on");dt[cur].classList.add("on")}
+function restart(){clearInterval(timer);timer=setInterval(()=>go((cur+1)%$("slides").children.length),6500)}
+// ---- continue playing ----
+function progress(){
+  const out=[];
+  let sr=0;for(let w=0;w<5;w++){const v=+ls("sandhi-run-level-"+w)||0;sr+=v}
+  if(ls("sandhi-run-last")!==null||sr)out.push([FLAGSHIP[0],Math.min(1,sr/63),`${sr} of 63 levels`]);
+  const vb=+ls("vb-unlocked")||0;if(vb||ls("vb-stars-0"))out.push([FLAGSHIP[1],vb/60,`Level ${vb+1} of 60`]);
+  const sa=+ls("sa-unlocked")||0;if(sa||ls("sa-stars-0"))out.push([FLAGSHIP[2],sa/46,`Level ${sa+1} of 46`]);
+  const rd=+ls("rd-unlocked")||0;if(rd||ls("rd-stars-0"))out.push([FLAGSHIP[3],rd/40,`Grid ${rd+1} of 40`]);
+  const ty=+ls("ty-unlocked")||0;if(ty||ls("ty-stars-0"))out.push([FLAGSHIP[4],ty/15,`Round ${ty+1} of 15`]);
+  const pc=+ls("pc-unlocked")||0;if(pc||ls("pc-stars-0"))out.push([FLAGSHIP[5],pc/40,`Level ${pc+1} of 40`]);
+  const am=+ls("am-unlocked")||0;if(am||ls("am-stars-0"))out.push([FLAGSHIP[6],am/40,`Level ${am+1} of 40`]);
+  const lvd=+ls("lv-unlocked")||0;if(lvd||ls("lv-stars-0"))out.push([FLAGSHIP[12],lvd/40,`Level ${lvd+1} of 40`]);
+  const spd=+ls("sp-unlocked")||0;if(spd||ls("sp-stars-0"))out.push([FLAGSHIP[13],spd/40,`Level ${spd+1} of 40`]);
+  const dvd=+ls("dv-unlocked")||0;if(dvd||ls("dv-stars-0"))out.push([FLAGSHIP[14],dvd/40,`Level ${dvd+1} of 40`]);
+  const kld=+ls("kl-unlocked")||0;if(kld||ls("kl-stars-0"))out.push([FLAGSHIP[15],kld/40,`Level ${kld+1} of 40`]);
+  const rkd=+ls("rk-unlocked")||0;if(rkd||ls("rk-stars-0"))out.push([FLAGSHIP[16],rkd/40,`Level ${rkd+1} of 40`]);
+  const dyd=+ls("dy-unlocked")||0;if(dyd||ls("dy-stars-0"))out.push([FLAGSHIP[17],dyd/40,`Level ${dyd+1} of 40`]);
+  const mpd=+ls("mp-unlocked")||0;if(mpd||ls("mp-stars-0"))out.push([FLAGSHIP[18],mpd/40,`Level ${mpd+1} of 40`]);
+  const mkd=+ls("mk-unlocked")||0;if(mkd||ls("mk-stars-0"))out.push([FLAGSHIP[19],mkd/40,`Level ${mkd+1} of 40`]);
+  const sbd=+ls("sb-unlocked")||0;if(sbd||ls("sb-stars-0"))out.push([FLAGSHIP[20],sbd/40,`Level ${sbd+1} of 40`]);
+  const vsd=+ls("vs-unlocked")||0;if(vsd||ls("vs-stars-0"))out.push([FLAGSHIP[21],vsd/40,`Level ${vsd+1} of 40`]);
+  const pr=+ls("pr-unlocked")||0;if(pr||ls("pr-stars-0"))out.push([FLAGSHIP[11],pr/40,`Level ${pr+1} of 40`]);
+  const ke=+ls("ke-unlocked")||0;if(ke||ls("ke-stars-0"))out.push([FLAGSHIP[10],ke/40,`Room ${ke+1} of 40`]);
+  const df=+ls("df-unlocked")||0;if(df||ls("df-stars-0"))out.push([FLAGSHIP[9],df/40,`Level ${df+1} of 40`]);
+  const sw=+ls("sw-unlocked")||0;if(sw||ls("sw-stars-0"))out.push([FLAGSHIP[7],sw/474,`Wheel ${sw+1} of 474`]);
+  if(!out.length)return;
+  $("continue-sec").classList.remove("hide");
+  $("continue").innerHTML=out.map(([g,f,t])=>`<a class="ci" href="${g.href}"><img src="${g.thumb}" alt=""><div style="flex:1"><b>${g.en} <span class="dv" style="color:#ffe3a3;font-weight:600">${g.sa}</span></b><div class="bar"><i style="width:${Math.round(f*100)}%"></i></div><small>${t}</small></div></a>`).join("");
+}
+// ---- grids ----
+function render(tab){
+  const has=g=>tab==="all"||g.cat.includes(tab);
+  const az=x=>x.en.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  const f=FLAGSHIP.filter(has).sort((a,b)=>az(a).localeCompare(az(b))),v=VYUHA.filter(has),s=SOON.filter(has),c=CLASSICS.filter(has);
+  $("vyuhap").innerHTML=v.filter(g=>g.art).sort((a,b)=>az(a).localeCompare(az(b))).map(g=>`<a class="poster" href="${g.href}"><div class="art" style="background-image:url(${g.art})"><span class="badge">PLAY · NEW</span></div><div class="body"><b><small>${g.en}</small>${g.sa}</b><p>${g.desc}</p><div class="meta"><em>${g.genre}</em><em>${g.meta}</em></div></div></a>`).join("");
+  $("vyuhas").innerHTML=v.filter(g=>!g.art).sort((a,b)=>az(a).localeCompare(az(b))).map(g=>`<a class="card" href="${g.href}"><div class="ic vx">${g.thumb?`<img src="${g.thumb}" alt="">`:g.ic}</div><div><b>${g.sa}</b><span><strong style="color:var(--gold)">${g.en}</strong> · ${g.desc}</span></div></a>`).join("");
+  $("vyuha").classList.toggle("hide",!v.length);
+  $("flagship").innerHTML=f.map(g=>(tab==="all"&&g.href==="/word-games.html"?VERSE:"")+`<a class="poster" href="${g.href}"><div class="art" style="background-image:url(${g.art})"><span class="badge">PLAY · NEW</span></div><div class="body"><b><small>${g.en}</small>${g.sa}</b><p>${g.desc}</p><div class="meta"><em>${g.genre}</em><em>${g.levels}</em></div></div></a>`).join("")||(v.length?"":`<p class="empty">The flagship game for this part of grammar is in the workshop below.</p>`);
+  $("workshop").hidden=!SOON.length;
+  $("soon").innerHTML=s.map(g=>`<div class="poster soon" aria-disabled="true"><div class="art" style="background:${g.bg}">${g.glyph}<span class="badge">COMING SOON</span></div><div class="body"><b><small>${g.en}</small>${g.sa}</b><p>${g.desc}</p><div class="meta"><em>${g.genre}</em></div></div></div>`).join("");
+  $("workshop").classList.toggle("hide",!s.length);
+  $("classic").classList.toggle("hide",!CLASSICS.length);  $("classics").innerHTML=c.map(g=>`<a class="card" href="${g.href}"${g.href.startsWith("http")?' target="_blank" rel="noopener"':""}>${g.ic}<div><b>${g.title}</b><span>${g.desc}</span>${g.note?`<span class="tag">${g.note}</span>`:""}</div></a>`).join("");
+  $("classic").classList.toggle("hide",!c.length);
+  $("none").classList.toggle("hide",!!(f.length||v.length||s.length||c.length));
+}
+function tabs(){
+  const t=$("tabs");
+  t.innerHTML=TABS.map(([k,sa,en],i)=>`<button role="tab" data-k="${k}" class="${i?"":"on"}" aria-selected="${!i}"><span>${sa}</span>${en}</button>`).join("");
+  t.onclick=e=>{const b=e.target.closest("button");if(!b)return;[...t.children].forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-selected",x===b)});render(b.dataset.k)};
+}
+hero();progress();tabs();render("all");
+</script>
+</body>
+</html>

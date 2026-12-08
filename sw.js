@@ -7,7 +7,7 @@ const CORE = "kl-core-v2";        // the shell: home page, offline page, icons
 const GAMES = "kl-games";         // grows as games are played; kept across updates
 const MAX_ENTRIES = 4000;
 const CORE_FILES = [
-  "/", "/offline.html", "/manifest.webmanifest", "/favicon.svg",
+  "/", "/games", "/stories", "/offline.html", "/manifest.webmanifest", "/favicon.svg",
   "/shared/app.js",
   "/app/assets.json", "/app/icon-96.png", "/app/icon-192.png", "/app/icon-512.png", "/app/icon-maskable-512.png", "/app/apple-touch-icon.png"
 ];
