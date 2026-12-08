@@ -52,6 +52,9 @@ h1 span{display:block;font-size:.5em;color:var(--muted);font-family:"Noto Sans D
 .text{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:12px;padding:16px 18px;min-height:96px;font-size:clamp(17px,2.2vw,20px);line-height:1.75;transition:opacity .35s}
 .text.sa{font-family:"Noto Serif Devanagari";font-weight:600}
 .text.fade{opacity:0}
+#root{margin-top:8px;border-left:3px solid var(--saffron);background:#2e1a14;border-radius:0 12px 12px 0;padding:10px 14px}
+#root .rk{font-size:11px;letter-spacing:.14em;color:var(--saffron);font-weight:800}
+#root .rv{font-family:"Noto Serif Devanagari";font-size:18px;line-height:1.6;margin-top:3px;color:#ffe9c9}
 .end{display:none;margin-top:14px}
 .end.show{display:block}
 .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-top:12px}
@@ -93,7 +96,7 @@ footer{max-width:1080px;margin:30px auto 0;padding:18px 16px 40px;border-top:1px
 .mdots{position:absolute;left:0;right:0;bottom:8px;z-index:3;display:flex;justify-content:center;gap:6px}
 .mdots i{width:8px;height:8px;border-radius:50%;background:#fff7;cursor:pointer}.mdots i.on{background:var(--gold);width:22px;border-radius:5px}
 .heads{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
-.hd{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;min-height:236px}
+.hd{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;min-height:262px}
 .hd .hh{display:flex;align-items:center;gap:12px;padding:10px 14px;color:#2a0d0d;min-height:78px}
 .hd .hh i{flex:0 0 auto;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-family:"Noto Serif Devanagari";font-weight:800;font-size:20px;background:#fff6;box-shadow:inset 0 0 0 1px #fff8}
 .hd .hh b{display:block;font-family:"Noto Serif Devanagari";font-size:20px;line-height:1.15}
@@ -102,7 +105,7 @@ footer{max-width:1080px;margin:30px auto 0;padding:18px 16px 40px;border-top:1px
 .hd .tk{position:relative;flex:1;overflow:hidden}
 .hd .ti{position:absolute;inset:0;padding:12px 16px;opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s;display:flex;flex-direction:column;justify-content:center;text-decoration:none;color:var(--ink)}
 .hd .ti.on{opacity:1;transform:none}.hd .ti.out{opacity:0;transform:translateY(-16px)}
-.hd .ti b{font-size:17px}.hd .ti span{color:var(--muted);font-size:14px;margin-top:3px;line-height:1.45}
+.hd .ti b{font-size:17px}.hd .ti .src{color:#d9b98f;font-size:12.5px;margin-top:5px;line-height:1.35}.hd .ti span{color:var(--muted);font-size:14px;margin-top:3px;line-height:1.45}
 .hd .ti u{text-decoration:none;align-self:flex-start;margin-top:8px;font-size:11.5px;font-weight:800;letter-spacing:.08em;border-radius:999px;padding:3px 10px;border:1px solid var(--line);color:var(--muted)}
 .hd .ti.ready u{background:var(--gold);color:#2a1606;border-color:var(--gold)}
 .hd .pg{display:flex;gap:4px;padding:0 16px 12px}.hd .pg i{flex:1;height:3px;border-radius:2px;background:#ffffff1c}.hd .pg i.on{background:var(--saffron)}
@@ -168,11 +171,11 @@ const STORIES=[
   {sa:"ऋषिः क्रुद्धः अभवत्। शर्यातस्य जनेषु कलहः उदपद्यत — पिता पुत्रेण सह, भ्राता भ्रात्रा सह अयुध्यत।",en:"The sage grew angry. Quarrels broke out among Śaryāta's people: father fought with son, brother with brother.",hi:"ऋषि क्रोधित हो गए। शर्यात के लोगों में कलह फैल गया: पिता पुत्र से और भाई भाई से लड़ने लगे।"},
   {sa:"राजा कारणं ज्ञात्वा ऋषिं प्रणम्य क्षमाम् अयाचत। ऋषेः सन्तोषाय सः स्वदुहितरं सुकन्यां तस्मै अददात्। सुकन्या श्रद्धया तस्य सेवाम् अकरोत्।",en:"The king found the cause, bowed before the sage and begged forgiveness. To make amends he gave him his daughter Sukanyā, who served the sage with devotion.",hi:"राजा ने कारण जाना, ऋषि को प्रणाम कर क्षमा माँगी। ऋषि को प्रसन्न करने के लिए उन्होंने अपनी पुत्री सुकन्या उन्हें सौंप दी। सुकन्या श्रद्धा से उनकी सेवा करने लगी।"},
   {sa:"एकदा अश्विनौ नाम देववैद्यौ आगत्य ताम् अवदताम् — “जीर्णं पतिं त्यज, आवाम् अनुसर।” सुकन्या अवदत् — “यस्मै पित्रा दत्ता अस्मि, तं जीवन्तं न त्यक्ष्यामि।”",en:"One day the Aśvins, the physicians of the gods, came and said to her, “Leave your old husband and come with us.” Sukanyā said, “I will not leave, while he lives, the one my father gave me to.”",hi:"एक दिन देवताओं के वैद्य अश्विनीकुमार आए और बोले, “इस बूढ़े पति को छोड़ो, हमारे साथ चलो।” सुकन्या बोली, “पिता ने मुझे जिन्हें सौंपा है, उन्हें जीते-जी नहीं छोड़ूँगी।”"},
-  {sa:"सुकन्या अवदत् — “युवाम् अपि असम्पूर्णौ स्थः। मम पतिं युवानं कुरुतम्, ततः सः कारणं वक्ष्यति।” अश्विनौ तं ह्रदं प्रवेश्य युवानम् अकुरुताम्। च्यवनः च तौ यज्ञे भागं लब्धुं मार्गम् अदर्शयत्।",en:"Sukanyā added, “You two are not complete yourselves. Make my husband young, and he will tell you why.” The Aśvins took him into a pool and he came out young. Then Cyavana showed them how to win their share in the sacrifice.",hi:"सुकन्या ने कहा, “तुम दोनों भी अधूरे हो। मेरे पति को युवा बना दो, तब वे कारण बताएँगे।” अश्विनीकुमारों ने उन्हें एक सरोवर में स्नान कराकर युवा बना दिया। तब च्यवन ने उन्हें यज्ञ में भाग पाने का मार्ग बताया।"}],
+  {sa:"च्यवनः सुकन्याम् उपादिशत्। सा अश्विनौ अवदत् — “युवाम् अपि असम्पूर्णौ स्थः। मम पतिं पुनः युवानं कुरुतम्, ततः कारणं वक्ष्यामि।” अश्विनौ अवदताम् — “तं ह्रदं प्रवेशय।” सः ह्रदात् युवा निरगच्छत्। ततः च्यवनः तौ अवदत् — “कुरुक्षेत्रे देवाः यज्ञं तन्वते, युवां च ततः बहिः कुर्वन्ति; तेन असम्पूर्णौ स्थः।”",en:"Cyavana told Sukanyā what to say, and she said to the Aśvins, “You two are not complete yourselves. Make my husband young again, and I will tell you why.” They told her to take him into a pool, and he came out young. Then Cyavana told them, “At Kurukṣetra the gods are holding a sacrifice and leaving you out. That is why you are incomplete.”",hi:"च्यवन ने सुकन्या को बताया कि क्या कहना है। उसने अश्विनीकुमारों से कहा, “तुम दोनों भी अधूरे हो। मेरे पति को फिर से युवा बना दो, तब मैं कारण बताऊँगी।” उन्होंने कहा, इन्हें सरोवर में ले जाओ; वे वहाँ से युवा होकर निकले। तब च्यवन ने कहा, “कुरुक्षेत्र में देवता यज्ञ कर रहे हैं और तुम्हें उससे बाहर रखते हैं; इसीलिए तुम अधूरे हो।”"}],
  quote:{ref:"Śatapatha Brāhmaṇa 4.1.5.9 (tr. J. Eggeling, 1885, public domain)",sa:"“To whom my father has given me, him will I not abandon, as long as he lives!”",en:"Sukanyā's reply to the Aśvins, in Eggeling's translation."},
  think:{en:["The boys hurt someone without thinking. How did the king put it right?","Sukanyā kept her word when an easier path was offered. What helped her stay firm?"],
         hi:["बच्चों ने बिना सोचे किसी को चोट पहुँचाई। राजा ने उसे कैसे सुधारा?","सरल रास्ता मिलने पर भी सुकन्या ने वचन निभाया। उसे दृढ़ रहने में किसने मदद की?"]}},
-{id:"s3",sa:"सयुग्वा रैक्वः",en:"Raikva the cart-man",hi:"गाड़ीवाले रैक्व",src:"Chāndogya Upaniṣad 4.1–2",
+{id:"s3",sa:"सयुग्वा रैक्वः",en:"Raikva the cart-man",hi:"गाड़ीवाले रैक्व",src:"Chāndogya Upaniṣad 4.1–3",
  moral:{sa:"विद्या धनेन न क्रीयते",en:"Wisdom is not bought with wealth",hi:"ज्ञान धन से नहीं खरीदा जाता"},
  scenes:[
   {sa:"जानश्रुतिः नाम राजा अतीव दानशीलः आसीत्। सः सर्वत्र पान्थशालाः कारितवान्, यत्र सर्वे जनाः अन्नं भुञ्जीरन्।",en:"King Jānaśruti was very generous. He built rest-houses everywhere, so that all people could eat there.",hi:"जानश्रुति नाम के राजा बड़े दानी थे। उन्होंने हर जगह धर्मशालाएँ बनवाईं, ताकि सब लोग वहाँ भोजन कर सकें।"},
@@ -181,7 +184,7 @@ const STORIES=[
   {sa:"राजा गवां षट्शतानि, निष्कं, रथं च गृहीत्वा रैक्वम् उपागच्छत् — “मां विद्याम् उपदिश।” रैक्वः अवदत् — “एतानि तव एव भवन्तु।”",en:"The king came to Raikva with six hundred cows, a gold necklace and a chariot: “Teach me what you know.” Raikva said, “Keep them for yourself.”",hi:"राजा छह सौ गायें, सोने का हार और रथ लेकर रैक्व के पास आए: “मुझे अपना ज्ञान दीजिए।” रैक्व बोले, “ये सब अपने पास ही रखिए।”"},
   {sa:"राजा पुनः आगच्छत्, अधिकं दानं च आनयत्, विनयेन च रैक्वस्य पुरतः अतिष्ठत्। ततः रैक्वः तस्मै विद्याम् उपादिशत्।",en:"The king came again with greater gifts and stood humbly before Raikva. Then Raikva taught him.",hi:"राजा फिर आए, और अधिक भेंट लाए, और विनय से रैक्व के सामने खड़े रहे। तब रैक्व ने उन्हें ज्ञान दिया।"},
   {sa:"रैक्वः अवदत् — “यथा वायुः अग्निं सूर्यं चन्द्रम् अपः च स्वस्मिन् लीनान् करोति, तथा प्राणः वाचं चक्षुः श्रोत्रं मनः च।”",en:"Raikva said, “As the wind takes fire, sun, moon and water into itself, so breath takes in speech, sight, hearing and mind.”",hi:"रैक्व ने कहा, “जैसे वायु अग्नि, सूर्य, चन्द्रमा और जल को अपने में समा लेती है, वैसे ही प्राण वाणी, नेत्र, कान और मन को समा लेता है।”"}],
- quote:{ref:"Chāndogya Upaniṣad 4.1.5",sa:"…सयुग्वानमिव रैक्वमात्थेति यो नु कथं सयुग्वा रैक्व इति",en:"“…you speak of him as if he were Raikva with the cart. Who is this Raikva with the cart?”"},
+ quote:{ref:"Chāndogya Upaniṣad 4.1.3",sa:"…सयुग्वानमिव रैक्वमात्थेति यो नु कथं सयुग्वा रैक्व इति",en:"“…you speak of him as if he were Raikva with the cart. Who is this Raikva with the cart?”"},
  think:{en:["Why did the king first think gifts could buy him the teaching?","Who is a “Raikva” around you: an ordinary-looking person with real wisdom?"],
         hi:["राजा ने पहले क्यों सोचा कि उपहारों से ज्ञान खरीदा जा सकता है?","तुम्हारे आसपास 'रैक्व' कौन है: साधारण दिखने वाला, पर सचमुच ज्ञानी व्यक्ति?"]}},
 {id:"s4",sa:"यक्षं देवाश्च",en:"The Yakṣa and the proud gods",hi:"यक्ष और अभिमानी देवता",src:"Kena Upaniṣad 3–4",
@@ -220,19 +223,40 @@ const STORIES=[
  quote:{ref:"Bhāgavata Purāṇa 9.21.12",sa:"न कामयेऽहं गतिमीश्वरात् परामष्टर्द्धियुक्तामपुनर्भवं वा। आर्तिं प्रपद्येऽखिलदेहभाजामन्तःस्थितो येन भवन्त्यदुःखाः॥",en:"“I seek neither the highest state nor freedom from rebirth; I would take on the pain of all beings, so that they may be free of sorrow.”"},
  think:{en:["What would you share if you had very little yourself?","Rantideva gave first to a respected guest, last to a man everyone shunned. Did he treat them differently?"],
         hi:["यदि तुम्हारे पास बहुत थोड़ा हो, तो तुम क्या बाँटोगे?","रन्तिदेव ने पहले एक सम्मानित अतिथि को और अंत में सबके ठुकराए व्यक्ति को दिया। क्या उन्होंने दोनों में कोई भेद किया?"]}},
-{id:"s7",sa:"मदालसायाः उल्लापः",en:"Madālasā's lullaby",hi:"मदालसा की लोरी",src:"Mārkaṇḍeya Purāṇa 25",
+{id:"s7",sa:"मदालसायाः उल्लापः",en:"Madālasā's lullaby",hi:"मदालसा की लोरी",src:"Mārkaṇḍeya Purāṇa 25–37",
  moral:{sa:"माता प्रथमो गुरुः",en:"A mother is the first guru; what a child hears early shapes a life",hi:"माँ पहली गुरु है; बचपन में सुनी बातें जीवन गढ़ती हैं"},
  scenes:[
   {sa:"मदालसा नाम राज्ञी राज्ञः ऋतध्वजस्य पत्नी आसीत्। सा अतीव ज्ञानवती आसीत्।",en:"Queen Madālasā, wife of King Ṛtadhvaja, was deeply wise.",hi:"मदालसा नाम की रानी राजा ऋतध्वज की पत्नी थीं। वे अत्यन्त ज्ञानवती थीं।"},
   {sa:"यदा तस्याः प्रथमः पुत्रः विक्रान्तः अरोदीत्, तदा सा तं दोलायां दोलयन्ती अगायत्।",en:"When her first son, Vikrānta, cried, she rocked his cradle and sang to him.",hi:"जब उनका पहला पुत्र विक्रान्त रोता, तब वे उसका पालना झुलाते हुए गातीं।"},
-  {sa:"“शुद्धोऽसि बुद्धोऽसि निरञ्जनोऽसि” — “वत्स, त्वं शुद्धः, ज्ञानरूपः, निर्मलः असि। किमर्थं रोदिषि?”",en:"“You are pure, you are awake, you are spotless. My child, why do you cry?”",hi:"“तुम शुद्ध हो, बुद्ध हो, निरंजन हो। वत्स, क्यों रोते हो?”"},
+  {sa:"सा अगायत् — “शुद्धोऽसि रे तात न तेऽस्ति नाम।” — “वत्स, त्वं शुद्धः असि। एतत् नाम अपि अधुना एव कल्पितम्। अयं पञ्चभूतात्मकः देहः न तव। किमर्थं रोदिषि?”",en:"She sang, “You are pure, my child, and you have no name; even this name was only just made up for you. This body of five elements is not you. Why do you cry?”",hi:"वे गातीं, “वत्स, तुम शुद्ध हो, तुम्हारा कोई नाम नहीं; यह नाम भी अभी-अभी कल्पना से रखा गया है। पाँच तत्त्वों का यह शरीर तुम नहीं हो। फिर क्यों रोते हो?”"},
   {sa:"एवं मातुः गीतैः तस्याः प्रथमाः त्रयः पुत्राः बाल्ये एव आत्मज्ञानं प्राप्य वैराग्यम् अगच्छन्।",en:"Through their mother's songs, her first three sons gained self-knowledge while still young and chose a life of renunciation.",hi:"माँ के गीतों से उनके पहले तीन पुत्रों ने बचपन में ही आत्मज्ञान पाया और वैराग्य का मार्ग चुना।"},
   {sa:"चतुर्थः पुत्रः अलर्कः जातः। राजा अवदत् — “एषः राज्यं पालयतु।” तदा मदालसा तस्मै राजधर्मं प्रजापालनं च अगायत्।",en:"A fourth son, Alarka, was born. The king said, “Let this one rule the kingdom.” So Madālasā sang to him of a king's duty and care for the people.",hi:"चौथा पुत्र अलर्क जन्मा। राजा बोले, “यह राज्य सँभाले।” तब मदालसा ने उसे राजधर्म और प्रजापालन के गीत सुनाए।"},
-  {sa:"सा अलर्काय एकम् अङ्गुलीयकं दत्त्वा अवदत् — “महति सङ्कटे इदं पठ।” बहुवर्षेभ्यः अनन्तरं सङ्कटे सः तत् अपठत्, ततः परमं ज्ञानम् अलभत।",en:"She gave Alarka a ring and said, “Read what is in it when great trouble comes.” Years later, in trouble, he read it, and from it he found the highest wisdom.",hi:"उन्होंने अलर्क को एक अँगूठी देकर कहा, “बड़े संकट में इसे पढ़ना।” बरसों बाद संकट में उसने उसे पढ़ा, और उससे परम ज्ञान पाया।"}],
+  {sa:"सा अलर्काय एकम् अङ्गुलीयकं दत्त्वा अवदत् — “महति सङ्कटे अस्य अन्तः लिखितं पठ।” बहुवर्षेभ्यः अनन्तरं यदा काशिराजः तस्य राज्यम् आक्रामत्, तदा अलर्कः तत् अपठत् — “सङ्गः त्याज्यः; यदि त्यक्तुं न शक्यते, सद्भिः सह कर्तव्यः।” सः दत्तात्रेयम् उपगम्य परमं ज्ञानम् अलभत।",en:"She gave Alarka a ring: “When great trouble comes, read what is written inside.” Years later, when the king of Kāśī attacked his kingdom, Alarka read it: “Give up attachment; if you cannot, keep the company of the good.” He went to the sage Dattātreya and found the highest wisdom.",hi:"उन्होंने अलर्क को एक अँगूठी दी: “बड़े संकट में इसके भीतर लिखा पढ़ना।” बरसों बाद जब काशी के राजा ने उसके राज्य पर चढ़ाई की, तब अलर्क ने उसे पढ़ा: “आसक्ति छोड़ो; न छूटे तो सज्जनों का संग करो।” वह ऋषि दत्तात्रेय के पास गया और उसने परम ज्ञान पाया।"}],
  quote:{ref:"Mārkaṇḍeya Purāṇa 25",sa:"शुद्धोऽसि बुद्धोऽसि निरञ्जनोऽसि संसारमायापरिवर्जितोऽसि।",en:"“You are pure, awake, spotless, free of the world's illusion.”"},
  think:{en:["What did you learn from your mother or grandmother that you still remember?","Madālasā taught two different paths to her sons. Why did she teach Alarka differently?"],
         hi:["माँ या दादी-नानी से सीखी कौन-सी बात तुम्हें आज भी याद है?","मदालसा ने अपने पुत्रों को दो अलग मार्ग सिखाए। अलर्क को अलग क्यों सिखाया?"]}}
 ];
+
+// Root verses shown under the scene they belong to, and where to read the full text.
+const ROOTS={
+ s1:{r:[[1,"इन्द्रस्य दूतीरिषिता चरामि मह इच्छन्ती पणयो निधीन्वः।","Ṛgveda 10.108.2"],[4,"नाहं वेद भ्रातृत्वं नो स्वसृत्वमिन्द्रो विदुरङ्गिरसश्च घोराः।","Ṛgveda 10.108.10"]],
+  read:{t:"Ṛgveda, maṇḍala 10, hymn 108 (dialogue of Saramā and the Paṇis); the opening of the cave is told in Ṛgveda 3.31",e:"Ṛgveda-Saṃhitā, ed. Th. Aufrecht (2nd ed., Bonn 1877)",l:[["GRETIL: Ṛgveda (Aufrecht)","https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_Rgveda-edAufrecht.htm"]]}},
+ s2:{r:[[5,"न वै सुसर्वाविव स्थो न सुसमृद्धाविवाथ मे पतिं निन्दथेति … पतिं नु मे पुनर्युवाणं कुरुतमथ वां वक्ष्यामीति।","Śatapatha Brāhmaṇa 4.1.5.10"]],
+  read:{t:"Śatapatha Brāhmaṇa (Mādhyandina), kāṇḍa 4, adhyāya 1, brāhmaṇa 5, verses 1–15",e:"Sanskrit text ed. A. Weber (1855); English tr. J. Eggeling, Sacred Books of the East vol. 26 (1885)",l:[["Eggeling's translation, ŚB 4.1.5","https://www.wisdomlib.org/hinduism/book/satapatha-brahmana-english/d/doc63222.html"],["Sanskrit text, ŚB 4.1.5","https://www.wisdomlib.org/hinduism/book/satapatha-brahmana-sanskrit/d/doc1053372.html"]]}},
+ s3:{r:[[1,"हो होऽयि भल्लाक्ष भल्लाक्ष जानश्रुतेः पौत्रायणस्य समं दिवा ज्योतिराततं तन्मा प्रसाङ्क्षीस्तत्त्वा मा प्रधाक्षीरिति।","Chāndogya Upaniṣad 4.1.2"],[5,"वायुर्वाव संवर्गो यदा वा अग्निरुद्वायति वायुमेवाप्येति।","Chāndogya Upaniṣad 4.3.1"]],
+  read:{t:"Chāndogya Upaniṣad, adhyāya 4, khaṇḍas 1–3 (Jānaśruti and Raikva; the saṃvarga teaching)",e:"Chāndogya Upaniṣad (Sāmaveda), Devanāgarī text",l:[["sanskritdocuments.org: Chāndogya Upaniṣad","https://sanskritdocuments.org/doc_upanishhat/chhaandogya.html"]]}},
+ s4:{r:[[1,"तद्धैषां विजज्ञौ तेभ्यो ह प्रादुर्बभूव तन्न व्यजानत किमिदं यक्षमिति।","Kena Upaniṣad 3.2"],[2,"तस्मै तृणं निदधावेतद्दहेति।","Kena Upaniṣad 3.6"]],
+  read:{t:"Kena Upaniṣad, khaṇḍas 3–4",e:"Kena (Talavakāra) Upaniṣad of the Sāmaveda, Devanāgarī text",l:[["sanskritdocuments.org: Kena Upaniṣad","https://sanskritdocuments.org/doc_upanishhat/kena.html"]]}},
+ s5:{r:[[0,"त्रयाः प्राजापत्याः प्रजापतौ पितरि ब्रह्मचर्यमूषुर्देवा मनुष्या असुराः।","Bṛhadāraṇyaka Upaniṣad 5.2.1"],[5,"तदेतदेवैषा दैवी वागनुवदति स्तनयित्नुर्द द द इति दाम्यत दत्त दयध्वमिति।","Bṛhadāraṇyaka Upaniṣad 5.2.3"]],
+  read:{t:"Bṛhadāraṇyaka Upaniṣad (Kāṇva), adhyāya 5, brāhmaṇa 2",e:"Kāṇva recension, with the commentary ascribed to Śaṅkara",l:[["GRETIL: Bṛhadāraṇyaka with Śaṅkara's commentary","https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_bRhadAraNyakopaniSadkANva-recension-comm.htm"],["sanskritdocuments.org: Bṛhadāraṇyaka Upaniṣad","https://sanskritdocuments.org/doc_upanishhat/brinew-proofed.html"]]}},
+ s6:{r:[[4,"न कामयेऽहं गतिमीश्वरात्परामष्टर्द्धियुक्तामपुनर्भवं वा। आर्तिं प्रपद्येऽखिलदेहभाजामन्तःस्थितो येन भवन्त्यदुःखाः॥","Bhāgavata Purāṇa 9.21.12"]],
+  read:{t:"Bhāgavata Purāṇa, skandha 9, adhyāya 21, verses 2–18",e:"Bhāgavata Purāṇa, Sanskrit text",l:[["GRETIL: Bhāgavata Purāṇa","https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_bhAgavatapurANa.htm"]]}},
+ s7:{r:[[2,"शुद्धोऽसि रे तात न तेऽस्ति नाम कृतं हि ते कल्पनयाधुनैव। पञ्चात्मकं देहमिदं न तेऽस्ति नैवास्य त्वं रोदिषि कस्य हेतोः॥","Mārkaṇḍeya Purāṇa 25.11"],[5,"सङ्गः सर्वात्मना त्याज्यः स चेत्त्यक्तुं न शक्यते। स सद्भिः सह कर्तव्यः सतां सङ्गो हि भेषजम्॥","Mārkaṇḍeya Purāṇa 37.23"]],
+  read:{t:"Mārkaṇḍeya Purāṇa, the Madālasā and Alarka chapters (25–37; chapter numbers differ slightly between editions)",e:"Bibliotheca Indica edition, ed. K. M. Banerjea (Calcutta 1862); English tr. F. E. Pargiter (1904)",l:[["Pargiter's translation (archive.org)","https://ia600200.us.archive.org/34/items/Bibliotheca_Indica_Series/MarkandeyaPuranaEnglishTranslation-FePargiter1904bis.pdf"]]}}
+};
+const HIDE=new Set(["s1","s4","s5"]); // finished, kept in the library files, not shown until their heads open
+const SHOWN=()=>STORIES.filter(x=>!HIDE.has(x.id));
+
 const LANGS=[["sa","संस्कृतम्"],["en","English"],["hi","हिन्दी"]];
 const $=id=>document.getElementById(id);
 let lang="sa";try{lang=localStorage.getItem("kl-story-lang")||"sa"}catch{}
@@ -261,21 +285,25 @@ function show(){
   $("num").textContent=`${k+1} / ${S.scenes.length}`;
   $("prev").disabled=k===0;$("next").disabled=k===S.scenes.length-1;
   const t=$("text");t.classList.add("fade");
-  setTimeout(()=>{t.textContent=S.scenes[k][lang];t.className="text"+(lang==="sa"?" sa":"");},180);
+  setTimeout(()=>{t.textContent=S.scenes[k][lang];t.className="text"+(lang==="sa"?" sa":"");
+    const R=(ROOTS[S.id]||{}).r||[];const rt=R.filter(x=>x[0]===k);let el=$("root");
+    if(!el){el=document.createElement("div");el.id="root";t.after(el);}
+    el.innerHTML=rt.map(x=>`<div class="rk">मूलम् · FROM THE ORIGINAL TEXT · ${x[2]}</div><div class="rv">${x[1]}</div>`).join("");el.hidden=!rt.length;},180);
   ending();
 }
 function ending(){
   const e=$("end");const last=k===S.scenes.length-1;e.classList.toggle("show",last);if(!last)return;
   const th=S.think[lang==="hi"?"hi":"en"];
   e.innerHTML=`<div class="box"><h3>MORAL · नीतिः</h3><div class="moral">${S.moral.sa}</div><div style="color:var(--muted)">${lang==="hi"?S.moral.hi:S.moral.en}</div></div>
-  <div class="box quote"><h3>FROM THE SOURCE · ${S.quote.ref}</h3><div class="sa">${S.quote.sa}</div><div class="tr">${S.quote.en}</div></div>
+  ${(()=>{const R=ROOTS[S.id];if(!R)return `<div class="box quote"><h3>FROM THE SOURCE · ${S.quote.ref}</h3><div class="sa">${S.quote.sa}</div><div class="tr">${S.quote.en}</div></div>`;
+    return `<div class="box quote"><h3>READ THE FULL TEXT · मूलग्रन्थः</h3><div><b>${R.read.t}</b></div><div class="tr">Edition: ${R.read.e}</div><div style="margin-top:6px">${R.read.l.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join("<br>")}</div><div class="tr" style="margin-top:6px">The story above is a short retelling for young readers; the verses shown are quoted from the original text.</div></div>`})()}
   <div class="box"><h3>${lang==="hi"?"सोचिए · THINK ABOUT IT":"THINK ABOUT IT · चिन्तयत"}</h3><ul>${th.map(x=>`<li>${x}</li>`).join("")}</ul></div>
   <div class="again"><button class="btn gold" id="re">↺ Read again</button><a class="btn ghost" href="/">Play a game ▸</a></div>`;
   $("re").onclick=()=>{k=0;show();window.scrollTo({top:0,behavior:"smooth"});};
 }
 function go(i){if(i<0||i>=S.scenes.length||i===k)return;k=i;show();}
 function shelf(){
-  $("shelf").innerHTML=STORIES.map(x=>`<a class="card${x===S?" cur":""}" href="?s=${x.id}" data-id="${x.id}"><img loading="lazy" src="/stories-art/${x.id}-1.webp" alt=""><div><b>${x.sa}</b><small>${x.en} · ${x.src}</small></div></a>`).join("");
+  $("shelf").innerHTML=SHOWN().map(x=>`<a class="card${x===S?" cur":""}" href="?s=${x.id}" data-id="${x.id}"><img loading="lazy" src="/stories-art/${x.id}-1.webp" alt=""><div><b>${x.sa}</b><small>${x.en} · ${x.src}</small></div></a>`).join("");
   $("shelf").querySelectorAll(".card").forEach(c=>c.onclick=e=>{e.preventDefault();S=STORIES.find(x=>x.id===c.dataset.id);history.replaceState(null,"","?s="+S.id);openReader();window.scrollTo({top:0,behavior:"smooth"});});
 }
 $("langs").innerHTML=LANGS.map(([c,n])=>`<button data-l="${c}" class="${c===lang?"on":""}">${n}</button>`).join("");
@@ -285,10 +313,10 @@ $("prev").onclick=()=>go(k-1);$("next").onclick=()=>go(k+1);
 addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(k+1);if(e.key==="ArrowLeft")go(k-1);});
 let sx=null;$("stage").addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});
 $("stage").addEventListener("touchend",e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(k+(dx<0?1:-1));sx=null;});
-function openReader(){$("reader").hidden=false;$("mb").hidden=true;$("intro").hidden=true;build();}
+function openReader(){$("lib").before($("reader"));$("reader").hidden=false;$("mb").hidden=true;$("intro").hidden=true;build();}
 // ---- library: main banner of finished stories ----
 function banner(){
-  const L=STORIES,box=$("mslides"),d=$("mdots");let c=0,tm=0;
+  const L=SHOWN(),box=$("mslides"),d=$("mdots");let c=0,tm=0;
   L.forEach((x,i)=>{const a=document.createElement("a");a.className="ms"+(i?"":" on");a.href="/stories?s="+x.id;a.setAttribute("aria-label",x.en);
     const u=`/stories-art/${x.id}-1.webp`,lz=i?' loading="lazy"':'';a.innerHTML=`<img class="bg" src="${u}" alt=""${lz}><img class="fg" src="${u}" alt="${x.en}"${lz}>`;box.insertBefore(a,d);
     const b=document.createElement("i");if(!i)b.className="on";b.onclick=()=>{sh(i);run()};d.append(b);});
@@ -301,7 +329,7 @@ function heads(){
   const H=window.KATHA_HEADS||[];
   $("heads").innerHTML=H.map((h,hi)=>{const ready=h.items.filter(x=>x.id).length;
     return `<div class="hd" data-h="${hi}"><div class="hh" style="background:linear-gradient(120deg,${h.c[0]},${h.c[1]})"><i>${h.g}</i><div><b>${h.sa}</b><small>${h.en}</small></div><em>${h.items.length} stories${ready?` · ${ready} ready`:""}</em></div>
-    <div class="tk">${h.items.map((x,i)=>{const r=!!x.id;return `<${r?'a':'div'} class="ti${r?" ready":""}${i?"":" on"}"${r?` href="/stories?s=${x.id}"`:""}><b>${x.n}</b><span>${x.t}</span><u>${r?"READ ▸":"COMING SOON"}</u></${r?'a':'div'}>`}).join("")}</div>
+    <div class="tk">${h.items.map((x,i)=>{const r=!!x.id;return `<${r?'a':'div'} class="ti${r?" ready":""}${i?"":" on"}"${r?` href="/stories?s=${x.id}"`:""}><b>${x.n}</b><span>${x.t}</span>${x.s?`<small class="src">📜 ${x.s}</small>`:""}<u>${r?"READ ▸":"COMING SOON"}</u></${r?'a':'div'}>`}).join("")}</div>
     <div class="pg">${h.items.map((_,i)=>`<i${i?"":' class="on"'}></i>`).join("")}</div></div>`}).join("");
   $("heads").querySelectorAll(".hd").forEach((el,hi)=>{const it=el.querySelectorAll(".ti"),pg=el.querySelectorAll(".pg i");let c=0,paused=false;
     el.onmouseenter=()=>paused=true;el.onmouseleave=()=>paused=false;

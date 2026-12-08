@@ -5,14 +5,16 @@ window.KATHA={
   list:[
     {id:"s1",h:"पशुपक्षिणः · Animals and birds",sa:"सरमा पणयश्च",en:"Saramā and the Paṇis",src:"Ṛgveda 10.108",moral:"Loyalty that cannot be bought"},
     {id:"s2",h:"वीराङ्गनाः · Women of courage",sa:"सुकन्या च्यवनश्च",en:"Sukanyā and Cyavana",src:"Śatapatha Brāhmaṇa 4.1.5",moral:"Own your mistakes; keep your word"},
-    {id:"s3",h:"ऋषयः · Sages",sa:"सयुग्वा रैक्वः",en:"Raikva the cart-man",src:"Chāndogya Upaniṣad 4.1–2",moral:"Wisdom is not bought with wealth"},
+    {id:"s3",h:"ऋषयः · Sages",sa:"सयुग्वा रैक्वः",en:"Raikva the cart-man",src:"Chāndogya Upaniṣad 4.1–3",moral:"Wisdom is not bought with wealth"},
     {id:"s4",h:"देवकथाः · When the gods learned",sa:"यक्षं देवाश्च",en:"The Yakṣa and the proud gods",src:"Kena Upaniṣad 3–4",moral:"Pride falls; our strength is borrowed"},
     {id:"s5",h:"देवकथाः · When the gods learned",sa:"द द द",en:"Da, Da, Da",src:"Bṛhadāraṇyaka Upaniṣad 5.2",moral:"Self-control, giving, compassion"},
     {id:"s6",h:"राजर्षयः · Kings of dharma",sa:"रन्तिदेवः",en:"Rantideva",src:"Bhāgavata Purāṇa 9.21",moral:"Compassion for everyone, without distinction"},
-    {id:"s7",h:"ब्रह्मवादिन्यः · Women seers",sa:"मदालसायाः उल्लापः",en:"Madālasā's lullaby",src:"Mārkaṇḍeya Purāṇa 25",moral:"A mother is the first guru"}
+    {id:"s7",h:"ब्रह्मवादिन्यः · Women seers",sa:"मदालसायाः उल्लापः",en:"Madālasā's lullaby",src:"Mārkaṇḍeya Purāṇa 25–37",moral:"A mother is the first guru"}
   ],
+  hidden:["s1","s4","s5"],
   dayIndex(){const n=new Date(),a=new Date(n.getFullYear(),n.getMonth(),n.getDate()),[y,m,d]=this.start,b=new Date(y,m-1,d);
     return Math.round((a-b)/864e5);},
   started(){return this.dayIndex()>=0},
-  today(){const i=this.dayIndex();return this.list[i<0?0:i%this.list.length];}
+  shown(){return this.list.filter(x=>!this.hidden.includes(x.id))},
+  today(){const L=this.shown(),i=this.dayIndex();return L[(i<0?0:i)%L.length];}
 };
