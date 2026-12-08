@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="sa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>कथालोकः · Kathālokaḥ · one story a day</title>
+<meta name="description" content="Kathālokaḥ: one lesser-known story a day from the Vedas, Upaniṣads and Purāṇas, told in pictures, in Sanskrit, English and Hindi.">
+<meta name="theme-color" content="#1a0f12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;800&family=Noto+Serif+Devanagari:wght@600;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/app/apple-touch-icon.png"><script defer src="/shared/app.js"></script>
+<style>
+:root{--bg:#160d10;--card:#24151a;--ink:#fbf2e6;--muted:#c9b59e;--line:#4a2e30;--gold:#ffc93c;--saffron:#ff9f45}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans Devanagari",system-ui,sans-serif;overflow-x:hidden;overflow-x:clip}
+a{color:var(--gold)}
+.top .in{max-width:1180px;margin:0 auto;padding:8px 18px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo i{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-style:normal;font-family:"Noto Serif Devanagari";font-weight:800;color:#2a0d0d;font-size:15px}
+.logo.k i{background:conic-gradient(from 45deg,#ffd76b,#ff7a59,#c77dff,#59c3ff,#ffd76b);font-size:17px}
+.logo.s i{background:linear-gradient(135deg,#ffd27a,#ff8a3d 45%,#b8323c)}
+.logo b{display:block;font-family:"Noto Serif Devanagari";font-size:18px;line-height:1.1}
+.logo small{display:block;font-size:10px;letter-spacing:1.6px;color:var(--muted)}
+.logo.k{opacity:.75}.logo.k:hover{opacity:1}
+.wrap{max-width:1080px;margin:0 auto;padding:6px 16px 40px}
+.today{font-size:12px;letter-spacing:2px;color:var(--saffron);font-weight:700;margin:10px 0 2px}
+h1{font-family:"Noto Serif Devanagari";font-size:clamp(26px,4.4vw,40px);line-height:1.15;margin:0}
+h1 span{display:block;font-size:.5em;color:var(--muted);font-family:"Noto Sans Devanagari";font-weight:600;letter-spacing:.3px;margin-top:4px}
+.meta{color:var(--muted);font-size:14px;margin:6px 0 14px}
+.meta b{color:var(--ink);font-weight:600}
+.langs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.langs button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 14px;font:600 14px "Noto Sans Devanagari",sans-serif;cursor:pointer}
+.langs button.on{background:var(--gold);color:#2a1606;border-color:var(--gold)}
+.stage,.text,.end{max-width:max(560px,calc((100vh - 330px)*16/9));margin-left:auto;margin-right:auto}
+.stage{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 18px 50px #0009;user-select:none}
+.frame{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease}
+.frame.on{opacity:1}
+.frame img{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;will-change:transform}
+.frame.on img{animation:drift 14s ease-in-out infinite alternate}
+.frame.b.on img{animation-name:drift2}
+@keyframes drift{from{transform:scale(1) translate(0,0)}to{transform:scale(1.07) translate(-2.2%,-1.4%)}}
+@keyframes drift2{from{transform:scale(1.07) translate(2%,1%)}to{transform:scale(1) translate(0,0)}}
+@media (prefers-reduced-motion:reduce){.frame.on img{animation:none}}
+.stage::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,transparent 60%,#0007);pointer-events:none}
+.nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:46px;height:46px;border-radius:50%;border:0;background:#0008;color:#fff;font-size:24px;cursor:pointer;backdrop-filter:blur(4px)}
+.nav.p{left:10px}.nav.n{right:10px}.nav:disabled{opacity:.25;cursor:default}
+.dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:7px;z-index:3}
+.dots i{width:9px;height:9px;border-radius:50%;background:#fff6;cursor:pointer}
+.dots i.on{background:var(--gold);width:24px;border-radius:6px}
+.num{position:absolute;top:10px;left:12px;z-index:3;background:#0009;color:#fff;font-size:12px;font-weight:700;letter-spacing:1px;padding:3px 10px;border-radius:999px}
+.text{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:12px;padding:16px 18px;min-height:96px;font-size:clamp(17px,2.2vw,20px);line-height:1.75;transition:opacity .35s}
+.text.sa{font-family:"Noto Serif Devanagari";font-weight:600}
+.text.fade{opacity:0}
+.end{display:none;margin-top:14px}
+.end.show{display:block}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-top:12px}
+.box h3{margin:0 0 6px;font-size:13px;letter-spacing:2px;color:var(--saffron)}
+.quote .sa{font-family:"Noto Serif Devanagari";font-size:19px;font-weight:600}
+.quote .tr{color:var(--muted);font-size:15px;margin-top:4px}
+.box ul{margin:4px 0 0;padding-left:20px}
+.moral{font-family:"Noto Serif Devanagari";font-size:20px}
+.again{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;border:0;border-radius:999px;padding:10px 18px;font:700 15px "Noto Sans Devanagari",sans-serif;cursor:pointer;text-decoration:none}
+.btn.gold{background:linear-gradient(180deg,#ffd76b,#f0a92a);color:#2a1606}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+h2.sec{font-family:"Noto Serif Devanagari";font-size:22px;margin:34px 0 10px}
+h2.sec small{font-family:"Noto Sans Devanagari";font-size:11px;letter-spacing:2px;color:var(--muted);margin-left:8px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);cursor:pointer;transition:transform .2s}
+.card:hover{transform:translateY(-3px)}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.card div{padding:10px 12px}
+.card b{font-family:"Noto Serif Devanagari";display:block}
+.card small{color:var(--muted);font-size:12px}
+.card.cur{outline:2px solid var(--gold)}
+footer{max-width:1080px;margin:30px auto 0;padding:18px 16px 40px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center}
+@media (max-width:600px){.nav{width:38px;height:38px;font-size:20px}.top .in{padding:8px 12px}.logo small{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo k" href="/" title="Krīḍālokaḥ · games"><i>क्री</i><span><b>क्रीडालोकः</b><small>GAMES</small></span></a>
+  <a class="logo s" href="/stories"><span style="text-align:right"><b>कथालोकः</b><small>KATHĀLOKAḤ · ONE STORY A DAY</small></span><i>कथा</i></a>
+</div></header>
+
+<main class="wrap">
+  <div class="today" id="today">TODAY'S STORY</div>
+  <h1 id="title"></h1>
+  <div class="meta" id="meta"></div>
+  <div class="langs" id="langs"></div>
+  <div class="stage" id="stage">
+    <span class="num" id="num"></span>
+    <button class="nav p" id="prev" aria-label="Previous scene">‹</button>
+    <button class="nav n" id="next" aria-label="Next scene">›</button>
+    <div class="dots" id="dots"></div>
+  </div>
+  <div class="text" id="text"></div>
+  <div class="end" id="end"></div>
+
+  <h2 class="sec">कथाः <small>ALL STORIES</small></h2>
+  <div class="shelf" id="shelf"></div>
+</main>
+
+<footer>Stories retold from the original texts, with sources cited on each story. Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI). · <a href="/">Krīḍālokaḥ games</a></footer>
+
+<script>
+const STORIES=[
+{id:"s1",sa:"सरमा पणयश्च",en:"Saramā and the Paṇis",hi:"सरमा और पणि",src:"Ṛgveda 10.108",
+ moral:{sa:"अक्रेया निष्ठा",en:"Loyalty that cannot be bought",hi:"वह निष्ठा जो खरीदी नहीं जा सकती"},
+ scenes:[
+  {sa:"पणयः नाम चोराः देवानां गाः अपाहरन्। ते ताः रसायाः नद्याः पारे गुहायां निगूहितवन्तः।",en:"Thieves called the Paṇis stole the cows of the gods. They hid them in a cave beyond the river Rasā.",hi:"पणि नाम के चोरों ने देवताओं की गायें चुरा लीं। उन्होंने उन्हें रसा नदी के पार एक गुफा में छिपा दिया।"},
+  {sa:"इन्द्रः सरमां नाम दिव्यां शुनीं दूतीरूपेण प्रेषितवान्। सा वेगेन धावित्वा विशालां रसां नदीम् अतरत्।",en:"Indra sent Saramā, the heavenly dog, as his messenger. Running swiftly, she crossed the wide river Rasā.",hi:"इन्द्र ने सरमा नाम की दिव्य कुतिया को दूती बनाकर भेजा। वह तेज़ी से दौड़कर चौड़ी रसा नदी पार कर गई।"},
+  {sa:"पणयः ताम् अपृच्छन् — “कुतः आगता असि? किम् इच्छसि?” सरमा अवदत् — “अहम् इन्द्रस्य दूती। देवानां गाः प्रत्यर्पयत।”",en:"The Paṇis asked her, “Where have you come from? What do you want?” Saramā said, “I am Indra's messenger. Give back the gods' cows.”",hi:"पणियों ने उससे पूछा, “तुम कहाँ से आई हो? क्या चाहती हो?” सरमा बोली, “मैं इन्द्र की दूती हूँ। देवताओं की गायें लौटा दो।”"},
+  {sa:"पणयः लोभं दर्शयन्तः अवदन् — “अस्माकं भगिनी भव। गवां भागं तुभ्यं दास्यामः।”",en:"The Paṇis tried to tempt her: “Become our sister, and we will give you a share of the cows.”",hi:"पणियों ने लालच दिखाया, “हमारी बहन बन जाओ। हम तुम्हें गायों का हिस्सा देंगे।”"},
+  {sa:"सरमा दृढं प्रत्यवदत् — “भ्रातृत्वं स्वसृत्वं वा अहं न जानामि। इन्द्रः अङ्गिरसश्च जानन्ति। पणयः, दूरं पलायध्वम्!”",en:"Saramā answered firmly, “I know nothing of brotherhood or sisterhood. Indra and the Aṅgirases know. Paṇis, run far away!”",hi:"सरमा ने दृढ़ता से उत्तर दिया, “मैं भाईचारा या बहनापा नहीं जानती। इन्द्र और अंगिरस जानते हैं। पणियो, दूर भाग जाओ!”"},
+  {sa:"सरमा इन्द्राय मार्गम् अदर्शयत्। इन्द्रः अङ्गिरसश्च गुहां भित्त्वा सर्वाः गाः अमोचयन्।",en:"Saramā showed Indra the way. Indra and the Aṅgirases broke open the cave and set all the cows free.",hi:"सरमा ने इन्द्र को रास्ता दिखाया। इन्द्र और अंगिरसों ने गुफा तोड़कर सारी गायें मुक्त कर दीं।"}],
+ quote:{ref:"Ṛgveda 10.108.10",sa:"नाहं वेद भ्रातृत्वं नो स्वसृत्वमिन्द्रो विदुरङ्गिरसश्च घोराः।",en:"“I know neither brotherhood nor sisterhood; Indra and the fierce Aṅgirases know.”"},
+ think:{en:["Has anyone ever offered you something to break a promise? What did you do?","Saramā was offered a family and riches. Why was saying no still the right choice?"],
+        hi:["क्या कभी किसी ने तुम्हें वादा तोड़ने के बदले कुछ देने को कहा? तुमने क्या किया?","सरमा को परिवार और धन का प्रलोभन मिला। फिर भी 'ना' कहना सही क्यों था?"]}},
+{id:"s2",sa:"सुकन्या च्यवनश्च",en:"Sukanyā and Cyavana",hi:"सुकन्या और च्यवन",src:"Śatapatha Brāhmaṇa 4.1.5",
+ moral:{sa:"दोषं स्वीकृत्य परिहरेत्, वचनं च पालयेत्",en:"Own your mistakes and make amends; keep your word",hi:"अपनी भूल मानो, उसे सुधारो, और वचन निभाओ"},
+ scenes:[
+  {sa:"च्यवनः नाम वृद्धः ऋषिः वने तपः आचरत्। सः अतीव जीर्णः दुर्बलः च आसीत्।",en:"An old sage named Cyavana lived in the forest, absorbed in austerity. He was very old and frail.",hi:"च्यवन नाम के एक वृद्ध ऋषि वन में तपस्या करते थे। वे बहुत बूढ़े और दुर्बल थे।"},
+  {sa:"एकदा राजा शर्यातः सपरिवारः तस्मिन् वने न्यवसत्। राज्ञः जनानां बालकाः क्रीडन्तः तं वृद्धं मृत्पिण्डैः अताडयन्।",en:"One day King Śaryāta camped in that forest with his people. Their boys, playing, threw clods of earth at the old man.",hi:"एक दिन राजा शर्यात अपने लोगों के साथ उसी वन में ठहरे। उनके बच्चों ने खेल-खेल में उस बूढ़े पर मिट्टी के ढेले फेंके।"},
+  {sa:"ऋषिः क्रुद्धः अभवत्। शर्यातस्य जनेषु कलहः उदपद्यत — पिता पुत्रेण सह, भ्राता भ्रात्रा सह अयुध्यत।",en:"The sage grew angry. Quarrels broke out among Śaryāta's people: father fought with son, brother with brother.",hi:"ऋषि क्रोधित हो गए। शर्यात के लोगों में कलह फैल गया: पिता पुत्र से और भाई भाई से लड़ने लगे।"},
+  {sa:"राजा कारणं ज्ञात्वा ऋषिं प्रणम्य क्षमाम् अयाचत। ऋषेः सन्तोषाय सः स्वदुहितरं सुकन्यां तस्मै अददात्। सुकन्या श्रद्धया तस्य सेवाम् अकरोत्।",en:"The king found the cause, bowed before the sage and begged forgiveness. To make amends he gave him his daughter Sukanyā, who served the sage with devotion.",hi:"राजा ने कारण जाना, ऋषि को प्रणाम कर क्षमा माँगी। ऋषि को प्रसन्न करने के लिए उन्होंने अपनी पुत्री सुकन्या उन्हें सौंप दी। सुकन्या श्रद्धा से उनकी सेवा करने लगी।"},
+  {sa:"एकदा अश्विनौ नाम देववैद्यौ आगत्य ताम् अवदताम् — “जीर्णं पतिं त्यज, आवाम् अनुसर।” सुकन्या अवदत् — “यस्मै पित्रा दत्ता अस्मि, तं जीवन्तं न त्यक्ष्यामि।”",en:"One day the Aśvins, the physicians of the gods, came and said to her, “Leave your old husband and come with us.” Sukanyā said, “I will not leave, while he lives, the one my father gave me to.”",hi:"एक दिन देवताओं के वैद्य अश्विनीकुमार आए और बोले, “इस बूढ़े पति को छोड़ो, हमारे साथ चलो।” सुकन्या बोली, “पिता ने मुझे जिन्हें सौंपा है, उन्हें जीते-जी नहीं छोड़ूँगी।”"},
+  {sa:"सुकन्या अवदत् — “युवाम् अपि असम्पूर्णौ स्थः। मम पतिं युवानं कुरुतम्, ततः सः कारणं वक्ष्यति।” अश्विनौ तं ह्रदं प्रवेश्य युवानम् अकुरुताम्। च्यवनः च तौ यज्ञे भागं लब्धुं मार्गम् अदर्शयत्।",en:"Sukanyā added, “You two are not complete yourselves. Make my husband young, and he will tell you why.” The Aśvins took him into a pool and he came out young. Then Cyavana showed them how to win their share in the sacrifice.",hi:"सुकन्या ने कहा, “तुम दोनों भी अधूरे हो। मेरे पति को युवा बना दो, तब वे कारण बताएँगे।” अश्विनीकुमारों ने उन्हें एक सरोवर में स्नान कराकर युवा बना दिया। तब च्यवन ने उन्हें यज्ञ में भाग पाने का मार्ग बताया।"}],
+ quote:{ref:"Śatapatha Brāhmaṇa 4.1.5.9 (tr. J. Eggeling, 1885, public domain)",sa:"“To whom my father has given me, him will I not abandon, as long as he lives!”",en:"Sukanyā's reply to the Aśvins, in Eggeling's translation."},
+ think:{en:["The boys hurt someone without thinking. How did the king put it right?","Sukanyā kept her word when an easier path was offered. What helped her stay firm?"],
+        hi:["बच्चों ने बिना सोचे किसी को चोट पहुँचाई। राजा ने उसे कैसे सुधारा?","सरल रास्ता मिलने पर भी सुकन्या ने वचन निभाया। उसे दृढ़ रहने में किसने मदद की?"]}},
+{id:"s3",sa:"सयुग्वा रैक्वः",en:"Raikva the cart-man",hi:"गाड़ीवाले रैक्व",src:"Chāndogya Upaniṣad 4.1–2",
+ moral:{sa:"विद्या धनेन न क्रीयते",en:"Wisdom is not bought with wealth",hi:"ज्ञान धन से नहीं खरीदा जाता"},
+ scenes:[
+  {sa:"जानश्रुतिः नाम राजा अतीव दानशीलः आसीत्। सः सर्वत्र पान्थशालाः कारितवान्, यत्र सर्वे जनाः अन्नं भुञ्जीरन्।",en:"King Jānaśruti was very generous. He built rest-houses everywhere, so that all people could eat there.",hi:"जानश्रुति नाम के राजा बड़े दानी थे। उन्होंने हर जगह धर्मशालाएँ बनवाईं, ताकि सब लोग वहाँ भोजन कर सकें।"},
+  {sa:"एकस्यां रात्रौ द्वौ हंसौ आकाशे उड्डीयमानौ अवदताम्। एकः — “राज्ञः यशः ज्योतिः इव प्रसृतम्।” अपरः — “किम् एषः सयुग्वा रैक्वः इव महान्?”",en:"One night two swans flew overhead, talking. One said, “The king's fame shines like daylight.” The other said, “Is he as great as Raikva, the man with the cart?”",hi:"एक रात दो हंस आकाश में उड़ते हुए बात कर रहे थे। एक बोला, “राजा का यश प्रकाश की तरह फैला है।” दूसरा बोला, “क्या वह गाड़ीवाले रैक्व जितना महान है?”"},
+  {sa:"राजा प्रातः भृत्यं प्रेषितवान् — “रैक्वम् अन्विष्य आनय।” अन्ते भृत्यः शकटस्य अधः उपविष्टं स्वं गात्रं कण्डूयमानम् एकं पुरुषम् अपश्यत्। सः एव रैक्वः आसीत्।",en:"In the morning the king sent his attendant to find Raikva. At last the attendant found a man sitting under a cart, scratching himself. That was Raikva.",hi:"सुबह राजा ने सेवक को रैक्व को खोजने भेजा। अंत में सेवक को एक आदमी गाड़ी के नीचे बैठकर अपना शरीर खुजलाता हुआ मिला। वही रैक्व था।"},
+  {sa:"राजा गवां षट्शतानि, निष्कं, रथं च गृहीत्वा रैक्वम् उपागच्छत् — “मां विद्याम् उपदिश।” रैक्वः अवदत् — “एतानि तव एव भवन्तु।”",en:"The king came to Raikva with six hundred cows, a gold necklace and a chariot: “Teach me what you know.” Raikva said, “Keep them for yourself.”",hi:"राजा छह सौ गायें, सोने का हार और रथ लेकर रैक्व के पास आए: “मुझे अपना ज्ञान दीजिए।” रैक्व बोले, “ये सब अपने पास ही रखिए।”"},
+  {sa:"राजा पुनः आगच्छत्, अधिकं दानं च आनयत्, विनयेन च रैक्वस्य पुरतः अतिष्ठत्। ततः रैक्वः तस्मै विद्याम् उपादिशत्।",en:"The king came again with greater gifts and stood humbly before Raikva. Then Raikva taught him.",hi:"राजा फिर आए, और अधिक भेंट लाए, और विनय से रैक्व के सामने खड़े रहे। तब रैक्व ने उन्हें ज्ञान दिया।"},
+  {sa:"रैक्वः अवदत् — “यथा वायुः अग्निं सूर्यं चन्द्रम् अपः च स्वस्मिन् लीनान् करोति, तथा प्राणः वाचं चक्षुः श्रोत्रं मनः च।”",en:"Raikva said, “As the wind takes fire, sun, moon and water into itself, so breath takes in speech, sight, hearing and mind.”",hi:"रैक्व ने कहा, “जैसे वायु अग्नि, सूर्य, चन्द्रमा और जल को अपने में समा लेती है, वैसे ही प्राण वाणी, नेत्र, कान और मन को समा लेता है।”"}],
+ quote:{ref:"Chāndogya Upaniṣad 4.1.5",sa:"…सयुग्वानमिव रैक्वमात्थेति यो नु कथं सयुग्वा रैक्व इति",en:"“…you speak of him as if he were Raikva with the cart. Who is this Raikva with the cart?”"},
+ think:{en:["Why did the king first think gifts could buy him the teaching?","Who is a “Raikva” around you: an ordinary-looking person with real wisdom?"],
+        hi:["राजा ने पहले क्यों सोचा कि उपहारों से ज्ञान खरीदा जा सकता है?","तुम्हारे आसपास 'रैक्व' कौन है: साधारण दिखने वाला, पर सचमुच ज्ञानी व्यक्ति?"]}},
+{id:"s4",sa:"यक्षं देवाश्च",en:"The Yakṣa and the proud gods",hi:"यक्ष और अभिमानी देवता",src:"Kena Upaniṣad 3–4",
+ moral:{sa:"गर्वः पतति; अस्माकं बलं परस्मात् आगतम्",en:"Pride falls; our strength is borrowed",hi:"अभिमान गिरता है; हमारी शक्ति कहीं और से आती है"},
+ scenes:[
+  {sa:"एकदा ब्रह्म देवानां कृते विजयम् अलभत। किन्तु देवाः अचिन्तयन् — “अयं विजयः अस्माकम् एव, अयं महिमा अस्माकम् एव।”",en:"Once Brahman won a victory for the gods. But the gods thought, “This victory is ours alone; this glory is ours alone.”",hi:"एक बार ब्रह्म ने देवताओं के लिए विजय पाई। पर देवताओं ने सोचा, “यह विजय हमारी ही है, यह महिमा हमारी ही है।”"},
+  {sa:"तेषां गर्वं ज्ञात्वा ब्रह्म यक्षरूपेण तेषां पुरतः प्रादुरभवत्। देवाः न अजानन् — “किम् इदं यक्षम्?”",en:"Seeing their pride, Brahman appeared before them as a mysterious spirit, a Yakṣa. The gods did not know what it was.",hi:"उनका गर्व जानकर ब्रह्म यक्ष के रूप में उनके सामने प्रकट हुआ। देवता न जान सके कि यह यक्ष कौन है।"},
+  {sa:"अग्निः अगच्छत् — “अहं जातवेदाः, सर्वं दग्धुं शक्नोमि।” यक्षं तस्य पुरतः एकं तृणम् अस्थापयत् — “एतत् दह।” अग्निः सर्ववेगेन उपगतः, किन्तु तृणं दग्धुं न अशक्नोत्।",en:"Agni went: “I am Jātavedas; I can burn anything.” The Yakṣa set a single blade of grass before him: “Burn this.” Agni rushed at it with all his speed, but could not burn it.",hi:"अग्नि गए: “मैं जातवेदा हूँ, सब कुछ जला सकता हूँ।” यक्ष ने उनके सामने एक तिनका रखा: “इसे जलाओ।” अग्नि पूरे वेग से झपटे, पर तिनका न जला सके।"},
+  {sa:"वायुः अगच्छत् — “अहं मातरिश्वा, सर्वम् आदातुं शक्नोमि।” सः अपि तत् तृणम् आदातुं न अशक्नोत्।",en:"Vāyu went: “I am Mātariśvan; I can carry anything away.” He too could not lift that blade of grass.",hi:"वायु गए: “मैं मातरिश्वा हूँ, सब कुछ उड़ा ले जा सकता हूँ।” वे भी उस तिनके को न उड़ा सके।"},
+  {sa:"इन्द्रः अगच्छत्, किन्तु यक्षं तिरोऽभवत्। तस्मिन् एव आकाशे उमा हैमवती बहुशोभमाना प्रादुरभवत्।",en:"Indra went, but the Yakṣa vanished. In that same sky appeared Umā Haimavatī, shining in great beauty.",hi:"इन्द्र गए, पर यक्ष अदृश्य हो गया। उसी आकाश में अत्यन्त शोभायमान उमा हैमवती प्रकट हुईं।"},
+  {sa:"उमा अवदत् — “तत् ब्रह्म आसीत्। ब्रह्मणः विजये एव यूयं महिमानं प्राप्तवन्तः।” देवाः विनयम् अशिक्षन्त।",en:"Umā said, “That was Brahman. It is through Brahman's victory that you gained your glory.” The gods learned humility.",hi:"उमा बोलीं, “वह ब्रह्म था। ब्रह्म की विजय से ही तुम्हें महिमा मिली है।” देवताओं ने विनम्रता सीखी।"}],
+ quote:{ref:"Kena Upaniṣad 3.6",sa:"तस्मै तृणं निदधावेतद्दहेति।",en:"“He set a blade of grass before him: ‘Burn this.’”"},
+ think:{en:["Have you ever taken all the credit for something others helped you do?","Agni and Vāyu were truly powerful. Why could they not move one blade of grass?"],
+        hi:["क्या तुमने कभी ऐसे काम का पूरा श्रेय लिया जिसमें दूसरों ने भी मदद की थी?","अग्नि और वायु सचमुच शक्तिशाली थे। फिर वे एक तिनका भी क्यों न हिला सके?"]}},
+{id:"s5",sa:"द द द",en:"Da, Da, Da",hi:"द द द",src:"Bṛhadāraṇyaka Upaniṣad 5.2.1–3",
+ moral:{sa:"दाम्यत दत्त दयध्वम्",en:"Self-control, giving, compassion",hi:"संयम, दान, दया"},
+ scenes:[
+  {sa:"प्रजापतेः त्रयः पुत्राः आसन् — देवाः, मनुष्याः, असुराः च। ते पितुः समीपे ब्रह्मचर्येण अवसन्।",en:"Prajāpati had three kinds of children: gods, humans and asuras. They lived with their father as students.",hi:"प्रजापति की तीन संतानें थीं: देवता, मनुष्य और असुर। वे पिता के पास ब्रह्मचारी बनकर रहे।"},
+  {sa:"अध्ययनस्य अन्ते देवाः अवदन् — “उपदिशतु नः भवान्।” प्रजापतिः एकम् एव अक्षरम् अवदत् — “द”। देवाः अवदन् — “दाम्यत इति अवगच्छामः।”",en:"At the end of their studies the gods said, “Teach us.” Prajāpati spoke one syllable: “Da.” The gods said, “We understand: dāmyata, control yourselves.”",hi:"पढ़ाई पूरी होने पर देवताओं ने कहा, “हमें उपदेश दीजिए।” प्रजापति ने एक ही अक्षर कहा: “द”। देवता बोले, “हम समझ गए: दाम्यत, संयम रखो।”"},
+  {sa:"ततः मनुष्याः अपृच्छन्। तेभ्यः अपि सः “द” इति एव अवदत्। मनुष्याः अवदन् — “दत्त इति अवगच्छामः।”",en:"Then the humans asked. To them too he said only “Da.” The humans said, “We understand: datta, give.”",hi:"फिर मनुष्यों ने पूछा। उनसे भी उन्होंने केवल “द” कहा। मनुष्य बोले, “हम समझ गए: दत्त, दान करो।”"},
+  {sa:"ततः असुराः अपृच्छन्। तेभ्यः अपि “द” इति। असुराः अवदन् — “दयध्वम् इति अवगच्छामः।”",en:"Then the asuras asked, and again he said “Da.” The asuras said, “We understand: dayadhvam, be compassionate.”",hi:"फिर असुरों ने पूछा, और फिर “द”। असुर बोले, “हम समझ गए: दयध्वम्, दया करो।”"},
+  {sa:"प्रजापतिः सर्वान् अवदत् — “ओम्, सम्यग् अवगतम्।” एकम् एव अक्षरम्, किन्तु प्रत्येकः स्वस्य आवश्यकं पाठम् अशृणोत्।",en:"Prajāpati told each, “Yes, you have understood.” It was one syllable, yet each heard the lesson they most needed.",hi:"प्रजापति ने सबसे कहा, “हाँ, ठीक समझे।” अक्षर एक ही था, पर हर एक ने वही पाठ सुना जिसकी उसे सबसे अधिक आवश्यकता थी।"},
+  {sa:"अद्यापि मेघः गर्जति — “द द द!” दाम्यत, दत्त, दयध्वम्।",en:"Even today the thunder rumbles, “Da, da, da!”: control yourselves, give, be compassionate.",hi:"आज भी बादल गरजता है, “द द द!”: संयम रखो, दान करो, दया करो।"}],
+ quote:{ref:"Bṛhadāraṇyaka Upaniṣad 5.2.3",sa:"तदेतदेवैषा दैवी वागनुवदति स्तनयित्नुर्द द द इति दाम्यत दत्त दयध्वमिति।",en:"“This the divine voice, the thunder, repeats: Da, Da, Da: control yourselves, give, be compassionate.”"},
+ think:{en:["Which of the three “Da”s do you need most today, and why?","Why might the same word teach different people different things?"],
+        hi:["आज तुम्हें तीनों “द” में से किसकी सबसे अधिक आवश्यकता है, और क्यों?","एक ही शब्द अलग-अलग लोगों को अलग-अलग बातें क्यों सिखा सकता है?"]}},
+{id:"s6",sa:"रन्तिदेवः",en:"Rantideva",hi:"रन्तिदेव",src:"Bhāgavata Purāṇa 9.21.2–18",
+ moral:{sa:"सर्वभूतेषु करुणा",en:"Compassion before self, for everyone without distinction",hi:"अपने से पहले करुणा, सबके लिए, बिना भेदभाव"},
+ scenes:[
+  {sa:"रन्तिदेवः नाम राजा सर्वं धनं दीनेभ्यः दत्त्वा सकुटुम्बः निर्धनः अभवत्।",en:"King Rantideva gave all his wealth to the poor, until he and his family had nothing left.",hi:"रन्तिदेव नाम के राजा ने अपना सारा धन दीनों को दे दिया, और वे सपरिवार निर्धन हो गए।"},
+  {sa:"अष्टचत्वारिंशत् दिनानि जलम् अपि अपीत्वा ते क्षुधया तृषया च क्लिष्टाः आसन्। ततः एकस्मिन् प्रातः घृतं पायसं जलं च प्राप्तम्।",en:"For forty-eight days they had not even water to drink. Then one morning they received ghee, sweet rice and water.",hi:"अड़तालीस दिनों तक उन्हें पीने को जल भी नहीं मिला। फिर एक सुबह उन्हें घी, खीर और जल मिला।"},
+  {sa:"यदा सः भोक्तुम् आरभत, तदा एकः ब्राह्मणः अतिथिः आगतः। रन्तिदेवः सादरं तस्मै भागम् अददात्।",en:"Just as he began to eat, a brāhmaṇa guest arrived. Rantideva respectfully gave him a share.",hi:"जैसे ही वे भोजन करने लगे, एक ब्राह्मण अतिथि आ गए। रन्तिदेव ने आदर से उन्हें भाग दे दिया।"},
+  {sa:"ततः अन्यः क्षुधितः अतिथिः आगतः, ततः कश्चित् पुरुषः श्वभिः सह आगत्य अन्नम् अयाचत। रन्तिदेवः शेषम् अन्नं सर्वं तेभ्यः अददात्।",en:"Then another hungry guest came, and then a man with his dogs who begged for food. Rantideva gave them all the food that was left.",hi:"फिर एक और भूखा अतिथि आया, फिर एक आदमी अपने कुत्तों के साथ आकर भोजन माँगने लगा। रन्तिदेव ने बचा हुआ सारा भोजन उन्हें दे दिया।"},
+  {sa:"केवलं जलम् अवशिष्टम्। तदा समाजेन तिरस्कृतः कश्चित् दीनः तृषार्तः आगत्य जलम् अयाचत। रन्तिदेवः स्वयं तृषार्तः अपि सर्वं जलं तस्मै अददात्।",en:"Only the water remained. Then a poor, thirsty man whom society shunned came and asked for water. Though thirsty himself, Rantideva gave him all of it.",hi:"अब केवल जल बचा था। तभी समाज द्वारा ठुकराया हुआ एक दीन, प्यासा व्यक्ति आया और जल माँगा। स्वयं प्यासे होते हुए भी रन्तिदेव ने सारा जल उसे दे दिया।"},
+  {sa:"तदा ते अतिथयः स्वरूपं प्रकटितवन्तः — त्रिभुवनाधीशाः देवाः। रन्तिदेवः किमपि वरं न अयाचत, केवलं भगवति मनः न्यधात्।",en:"Then the guests revealed who they were: the lords of the three worlds. Rantideva asked for no boon; he simply turned his mind to the Lord.",hi:"तब अतिथियों ने अपना रूप प्रकट किया: वे तीनों लोकों के स्वामी देवता थे। रन्तिदेव ने कोई वर नहीं माँगा, बस अपना मन भगवान में लगा दिया।"}],
+ quote:{ref:"Bhāgavata Purāṇa 9.21.12",sa:"न कामयेऽहं गतिमीश्वरात् परामष्टर्द्धियुक्तामपुनर्भवं वा। आर्तिं प्रपद्येऽखिलदेहभाजामन्तःस्थितो येन भवन्त्यदुःखाः॥",en:"“I seek neither the highest state nor freedom from rebirth; I would take on the pain of all beings, so that they may be free of sorrow.”"},
+ think:{en:["What would you share if you had very little yourself?","Rantideva gave first to a respected guest, last to a man everyone shunned. Did he treat them differently?"],
+        hi:["यदि तुम्हारे पास बहुत थोड़ा हो, तो तुम क्या बाँटोगे?","रन्तिदेव ने पहले एक सम्मानित अतिथि को और अंत में सबके ठुकराए व्यक्ति को दिया। क्या उन्होंने दोनों में कोई भेद किया?"]}},
+{id:"s7",sa:"मदालसायाः उल्लापः",en:"Madālasā's lullaby",hi:"मदालसा की लोरी",src:"Mārkaṇḍeya Purāṇa 25",
+ moral:{sa:"माता प्रथमो गुरुः",en:"A mother is the first guru; what a child hears early shapes a life",hi:"माँ पहली गुरु है; बचपन में सुनी बातें जीवन गढ़ती हैं"},
+ scenes:[
+  {sa:"मदालसा नाम राज्ञी राज्ञः ऋतध्वजस्य पत्नी आसीत्। सा अतीव ज्ञानवती आसीत्।",en:"Queen Madālasā, wife of King Ṛtadhvaja, was deeply wise.",hi:"मदालसा नाम की रानी राजा ऋतध्वज की पत्नी थीं। वे अत्यन्त ज्ञानवती थीं।"},
+  {sa:"यदा तस्याः प्रथमः पुत्रः विक्रान्तः अरोदीत्, तदा सा तं दोलायां दोलयन्ती अगायत्।",en:"When her first son, Vikrānta, cried, she rocked his cradle and sang to him.",hi:"जब उनका पहला पुत्र विक्रान्त रोता, तब वे उसका पालना झुलाते हुए गातीं।"},
+  {sa:"“शुद्धोऽसि बुद्धोऽसि निरञ्जनोऽसि” — “वत्स, त्वं शुद्धः, ज्ञानरूपः, निर्मलः असि। किमर्थं रोदिषि?”",en:"“You are pure, you are awake, you are spotless. My child, why do you cry?”",hi:"“तुम शुद्ध हो, बुद्ध हो, निरंजन हो। वत्स, क्यों रोते हो?”"},
+  {sa:"एवं मातुः गीतैः तस्याः प्रथमाः त्रयः पुत्राः बाल्ये एव आत्मज्ञानं प्राप्य वैराग्यम् अगच्छन्।",en:"Through their mother's songs, her first three sons gained self-knowledge while still young and chose a life of renunciation.",hi:"माँ के गीतों से उनके पहले तीन पुत्रों ने बचपन में ही आत्मज्ञान पाया और वैराग्य का मार्ग चुना।"},
+  {sa:"चतुर्थः पुत्रः अलर्कः जातः। राजा अवदत् — “एषः राज्यं पालयतु।” तदा मदालसा तस्मै राजधर्मं प्रजापालनं च अगायत्।",en:"A fourth son, Alarka, was born. The king said, “Let this one rule the kingdom.” So Madālasā sang to him of a king's duty and care for the people.",hi:"चौथा पुत्र अलर्क जन्मा। राजा बोले, “यह राज्य सँभाले।” तब मदालसा ने उसे राजधर्म और प्रजापालन के गीत सुनाए।"},
+  {sa:"सा अलर्काय एकम् अङ्गुलीयकं दत्त्वा अवदत् — “महति सङ्कटे इदं पठ।” बहुवर्षेभ्यः अनन्तरं सङ्कटे सः तत् अपठत्, ततः परमं ज्ञानम् अलभत।",en:"She gave Alarka a ring and said, “Read what is in it when great trouble comes.” Years later, in trouble, he read it, and from it he found the highest wisdom.",hi:"उन्होंने अलर्क को एक अँगूठी देकर कहा, “बड़े संकट में इसे पढ़ना।” बरसों बाद संकट में उसने उसे पढ़ा, और उससे परम ज्ञान पाया।"}],
+ quote:{ref:"Mārkaṇḍeya Purāṇa 25",sa:"शुद्धोऽसि बुद्धोऽसि निरञ्जनोऽसि संसारमायापरिवर्जितोऽसि।",en:"“You are pure, awake, spotless, free of the world's illusion.”"},
+ think:{en:["What did you learn from your mother or grandmother that you still remember?","Madālasā taught two different paths to her sons. Why did she teach Alarka differently?"],
+        hi:["माँ या दादी-नानी से सीखी कौन-सी बात तुम्हें आज भी याद है?","मदालसा ने अपने पुत्रों को दो अलग मार्ग सिखाए। अलर्क को अलग क्यों सिखाया?"]}}
+];
+const LANGS=[["sa","संस्कृतम्"],["en","English"],["hi","हिन्दी"]];
+const $=id=>document.getElementById(id);
+let lang="sa";try{lang=localStorage.getItem("kl-story-lang")||"sa"}catch{}
+// one story a day: the same story for everyone on a given date
+const dayNo=Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5);
+const todayIdx=dayNo%STORIES.length;
+let S=STORIES[todayIdx],k=0,frames=[];
+const q=new URLSearchParams(location.search).get("s");if(q){const f=STORIES.find(x=>x.id===q);if(f)S=f;}
+
+function build(){
+  const isToday=S===STORIES[todayIdx];
+  $("today").textContent=isToday?"TODAY'S STORY · अद्यतनी कथा":"FROM THE STORY SHELF";
+  $("title").innerHTML=`${S.sa}<span>${lang==="hi"?S.hi:S.en}</span>`;
+  $("meta").innerHTML=`Source: <b>${S.src}</b> · ${S.scenes.length} scenes`;
+  document.title=`${S.sa} · कथालोकः`;
+  $("stage").querySelectorAll(".frame").forEach(f=>f.remove());
+  frames=S.scenes.map((_,i)=>{const d=document.createElement("div");d.className="frame"+(i%2?" b":"");
+    const im=document.createElement("img");im.alt=`${S.en}, scene ${i+1}`;im.decoding="async";im.dataset.src=`/stories-art/${S.id}-${i+1}.webp`;
+    d.appendChild(im);$("stage").insertBefore(d,$("num"));return d;});
+  $("dots").innerHTML=S.scenes.map((_,i)=>`<i data-i="${i}"></i>`).join("");
+  $("dots").querySelectorAll("i").forEach(d=>d.onclick=()=>go(+d.dataset.i));
+  k=0;show();shelf();
+}
+function load(i){const f=frames[i];if(!f)return;const im=f.querySelector("img");if(!im.src)im.src=im.dataset.src;}
+function show(){
+  load(k);load(k+1);
+  frames.forEach((f,i)=>f.classList.toggle("on",i===k));
+  $("dots").querySelectorAll("i").forEach((d,i)=>d.classList.toggle("on",i===k));
+  $("num").textContent=`${k+1} / ${S.scenes.length}`;
+  $("prev").disabled=k===0;$("next").disabled=k===S.scenes.length-1;
+  const t=$("text");t.classList.add("fade");
+  setTimeout(()=>{t.textContent=S.scenes[k][lang];t.className="text"+(lang==="sa"?" sa":"");},180);
+  ending();
+}
+function ending(){
+  const e=$("end");const last=k===S.scenes.length-1;e.classList.toggle("show",last);if(!last)return;
+  const th=S.think[lang==="hi"?"hi":"en"];
+  e.innerHTML=`<div class="box"><h3>MORAL · नीतिः</h3><div class="moral">${S.moral.sa}</div><div style="color:var(--muted)">${lang==="hi"?S.moral.hi:S.moral.en}</div></div>
+  <div class="box quote"><h3>FROM THE SOURCE · ${S.quote.ref}</h3><div class="sa">${S.quote.sa}</div><div class="tr">${S.quote.en}</div></div>
+  <div class="box"><h3>${lang==="hi"?"सोचिए · THINK ABOUT IT":"THINK ABOUT IT · चिन्तयत"}</h3><ul>${th.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+  <div class="again"><button class="btn gold" id="re">↺ Read again</button><a class="btn ghost" href="/">Play a game ▸</a></div>`;
+  $("re").onclick=()=>{k=0;show();window.scrollTo({top:0,behavior:"smooth"});};
+}
+function go(i){if(i<0||i>=S.scenes.length||i===k)return;k=i;show();}
+function shelf(){
+  $("shelf").innerHTML=STORIES.map(x=>`<a class="card${x===S?" cur":""}" href="?s=${x.id}" data-id="${x.id}"><img loading="lazy" src="/stories-art/${x.id}-1.webp" alt=""><div><b>${x.sa}</b><small>${x.en} · ${x.src}</small></div></a>`).join("");
+  $("shelf").querySelectorAll(".card").forEach(c=>c.onclick=e=>{e.preventDefault();S=STORIES.find(x=>x.id===c.dataset.id);history.replaceState(null,"","?s="+S.id);build();window.scrollTo({top:0,behavior:"smooth"});});
+}
+$("langs").innerHTML=LANGS.map(([c,n])=>`<button data-l="${c}" class="${c===lang?"on":""}">${n}</button>`).join("");
+$("langs").querySelectorAll("button").forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem("kl-story-lang",lang)}catch{}
+  $("langs").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$("title").innerHTML=`${S.sa}<span>${lang==="hi"?S.hi:S.en}</span>`;show();});
+$("prev").onclick=()=>go(k-1);$("next").onclick=()=>go(k+1);
+addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(k+1);if(e.key==="ArrowLeft")go(k-1);});
+let sx=null;$("stage").addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});
+$("stage").addEventListener("touchend",e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(k+(dx<0?1:-1));sx=null;});
+build();
+</script>
+</body>
+</html>
