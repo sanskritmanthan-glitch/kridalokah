@@ -17,6 +17,7 @@ const SMAudio = (() => {
   const hz = (deg, oct = 0) => SA * Math.pow(2, deg / 12 + oct);
   const KEHERWA = ["dha", "ge", "na", "ti", "na", "ka", "dhi", "na"];
   let ctx = null, master, music, fx, noiseBuf = null;
+  const MV = 1.5;            // music level (was .5: buried under the recordings)
   let musicOn = true;
   try { musicOn = localStorage.getItem("sm-music") !== "off"; } catch {}
   let on = true, playing = false, timer = null, next = 0, step = 0;
@@ -28,8 +29,11 @@ const SMAudio = (() => {
       const A = window.AudioContext || window.webkitAudioContext;
       if (!A) return false;
       ctx = new A();
-      master = ctx.createGain(); master.gain.value = on ? 1 : 0; master.connect(ctx.destination);
-      music = ctx.createGain(); music.gain.value = musicOn ? .5 : 0; music.connect(master);
+      master = ctx.createGain(); master.gain.value = on ? 1 : 0;
+      // a gentle limiter so louder music and recordings never distort on phone speakers
+      const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -10; lim.knee.value = 6; lim.ratio.value = 8; lim.attack.value = .003; lim.release.value = .2;
+      master.connect(lim); lim.connect(ctx.destination);
+      music = ctx.createGain(); music.gain.value = musicOn ? MV : 0; music.connect(master);
       fx = ctx.createGain(); fx.gain.value = .8; fx.connect(master);
       // A soft echo gives the music a hall-like space.
       const d = ctx.createDelay(); d.delayTime.value = .23;
@@ -152,7 +156,9 @@ const SMAudio = (() => {
     const now = performance.now();
     if (!force && now - lastVoice < 2200) return null;     // never chatter: at most one phrase every 2 s
     const l = VOICE[kind]; if (!l || !on) return null; const k = pick(l);
-    lastVoice = now; play(k, 1, delay); return k;
+    lastVoice = now; play(k, .9, delay);
+    if (musicOn && music) { const t = ctx.currentTime + delay; music.gain.setTargetAtTime(MV * .45, t, .05); music.gain.setTargetAtTime(MV, t + 1.1, .25); }
+    return k;
   }
   // A speech bubble beside a game character, showing the word it speaks.
   function bubble(el, text, good = true) {
@@ -208,7 +214,7 @@ const SMAudio = (() => {
   function stopAnnounce() { clearTimeout(annTimer); annTimer = null; }
   function setMusic(v) {
     musicOn = !!v; try { localStorage.setItem("sm-music", musicOn ? "on" : "off"); } catch {}
-    if (ctx) { music.gain.setTargetAtTime(musicOn ? .5 : 0, ctx.currentTime, .05); if (ambBus) ambBus.gain.setTargetAtTime(musicOn ? .55 : 0, ctx.currentTime, .05); }
+    if (ctx) { music.gain.setTargetAtTime(musicOn ? MV : 0, ctx.currentTime, .05); if (ambBus) ambBus.gain.setTargetAtTime(musicOn ? .55 : 0, ctx.currentTime, .05); }
   }
   return {
     isOn: () => on,

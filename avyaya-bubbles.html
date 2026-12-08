@@ -128,7 +128,7 @@ let AC=null;function tone(f,d,type='sine',v=.15){if(!SAVE.snd)return;try{AC=AC||
 const sPop=()=>{SMAudio.play('pop',.9);SMAudio.event('right',$('kf'),true)},sBad=()=>{SMAudio.play('splash',.6);SMAudio.event('wrong',$('kf'))},sWin=()=>{};
 /* ---------- helpers ---------- */
 function isTarget(it){if(!it.av)return false;const t=G.target;return t==='all'||it.k===t;}
-function taskHTML(){const t=G.target;if(t==='all')return `<img src="/avyaya-art/i-star.webp" alt=""><div>सर्वाणि अव्ययानि<small>pop every avyaya</small></div>`;
+function taskHTML(){const t=G.target;if(t==='all')return `<img src="/avyaya-art/i-star.webp" alt=""><div>सर्वाणि अव्ययानि<small>pop ${DN(G.lv.need)} avyayas · 3 mistakes end the round</small></div>`;
   return `<img src="/avyaya-art/bg${K[t].b}.webp" alt=""><div>${K[t].sa}<small>pop only ${K[t].en}</small></div>`;}
 function hearts(){$('hearts').innerHTML=[0,1,2].map(i=>`<img src="/avyaya-art/i-heart.webp" class="${i<G.lives?'':'off'}" alt="">`).join('');}
 function kf(p,ms){const k=$('kf');k.src='/avyaya-art/kf-'+p+'.webp';k.classList.toggle('hop',p==='cheer');clearTimeout(kf.t);if(ms)kf.t=setTimeout(()=>{k.src='/avyaya-art/kf-sit.webp';k.classList.remove('hop')},ms);}
@@ -207,7 +207,7 @@ function end(win){setTimeout(()=>window.SMAudio&&SMAudio.event(win?'win':'lose',
     <img class="res-kf" src="/avyaya-art/kf-${win||stars?'cheer':'sad'}.webp" alt="">
     <h2 style="text-align:center">${lv.endless?'अनन्तः तडागः':win?'साधु! Well popped!':'पुनः प्रयतस्व · Try again'}</h2>
     <div class="big">${DN(G.score)}</div><div class="stars">${'★'.repeat(stars)}<span style="opacity:.25">${'★'.repeat(3-stars)}</span></div>
-    ${lv.endless?`<p style="text-align:center">Best: <b>${DN(SAVE.best)}</b></p>`:''}
+    ${lv.endless?`<p style="text-align:center">Best: <b>${DN(SAVE.best)}</b></p>`:''}${!win&&!lv.endless?`<p style="text-align:center">Three wrong bubbles end the round. To pass, pop <b>${DN(lv.need)}</b> correct bubbles before your third mistake. Score does not decide it.</p>`:''}
     ${seen.length?`<p><b>Look again at these:</b></p><ul class="list">${seen.map(x=>`<li><b>${x.w}</b> · ${x.av?K[x.k].en.replace(/s$/,'')+' avyaya, '+x.e:x.e}</li>`).join('')}</ul>`:''}
     <div class="btns"><button class="btn" data-a="menu">Levels</button><button class="btn" data-a="again">Again</button>${win&&LV[i+1]?`<button class="btn pri" data-a="next">Next level →</button>`:''}</div></div></div>`;
   ov.classList.remove('hide');
