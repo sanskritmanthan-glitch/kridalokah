@@ -150,6 +150,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:url(/airport
 .card .hero~.cl{background:#0009;border-radius:50%;width:30px;height:30px;line-height:28px;top:8px;color:#fff}
 </style>
 <link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0b0d26"><link rel="apple-touch-icon" href="/app/apple-touch-icon.png"><script src="/shared/music.js"></script>
+<script src="/shared/coach.js"></script>
 <script defer src="/shared/app.js"></script>
 <script defer src="/shared/notice.js"></script>
 </head>
@@ -305,6 +306,16 @@ function tick(ts){if(!G||!G.running){raf=0;return}const dt=Math.min(.1,(ts-last)
  if(G.time<=0){G.time=0;endGame();return}
  render();raf=requestAnimationFrame(tick)}
 function start(){if(G.over)newGame();G.running=true;document.body.classList.add('playing');last=performance.now();if(!raf)raf=requestAnimationFrame(tick)}
+{const _st=start;start=function(){_st.apply(this,arguments);if(L===0&&true&&window.Coach)setTimeout(()=>{if(G&&G.running)Coach.once('dhatu-carousel',()=>[
+ {el:'#pax',text:'Each waiting passenger holds a tag with a <b>root (dhātu)</b>.'},
+ {el:'#hall',text:'Bags circle on the belt, each carrying a <b>verb form</b>. <b>Tap a bag</b>…'},
+ {el:'#pax',text:'…then <b>tap the passenger</b> whose root made that form (<span class="kc-sa">पश्यति → दृश्</span>). You can also tap the passenger first.'},
+ {el:'#hall',noHand:1,text:'Bags nobody claims for 3 rounds go to Lost & Found. Score <b>'+LV[L].tg[0]+'</b> before time runs out for your first star.'}],{pause,resume:()=>{if(!G||G.over)return;G.running=true;document.body.classList.add('playing');last=performance.now();if(!raf)raf=requestAnimationFrame(tick)}})},900)};window.__coachTr=()=>Coach.run([
+ {el:'#pax',text:'Each waiting passenger holds a tag with a <b>root (dhātu)</b>.'},
+ {el:'#hall',text:'Bags circle on the belt, each carrying a <b>verb form</b>. <b>Tap a bag</b>…'},
+ {el:'#pax',text:'…then <b>tap the passenger</b> whose root made that form (<span class="kc-sa">पश्यति → दृश्</span>). You can also tap the passenger first.'},
+ {el:'#hall',noHand:1,text:'Bags nobody claims for 3 rounds go to Lost & Found. Score <b>'+LV[L].tg[0]+'</b> before time runs out for your first star.'}],{pause,resume:()=>{if(!G||G.over)return;G.running=true;document.body.classList.add('playing');last=performance.now();if(!raf)raf=requestAnimationFrame(tick)}});}
+
 function pause(){if(G)G.running=false;document.body.classList.remove('playing')}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&G.running){pause();modal(`<h2>विरामः · Paused</h2><div class="btns"><button class="btn pri" data-x="start">▶ Resume</button></div>`)}});
 // ---- render

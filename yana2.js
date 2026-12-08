@@ -173,6 +173,24 @@ function tick(ts){if(!G||!G.running){raf=0;return}const dt=Math.min(.1,(ts-last)
  if(!tick.n||ts-tick.n>200){tick.n=ts;render()}
  raf=requestAnimationFrame(tick)}
 function start(){if(G.over)newGame();G.running=true;G.started=true;document.body.classList.add('playing');last=performance.now();nextDesk();if(!raf)raf=requestAnimationFrame(tick);render();renderKeys()}
+{const _st=start;start=function(){_st.apply(this,arguments);if(L===0&&true&&window.Coach)setTimeout(()=>{if(G&&G.running)Coach.once((CFG.kind==='bus'?'bus-stand':'car-park'),()=>(CFG.kind==='bus'?[
+ {el:'#tk',text:'A passenger shows a <b>ticket</b>: a word joined by <b>sandhi</b> (later, its two parts).'},
+ {el:'#brows',text:'The board: each bay\'s bus runs on <b>one sandhi rule</b>. Work out which rule made this word.'},
+ {el:'#keys',text:'<b>Press that bay\'s number</b> (or tap the board row or the bus). The passenger walks to the bus.'},
+ {el:'#keys',noHand:1,text:'Score <b>'+LV[L].tg[0]+'</b> before time runs out to earn your first star and open the next level.'}]:[
+ {el:'#tk',text:'A car arrives. <b>Read its number plate</b>: a <b>compound word (samāsa)</b>.'},
+ {el:'#brows',text:'Each parking zone takes <b>one type of samāsa</b>. Work out which type this compound is.'},
+ {el:'#keys',text:'<b>Press that zone\'s number</b> (or tap the board row or the zone) to park the car.'},
+ {el:'#keys',noHand:1,text:'Score <b>'+LV[L].tg[0]+'</b> before time runs out to earn your first star and open the next level.'}]),{pause,resume:()=>{if(!G||G.over)return;G.running=true;document.body.classList.add('playing');last=performance.now();if(!raf)raf=requestAnimationFrame(tick)}})},900)};window.__coachTr=()=>Coach.run((CFG.kind==='bus'?[
+ {el:'#tk',text:'A passenger shows a <b>ticket</b>: a word joined by <b>sandhi</b> (later, its two parts).'},
+ {el:'#brows',text:'The board: each bay\'s bus runs on <b>one sandhi rule</b>. Work out which rule made this word.'},
+ {el:'#keys',text:'<b>Press that bay\'s number</b> (or tap the board row or the bus). The passenger walks to the bus.'},
+ {el:'#keys',noHand:1,text:'Score <b>'+LV[L].tg[0]+'</b> before time runs out to earn your first star and open the next level.'}]:[
+ {el:'#tk',text:'A car arrives. <b>Read its number plate</b>: a <b>compound word (samāsa)</b>.'},
+ {el:'#brows',text:'Each parking zone takes <b>one type of samāsa</b>. Work out which type this compound is.'},
+ {el:'#keys',text:'<b>Press that zone\'s number</b> (or tap the board row or the zone) to park the car.'},
+ {el:'#keys',noHand:1,text:'Score <b>'+LV[L].tg[0]+'</b> before time runs out to earn your first star and open the next level.'}]),{pause,resume:()=>{if(!G||G.over)return;G.running=true;document.body.classList.add('playing');last=performance.now();if(!raf)raf=requestAnimationFrame(tick)}});}
+
 function pause(){if(G)G.running=false;document.body.classList.remove('playing')}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&G.running){pause();modal(`<h2>विरामः · Paused</h2><div class="btns"><button class="btn pri" data-x="start">▶ Resume</button></div>`)}});
 
@@ -232,6 +250,6 @@ $('vc').onclick=()=>{sv.voice=sv.voice===0?1:0;save();$('vc').style.opacity=sv.v
 document.addEventListener('keydown',e=>{if(!G||!G.running)return;const k=e.key.toUpperCase();if(/^[1-9]$/.test(k)){const i=+k-1;if(i<G.nb)issue(i)}else if(k==='N'||k==='0')noVeh();else if(k==='H')hint();else if(k==='ESCAPE'){pause();modal(`<h2>विरामः · Paused</h2><div class="btns"><button class="btn pri" data-x="start">▶ Resume</button></div>`)}});
 window.addEventListener('resize',()=>{if(G&&!G.running)buildScene()});
 if(L>0&&!unlocked(L))L=0;
-levels();newGame();if(sv.seen)intro();else{sv.seen=1;save();help()}
+levels();newGame();sv.seen=1;save();intro()
 if(/[?&]debug/.test(location.search))window.__Y2={get G(){return G},get sv(){return sv},LV,issue,noVeh,targets,newGame,start,setL(i){L=i;newGame()}};
 })();

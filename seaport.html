@@ -432,6 +432,7 @@ body.night:before{opacity:.06}
 .hero{margin:-16px -16px 10px;height:118px;border-radius:18px 18px 0 0;background:url(seaport-art/title.webp) center 62%/cover;box-shadow:inset 0 -30px 30px -10px var(--card)}
 </style>
 <link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0b0d26"><link rel="apple-touch-icon" href="/app/apple-touch-icon.png"><script src="/shared/music.js"></script>
+<script src="/shared/coach.js"></script>
 <script defer src="/shared/app.js"></script>
 <script defer src="/shared/notice.js"></script>
 </head>
@@ -861,6 +862,16 @@ function tick(ts){if(!G||!G.running){raf=0;return}const dt=Math.min(.1,(ts-last)
  if(!tick.n||ts-tick.n>200){tick.n=ts;render();renderKeys()}
  raf=requestAnimationFrame(tick)}
 function start(){if(G.over)newGame();G.running=true;G.started=true;document.body.classList.add('playing');last=performance.now();if(!raf)raf=requestAnimationFrame(tick);render();renderKeys()}
+{const _st=start;start=function(){_st.apply(this,arguments);if(L===0&&(typeof SPECIAL==='undefined'||!SPECIAL)&&window.Coach)setTimeout(()=>{if(G&&G.running)Coach.once('seaport',()=>[
+ {el:'#tks',text:'A container is at the gate. <b>Read its label</b>: it is a <b>noun form</b>.'},
+ {el:'#brows',text:'The sailings board: each ship takes one <b>stem + vibhakti</b>. Find the ship this form belongs to and <b>press its berth number</b> on the keypad (or tap its row).'},
+ {el:'#seats',text:'Then choose its <b>slot</b> on the stowage plan, by the form\'s <b>vacana</b> (एक, द्वि, बहु).'},
+ {el:'#keys',text:'You can do both on this keypad. Stuck? <b>💡 संकेतः</b> gives a hint. Score <b>'+LV[L].tg[0]+'</b> in 5 minutes to earn your first star and open the next level.'}],{pause,resume:()=>{if(!G||G.over)return;G.running=true;document.body.classList.add('playing');last=performance.now();if(!raf)raf=requestAnimationFrame(tick)}})},900)};window.__coachTr=()=>Coach.run([
+ {el:'#tks',text:'A container is at the gate. <b>Read its label</b>: it is a <b>noun form</b>.'},
+ {el:'#brows',text:'The sailings board: each ship takes one <b>stem + vibhakti</b>. Find the ship this form belongs to and <b>press its berth number</b> on the keypad (or tap its row).'},
+ {el:'#seats',text:'Then choose its <b>slot</b> on the stowage plan, by the form\'s <b>vacana</b> (एक, द्वि, बहु).'},
+ {el:'#keys',text:'You can do both on this keypad. Stuck? <b>💡 संकेतः</b> gives a hint. Score <b>'+LV[L].tg[0]+'</b> in 5 minutes to earn your first star and open the next level.'}],{pause,resume:()=>{if(!G||G.over)return;G.running=true;document.body.classList.add('playing');last=performance.now();if(!raf)raf=requestAnimationFrame(tick)}});}
+
 function pause(){if(G)G.running=false;document.body.classList.remove('playing')}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&G.running){pause();openPause()}});
 
