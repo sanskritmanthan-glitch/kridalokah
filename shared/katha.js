@@ -9,9 +9,12 @@ window.KATHA={
     {id:"s4",h:"देवकथाः · When the gods learned",sa:"यक्षं देवाश्च",en:"The Yakṣa and the proud gods",src:"Kena Upaniṣad 3–4",moral:"Pride falls; our strength is borrowed"},
     {id:"s5",h:"देवकथाः · When the gods learned",sa:"द द द",en:"Da, Da, Da",src:"Bṛhadāraṇyaka Upaniṣad 5.2",moral:"Self-control, giving, compassion"},
     {id:"s6",h:"राजर्षयः · Kings of dharma",sa:"रन्तिदेवः",en:"Rantideva",src:"Bhāgavata Purāṇa 9.21",moral:"Compassion for everyone, without distinction"},
-    {id:"s7",h:"ब्रह्मवादिन्यः · Women seers",sa:"मदालसायाः उल्लापः",en:"Madālasā's lullaby",src:"Mārkaṇḍeya Purāṇa 25–37",moral:"A mother is the first guru"}
+    {id:"s7",h:"ब्रह्मवादिन्यः · Women seers",sa:"मदालसायाः उल्लापः",en:"Madālasā's lullaby",src:"Mārkaṇḍeya Purāṇa 25–37",moral:"A mother is the first guru"},
+    {id:"s10",h:"बालाः · Brave children",sa:"नचिकेताः",en:"Naciketas",src:"Kaṭha Upaniṣad 1",moral:"Choose the good over the merely pleasant"},
+    {id:"s11",h:"भक्ताः · Devotees",sa:"गजेन्द्रमोक्षः",en:"Gajendra, the elephant king",src:"Bhāgavata Purāṇa 8.2–4",moral:"When our own strength fails, surrender finds help"},
+    {id:"s12",h:"दानवीराः · Givers and sacrifice",sa:"दधीचिः",en:"Dadhīci",src:"Bhāgavata Purāṇa 6.9–10",moral:"The greatest gift is to give oneself for all"}
   ],
-  hidden:["s1","s4","s5"],
+  hidden:[],
   dayIndex(){const n=new Date(),a=new Date(n.getFullYear(),n.getMonth(),n.getDate()),[y,m,d]=this.start,b=new Date(y,m-1,d);
     return Math.round((a-b)/864e5);},
   started(){return this.dayIndex()>=0},

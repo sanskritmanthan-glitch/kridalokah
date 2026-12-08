@@ -72,7 +72,8 @@ window.KATHA_HEADS=[
   {n:"Ekalavya",s:"Mahābhārata, Ādi-parva 123 · Vyāsa",t:"A clay teacher in the forest, and a thumb given as the fee."},
   {n:"Karṇa and Paraśurāma",s:"Mahābhārata, Śānti-parva 2–3 · Vyāsa",t:"An insect bored into his thigh and he didn't move."}]},
  {k:"bala",sa:"बालाः",en:"Brave children",g:"बा",c:["#ffd0a0","#d9672b"],items:[
-  {n:"Naciketas",s:"Kaṭha Upaniṣad 1 · Śruti",t:"A boy at Death's door, and Death kept him waiting three days."},
+  {n:"Naciketas",s:"Kaṭha Upaniṣad 1 · Śruti",t:"A boy at Death's door, and Death kept him waiting three days.",id:"s10"},
+  
   {n:"Dhruva",s:"Viṣṇu Purāṇa 1.11–12 · Parāśara (trad.)",t:"Pushed off his father's lap, he became the star that never moves."},
   {n:"Prahlāda",s:"Viṣṇu Purāṇa 1.16–20 · Parāśara (trad.)",t:"Fire, poison and elephants could not move one small boy."},
   {n:"Aṣṭāvakra",s:"Mahābhārata, Vana-parva 132–134 · Vyāsa",t:"Mocked for his eight bends, a boy walked into the king's debate hall."},
@@ -80,7 +81,8 @@ window.KATHA_HEADS=[
   {n:"Upamanyu, son of Vyāghrapāda",s:"Mahābhārata, Anuśāsana-parva 14 · Vyāsa",t:"A poor boy asked his mother for milk and went to Śiva for it."},
   {n:"Mārkaṇḍeya the boy",s:"Purāṇic tradition (Śiva and Padma Purāṇas)",t:"Destined to die at sixteen, he held on, and Death could not take him."}]},
  {k:"bhakta",sa:"भक्ताः",en:"Devotees",g:"भ",c:["#c9b8ff","#6a4bc4"],items:[
-  {n:"Gajendra",s:"Bhāgavata Purāṇa 8.2–4 · Vyāsa (trad.)",t:"A crocodile held the king of elephants for a thousand years."},
+  {n:"Gajendra",s:"Bhāgavata Purāṇa 8.2–4 · Vyāsa (trad.)",t:"A crocodile held the king of elephants for a thousand years.",id:"s11"},
+  
   {n:"Ambarīṣa",s:"Bhāgavata Purāṇa 9.4–5 · Vyāsa (trad.)",t:"The angriest sage alive met a king's quiet patience, and had to run."},
   {n:"Sudāmā",s:"Bhāgavata Purāṇa 10.80–81 · Vyāsa (trad.)",t:"He brought a handful of flattened rice and was too shy to give it."},
   {n:"Śabarī",s:"Rāmāyaṇa, Araṇya-kāṇḍa 74 · Vālmīki",t:"She tasted every fruit before offering it."},
@@ -89,8 +91,9 @@ window.KATHA_HEADS=[
   {n:"Vibhīṣaṇa",s:"Rāmāyaṇa, Yuddha-kāṇḍa 11–18 · Vālmīki",t:"He left his brother's side and asked the enemy for refuge."},
   {n:"Vidura's welcome",s:"Mahābhārata, Udyoga-parva 89 · Vyāsa",t:"Kṛṣṇa passed by the palaces and stayed at Vidura's house."}]},
  {k:"dana",sa:"दानवीराः",en:"Givers and sacrifice",g:"दा",c:["#9ff0e0","#1f8f86"],items:[
+  {n:"Dadhīci",s:"Mahābhārata, Vana-parva 98; Bhāgavata 6.9–10 · Vyāsa",t:"The gods needed his bones to make a weapon.",id:"s12"},
   {n:"Śibi",s:"Mahābhārata, Vana-parva 131 · Vyāsa",t:"A hawk, a dove, and a king who weighed his own flesh."},
-  {n:"Dadhīci",s:"Mahābhārata, Vana-parva 98; Bhāgavata 6.9–10 · Vyāsa",t:"The gods needed his bones to make a weapon."},
+  
   {n:"Karṇa's armour",s:"Mahābhārata, Vana-parva 284–294 · Vyāsa",t:"He cut off the armour he was born with, for a beggar he knew was Indra."},
   {n:"Bali and Vāmana",s:"Bhāgavata Purāṇa 8.18–22 · Vyāsa (trad.)",t:"A dwarf asked for three steps of land."},
   {n:"Jīmūtavāhana",s:"Kathāsaritsāgara · Somadeva; Nāgānanda · Harṣa",t:"He lay on the serpent's rock in place of a stranger."},

@@ -192,7 +192,7 @@ footer.kf{margin-top:34px;border-top:1px solid var(--line);font-size:13px;color:
     <div class="dots" id="kdots"></div>
   </section>
 </div>
-<script src="/shared/katha.js?v=20261208b"></script>
+<script src="/shared/katha.js?v=20261208d"></script>
 
 
 <main class="wrap">
@@ -416,7 +416,7 @@ function tabs(){
 hero();stories();
 function stories(){
   const s=$("kslides"),d=$("kdots");if(!s||!window.KATHA)return;
-  const L=KATHA.shown?KATHA.shown():KATHA.list.filter(x=>!["s1","s4","s5"].includes(x.id)),t=L.includes(KATHA.today())?KATHA.today():L[0],k=L.indexOf(t),order=L.slice(k).concat(L.slice(0,k));let c=0,tm=0;
+  const L=KATHA.shown?KATHA.shown():KATHA.list,t=L.includes(KATHA.today())?KATHA.today():L[0],k=L.indexOf(t),order=L.slice(k).concat(L.slice(0,k));let c=0,tm=0;
   const cap=i=>{const x=order[i],today=i===0&&KATHA.started();
     $("kkick").textContent=(x.h||"Kathālokaḥ")+" · "+x.src;
     $("ktitle").innerHTML=`${x.sa}<span>${x.en}</span>`;$("kread").href="/stories?s="+x.id;};
