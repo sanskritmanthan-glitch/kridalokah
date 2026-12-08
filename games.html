@@ -132,7 +132,7 @@ footer.kf{margin-top:34px;border-top:1px solid var(--line);font-size:13px;color:
 <body>
 <header class="top"><div class="in">
   <a class="logo" href="/"><i>क्री</i><span><b>क्रीडालोकः</b><small>KRĪḌĀLOKAḤ · THE WORLD OF PLAY</small></span></a>
-  <a class="logo s" href="/stories" title="Kathālokaḥ · one story a day"><i>कथा</i><span><b>कथालोकः</b><small>KATHĀLOKAḤ · STORIES</small></span></a>
+  <a class="logo s" href="/stories" title="Kathālokaḥ · stories"><i>कथा</i><span><b>कथालोकः</b><small>KATHĀLOKAḤ · STORIES</small></span></a>
 </div></header>
 
 <section class="hero" aria-label="Featured games">
@@ -140,12 +140,6 @@ footer.kf{margin-top:34px;border-top:1px solid var(--line);font-size:13px;color:
   <div class="dots" id="dots"></div>
 </section>
 
-<script>
-(function(){try{const s=KATHA.today(),$=id=>document.getElementById(id);
-  $("kKick").textContent=KATHA.started()?"TODAY'S STORY · अद्यतनी कथा":"NEW · 7 STORIES · A NEW ONE DAILY FROM TOMORROW";
-  $("kTitle").textContent=s.sa;$("kSub").textContent=s.en+" · "+s.src;$("kMoral").textContent="✦ "+s.moral;
-  $("kImg").src="/stories-art/"+s.id+"-1.webp";$("kathaBanner").href=KATHA.started()?"/stories":"/stories?s="+s.id;}catch(e){}})();
-</script>
 
 <main class="wrap">
   <section id="continue-sec" class="hide">

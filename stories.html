@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>कथालोकः · Kathālokaḥ · one story a day</title>
-<meta name="description" content="Kathālokaḥ: one lesser-known story a day from the Vedas, Upaniṣads and Purāṇas, told in pictures, in Sanskrit, English and Hindi.">
+<title>कथालोकः · Kathālokaḥ · stories from the Vedas and Purāṇas</title>
+<meta name="description" content="Kathālokaḥ: lesser-known stories from the Vedas, Upaniṣads, Purāṇas and epics, told in pictures, in Sanskrit, English and Hindi: sages, women seers, kings, heroes, students, children, devotees and givers.">
 <meta name="theme-color" content="#1a0f12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;800&family=Noto+Serif+Devanagari:wght@600;800&display=swap" rel="stylesheet">
-<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/app/apple-touch-icon.png"><script defer src="/shared/app.js"></script><script src="/shared/katha.js"></script>
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/app/apple-touch-icon.png"><script defer src="/shared/app.js"></script><script src="/shared/katha.js"></script><script src="/shared/katha-heads.js"></script>
 <style>
 :root{--bg:#160d10;--card:#24151a;--ink:#fbf2e6;--muted:#c9b59e;--line:#4a2e30;--gold:#ffc93c;--saffron:#ff9f45}
 *{box-sizing:border-box}
@@ -76,16 +76,57 @@ h2.sec small{font-family:"Noto Sans Devanagari";font-size:11px;letter-spacing:2p
 .card.cur{outline:2px solid var(--gold)}
 footer{max-width:1080px;margin:30px auto 0;padding:18px 16px 40px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center}
 @media (max-width:600px){.nav{width:38px;height:38px;font-size:20px}.top .in{padding:8px 12px}.logo small{display:none}}
+/* library: main banner + 3x3 heads */
+.intro{text-align:center;margin:14px auto 6px;max-width:760px}
+.intro .dv{font-family:"Noto Serif Devanagari";font-size:clamp(20px,2.6vw,27px);font-weight:800;color:#ffe3b8}
+.intro p{color:var(--muted);margin:4px 0 0;font-size:15px}
+.mb{margin-top:16px}
+.kcap{display:flex;align-items:center;gap:14px;background:linear-gradient(100deg,#3a1418,#5a1d22 55%,#2a1012);border:1px solid #ffb36b33;border-bottom:0;border-radius:20px 20px 0 0;padding:12px 18px}
+.kcap .kc{flex:1 1 auto;min-width:0}.kcap .btn{flex:0 0 auto;white-space:nowrap}.kcap .kk{font-size:11.5px;letter-spacing:.16em;color:#ffb36b;font-weight:800;text-transform:uppercase}
+.kcap h3{margin:1px 0 0;font-family:"Noto Serif Devanagari";font-size:clamp(21px,2.8vw,28px);line-height:1.2}
+.kcap h3 span{font-family:"Noto Sans Devanagari";font-size:.55em;font-weight:600;color:#f0dcc6;margin-left:10px}
+.mslides{position:relative;aspect-ratio:16/7;min-height:260px;border-radius:0 0 20px 20px;overflow:hidden;border:1px solid #ffb36b33;border-top:0;background:#1a0d10}
+.ms{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;display:block}
+.ms.on{opacity:1}
+.ms .bg{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(22px) brightness(.55)}
+.ms .fg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1}
+.mdots{position:absolute;left:0;right:0;bottom:8px;z-index:3;display:flex;justify-content:center;gap:6px}
+.mdots i{width:8px;height:8px;border-radius:50%;background:#fff7;cursor:pointer}.mdots i.on{background:var(--gold);width:22px;border-radius:5px}
+.heads{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+.hd{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;min-height:236px}
+.hd .hh{display:flex;align-items:center;gap:12px;padding:10px 14px;color:#2a0d0d;min-height:78px}
+.hd .hh i{flex:0 0 auto;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-family:"Noto Serif Devanagari";font-weight:800;font-size:20px;background:#fff6;box-shadow:inset 0 0 0 1px #fff8}
+.hd .hh b{display:block;font-family:"Noto Serif Devanagari";font-size:20px;line-height:1.15}
+.hd .hh small{display:block;font-size:12px;font-weight:700;opacity:.85}
+.hd .hh em{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:800;background:#0002;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.hd .tk{position:relative;flex:1;overflow:hidden}
+.hd .ti{position:absolute;inset:0;padding:12px 16px;opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s;display:flex;flex-direction:column;justify-content:center;text-decoration:none;color:var(--ink)}
+.hd .ti.on{opacity:1;transform:none}.hd .ti.out{opacity:0;transform:translateY(-16px)}
+.hd .ti b{font-size:17px}.hd .ti span{color:var(--muted);font-size:14px;margin-top:3px;line-height:1.45}
+.hd .ti u{text-decoration:none;align-self:flex-start;margin-top:8px;font-size:11.5px;font-weight:800;letter-spacing:.08em;border-radius:999px;padding:3px 10px;border:1px solid var(--line);color:var(--muted)}
+.hd .ti.ready u{background:var(--gold);color:#2a1606;border-color:var(--gold)}
+.hd .pg{display:flex;gap:4px;padding:0 16px 12px}.hd .pg i{flex:1;height:3px;border-radius:2px;background:#ffffff1c}.hd .pg i.on{background:var(--saffron)}
+@media (max-width:900px){.heads{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.heads{grid-template-columns:1fr}.mslides{aspect-ratio:16/9;min-height:0}.kcap h3 span{display:block;margin:2px 0 0}}
+#reader[hidden],#lib .mb[hidden]{display:none}
 </style>
 </head>
 <body>
 <header class="top"><div class="in">
   <a class="logo k" href="/" title="Krīḍālokaḥ · games"><i>क्री</i><span><b>क्रीडालोकः</b><small>GAMES</small></span></a>
-  <a class="logo s" href="/stories"><span style="text-align:right"><b>कथालोकः</b><small>KATHĀLOKAḤ · ONE STORY A DAY</small></span><i>कथा</i></a>
+  <a class="logo s" href="/stories"><span style="text-align:right"><b>कथालोकः</b><small>KATHĀLOKAḤ · STORIES OF BHĀRATA</small></span><i>कथा</i></a>
 </div></header>
 
 <main class="wrap">
-  <div class="today" id="today">TODAY'S STORY</div>
+ <section id="lib">
+  <div class="intro" id="intro"><div class="dv">कथा संस्कृतेः हृदयम्।</div><p>Stories are the heart and art of India's heritage. Told by grandparents to children, they carry our culture from one generation to the next. Lesser-known stories from the Vedas, Upaniṣads, Purāṇas and epics, in Sanskrit, English and Hindi.</p></div>
+  <div class="mb" id="mb"><div class="kcap"><div class="kc"><div class="kk" id="mkick"></div><h3 id="mtitle"></h3></div><a class="btn gold" id="mread" href="#">Read ▸</a></div>
+   <div class="mslides" id="mslides"><div class="mdots" id="mdots"></div></div></div>
+  <h2 class="sec">कथाविभागाः <small>THE STORY HEADS · MORE ARE BEING PAINTED</small></h2>
+  <div class="heads" id="heads"></div>
+ </section>
+ <section id="reader" hidden>
+  <div class="today" id="today"></div>
   <h1 id="title"></h1>
   <div class="meta" id="meta"></div>
   <div class="langs" id="langs"></div>
@@ -98,7 +139,8 @@ footer{max-width:1080px;margin:30px auto 0;padding:18px 16px 40px;border-top:1px
   <div class="text" id="text"></div>
   <div class="end" id="end"></div>
 
-  <h2 class="sec">कथाः <small>ALL STORIES</small></h2>
+ </section>
+  <h2 class="sec">पठनीयाः <small>READY TO READ</small></h2>
   <div class="shelf" id="shelf"></div>
 </main>
 
@@ -194,14 +236,12 @@ const STORIES=[
 const LANGS=[["sa","संस्कृतम्"],["en","English"],["hi","हिन्दी"]];
 const $=id=>document.getElementById(id);
 let lang="sa";try{lang=localStorage.getItem("kl-story-lang")||"sa"}catch{}
-// one story a day: the same story for everyone on a given date
-const todayIdx=Math.max(0,STORIES.findIndex(x=>x.id===KATHA.today().id));
-let S=STORIES[todayIdx],k=0,frames=[];
-const q=new URLSearchParams(location.search).get("s");if(q){const f=STORIES.find(x=>x.id===q);if(f)S=f;}
+let S=STORIES[0],k=0,frames=[];
+const q=new URLSearchParams(location.search).get("s");const QS=q&&STORIES.find(x=>x.id===q);if(QS)S=QS;
+const headOf=id=>{const m=(KATHA.list||[]).find(x=>x.id===id);return m&&m.h?m.h:"कथालोकः · Kathālokaḥ"};
 
 function build(){
-  const isToday=S===STORIES[todayIdx];
-  $("today").textContent=!isToday?"FROM THE STORY SHELF":KATHA.started()?"TODAY'S STORY · अद्यतनी कथा":"NEW · ALL 7 STORIES OPEN · A NEW STORY EACH DAY FROM TOMORROW";
+  $("today").innerHTML=`<a href="/stories" style="color:inherit;text-decoration:none">← ALL STORIES</a> · ${headOf(S.id)}`;
   $("title").innerHTML=`${S.sa}<span>${lang==="hi"?S.hi:S.en}</span>`;
   $("meta").innerHTML=`Source: <b>${S.src}</b> · ${S.scenes.length} scenes`;
   document.title=`${S.sa} · कथालोकः`;
@@ -236,7 +276,7 @@ function ending(){
 function go(i){if(i<0||i>=S.scenes.length||i===k)return;k=i;show();}
 function shelf(){
   $("shelf").innerHTML=STORIES.map(x=>`<a class="card${x===S?" cur":""}" href="?s=${x.id}" data-id="${x.id}"><img loading="lazy" src="/stories-art/${x.id}-1.webp" alt=""><div><b>${x.sa}</b><small>${x.en} · ${x.src}</small></div></a>`).join("");
-  $("shelf").querySelectorAll(".card").forEach(c=>c.onclick=e=>{e.preventDefault();S=STORIES.find(x=>x.id===c.dataset.id);history.replaceState(null,"","?s="+S.id);build();window.scrollTo({top:0,behavior:"smooth"});});
+  $("shelf").querySelectorAll(".card").forEach(c=>c.onclick=e=>{e.preventDefault();S=STORIES.find(x=>x.id===c.dataset.id);history.replaceState(null,"","?s="+S.id);openReader();window.scrollTo({top:0,behavior:"smooth"});});
 }
 $("langs").innerHTML=LANGS.map(([c,n])=>`<button data-l="${c}" class="${c===lang?"on":""}">${n}</button>`).join("");
 $("langs").querySelectorAll("button").forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem("kl-story-lang",lang)}catch{}
@@ -245,7 +285,32 @@ $("prev").onclick=()=>go(k-1);$("next").onclick=()=>go(k+1);
 addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(k+1);if(e.key==="ArrowLeft")go(k-1);});
 let sx=null;$("stage").addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});
 $("stage").addEventListener("touchend",e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(k+(dx<0?1:-1));sx=null;});
-build();
+function openReader(){$("reader").hidden=false;$("mb").hidden=true;$("intro").hidden=true;build();}
+// ---- library: main banner of finished stories ----
+function banner(){
+  const L=STORIES,box=$("mslides"),d=$("mdots");let c=0,tm=0;
+  L.forEach((x,i)=>{const a=document.createElement("a");a.className="ms"+(i?"":" on");a.href="/stories?s="+x.id;a.setAttribute("aria-label",x.en);
+    const u=`/stories-art/${x.id}-1.webp`,lz=i?' loading="lazy"':'';a.innerHTML=`<img class="bg" src="${u}" alt=""${lz}><img class="fg" src="${u}" alt="${x.en}"${lz}>`;box.insertBefore(a,d);
+    const b=document.createElement("i");if(!i)b.className="on";b.onclick=()=>{sh(i);run()};d.append(b);});
+  const cap=i=>{const x=L[i];$("mkick").textContent=headOf(x.id)+" · "+x.src;$("mtitle").innerHTML=`${x.sa}<span>${x.en}</span>`;$("mread").href="/stories?s="+x.id;};
+  const sh=i=>{const a=box.querySelectorAll(".ms");a[c].classList.remove("on");d.children[c].classList.remove("on");c=i;a[c].classList.add("on");d.children[c].classList.add("on");cap(c)};
+  const run=()=>{clearInterval(tm);tm=setInterval(()=>sh((c+1)%L.length),6000)};cap(0);run();
+}
+// ---- 3x3 heads, titles sliding one after another ----
+function heads(){
+  const H=window.KATHA_HEADS||[];
+  $("heads").innerHTML=H.map((h,hi)=>{const ready=h.items.filter(x=>x.id).length;
+    return `<div class="hd" data-h="${hi}"><div class="hh" style="background:linear-gradient(120deg,${h.c[0]},${h.c[1]})"><i>${h.g}</i><div><b>${h.sa}</b><small>${h.en}</small></div><em>${h.items.length} stories${ready?` · ${ready} ready`:""}</em></div>
+    <div class="tk">${h.items.map((x,i)=>{const r=!!x.id;return `<${r?'a':'div'} class="ti${r?" ready":""}${i?"":" on"}"${r?` href="/stories?s=${x.id}"`:""}><b>${x.n}</b><span>${x.t}</span><u>${r?"READ ▸":"COMING SOON"}</u></${r?'a':'div'}>`}).join("")}</div>
+    <div class="pg">${h.items.map((_,i)=>`<i${i?"":' class="on"'}></i>`).join("")}</div></div>`}).join("");
+  $("heads").querySelectorAll(".hd").forEach((el,hi)=>{const it=el.querySelectorAll(".ti"),pg=el.querySelectorAll(".pg i");let c=0,paused=false;
+    el.onmouseenter=()=>paused=true;el.onmouseleave=()=>paused=false;
+    const step=()=>{if(paused||it.length<2)return;const o=it[c];o.classList.remove("on");o.classList.add("out");setTimeout(()=>o.classList.remove("out"),650);pg[c].classList.remove("on");
+      c=(c+1)%it.length;it[c].classList.add("on");pg[c].classList.add("on");};
+    setTimeout(()=>setInterval(step,3200),hi*350);});
+}
+heads();
+if(QS)openReader();else{banner();shelf();}
 </script>
 </body>
 </html>
