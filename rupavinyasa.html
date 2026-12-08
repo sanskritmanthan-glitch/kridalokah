@@ -455,7 +455,17 @@ window.addEventListener('resize',()=>S&&render());
 setStyle(store.get('style','coin'));setMode(store.get('hard1',true));L=Math.min(store.get('lvl',0),LEVELS.length-1);newGame();
 try{document.fonts.ready.then(()=>{for(const k in fc)delete fc[k];if(S)S.dneed=0;render();renderLevels()})}catch(e){}
 </script>
+<script src="/shared/coach.js"></script>
 <script src="/shared/music.js"></script>
 <script>SMAudio.auto('yaman',76,{preload:['coin']});SMAudio.button();</script>
+<script>setTimeout(()=>window.Coach&&Coach.once('rupavinyasa',[
+ {el:'#task',text:'This line is your task: <b>how to sort</b> the noun forms in this round.'},
+ {el:()=>document.querySelector('.tube'),text:'Each tube is named below it. <b>Tap a tube</b> to lift its top coin, then <b>tap another tube</b> with room to drop it there.'},
+ {el:'#undo',text:'Made a wrong move? <b>Undo</b> takes it back.'},
+ {el:'#chk',text:'When every form is in its own tube and the <span class="kc-sa">रिक्तम्</span> tube is empty, press <b>Check</b>. Time, moves and checks make your score.'}]),900);Coach.help('rupavinyasa',()=>[
+ {el:'#task',text:'This line is your task: <b>how to sort</b> the noun forms in this round.'},
+ {el:()=>document.querySelector('.tube'),text:'Each tube is named below it. <b>Tap a tube</b> to lift its top coin, then <b>tap another tube</b> with room to drop it there.'},
+ {el:'#undo',text:'Made a wrong move? <b>Undo</b> takes it back.'},
+ {el:'#chk',text:'When every form is in its own tube and the <span class="kc-sa">रिक्तम्</span> tube is empty, press <b>Check</b>. Time, moves and checks make your score.'}]);</script>
 </body>
 </html>

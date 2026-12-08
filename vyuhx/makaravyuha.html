@@ -145,6 +145,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:url(/vyuhx/a
 </div></div>
 <div id="toast"></div>
 
+<script src="/shared/coach.js"></script>
 <script src="/shared/music.js"></script>
 <script>
 'use strict';
@@ -441,5 +442,11 @@ openSetup();
 </script>
 <script>SMAudio.auto('bhupali',92,{preload:['conch', 'dice', 'anvil', 'arrowhit', 'wardrum', 'a-war1', 'a-war2', 'a-war3', 'tap', 'splash', 'roar'],announce:['wardrum','a-war1','a-war2','wardrum'],min:25,max:45,first:14});SMAudio.button();
 addEventListener('pointerdown',function f(){removeEventListener('pointerdown',f,true);setTimeout(()=>{SMAudio.play('conch',.8);SMAudio.play('a-war3',1,1.8)},900)},true);</script>
+<script>setTimeout(()=>{const sb=document.getElementById('startBtn');if(sb&&sb.offsetParent&&window.Coach)Coach.once('vyuhx-setup',[
+ {el:()=>document.getElementById('seatRows')||document.getElementById('startBtn').parentElement.parentElement,text:'Choose who commands each army: <b>Human</b> (you) or <b>Computer</b>. Play alone against the computer, or pass the phone between friends.'},
+ {el:'#startBtn',text:'Then press <b>Start</b>.'}])},900);document.getElementById('startBtn').addEventListener('click',()=>setTimeout(()=>window.Coach&&Coach.once('makaravyuha-play',[
+ {el:'#boardWrap',noHand:1,text:'Climb the crocodile from the tail and bring <b>all 3 warriors to the jewel</b> at its snout first.'},
+ {el:'#rollBtn',text:'Press <b>Roll</b> for two dice, then <b>tap a glowing warrior</b> for each die. A 1 or 6 brings a warrior onto the tail. Watch the jaws counter on its head.'},
+ {el:'#rulesBtn',text:'<b>Rules</b> has the full detail any time.'}]),1200));</script>
 </body>
 </html>

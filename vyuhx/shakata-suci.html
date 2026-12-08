@@ -103,6 +103,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:url(/vyuhx/a
 </div></div>
 <div id="toast"></div>
 
+<script src="/shared/coach.js"></script>
 <script src="/shared/music.js"></script>
 <script>
 'use strict';
@@ -433,5 +434,9 @@ window.__levels=LEVELS;window.__load=loadLevel;window.__solve=()=>solve(S,LV.sun
 </script>
 <script>SMAudio.auto('durga',100,{preload:['conch', 'dice', 'anvil', 'arrowhit', 'wardrum', 'a-war1', 'a-war2', 'a-war3', 'tap', 'cart', 'bow'],announce:['wardrum','a-war1','a-war2','wardrum'],min:25,max:45,first:14});SMAudio.button();
 addEventListener('pointerdown',function f(){removeEventListener('pointerdown',f,true);setTimeout(()=>{SMAudio.play('conch',.8);SMAudio.play('a-war3',1,1.8)},900)},true);</script>
+<script>document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&/Begin/.test(b.textContent))setTimeout(()=>window.Coach&&Coach.once('shakata-suci-play',[
+ {el:'#boardWrap',noHand:1,text:'Reach <b>Jayadratha</b> at the tip of the needle and strike him <b>before the sun sets</b>.'},
+ {el:'#boardWrap',noHand:1,text:'Each turn do one thing: <b>tap a green box</b> to drive 1–2 boxes, or <b>tap an enemy with red target rings</b> to shoot it. Arrows are limited.'},
+ {el:'#hintBtn',text:'Stuck? <b>Hint</b> shows a good move, and <b>Undo</b> takes one back.'}]),900)},true);</script>
 </body>
 </html>

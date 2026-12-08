@@ -242,7 +242,11 @@ function timeUp(again, found, total) {
 }
 
 // ---------- word wheel ----------
-function wheel(set, i) {
+function wheel(set, i) {setTimeout(()=>window.Coach&&Coach.once('wg-wheel',[
+ {el:'.gwrap',text:'Hidden words fill this grid. Each box is one <b>akṣara</b>.'},
+ {el:'#wh',text:'Build a word: <b>tap akṣaras on the wheel</b> in order. They appear just above it.'},
+ {el:'#ok',text:'Press <b>✓</b> to check. A right word drops into the grid. <b>⟳</b> shuffles the wheel, <b>⌫</b> deletes.'},
+ {el:'.gwrap',noHand:1,text:'Find every word in the grid to finish. Extra real words earn bonus points.'}]),500);
   stopTimer();
   const G = grid(set, i), c = lvOf(set), adv = SETS[set] === "advanced";
   let letters = G.p.l.split("|"), cur = [], found = new Set(), bonus = new Set(), revealed = new Set(), helps = c.help, used = 0, lastAt = -99, pts = 0;
@@ -350,7 +354,11 @@ function wheel(set, i) {
 }
 
 // ---------- crossword ----------
-function cross(set, i) {
+function cross(set, i) {setTimeout(()=>window.Coach&&Coach.once('wg-cross',[
+ {el:'#act',text:'This is the <b>clue</b> for the word you are filling.'},
+ {el:'.gwrap',text:'<b>Tap a box</b> in the grid to pick the word you want to fill.'},
+ {el:'#keys',text:'<b>Tap akṣaras</b> on this keypad to write them in.'},
+ {el:'#chk',text:'Press <b>check</b> to test your words. Wrong boxes are marked so you can fix them.'}]),500);
   stopTimer();
   const G = grid(set, i), c = lvOf(set), p = G.p;
   const pl = G.placed.slice().sort((a, b) => a.r - b.r || a.c - b.c);
@@ -470,7 +478,11 @@ function cross(set, i) {
 }
 
 // ---------- bandha ----------
-function bandha(i) {
+function bandha(i) {setTimeout(()=>window.Coach&&Coach.once('wg-bandha',[
+ {el:'.rule',text:'A <b>bandha</b>: each row reads the same as its column, forwards and backwards.'},
+ {el:'.bandha',text:'<b>Tap an empty box</b> to choose it.'},
+ {el:'.keys',text:'<b>Tap an akṣara</b> to write it in.'},
+ {el:'#mir',text:'<b>प्रतिबिम्बय</b> copies the chosen akṣara to its mirror boxes. Press <b>परीक्षस्व</b> when done.'}]),500);
   stopTimer();
   const b = BANDHAS[i];
   const half = b.rows.map((r) => r.split("|"));
@@ -516,6 +528,7 @@ Promise.all(["/shabdakrida-data.json?v=2", "/shabdakrida-cw.json?v=2", "/shabdak
   .then(([d, cw, k]) => { DATA = Object.assign(d, cw, k); home(); })
   .catch(() => { app.innerHTML = '<p class="rule">Could not load the word bank. Please refresh.</p>'; });
 </script>
+<script src="/shared/coach.js"></script>
 <script src="/shared/music.js"></script>
 <script>SMAudio.auto('bhupali',80,{preload:['pageflip']});SMAudio.button();</script>
 </body></html>

@@ -132,6 +132,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:url(/vyuhx/a
 </div></div>
 <div id="toast"></div>
 
+<script src="/shared/coach.js"></script>
 <script src="/shared/music.js"></script>
 <script>
 'use strict';
@@ -369,5 +370,11 @@ G=newGame({seats:['human','cpu','cpu','cpu'],ai:'hard',spd:'1',field:0});drawBoa
 </script>
 <script>SMAudio.auto('malkauns',96,{preload:['conch', 'dice', 'anvil', 'arrowhit', 'wardrum', 'a-war1', 'a-war2', 'a-war3', 'tap', 'hiss'],announce:['wardrum','a-war1','a-war2','wardrum'],min:25,max:45,first:14});SMAudio.button();
 addEventListener('pointerdown',function f(){removeEventListener('pointerdown',f,true);setTimeout(()=>{SMAudio.play('conch',.8);SMAudio.play('a-war3',1,1.8)},900)},true);</script>
+<script>setTimeout(()=>{const sb=document.getElementById('startBtn');if(sb&&sb.offsetParent&&window.Coach)Coach.once('vyuhx-setup',[
+ {el:()=>document.getElementById('seatRows')||document.getElementById('startBtn').parentElement.parentElement,text:'Choose who commands each army: <b>Human</b> (you) or <b>Computer</b>. Play alone against the computer, or pass the phone between friends.'},
+ {el:'#startBtn',text:'Then press <b>Start</b>.'}])},900);document.getElementById('startBtn').addEventListener('click',()=>setTimeout(()=>window.Coach&&Coach.once('sarpavyuha-play',[
+ {el:'#boardWrap',noHand:1,text:'Every army has its own <b>serpent</b>. Strike the others\' serpents, keep yours alive, score the most.'},
+ {el:'#rollBtn',text:'Press <b>Roll</b>, then <b>tap a glowing warrior</b> and a box. Ending next to another colour\'s serpent strikes it: <b>head 3 points, body 1</b>.'},
+ {el:'#rulesBtn',text:'<b>Rules</b> has the full detail any time.'}]),1200));</script>
 </body>
 </html>

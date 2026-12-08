@@ -89,9 +89,14 @@ function finish(win){P.over=true;window.SMAudio&&setTimeout(()=>SMAudio.event(wi
 start(((K.day()%PUZ.length)+PUZ.length)%PUZ.length);
 
 K.$('helpB').onclick=()=>K.open('mHelp');
-if(!K.store('vc_').get('seen',false)){K.store('vc_').set('seen',true);K.open('mHelp')}
+if(!K.store('vc_').get('seen',false)){K.store('vc_').set('seen',true);setTimeout(()=>window.Coach?Coach.once('varga',[
+ {el:'#grid',text:'Sixteen words hide <b>four groups of four</b>: synonyms, forms of one root, characters of one epic, and so on.'},
+ {el:'#grid',noHand:1,text:'<b>Tap four words</b> you think belong together.'},
+ {el:'#sub',text:'Then press <b>परीक्षा</b> to check them. A right group locks in with its name.'},
+ {el:'#mist',text:'<b>Four mistakes</b> end the game. ⟳ shuffles the words if you are stuck.'}]):K.open('mHelp'),600)}
 </script>
 <p class="dcred" style="max-width:520px;margin:0 auto 24px;color:#fff;opacity:.8">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI)</p>
+<script src="/shared/coach.js"></script>
 <script src="/shared/music.js"></script>
 <script>SMAudio.auto('hamsadhvani',80,{preload:['tap']});SMAudio.button();</script>
 </body>

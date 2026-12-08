@@ -394,10 +394,15 @@ $('hintB').onclick=()=>{if(G.done)return;G.hint=true;save();render();toast('व�
 document.querySelectorAll('.modes button').forEach(b=>b.onclick=()=>newGame(b.dataset.m));
 window.addEventListener('resize',()=>G&&render());
 newGame(mode);
-if(!store.get('seenHelp',false)){store.set('seenHelp',true);$('mHelp').classList.add('show');bindClose()}
+if(!store.get('seenHelp',false)){store.set('seenHelp',true);setTimeout(()=>window.Coach?Coach.once('padavid',[
+ {el:'#board',text:'Guess the hidden Sanskrit word in <b>6 tries</b>. Each box holds one <b>akṣara</b>.'},
+ {el:'#kb',text:'Type on this keyboard: a <b>consonant</b>, then its <b>vowel sign</b>. Press <b>↵</b> to enter your guess.'},
+ {el:'#board',noHand:1,text:'After each guess the boxes change colour: <b style="color:#2e7d32">green</b> right akṣara in the right place, <b style="color:#b8860b">gold</b> in the word but elsewhere, <b>dark</b> not in the word. Coloured bars mean the consonant or vowel alone is right.'},
+ {el:'#hintB',text:'Stuck? <b>💡</b> gives a hint. The <b>?</b> button has the full rules.'}]):($('mHelp').classList.add('show'),bindClose()),600)}
 try{document.fonts.ready.then(()=>render())}catch(e){}
 </script>
 <p class="dcred" style="max-width:520px;margin:0 auto 24px;color:#fff;opacity:.8">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI)</p>
+<script src="/shared/coach.js"></script>
 <script src="/shared/music.js"></script>
 <script>SMAudio.auto('durga',76,{preload:['cardflip']});SMAudio.button();</script>
 </body>

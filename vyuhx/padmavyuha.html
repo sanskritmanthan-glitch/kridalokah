@@ -142,6 +142,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:url(/vyuhx/a
 </div></div>
 <div id="toast"></div>
 
+<script src="/shared/coach.js"></script>
 <script src="/shared/music.js"></script>
 <script>
 'use strict';
@@ -387,5 +388,11 @@ G=newGame({seats:['human','cpu','cpu','cpu'],ai:'hard',spd:'1',lotus:0});drawBoa
 </script>
 <script>SMAudio.auto('yaman',88,{preload:['conch', 'dice', 'anvil', 'arrowhit', 'wardrum', 'a-war1', 'a-war2', 'a-war3', 'tap'],announce:['wardrum','a-war1','a-war2','wardrum'],min:25,max:45,first:14});SMAudio.button();
 addEventListener('pointerdown',function f(){removeEventListener('pointerdown',f,true);setTimeout(()=>{SMAudio.play('conch',.8);SMAudio.play('a-war3',1,1.8)},900)},true);</script>
+<script>setTimeout(()=>{const sb=document.getElementById('startBtn');if(sb&&sb.offsetParent&&window.Coach)Coach.once('vyuhx-setup',[
+ {el:()=>document.getElementById('seatRows')||document.getElementById('startBtn').parentElement.parentElement,text:'Choose who commands each army: <b>Human</b> (you) or <b>Computer</b>. Play alone against the computer, or pass the phone between friends.'},
+ {el:'#startBtn',text:'Then press <b>Start</b>.'}])},900);document.getElementById('startBtn').addEventListener('click',()=>setTimeout(()=>window.Coach&&Coach.once('padmavyuha-play',[
+ {el:'#boardWrap',noHand:1,text:'Bring <b>all three warriors into the golden heart</b> of the lotus first.'},
+ {el:'#rollBtn',text:'On your turn you may <b>tap a petal</b> to turn its paths. Then press <b>Roll</b> and <b>tap a warrior</b> to move along joined paths.'},
+ {el:'#rulesBtn',text:'<b>Rules</b> has the full detail any time.'}]),1200));</script>
 </body>
 </html>

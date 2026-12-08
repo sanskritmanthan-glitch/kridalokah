@@ -48,6 +48,10 @@
         ring.classList.add("none"); hand.style.display = "none";
         card.style.top = "30%"; card.style.bottom = "";
       }
+      // keep the card fully on screen whatever the target's size or position
+      const c = card.getBoundingClientRect();
+      if (c.top < 8) { card.style.bottom = ""; card.style.top = "8px"; }
+      else if (c.bottom > innerHeight - 8) { card.style.bottom = ""; card.style.top = Math.max(8, innerHeight - 8 - c.height) + "px"; }
     }
     function show() {
       const st = steps[i], last = i === steps.length - 1;
