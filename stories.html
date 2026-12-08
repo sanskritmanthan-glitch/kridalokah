@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;800&family=Noto+Serif+Devanagari:wght@600;800&display=swap" rel="stylesheet">
-<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/app/apple-touch-icon.png"><script defer src="/shared/app.js"></script>
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/app/apple-touch-icon.png"><script defer src="/shared/app.js"></script><script src="/shared/katha.js"></script>
 <style>
 :root{--bg:#160d10;--card:#24151a;--ink:#fbf2e6;--muted:#c9b59e;--line:#4a2e30;--gold:#ffc93c;--saffron:#ff9f45}
 *{box-sizing:border-box}
@@ -195,14 +195,13 @@ const LANGS=[["sa","संस्कृतम्"],["en","English"],["hi","हि
 const $=id=>document.getElementById(id);
 let lang="sa";try{lang=localStorage.getItem("kl-story-lang")||"sa"}catch{}
 // one story a day: the same story for everyone on a given date
-const dayNo=Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5);
-const todayIdx=dayNo%STORIES.length;
+const todayIdx=Math.max(0,STORIES.findIndex(x=>x.id===KATHA.today().id));
 let S=STORIES[todayIdx],k=0,frames=[];
 const q=new URLSearchParams(location.search).get("s");if(q){const f=STORIES.find(x=>x.id===q);if(f)S=f;}
 
 function build(){
   const isToday=S===STORIES[todayIdx];
-  $("today").textContent=isToday?"TODAY'S STORY · अद्यतनी कथा":"FROM THE STORY SHELF";
+  $("today").textContent=!isToday?"FROM THE STORY SHELF":KATHA.started()?"TODAY'S STORY · अद्यतनी कथा":"NEW · ALL 7 STORIES OPEN · A NEW STORY EACH DAY FROM TOMORROW";
   $("title").innerHTML=`${S.sa}<span>${lang==="hi"?S.hi:S.en}</span>`;
   $("meta").innerHTML=`Source: <b>${S.src}</b> · ${S.scenes.length} scenes`;
   document.title=`${S.sa} · कथालोकः`;

@@ -29,6 +29,29 @@ a{color:var(--gold)}
 .nav a:hover{background:#ffffff14}
 .nav a.out{border:1px solid var(--line)}
 @media (max-width:620px){.nav a:not(.out){display:none}.logo small{display:none}}
+/* Kathālokaḥ: today's story banner */
+.logo.s{margin-left:auto;flex-direction:row-reverse;text-align:right}
+.logo.s i{background:linear-gradient(135deg,#ffd27a,#ff8a3d 45%,#b8323c);color:#2a0d0d;font-size:15px}
+.katha{max-width:1180px;margin:16px auto 0;padding:0 18px}
+.katha a.kb{display:flex;align-items:center;gap:18px;text-decoration:none;color:#fbf2e6;border-radius:22px;overflow:hidden;border:1px solid #ffb36b40;background:linear-gradient(100deg,#3a1418,#5a1d22 45%,#2a1012);box-shadow:0 18px 44px #0008;min-height:150px;position:relative}
+.katha .kl{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 0 16px 20px}
+.katha .kl i{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-style:normal;font-family:"Noto Serif Devanagari";font-weight:800;font-size:24px;color:#2a0d0d;background:linear-gradient(135deg,#ffd27a,#ff8a3d 45%,#b8323c)}
+.katha .kl b{font-family:"Noto Serif Devanagari";font-size:15px}
+.katha .kt{flex:1 1 auto;min-width:0;padding:14px 0}
+.katha .kt br{display:none}
+.katha .kk{display:block;font-size:11.5px;letter-spacing:.18em;color:#ffb36b;font-weight:800}
+.katha .ki{display:block;color:#d9bfa4;font-size:13px;line-height:1.45;margin:3px 0 6px;max-width:640px}
+.katha .ki b{font-family:"Noto Serif Devanagari";color:#ffe3b8;font-weight:700;margin-right:4px}
+.katha .kh{display:block;font-family:"Noto Serif Devanagari";font-size:clamp(22px,3vw,30px);font-weight:800;line-height:1.2;margin:2px 0}
+.katha .ks{display:block;color:#e6cdb3;font-size:14px}
+.katha .km{display:block;color:#ffd77a;font-size:14px;margin-top:4px}
+.katha .kr{display:inline-block;margin-top:8px;background:linear-gradient(#ffd77a,#f0a53a);color:#2a1606;font-weight:800;border-radius:999px;padding:7px 16px;font-size:14px}
+.katha .kp{flex:0 0 auto;align-self:stretch;width:min(36%,330px);position:relative;overflow:hidden}
+.katha .kp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kdrift 16s ease-in-out infinite alternate}
+.katha .kp::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#4a181c,#4a181c00 40%)}
+@keyframes kdrift{from{transform:scale(1)}to{transform:scale(1.08) translate(-2%,-1%)}}
+@media (prefers-reduced-motion:reduce){.katha .kp img{animation:none}}
+@media (max-width:620px){.katha a.kb{gap:12px;min-height:0}.katha .kl{padding-left:14px}.katha .kl i{width:46px;height:46px;font-size:19px}.katha .kl b{display:none}.katha .kp{display:none}.katha .ks{font-size:13px}.katha .kt{padding-right:14px}}
 /* hero slider */
 .hero{position:relative;max-width:1180px;margin:18px auto 0;padding:0 18px}
 .slides{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:16/7;min-height:340px;box-shadow:0 30px 70px #0009;border:1px solid #ffffff1a}
@@ -129,12 +152,28 @@ footer.kf{margin-top:34px;border-top:1px solid var(--line);font-size:13px;color:
 <body>
 <header class="top"><div class="in">
   <a class="logo" href="/"><i>क्री</i><span><b>क्रीडालोकः</b><small>KRĪḌĀLOKAḤ · THE WORLD OF PLAY</small></span></a>
+  <a class="logo s" href="/stories" title="Kathālokaḥ · one story a day"><i>कथा</i><span><b>कथालोकः</b><small>KATHĀLOKAḤ · STORIES</small></span></a>
 </div></header>
 
 <section class="hero" aria-label="Featured games">
   <div class="slides" id="slides"></div>
   <div class="dots" id="dots"></div>
 </section>
+
+<section class="katha" aria-label="Today's story">
+  <a class="kb" href="/stories" id="kathaBanner">
+    <span class="kl"><i>कथा</i><b>कथालोकः</b></span>
+    <span class="kt"><span class="kk" id="kKick">TODAY'S STORY · अद्यतनी कथा</span><span class="ki"><b>कथा संस्कृतेः हृदयम्।</b> Stories are the heart and art of India's heritage. Told by grandparents to children, they carry our culture from one generation to the next.</span><span class="kh" id="kTitle">कथालोकः</span><span class="ks" id="kSub">One lesser-known story a day from the Vedas, Upaniṣads and Purāṇas</span><span class="km" id="kMoral"></span><br><span class="kr">Read the story ▸</span></span>
+    <span class="kp"><img id="kImg" alt="" loading="lazy" decoding="async"></span>
+  </a>
+</section>
+<script src="/shared/katha.js"></script>
+<script>
+(function(){try{const s=KATHA.today(),$=id=>document.getElementById(id);
+  $("kKick").textContent=KATHA.started()?"TODAY'S STORY · अद्यतनी कथा":"NEW · 7 STORIES · A NEW ONE DAILY FROM TOMORROW";
+  $("kTitle").textContent=s.sa;$("kSub").textContent=s.en+" · "+s.src;$("kMoral").textContent="✦ "+s.moral;
+  $("kImg").src="/stories-art/"+s.id+"-1.webp";$("kathaBanner").href=KATHA.started()?"/stories":"/stories?s="+s.id;}catch(e){}})();
+</script>
 
 <main class="wrap">
   <section id="continue-sec" class="hide">
