@@ -3,12 +3,12 @@
      the saved copy is used when offline (or when the network is too slow).
    - Pictures, fonts and sound: served from the saved copy at once and refreshed in the background.
    - Every game page you open is saved, with the art it names, so it can be played again offline. */
-const CORE = "kl-core-v1";        // the shell: home page, offline page, icons
+const CORE = "kl-core-v2";        // the shell: home page, offline page, icons
 const GAMES = "kl-games";         // grows as games are played; kept across updates
 const MAX_ENTRIES = 4000;
 const CORE_FILES = [
   "/", "/offline.html", "/manifest.webmanifest", "/favicon.svg",
-  "/shared/notice.js", "/shared/app.js",
+  "/shared/app.js",
   "/app/assets.json", "/app/icon-96.png", "/app/icon-192.png", "/app/icon-512.png", "/app/icon-maskable-512.png", "/app/apple-touch-icon.png"
 ];
 const MEDIA = /\.(webp|png|jpe?g|gif|svg|ico|woff2?|ttf|otf|mp3|ogg|wav|m4a)$/i;
