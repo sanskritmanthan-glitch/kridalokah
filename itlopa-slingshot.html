@@ -89,6 +89,7 @@ body{font-family:Inter,'Noto Serif Devanagari',sans-serif;color:#fff;user-select
   <div id="shooter"><img id="boy" src="/itlopa-art/boy-aim.webp" alt=""><img id="sling" src="/itlopa-art/sl-rest.webp" alt=""></div>
 </div>
 <div id="ov"></div>
+<script src="/shared/coach.js"></script>
 <script src="/shared/music.js"></script>
 <script>
 'use strict';
@@ -209,7 +210,7 @@ function done(){
   $('next').style.display='inline-block';
 }
 $('next').onclick=()=>round();
-function start(i){const lv=LV[i];G={i,lv,score:0,done:0,lives:3,miss:[],bag:[],state:'play'};$('lvname').innerHTML=`${lv.sa}<small>${DN(i+1)} · ${lv.en}</small>`;$('ov').classList.add('hide');round();}
+function start(i){setTimeout(()=>{if(G.i===0&&window.Coach)setTimeout(()=>{if(G&&G.i===0&&(G.state==='play'))Coach.once('itlopa-slingshot',__coachSteps,{pause:()=>{if(G&&G.state==='play')G.state='coach'},resume:()=>{if(G&&G.state==='coach')G.state='play'}})},600);},0);const lv=LV[i];G={i,lv,score:0,done:0,lives:3,miss:[],bag:[],state:'play'};$('lvname').innerHTML=`${lv.sa}<small>${DN(i+1)} · ${lv.en}</small>`;$('ov').classList.add('hide');round();}
 function end(win){setTimeout(()=>window.SMAudio&&SMAudio.event(win?'win':'lose',$('boy')),60);
   G.state='end';const i=G.i,lv=G.lv;let stars=0;
   if(lv.endless){SAVE.best=Math.max(SAVE.best||0,G.score);stars=G.done>=25?3:G.done>=12?2:G.done>=5?1:0;}else if(win)stars=Math.max(0,G.lives);
@@ -217,7 +218,7 @@ function end(win){setTimeout(()=>window.SMAudio&&SMAudio.event(win?'win':'lose',
   const seen=[...new Set(G.miss)].slice(0,8);
   $('ov').innerHTML=`<div class="card"><div class="in"><div class="res"><img src="/itlopa-art/boy-${win||stars?'cheer':'oops'}.webp" alt=""><img src="/itlopa-art/mk-${win||stars?'clap':'giggle'}.webp" alt=""></div>
    <h2>${lv.endless?'अनन्तम् उद्यानम्':win?'साधु! Sharp shooting!':'पुनः प्रयतस्व · Try again'}</h2>
-   <div class="big">${DN(G.score)}</div><div class="stars">${'★'.repeat(stars)}<span style="opacity:.25">${'★'.repeat(3-stars)}</span></div>
+   <div class="big">${DN(G.score)}</div><div class="stars">${'★'.repeat(stars)}<span style="opacity:.25">${'★'.repeat(3-stars)}</span></div>${!win&&!lv.endless?`<p style="text-align:center">Three mistakes end the round. To pass, clear <b>${DN(lv.n)}</b> words before your third mistake. Score does not decide it.</p>`:''}
    ${lv.endless?`<p style="text-align:center">${DN(G.done)} targets · best ${DN(SAVE.best)}</p>`:''}
    ${seen.length?`<p><b>Look again at:</b> ${seen.map(f=>`<b style="font-family:'Noto Serif Devanagari'">${f}</b>`).join(', ')}</p>`:''}
    <div class="btns"><button class="btn" data-a="menu">Levels</button><button class="btn" data-a="again">Again</button>${win&&LV[i+1]?`<button class="btn pri" data-a="next">Next level →</button>`:''}</div></div></div>`;
@@ -239,5 +240,10 @@ $('menuB').onclick=menu;menu();
 window.__IL={IT,LV,state:()=>G,start,shoot};
 </script>
 <script>SMAudio.auto('hamsadhvani',92,{preload:['sling','shatter']});SMAudio.button();</script>
+<script>window.__coachSteps=()=>[
+ {el:'#task',text:'The task: knock off the <b>it-letters</b> (marker letters that are dropped) of this word.'},
+ {el:'#pots',text:'Each pot is one letter. <b>Tap a pot</b> to fire at it. Break <b>only</b> the it-letters.'},
+ {el:'#hearts',text:'3 hearts. A wrong pot costs one. To pass, clear <b>'+G.lv.n+'</b> words before you lose all 3.'}];
+Coach.help('itlopa-slingshot',__coachSteps,{can:()=>typeof G!=='undefined'&&G&&G.state==='play',pause:()=>{if(G&&G.state==='play')G.state='coach'},resume:()=>{if(G&&G.state==='coach')G.state='play'}});</script>
 </body>
 </html>

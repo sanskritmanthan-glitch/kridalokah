@@ -90,6 +90,7 @@ body:before{content:"";position:fixed;inset:-20px;background:url(/kitchen-art/bg
   <div style="text-align:center"><button class="btn pri" id="next">Next recipe →</button></div>
 </div>
 <div id="ov"></div>
+<script src="/shared/coach.js"></script>
 <script src="/shared/music.js"></script>
 <script>
 'use strict';
@@ -211,7 +212,7 @@ function finish(){
   $('msg').innerHTML=`✓ Served! <b>${G.R.slots.map(s=>s.form).join(' ')} ।</b><br><small>${G.R.en}</small>`;$('next').style.display='inline-block';
 }
 $('next').onclick=()=>round();
-function start(i){const lv=LV[i];G={i,lv,score:0,done:0,lives:3,miss:[],state:'play'};$('lvname').innerHTML=`${lv.sa}<small>${DN(i+1)} · ${lv.en}</small>`;$('ov').classList.add('hide');hud();round();}
+function start(i){setTimeout(()=>{if(G.i===0&&window.Coach)setTimeout(()=>{if(G&&G.i===0&&(G.state==='play'))Coach.once('vakya-kitchen',__coachSteps,{pause:()=>{if(G&&G.state==='play')G.state='coach'},resume:()=>{if(G&&G.state==='coach')G.state='play'}})},600);},0);const lv=LV[i];G={i,lv,score:0,done:0,lives:3,miss:[],state:'play'};$('lvname').innerHTML=`${lv.sa}<small>${DN(i+1)} · ${lv.en}</small>`;$('ov').classList.add('hide');hud();round();}
 function end(win){setTimeout(()=>window.SMAudio&&SMAudio.event(win?'win':'lose',$('cook')),60);
   G.state='end';const i=G.i,lv=G.lv;let stars=0;
   if(lv.endless){SAVE.best=Math.max(SAVE.best||0,G.score);stars=G.done>=20?3:G.done>=10?2:G.done>=4?1:0;}else if(win)stars=G.lives;
@@ -219,7 +220,7 @@ function end(win){setTimeout(()=>window.SMAudio&&SMAudio.event(win?'win':'lose',
   const seen=[...new Set(G.miss)].slice(0,8);
   $('ov').innerHTML=`<div class="card"><div class="in"><div class="res"><img src="/kitchen-art/ck-${win||stars?'cheer':'shock'}.webp" alt=""><img src="/kitchen-art/dish${i%3}.webp" alt=""></div>
    <h2>${lv.endless?'अनन्ता पाकशाला':win?'साधु! A feast of sentences!':'पुनः प्रयतस्व · Try again'}</h2>
-   <div class="big">${DN(G.score)}</div><div class="stars">${'★'.repeat(stars)}<span style="opacity:.25">${'★'.repeat(3-stars)}</span></div>
+   <div class="big">${DN(G.score)}</div><div class="stars">${'★'.repeat(stars)}<span style="opacity:.25">${'★'.repeat(3-stars)}</span></div>${!win&&!lv.endless?`<p style="text-align:center">Three mistakes end the round. To pass, cook <b>${DN(lv.n)}</b> sentences before your third mistake. Score does not decide it.</p>`:''}
    ${lv.endless?`<p style="text-align:center">${DN(G.done)} dishes · best ${DN(SAVE.best)}</p>`:''}
    ${seen.length?`<p><b>Forms to remember:</b> ${seen.map(f=>`<b style="font-family:'Noto Serif Devanagari'">${f}</b>`).join(', ')}</p>`:''}
    <div class="btns"><button class="btn" data-a="menu">Levels</button><button class="btn" data-a="again">Again</button>${win&&LV[i+1]?`<button class="btn pri" data-a="next">Next level →</button>`:''}</div></div></div>`;
@@ -241,5 +242,11 @@ $('menuB').onclick=menu;menu();
 window.__VK={NN,VB,LV,state:()=>G,start,pick,makeRecipe:()=>makeRecipe()};
 </script>
 <script>SMAudio.auto('bhupali',90,{preload:['sizzle']});SMAudio.button();</script>
+<script>window.__coachSteps=()=>[
+ {el:'#recipe',text:'Grandma\'s recipe: the <b>sentence to cook</b> in Sanskrit.'},
+ {el:'#sent',text:'These are the slots: <b>doer, object, verb</b>, filled in order.'},
+ {el:'#bowls',text:'<b>Tap the bowl</b> with the right form for the slot that is glowing.'},
+ {el:'#hearts',text:'3 hearts. To pass, cook <b>'+G.lv.n+'</b> sentences before you lose all 3.'}];
+Coach.help('vakya-kitchen',__coachSteps,{can:()=>typeof G!=='undefined'&&G&&G.state==='play',pause:()=>{if(G&&G.state==='play')G.state='coach'},resume:()=>{if(G&&G.state==='coach')G.state='play'}});</script>
 </body>
 </html>

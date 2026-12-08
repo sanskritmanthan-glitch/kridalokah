@@ -104,6 +104,7 @@ body{font-family:Inter,'Noto Serif Devanagari',sans-serif;color:#fff;user-select
   <div class="msg" id="msg"></div>
 </div>
 <div id="ov"></div>
+<script src="/shared/coach.js"></script>
 <script src="/shared/music.js"></script>
 <script>
 'use strict';
@@ -249,7 +250,7 @@ function pickMag(b){
   else{b.classList.add('shake');b.style.opacity=.45;b.style.pointerEvents='none';const l=parseFloat(b.style.left);fx('spark',l,30,8);
     $('msg').innerHTML=`<span class="no">✗ Repelled!</span> <b>${w[0]}</b> pulls ${w[1].map(v=>VB[v]).join(' / ')}, but <b>${c.form}</b> is not that case.`;bad();}
 }
-function start(i){const lv=LV[i];G={i,lv,score:0,done:0,lives:3,streak:0,miss:[],bag:[],ci:(Math.random()*6)|0,state:'play'};
+function start(i){setTimeout(()=>{if(G.i===0&&window.Coach)setTimeout(()=>{if(G&&G.i===0&&(G.state==='play'))Coach.once('upapada-magnets',__coachSteps,{pause:()=>{if(G&&G.state==='play')G.state='coach'},resume:()=>{if(G&&G.state==='coach')G.state='play'}})},600);},0);const lv=LV[i];G={i,lv,score:0,done:0,lives:3,streak:0,miss:[],bag:[],ci:(Math.random()*6)|0,state:'play'};
   $('lvname').innerHTML=`${lv.sa}<small>${DN(i+1)} · ${lv.en}</small>`;$('ov').classList.add('hide');hud();newRound();}
 function end(win){setTimeout(()=>window.SMAudio&&SMAudio.event(win?'win':'lose',$('sci')),60);
   G.state='end';const i=G.i,lv=G.lv;let stars=0;
@@ -258,7 +259,7 @@ function end(win){setTimeout(()=>window.SMAudio&&SMAudio.event(win?'win':'lose',
   const seen=[...new Set(G.miss)].slice(0,8);
   $('ov').innerHTML=`<div class="card"><div class="in"><div class="res"><img src="/upapada-art/s-${win||stars?'cheer':'shock'}.webp" alt=""><img src="/upapada-art/p-${win||stars?'fly':'side'}.webp" alt="" style="height:90px"></div>
    <h2>${lv.endless?'अनन्तप्रयोगः':win?'साधु! Every magnet held!':'पुनः प्रयतस्व · Try again'}</h2>
-   <div class="big">${DN(G.score)}</div><div class="stars">${'★'.repeat(stars)}<span style="opacity:.25">${'★'.repeat(3-stars)}</span></div>
+   <div class="big">${DN(G.score)}</div><div class="stars">${'★'.repeat(stars)}<span style="opacity:.25">${'★'.repeat(3-stars)}</span></div>${!win&&!lv.endless?`<p style="text-align:center">Three mistakes end the round. To pass, place <b>${DN(lv.n)}</b> words before your third mistake. Score does not decide it.</p>`:''}
    ${lv.endless?`<p style="text-align:center">${DN(G.done)} correct · best ${DN(SAVE.best)}</p>`:''}
    ${seen.length?`<p><b>Look again at:</b> ${seen.map(u=>`<b style="font-family:'Noto Serif Devanagari'">${u[0]}</b> (${u[1].map(v=>VB[v]).join('/')})`).join(', ')}</p>`:''}
    <div class="btns"><button class="btn" data-a="menu">Levels</button><button class="btn" data-a="again">Again</button>${win&&LV[i+1]?`<button class="btn pri" data-a="next">Next level →</button>`:''}</div></div></div>`;
@@ -282,5 +283,10 @@ $('menuB').onclick=menu;menu();
 window.__UP={U,N,LV,state:()=>G,start,pick,pickMag};
 </script>
 <script>SMAudio.auto('hamsadhvani',84,{preload:['magnet']});SMAudio.button();</script>
+<script>window.__coachSteps=()=>[
+ {el:'#stage',text:'The magnet is a word like <b>उभयतः</b> or <b>सह</b>. It pulls its noun into one <b>case</b>.'},
+ {el:'#tiles',text:'<b>Tap the noun form</b> this magnet pulls.'},
+ {el:'#hearts',text:'3 hearts. To pass, place <b>'+G.lv.n+'</b> words before you lose all 3.'}];
+Coach.help('upapada-magnets',__coachSteps,{can:()=>typeof G!=='undefined'&&G&&G.state==='play',pause:()=>{if(G&&G.state==='play')G.state='coach'},resume:()=>{if(G&&G.state==='coach')G.state='play'}});</script>
 </body>
 </html>

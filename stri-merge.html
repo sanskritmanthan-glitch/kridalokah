@@ -107,6 +107,7 @@ body:before{content:"";position:fixed;inset:0;background:#12241f55;pointer-event
   </div>
 </div>
 <div id="ov"></div>
+<script src="/shared/coach.js"></script>
 <script src="/shared/music.js"></script>
 <script>
 'use strict';
@@ -199,7 +200,7 @@ function attempt(x,cx,cy){
   }
 }
 /* ---------- screens ---------- */
-function start(i){
+function start(i){setTimeout(()=>{if(G.i===0&&window.Coach)setTimeout(()=>{if(G&&G.i===0&&(G.state==='play'))Coach.once('stri-merge',__coachSteps,{pause:()=>{if(G&&G.state==='play')G.state='coach'},resume:()=>{if(G&&G.state==='coach')G.state='play'}})},600);},0);
   const lv=LV[i];$('beads').innerHTML='';$('rack').innerHTML='';
   G={i,lv,score:0,done:0,lives:3,combo:0,cnt:{},on:[],bag:[],sel:null,state:'play',miss:[]};
   $('charms').innerHTML=SUF.map(s=>`<button class="ch ${lv.sx.includes(s.id)?'':'off'}" data-x="${s.id}"><img src="/stri-art/${s.img}.webp" alt=""><b>${s.n}</b><small>${s.v}</small><span class="cnt"></span></button>`).join('');
@@ -214,7 +215,7 @@ function end(win){setTimeout(()=>window.SMAudio&&SMAudio.event(win?'win':'lose',
   const seen=[...new Map(G.miss.map(w=>[w.s,w])).values()].slice(0,8);
   $('ov').innerHTML=`<div class="card"><div class="in"><img class="res-a" src="/stri-art/art-${win||stars?'cheer':'think'}.webp" alt="">
    <h2>${lv.endless?'अनन्तः आपणः':win?'साधु! A full rack of bangles!':'पुनः प्रयतस्व · Try again'}</h2>
-   <div class="big">${DN(G.score)}</div><div class="stars">${'★'.repeat(stars)}<span style="opacity:.25">${'★'.repeat(3-stars)}</span></div>
+   <div class="big">${DN(G.score)}</div><div class="stars">${'★'.repeat(stars)}<span style="opacity:.25">${'★'.repeat(3-stars)}</span></div>${!win&&!lv.endless?`<p style="text-align:center">Three mistakes end the round. To pass, make <b>${DN(lv.n)}</b> correct bangles before your third mistake. Score does not decide it.</p>`:''}
    ${lv.endless?`<p style="text-align:center">${DN(G.done)} bangles · best ${DN(SAVE.best)}</p>`:''}
    ${seen.length?`<p><b>Look again at these:</b></p><ul class="list">${seen.map(w=>`<li><b>${w.s} + ${sufOf(w.x).n} → ${w.f}</b></li>`).join('')}</ul>`:''}
    <div class="btns"><button class="btn" data-a="menu">Levels</button><button class="btn" data-a="again">Again</button>${win&&LV[i+1]?`<button class="btn pri" data-a="next">Next level →</button>`:''}</div></div></div>`;
@@ -240,5 +241,11 @@ menu();
 window.__SM={W,SUF,LV,state:()=>G,start,attempt};
 </script>
 <script>SMAudio.auto('hamsadhvani',84,{preload:['gem']});SMAudio.button();</script>
+<script>window.__coachSteps=()=>[
+ {el:()=>document.querySelector('.bead'),text:'Each bead holds a <b>stem</b>. <b>Tap a bead</b> to pick it up.'},
+ {el:'#charms',text:'Then <b>tap the charm</b> (feminine suffix) that this stem takes: <span class="kc-sa">टाप्</span> (→ आ) or <span class="kc-sa">ङीप्</span> (→ ई). You can also drag the bead onto the charm.'},
+ {el:'#rack',text:'Each right match becomes a bangle on this rack.'},
+ {el:'#hearts',text:'3 hearts. To pass, make <b>'+G.lv.n+'</b> correct bangles before you lose all 3.'}];
+Coach.help('stri-merge',__coachSteps,{can:()=>typeof G!=='undefined'&&G&&G.state==='play',pause:()=>{if(G&&G.state==='play')G.state='coach'},resume:()=>{if(G&&G.state==='coach')G.state='play'}});</script>
 </body>
 </html>

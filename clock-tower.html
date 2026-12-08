@@ -123,6 +123,7 @@ body:before{content:"";position:fixed;inset:0;background:linear-gradient(#0000,#
   </div>
 </div>
 <div id="ov"></div>
+<script src="/shared/coach.js"></script>
 <script src="/shared/music.js"></script>
 <script>
 'use strict';
@@ -233,7 +234,7 @@ function pickForm(b){
 }
 function next(){if(G&&G.state==='play')newRound();}
 /* ---------- screens ---------- */
-function start(i){
+function start(i){setTimeout(()=>{if(G.i===0&&window.Coach)setTimeout(()=>{if(G&&G.i===0&&(G.state==='play'))Coach.once('clock-tower',__coachSteps,{pause:()=>{if(G&&G.state==='play')G.state='coach'},resume:()=>{if(G&&G.state==='coach')G.state='play'}})},600);},0);
   const lv=LV[i];G={i,lv,score:0,done:0,lives:3,state:'play'};clearInterval(G.tm);
   document.body.classList.toggle('night',i%2===1);$('timer').style.display='none';
   $('lvname').innerHTML=`${lv.sa}<small>${DN(i+1)} · ${lv.en}</small>`;$('ov').classList.add('hide');hud();newRound();
@@ -244,7 +245,7 @@ function end(win){setTimeout(()=>window.SMAudio&&SMAudio.event(win?'win':'lose',
   if(stars>(SAVE.st[i]||0))SAVE.st[i]=stars;if(win&&!lv.endless)SAVE.open=Math.max(SAVE.open||0,i+1);save();
   $('ov').innerHTML=`<div class="card"><div class="in"><img class="res-owl" src="/clock-art/owl-${win||stars?'ring':'puzzled'}.webp" alt="">
    <h2>${lv.endless?'अनन्ता घटिका':win?'साधु! The bell rings!':'पुनः प्रयतस्व · Try again'}</h2>
-   <div class="big">${DN(G.score)}</div><div class="stars">${'★'.repeat(stars)}<span style="opacity:.25">${'★'.repeat(3-stars)}</span></div>
+   <div class="big">${DN(G.score)}</div><div class="stars">${'★'.repeat(stars)}<span style="opacity:.25">${'★'.repeat(3-stars)}</span></div>${!win&&!lv.endless?`<p style="text-align:center">Three mistakes end the round (a clock that runs out of time counts as one). To pass, answer <b>${DN(lv.n)}</b> clocks correctly before your third mistake. Score does not decide it.</p>`:''}
    ${lv.endless?`<p style="text-align:center">${DN(G.done)} answered · best ${DN(SAVE.best)}</p>`:''}
    <div class="btns"><button class="btn" data-a="menu">Levels</button><button class="btn" data-a="again">Again</button>${win&&LV[i+1]?`<button class="btn pri" data-a="next">Next level →</button>`:''}</div></div></div>`;
   $('ov').classList.remove('hide');
@@ -270,5 +271,10 @@ buildClock();$('hs').style.transform='rotate(-60deg)';$('hl').style.transform='r
 window.__CT={FORMS,L,ORDER,state:()=>G,start,tapLak};
 </script>
 <script>SMAudio.auto('yaman',72,{preload:['clockbell']});SMAudio.button();</script>
+<script>window.__coachSteps=()=>[
+ {el:'#q',text:'Read the sentence. The clue tells you <b>when</b> the action happens.'},
+ {el:'#face',text:'The clock face holds the ten <b>lakāras</b>. <b>Tap the lakāra</b> that fits the clue. In later rounds you then pick the right verb form from the choices that appear below.'},
+ {el:'#hearts',text:'3 hearts. To pass, answer <b>'+G.lv.n+'</b> clocks correctly before you lose all 3.'}];
+Coach.help('clock-tower',__coachSteps,{can:()=>typeof G!=='undefined'&&G&&G.state==='play',pause:()=>{if(G&&G.state==='play')G.state='coach'},resume:()=>{if(G&&G.state==='coach')G.state='play'}});</script>
 </body>
 </html>

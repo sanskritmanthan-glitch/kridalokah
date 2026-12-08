@@ -97,6 +97,7 @@ body{font-family:Inter,'Noto Serif Devanagari',sans-serif;color:#fff;user-select
   </div>
 </div>
 <div id="ov"></div>
+<script src="/shared/coach.js"></script>
 <script src="/shared/music.js"></script>
 <script>
 'use strict';
@@ -194,7 +195,7 @@ function anyFitWhy(f){const a=ANAL(f).find(c=>G.lv.ps.includes(c.p)&&G.lv.gs.inc
 function wrong(el,c,txt){el.classList.remove('bad');void el.offsetWidth;el.classList.add('bad','no');setTimeout(()=>el.classList.remove('no'),900);G.lives--;G.miss.push(c.f);SMAudio.event('wrong',$('st'));st('oops',1000);$('msg').innerHTML=`<span class="no">✗ ${txt}</span>`;hud();if(G.lives<=0)setTimeout(()=>end(false),1200);}
 $('nextB').onclick=()=>{if(!G||left()>0)return;G.shown++;clues();st('point',800);SMAudio.play('pageflip',.6);$('msg').innerHTML=G.shown>=G.clues.length?'The last clue! Flip what no longer fits, then tap the answer.':'A new clue. Flip down what no longer fits.';upd();};
 $('hintB').onclick=()=>{if(!G||G.state!=='play')return;const i=G.cards.findIndex(c=>!c.down&&!fits(c.f));if(i<0){$('msg').innerHTML='Every face left fits the clues so far.';return}G.score=Math.max(0,G.score-3);hud();const el=$('board').querySelector(`[data-i="${i}"]`);el.classList.add('hint');setTimeout(()=>el.classList.remove('hint'),1500);};
-function start(i){const lv=LV[i];lv.rounds=lv.rounds||(lv.fast?8:5);G={i,lv,score:0,done:0,lives:3,miss:[],state:'play',round:0};$('lvname').innerHTML=`${lv.sa}<small>${DN(i+1)} · ${lv.en}</small>`;$('ov').classList.add('hide');hud();newRound();}
+function start(i){setTimeout(()=>{if(G.i===0&&window.Coach)setTimeout(()=>{if(G&&G.i===0&&(G.state==='play'))Coach.once('sarvanama-guess',__coachSteps,{pause:()=>{if(G&&G.state==='play')G.state='coach'},resume:()=>{if(G&&G.state==='coach')G.state='play'}})},600);},0);const lv=LV[i];lv.rounds=lv.rounds||(lv.fast?8:5);G={i,lv,score:0,done:0,lives:3,miss:[],state:'play',round:0};$('lvname').innerHTML=`${lv.sa}<small>${DN(i+1)} · ${lv.en}</small>`;$('ov').classList.add('hide');hud();newRound();}
 function end(win){setTimeout(()=>window.SMAudio&&SMAudio.event(win?'win':'lose',$('st')),60);
   G.state='end';const i=G.i,lv=G.lv;let stars=0;
   if(lv.endless){SAVE.best=Math.max(SAVE.best||0,G.score);stars=G.done>=20?3:G.done>=10?2:G.done>=4?1:0;}else if(win)stars=G.lives;
@@ -202,7 +203,7 @@ function end(win){setTimeout(()=>window.SMAudio&&SMAudio.event(win?'win':'lose',
   const seen=[...new Set(G.miss)].slice(0,8);
   $('ov').innerHTML=`<div class="card"><div class="in"><div class="res"><img src="/sarvanama-art/st-${win||stars?'laugh':'oops'}.webp" alt=""><img src="/sarvanama-art/pup-${win||stars?'queen':'king'}.webp" alt=""></div>
    <h2>${lv.endless?'अनन्तः मेला':win?'साधु! You know them all!':'पुनः प्रयतस्व · Try again'}</h2>
-   <div class="big">${DN(G.score)}</div><div class="stars">${'★'.repeat(stars)}<span style="opacity:.25">${'★'.repeat(3-stars)}</span></div>
+   <div class="big">${DN(G.score)}</div><div class="stars">${'★'.repeat(stars)}<span style="opacity:.25">${'★'.repeat(3-stars)}</span></div>${!win&&!lv.endless?`<p style="text-align:center">Three mistakes end the round. To pass, guess <b>${DN(lv.rounds)}</b> pronouns before your third mistake. Score does not decide it.</p>`:''}
    ${lv.endless?`<p style="text-align:center">${DN(G.done)} found · best ${DN(SAVE.best)}</p>`:''}
    ${seen.length?`<p><b>Look again at:</b> ${seen.map(f=>`<b style="font-family:'Noto Serif Devanagari'">${f}</b>`).join(', ')}</p>`:''}
    <div class="btns"><button class="btn" data-a="menu">Levels</button><button class="btn" data-a="again">Again</button>${win&&LV[i+1]?`<button class="btn pri" data-a="next">Next level →</button>`:''}</div></div></div>`;
@@ -225,5 +226,11 @@ $('menuB').onclick=menu;menu();
 window.__SG={CELLS,TB,LV,state:()=>G,start,tap,fits,left};
 </script>
 <script>SMAudio.auto('durga',84,{preload:['cardflip','pageflip']});SMAudio.button();</script>
+<script>window.__coachSteps=()=>[
+ {el:'#clues',text:'A clue about the <b>hidden pronoun form</b>.'},
+ {el:'#board',text:'<b>Tap every face that does NOT fit the clue</b> to flip it down.'},
+ {el:'#nextB',text:'Need more help? Tap here for the <b>next clue</b>. When only one face fits, tap it to guess.'},
+ {el:'#hearts',text:'3 hearts. Flipping the hidden face costs one. To pass, guess <b>'+G.lv.rounds+'</b> pronouns.'}];
+Coach.help('sarvanama-guess',__coachSteps,{can:()=>typeof G!=='undefined'&&G&&G.state==='play',pause:()=>{if(G&&G.state==='play')G.state='coach'},resume:()=>{if(G&&G.state==='coach')G.state='play'}});</script>
 </body>
 </html>

@@ -94,6 +94,7 @@ body{font-family:Inter,'Noto Serif Devanagari',sans-serif;color:#fff;user-select
   <div id="crew"><img id="ap" src="/forge-art/ap-pump.webp" alt=""><img id="sm" src="/forge-art/sm-raise.webp" alt=""></div>
 </div>
 <div id="ov"></div>
+<script src="/shared/coach.js"></script>
 <script src="/shared/music.js"></script>
 <script>
 'use strict';
@@ -198,7 +199,7 @@ function heat(h){
 }
 document.querySelectorAll('.heat').forEach(b=>b.onclick=()=>heat(+b.dataset.h));
 $('next').onclick=()=>round();
-function start(i){const lv=LV[i];G={i,lv,score:0,done:0,lives:3,miss:[],bag:[],state:'play'};$('shelf').innerHTML='';$('lvname').innerHTML=`${lv.sa}<small>${DN(i+1)} · ${lv.en}</small>`;$('ov').classList.add('hide');hud();round();}
+function start(i){setTimeout(()=>{if(G.i===0&&window.Coach)setTimeout(()=>{if(G&&G.i===0&&(G.state==='play'))Coach.once('guna-forge',__coachSteps,{pause:()=>{if(G&&G.state==='play')G.state='coach'},resume:()=>{if(G&&G.state==='coach')G.state='play'}})},600);},0);const lv=LV[i];G={i,lv,score:0,done:0,lives:3,miss:[],bag:[],state:'play'};$('shelf').innerHTML='';$('lvname').innerHTML=`${lv.sa}<small>${DN(i+1)} · ${lv.en}</small>`;$('ov').classList.add('hide');hud();round();}
 function end(win){setTimeout(()=>window.SMAudio&&SMAudio.event(win?'win':'lose',$('sm')),60);
   G.state='end';const i=G.i,lv=G.lv;let stars=0;
   if(lv.endless){SAVE.best=Math.max(SAVE.best||0,G.score);stars=G.done>=30?3:G.done>=15?2:G.done>=6?1:0;}else if(win)stars=G.lives;
@@ -206,7 +207,7 @@ function end(win){setTimeout(()=>window.SMAudio&&SMAudio.event(win?'win':'lose',
   const seen=[...new Set(G.miss)].slice(0,8);
   $('ov').innerHTML=`<div class="card"><div class="in"><div class="res"><img src="/forge-art/sm-${win||stars?'thumb':'oops'}.webp" alt=""><img src="/forge-art/ap-${win||stars?'cheer':'ears'}.webp" alt=""></div>
    <h2>${lv.endless?'अनन्ता भट्टी':win?'साधु! Well forged!':'पुनः प्रयतस्व · Try again'}</h2>
-   <div class="big">${DN(G.score)}</div><div class="stars">${'★'.repeat(stars)}<span style="opacity:.25">${'★'.repeat(3-stars)}</span></div>
+   <div class="big">${DN(G.score)}</div><div class="stars">${'★'.repeat(stars)}<span style="opacity:.25">${'★'.repeat(3-stars)}</span></div>${!win&&!lv.endless?`<p style="text-align:center">Three mistakes end the round. To pass, forge <b>${DN(lv.n)}</b> forms before your third mistake. Score does not decide it.</p>`:''}
    ${lv.endless?`<p style="text-align:center">${DN(G.done)} bars · best ${DN(SAVE.best)}</p>`:''}
    ${seen.length?`<p><b>Look again at:</b> ${seen.map(f=>`<b style="font-family:'Noto Serif Devanagari'">${f}</b>`).join(', ')}</p>`:''}
    <div class="btns"><button class="btn" data-a="menu">Levels</button><button class="btn" data-a="again">Again</button>${win&&LV[i+1]?`<button class="btn pri" data-a="next">Next level →</button>`:''}</div></div></div>`;
@@ -229,5 +230,10 @@ $('menuB').onclick=menu;menu();
 window.__GF={W,LV,state:()=>G,start,heat};
 </script>
 <script>SMAudio.auto('malkauns',86,{preload:['anvil'],ambient:'fire',ambientVol:.35});SMAudio.button();</script>
+<script>window.__coachSteps=()=>[
+ {el:'#bar',text:'The iron bar holds a root, a suffix and a <b>glowing vowel</b>.'},
+ {el:'#heats',text:'Choose the heat: <b>no heat</b> (stays), <b>one heat</b> = guṇa (<span class="kc-sa">इ→ए, उ→ओ</span>), or <b>two heats</b> = vṛddhi (<span class="kc-sa">इ→ऐ</span>).'},
+ {el:'#hearts',text:'3 hearts. To pass, forge <b>'+G.lv.n+'</b> forms before you lose all 3.'}];
+Coach.help('guna-forge',__coachSteps,{can:()=>typeof G!=='undefined'&&G&&G.state==='play',pause:()=>{if(G&&G.state==='play')G.state='coach'},resume:()=>{if(G&&G.state==='coach')G.state='play'}});</script>
 </body>
 </html>

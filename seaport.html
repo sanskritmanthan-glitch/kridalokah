@@ -1027,7 +1027,7 @@ function endGame(){window.__smWin&&__smWin();save();G.running=false;document.bod
  if(n>(sv.stars[L]||0))sv.stars[L]=n;if(sv.best[L]==null||G.score>sv.best[L])sv.best[L]=G.score;save();renderLevels();
  const fl=G.manif.map(m=>`<tr><td style="text-align:left">${m.lab}</td><td>${m.n}/${m.tot}</td><td>${m.b?'+'+m.b:''}</td></tr>`).join('');
  const nx=L<LV.length-1&&unlocked(L+1);
- modal(`<h2>${n?'शोभनम्!':'पुनः प्रयत्नः'} · Time up</h2><div class="stars">${stars(n)}</div>
+ modal(`<h2>${n?'शोभनम्!':'पुनः प्रयत्नः'} · Time up</h2><div class="stars">${stars(n)}</div>${n===0?`<p style="text-align:center;margin:6px 0">Score <b>${lv.tg[0]}</b> to earn your first star and open the next level. Right answers raise the score; mistakes and lost passengers cost points.</p>`:''}
  <div class="res"><div>अङ्काः<b>${G.score}</b></div><div>पेटिकाः<b>${G.boarded}</b></div><div>त्रुटयः<b>${G.wrong}</b></div><div>नौकाः<b>${G.flights}</b></div></div>
  ${flawless?'<div class="stamp">✦ निर्दोष-पाली ✦<small>Flawless shift</small></div>':''}
  ${r1>r0?`<div class="promo">🎖 पदोन्नतिः! <b>${RANKS[r1][1]}</b><small>Promoted to ${RANKS[r1][2]}</small></div>`:''}

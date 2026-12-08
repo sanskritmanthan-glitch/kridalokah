@@ -93,6 +93,7 @@ body{font-family:Inter,'Noto Serif Devanagari',sans-serif;color:#fff;user-select
   </div>
 </div>
 <div id="ov"></div>
+<script src="/shared/coach.js"></script>
 <script src="/shared/music.js"></script>
 <script>
 'use strict';
@@ -191,7 +192,7 @@ function solved(){
   $('next').style.display='inline-block';
 }
 $('next').onclick=()=>newCase();
-function start(i){const lv=LV[i];G={i,lv,score:0,done:0,lives:4,miss:[],state:'play'};$('lvname').innerHTML=`${lv.sa}<small>${DN(i+1)} · ${lv.en}</small>`;$('ov').classList.add('hide');hud();newCase();}
+function start(i){setTimeout(()=>{if(G.i===0&&window.Coach)setTimeout(()=>{if(G&&G.i===0&&(G.state==='play'))Coach.once('rupa-detective',__coachSteps,{pause:()=>{if(G&&G.state==='play')G.state='coach'},resume:()=>{if(G&&G.state==='coach')G.state='play'}})},600);},0);const lv=LV[i];G={i,lv,score:0,done:0,lives:4,miss:[],state:'play'};$('lvname').innerHTML=`${lv.sa}<small>${DN(i+1)} · ${lv.en}</small>`;$('ov').classList.add('hide');hud();newCase();}
 function end(win){setTimeout(()=>window.SMAudio&&SMAudio.event(win?'win':'lose',$('dt')),60);
   G.state='end';const i=G.i,lv=G.lv;let stars=0;
   if(lv.endless){SAVE.best=Math.max(SAVE.best||0,G.score);stars=G.done>=25?3:G.done>=12?2:G.done>=5?1:0;}else if(win)stars=Math.min(3,G.lives);
@@ -199,7 +200,7 @@ function end(win){setTimeout(()=>window.SMAudio&&SMAudio.event(win?'win':'lose',
   const seen=[...new Set(G.miss)].slice(0,8);
   $('ov').innerHTML=`<div class="card"><div class="in"><div class="res"><img src="/detective-art/dt-${win||stars?'cheer':'puzzled'}.webp" alt=""><img src="/detective-art/mg-${win||stars?'jump':'eyes'}.webp" alt=""></div>
    <h2>${lv.endless?'अनन्ताः':win?'साधु! Every case is closed!':'पुनः प्रयतस्व · Try again'}</h2>
-   <div class="big">${DN(G.score)}</div><div class="stars">${'★'.repeat(stars)}<span style="opacity:.25">${'★'.repeat(3-stars)}</span></div>
+   <div class="big">${DN(G.score)}</div><div class="stars">${'★'.repeat(stars)}<span style="opacity:.25">${'★'.repeat(3-stars)}</span></div>${!win&&!lv.endless?`<p style="text-align:center">Four mistakes end the round. To pass, close <b>${DN(lv.n)}</b> cases before your fourth mistake. Score does not decide it.</p>`:''}
    ${lv.endless?`<p style="text-align:center">${DN(G.done)} cases · best ${DN(SAVE.best)}</p>`:''}
    ${seen.length?`<p><b>Forms to look at again:</b> ${seen.map(f=>`<b style="font-family:'Noto Serif Devanagari'">${f}</b>`).join(', ')}</p>`:''}
    <div class="btns"><button class="btn" data-a="menu">Levels</button><button class="btn" data-a="again">Again</button>${win&&LV[i+1]?`<button class="btn pri" data-a="next">Next level →</button>`:''}</div></div></div>`;
@@ -220,5 +221,10 @@ $('menuB').onclick=menu;menu();
 window.__RD={NOUN,VF,LV,state:()=>G,start,choose};
 </script>
 <script>SMAudio.auto('malkauns',70,{preload:['stamp']});SMAudio.button();</script>
+<script>window.__coachSteps=()=>[
+ {el:'#file',text:'This is the case: <b>one noun form</b> to identify.'},
+ {el:()=>document.querySelector('.row[data-r="0"]'),text:'Work <b>row by row</b>: first tap its stem, then its case (vibhakti), then its number. Each row opens after the one above it.'},
+ {el:'#hearts',text:'4 hearts. To pass, close <b>'+G.lv.n+'</b> cases before you lose all 4.'}];
+Coach.help('rupa-detective',__coachSteps,{can:()=>typeof G!=='undefined'&&G&&G.state==='play',pause:()=>{if(G&&G.state==='play')G.state='coach'},resume:()=>{if(G&&G.state==='coach')G.state='play'}});</script>
 </body>
 </html>

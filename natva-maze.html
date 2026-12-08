@@ -90,6 +90,7 @@ body{font-family:Inter,'Noto Serif Devanagari',sans-serif;color:#fff;user-select
   <div id="whyrow"><div id="why"></div><button class="btn pri" id="go">Walk on →</button></div>
 </div>
 <div id="ov"></div>
+<script src="/shared/coach.js"></script>
 <script src="/shared/music.js"></script>
 <script>
 'use strict';
@@ -179,7 +180,7 @@ function walk(){
   },110);
 }
 function blank(it){const w=it.w;return w.slice(0,it.i)+'<i>◌</i>'+w.slice(it.i+1);}
-function ask(){
+function ask(){setTimeout(()=>{if(G.i===0&&window.Coach)setTimeout(()=>{if(G&&G.i===0&&(G.state==='play'))Coach.once('natva-maze',__coachSteps,{pause:()=>{if(G&&G.state==='play')G.state='coach'},resume:()=>{if(G&&G.state==='coach')G.state='play'}})},300);},0);
   if(!G.bag||!G.bag.length)G.bag=shuffle(G.lv.pool().slice());const it=G.bag.pop();G.cur=it;G.ans=false;
   const pair=it.k==='n'?['न','ण']:['स','ष'];const sw=Math.random()<.5;G.pair=sw?[pair[1],pair[0]]:pair;
   $('word').innerHTML=`<div class="w">${blank(it)}</div><small>${it.k==='n'?'न or ण? Pick the door.':'स or ष? Pick the door.'}</small>`;
@@ -218,7 +219,7 @@ function end(win){setTimeout(()=>window.SMAudio&&SMAudio.event(win?'win':'lose',
   const seen=[...new Map(G.miss.map(w=>[w.w,w])).values()].slice(0,8);
   $('ov').innerHTML=`<div class="card"><div class="in"><div class="res"><img src="/maze-art/ex-${win||stars?'cheer':'down'}.webp" alt=""><img src="/maze-art/${win||stars?'chest-open':'chest'}.webp" alt=""></div>
    <h2>${lv.endless?'अनन्ता वीथिः':win?'साधु! The treasure is yours!':'पुनः प्रयतस्व · Try again'}</h2>
-   <div class="big">${DN(G.score)}</div><div class="stars">${'★'.repeat(stars)}<span style="opacity:.25">${'★'.repeat(3-stars)}</span></div>
+   <div class="big">${DN(G.score)}</div><div class="stars">${'★'.repeat(stars)}<span style="opacity:.25">${'★'.repeat(3-stars)}</span></div>${!win&&!lv.endless?`<p style="text-align:center">Three mistakes end the round. To pass, reach the treasure at the end of the maze before your third mistake. Score does not decide it.</p>`:''}
    ${lv.endless?`<p style="text-align:center">${DN(G.mazes)} mazes · best ${DN(SAVE.best)}</p>`:''}
    ${win?SUT:''}
    ${seen.length?`<p><b>Look again at these:</b></p><ul class="list">${seen.map(w=>`<li><b>${w.w}</b> · ${w.y}</li>`).join('')}</ul>`:''}
@@ -247,5 +248,10 @@ $('menuB').onclick=menu;addEventListener('resize',layout);layout();menu();
 window.__NM={N,S,LV,state:()=>G,start,door};
 </script>
 <script>SMAudio.auto('durga',88,{preload:['door']});SMAudio.button();</script>
+<script>window.__coachSteps=()=>[
+ {el:'#word',text:'The traveller stops at a gate. This word has a gap: should it be <b><span class="kc-sa">न</span> or <span class="kc-sa">ण</span></b>?'},
+ {el:'#gp',noHand:1,text:'Then <b>tap one of the two doors</b>: the one whose letter is right. <span class="kc-sa">ण</span> comes after <span class="kc-sa">ऋ, र, ष</span> in the same word when nothing blocks it (<span class="kc-sa">रषाभ्यां नो णः</span>).'},
+ {el:'#hearts',text:'3 hearts. A wrong door costs one. To pass, reach the treasure at the end of the maze.'}];
+Coach.help('natva-maze',__coachSteps,{can:()=>typeof G!=='undefined'&&G&&G.state==='play',pause:()=>{if(G&&G.state==='play')G.state='coach'},resume:()=>{if(G&&G.state==='coach')G.state='play'}});</script>
 </body>
 </html>

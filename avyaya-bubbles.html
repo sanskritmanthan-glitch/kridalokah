@@ -91,6 +91,7 @@ body{font-family:Inter,'Noto Serif Devanagari',sans-serif;color:#fff;background:
   <div id="combo"><img src="/avyaya-art/i-flame.webp" alt=""><span>×2</span></div>
 </div>
 <div id="ov"></div>
+<script src="/shared/coach.js"></script>
 <script src="/shared/music.js"></script>
 <script>
 'use strict';
@@ -191,7 +192,7 @@ function loop(t){
 }
 /* ---------- screens ---------- */
 function clear(){if(G)G.bubs.forEach(b=>b.el.remove());pond.querySelectorAll('.bub,.fx,.gloss').forEach(e=>e.remove());}
-function start(i){
+function start(i){setTimeout(()=>{if(G.i===0&&window.Coach)setTimeout(()=>{if(G&&G.i===0&&(G.state==='play'))Coach.once('avyaya-bubbles',__coachSteps,{pause:()=>{if(G&&G.state==='play')G.state='coach'},resume:()=>{if(G&&G.state==='coach')G.state='play'}})},2600);},0);
   clear();const lv=LV[i];G={i,lv,target:lv.t==='cycle'?'T':lv.t,score:0,got:0,lives:3,combo:0,bubs:[],next:.4,time:0,state:'play',miss:[],escaped:[]};
   $('lvname').innerHTML=`${lv.sa}<small>${DN(i+1)} · ${lv.en}</small>`;$('task').innerHTML=taskHTML();$('task').style.display='';$('bar').style.display='';
   hearts();hud();kf('sit');ov.classList.add('hide');
@@ -237,5 +238,11 @@ menu();raf=requestAnimationFrame(loop);
 window.__AV={AV,DEC,LOOK,LV,state:()=>G,start};
 </script>
 <script>SMAudio.auto('bhupali',80,{preload:['pop','splash']});SMAudio.button();</script>
+<script>window.__coachSteps=()=>[
+ {el:'#task',text:'This card tells you <b>which bubbles to pop</b>. In level 1: every <b>avyaya</b>, a word that never changes its form (<span class="kc-sa">च, अत्र, श्वः, अपि</span>).'},
+ {el:'#pond',noHand:1,text:'Bubbles rise from the pond. Read each word, and <b>tap only the ones that are avyayas</b>. Each pop shows its meaning.'},
+ {el:'#pond',noHand:1,text:'Leave the others alone: nouns (<span class="kc-sa">रामः, वनम्</span>) and verbs (<span class="kc-sa">गच्छति</span>) change their form, so popping one is a mistake. Bubbles that float away cost nothing.'},
+ {el:'#hearts',text:'You have <b>3 hearts</b>. To pass, pop <b>'+(G.lv.need)+'</b> avyayas before you lose all 3. The score is a bonus; it does not decide passing.'}];
+Coach.help('avyaya-bubbles',__coachSteps,{can:()=>typeof G!=='undefined'&&G&&G.state==='play',pause:()=>{if(G&&G.state==='play')G.state='coach'},resume:()=>{if(G&&G.state==='coach')G.state='play'}});</script>
 </body>
 </html>
