@@ -327,7 +327,7 @@ function hero(){
     else if(o.ban){label="VyuhX";el.classList.add("vxban");
       el.innerHTML=`<div class="vxrow"><div class="vxside">${vy.slice(0,4).map(tile).join("")}</div><div class="vxmid"><div class="kick">Strategy · 8 games</div><h2>व्यूहX</h2><p>Eight battle-formation games from the Mahābhārata and Kauṭilya's Arthaśāstra.</p><a class="btn play" href="#vyuha">See all eight</a></div><div class="vxside">${vy.slice(4).map(tile).join("")}</div></div>`;}
     else{const g=o.v;label=g.en;el.classList.add("vxone");
-      if(g.art)el.style.backgroundImage=`url(${g.art})`;if(g.pos)el.style.backgroundPosition=g.pos;else{el.style.background="radial-gradient(circle at 70% 50%,#3b2152,#120a1c 75%)";}
+      if(g.pos)el.style.backgroundPosition=g.pos;if(g.art)el.style.backgroundImage=`url(${g.art})`;else{el.style.background="radial-gradient(circle at 70% 50%,#3b2152,#120a1c 75%)";}
       el.innerHTML=`${g.art?'':`<div class="vxem">${g.ic}</div>`}<div class="txt"><div class="kick">VyuhX · ${g.genre||"Strategy"} · ${g.meta||"vs computer or friends"}</div><h2>${g.en}<span>${g.sa}</span></h2><p>${g.hero||g.desc}</p><a class="btn play" href="${g.href}">Play</a> <a class="btn ghost" href="/vyuhx/">VyuhX guide</a></div>`;}
     s.append(el);
     const b=document.createElement("button");b.setAttribute("aria-label","Show "+label);if(!i)b.className="on";b.onclick=()=>{go(i);restart()};d.append(b);
