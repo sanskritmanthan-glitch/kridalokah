@@ -17,7 +17,8 @@ window.KATHA_HEADS=[
   {n:"Vasiṣṭha",s:"Rāmāyaṇa, Bāla-kāṇḍa 51–56 · Vālmīki",t:"A rival destroyed his family, yet he would not curse him."}]},
  {k:"rishika",sa:"ब्रह्मवादिन्यः",en:"Women seers and scholars",g:"वा",c:["#f7b4d0","#b5487e"],items:[
   {n:"Madālasā's lullaby",s:"Mārkaṇḍeya Purāṇa 25–37 · Vyāsa (trad.)",t:"A mother is the first guru.",id:"s7"},
-  {n:"Gārgī",s:"Bṛhadāraṇyaka Upaniṣad 3.6, 3.8 · Śruti",t:"Warned that one more question would cost her her head, she asked two more."},
+  {n:"Gārgī",s:"Bṛhadāraṇyaka Upaniṣad 3.6, 3.8 · Śruti",t:"Warned that one more question would cost her her head, she asked two more.",id:"s14"},
+  
   {n:"Maitreyī",s:"Bṛhadāraṇyaka Upaniṣad 2.4 · Śruti",t:"Offered half of everything, she asked, “Will it make me immortal?”"},
   {n:"Apālā",s:"Ṛgveda 8.91 · seer Apālā Ātreyī",t:"A girl, a soma stalk by the river, and Indra came."},
   {n:"Ghoṣā",s:"Ṛgveda 10.39–40 · seer Ghoṣā Kākṣīvatī",t:"Unmarried in old age, the seer-poet called on the Aśvins."},
