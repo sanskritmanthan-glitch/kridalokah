@@ -14,7 +14,8 @@ window.KATHA={
     {id:"s11",h:"भक्ताः · Devotees",sa:"गजेन्द्रमोक्षः",en:"Gajendra, the elephant king",src:"Bhāgavata Purāṇa 8.2–4",moral:"When our own strength fails, surrender finds help"},
     {id:"s12",h:"दानवीराः · Givers and sacrifice",sa:"दधीचिः",en:"Dadhīci",src:"Bhāgavata Purāṇa 6.9–10",moral:"The greatest gift is to give oneself for all"},
     {id:"s14",h:"ब्रह्मवादिन्यः · Women seers",sa:"गार्गी वाचक्नवी",en:"Gārgī's questions",src:"Bṛhadāraṇyaka Upaniṣad 3.6, 3.8",moral:"Ask without fear; accept the truth with grace"},
-    {id:"s13",h:"ऋषयः · Sages",sa:"मुद्गलः",en:"Mudgala and the chariot of heaven",src:"Mahābhārata, Vana-parva 246–247",moral:"Give with a glad heart, and seek what never ends"}
+    {id:"s13",h:"ऋषयः · Sages",sa:"मुद्गलः",en:"Mudgala and the chariot of heaven",src:"Mahābhārata, Vana-parva 246–247",moral:"Give with a glad heart, and seek what never ends"},
+    {id:"s15",h:"वीराङ्गनाः · Women of courage",sa:"सावित्री",en:"Sāvitrī and Yama",src:"Mahābhārata, Vana-parva 277–283",moral:"Steady courage and wise words can win even against Death"}
   ],
   hidden:[],
   dayIndex(){const n=new Date(),a=new Date(n.getFullYear(),n.getMonth(),n.getDate()),[y,m,d]=this.start,b=new Date(y,m-1,d);
