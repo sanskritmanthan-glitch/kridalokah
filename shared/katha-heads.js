@@ -40,7 +40,7 @@ window.KATHA_HEADS=[
   {n:"Tārā",s:"Rāmāyaṇa, Kiṣkindhā-kāṇḍa 15 · Vālmīki",t:"She counselled her husband wisely before the fight he would not avoid."}]},
  {k:"rajarshi",sa:"राजर्षयः",en:"Kings of dharma",g:"रा",c:["#ffe08a","#c98a12"],items:[
   {n:"Rantideva",s:"Bhāgavata Purāṇa 9.21 · Vyāsa (trad.)",t:"Compassion for everyone, without distinction.",id:"s6"},
-  {n:"Dilīpa",s:"Raghuvaṃśa, sarga 2 · Kālidāsa",t:"A lion seized the cow in his care; the king offered himself."},
+  {n:"Dilīpa",s:"Raghuvaṃśa, sarga 2 · Kālidāsa",t:"A lion seized the cow in his care; the king offered himself.",id:"s16"},
   {n:"Raghu and Kautsa",s:"Raghuvaṃśa, sarga 5 · Kālidāsa",t:"He had given everything away; a student asked for 14 crore coins."},
   {n:"Janaka",s:"Mahābhārata, Śānti-parva 17 · Vyāsa",t:"“Mithilā is burning, and nothing of mine burns.”"},
   {n:"Aśvapati Kaikeya",s:"Chāndogya Upaniṣad 5.11 · Śruti",t:"“In my kingdom there is no thief, no miser, no drunkard.”"},
