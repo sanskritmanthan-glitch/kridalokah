@@ -17,7 +17,10 @@ window.KATHA={
     {id:"s13",h:"ऋषयः · Sages",sa:"मुद्गलः",en:"Mudgala and the chariot of heaven",src:"Mahābhārata, Vana-parva 246–247",moral:"Give with a glad heart, and seek what never ends"},
     {id:"s15",h:"वीराङ्गनाः · Women of courage",sa:"सावित्री",en:"Sāvitrī and Yama",src:"Mahābhārata, Vana-parva 277–283",moral:"Steady courage and wise words can win even against Death"},
     {id:"s16",h:"राजर्षयः · Kings of dharma",sa:"दिलीपः नन्दिनी च",en:"Dilīpa and Nandinī",src:"Raghuvaṃśa, sarga 2",moral:"Protect those in your care, even at the cost of yourself"},
-    {id:"s17",h:"वीराः · Heroes and courage",sa:"उत्तरः राजकुमारः",en:"Prince Uttara",src:"Mahābhārata, Virāṭa-parva 33–41",moral:"Do not boast; conquer your fear and be brave in deed"}
+    {id:"s17",h:"वीराः · Heroes and courage",sa:"उत्तरः राजकुमारः",en:"Prince Uttara",src:"Mahābhārata, Virāṭa-parva 33–41",moral:"Do not boast; conquer your fear and be brave in deed"},
+    {id:"s9",h:"वीराः · Heroes and courage",sa:"भीमः हनूमान् च",en:"Bhīma and the old monkey",src:"Mahābhārata, Vana-parva 146–150",moral:"Strength shines only with humility"},
+    {id:"s8",h:"शिष्याः · Students and teachers",sa:"आरुणिः",en:"Āruṇi and the broken field bank",src:"Mahābhārata, Ādi-parva 3",moral:"Carry out a task with your whole heart"},
+    {id:"s18",h:"शिष्याः · Students and teachers",sa:"सत्यकामः जाबालः",en:"Satyakāma, the boy who told the truth",src:"Chāndogya Upaniṣad 4.4–9",moral:"Speak the truth, even when it is hard"}
   ],
   hidden:[],
   dayIndex(){const n=new Date(),a=new Date(n.getFullYear(),n.getMonth(),n.getDate()),[y,m,d]=this.start,b=new Date(y,m-1,d);
