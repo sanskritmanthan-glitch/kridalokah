@@ -20,7 +20,8 @@ window.KATHA={
     {id:"s17",h:"वीराः · Heroes and courage",sa:"उत्तरः राजकुमारः",en:"Prince Uttara",src:"Mahābhārata, Virāṭa-parva 33–41",moral:"Do not boast; conquer your fear and be brave in deed"},
     {id:"s9",h:"वीराः · Heroes and courage",sa:"भीमः हनूमान् च",en:"Bhīma and the old monkey",src:"Mahābhārata, Vana-parva 146–150",moral:"Strength shines only with humility"},
     {id:"s8",h:"शिष्याः · Students and teachers",sa:"आरुणिः",en:"Āruṇi and the broken field bank",src:"Mahābhārata, Ādi-parva 3",moral:"Carry out a task with your whole heart"},
-    {id:"s18",h:"शिष्याः · Students and teachers",sa:"सत्यकामः जाबालः",en:"Satyakāma, the boy who told the truth",src:"Chāndogya Upaniṣad 4.4–9",moral:"Speak the truth, even when it is hard"}
+    {id:"s18",h:"शिष्याः · Students and teachers",sa:"सत्यकामः जाबालः",en:"Satyakāma, the boy who told the truth",src:"Chāndogya Upaniṣad 4.4–9",moral:"Speak the truth, even when it is hard"},
+    {id:"s19",h:"बालाः · Brave children",sa:"ध्रुवः",en:"Dhruva, the steady star",src:"Viṣṇu Purāṇa 1.11–12",moral:"Win your place by your own steady effort"}
   ],
   hidden:[],
   dayIndex(){const n=new Date(),a=new Date(n.getFullYear(),n.getMonth(),n.getDate()),[y,m,d]=this.start,b=new Date(y,m-1,d);

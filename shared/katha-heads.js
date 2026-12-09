@@ -74,8 +74,8 @@ window.KATHA_HEADS=[
   {n:"Karṇa and Paraśurāma",s:"Mahābhārata, Śānti-parva 2–3 · Vyāsa",t:"An insect bored into his thigh and he didn't move."}]},
  {k:"bala",sa:"बालाः",en:"Brave children",g:"बा",c:["#ffd0a0","#d9672b"],items:[
   {n:"Naciketas",s:"Kaṭha Upaniṣad 1 · Śruti",t:"A boy at Death's door, and Death kept him waiting three days.",id:"s10"},
+  {n:"Dhruva",s:"Viṣṇu Purāṇa 1.11–12 · Parāśara (trad.)",t:"Pushed off his father's lap, he became the star that never moves.",id:"s19"},
   
-  {n:"Dhruva",s:"Viṣṇu Purāṇa 1.11–12 · Parāśara (trad.)",t:"Pushed off his father's lap, he became the star that never moves."},
   {n:"Prahlāda",s:"Viṣṇu Purāṇa 1.16–20 · Parāśara (trad.)",t:"Fire, poison and elephants could not move one small boy."},
   {n:"Aṣṭāvakra",s:"Mahābhārata, Vana-parva 132–134 · Vyāsa",t:"Mocked for his eight bends, a boy walked into the king's debate hall."},
   {n:"Bharata, son of Śakuntalā",s:"Mahābhārata, Ādi-parva 68 · Vyāsa",t:"A boy who played with lion cubs and counted their teeth."},
