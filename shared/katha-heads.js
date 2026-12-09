@@ -83,9 +83,9 @@ window.KATHA_HEADS=[
   {n:"Mārkaṇḍeya the boy",s:"Purāṇic tradition (Śiva and Padma Purāṇas)",t:"Destined to die at sixteen, he held on, and Death could not take him."}]},
  {k:"bhakta",sa:"भक्ताः",en:"Devotees",g:"भ",c:["#c9b8ff","#6a4bc4"],items:[
   {n:"Gajendra",s:"Bhāgavata Purāṇa 8.2–4 · Vyāsa (trad.)",t:"A crocodile held the king of elephants for a thousand years.",id:"s11"},
+  {n:"Sudāmā, Kṛṣṇa's poor friend",s:"Bhāgavata Purāṇa 10.80–81 · Vyāsa (trad.)",t:"He brought a handful of flattened rice and was too shy to give it.",id:"s20"},
   
   {n:"Ambarīṣa",s:"Bhāgavata Purāṇa 9.4–5 · Vyāsa (trad.)",t:"The angriest sage alive met a king's quiet patience, and had to run."},
-  {n:"Sudāmā",s:"Bhāgavata Purāṇa 10.80–81 · Vyāsa (trad.)",t:"He brought a handful of flattened rice and was too shy to give it."},
   {n:"Śabarī",s:"Rāmāyaṇa, Araṇya-kāṇḍa 74 · Vālmīki",t:"She tasted every fruit before offering it."},
   {n:"Ajāmila",s:"Bhāgavata Purāṇa 6.1–2 · Vyāsa (trad.)",t:"He called his son's name at the last moment, and Death's messengers stopped."},
   {n:"Akrūra",s:"Bhāgavata Purāṇa 10.39 · Vyāsa (trad.)",t:"He bathed in the Yamunā and saw the Lord beneath the water."},
