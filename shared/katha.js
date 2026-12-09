@@ -16,7 +16,8 @@ window.KATHA={
     {id:"s14",h:"ब्रह्मवादिन्यः · Women seers",sa:"गार्गी वाचक्नवी",en:"Gārgī's questions",src:"Bṛhadāraṇyaka Upaniṣad 3.6, 3.8",moral:"Ask without fear; accept the truth with grace"},
     {id:"s13",h:"ऋषयः · Sages",sa:"मुद्गलः",en:"Mudgala and the chariot of heaven",src:"Mahābhārata, Vana-parva 246–247",moral:"Give with a glad heart, and seek what never ends"},
     {id:"s15",h:"वीराङ्गनाः · Women of courage",sa:"सावित्री",en:"Sāvitrī and Yama",src:"Mahābhārata, Vana-parva 277–283",moral:"Steady courage and wise words can win even against Death"},
-    {id:"s16",h:"राजर्षयः · Kings of dharma",sa:"दिलीपः नन्दिनी च",en:"Dilīpa and Nandinī",src:"Raghuvaṃśa, sarga 2",moral:"Protect those in your care, even at the cost of yourself"}
+    {id:"s16",h:"राजर्षयः · Kings of dharma",sa:"दिलीपः नन्दिनी च",en:"Dilīpa and Nandinī",src:"Raghuvaṃśa, sarga 2",moral:"Protect those in your care, even at the cost of yourself"},
+    {id:"s17",h:"वीराः · Heroes and courage",sa:"उत्तरः राजकुमारः",en:"Prince Uttara",src:"Mahābhārata, Virāṭa-parva 33–41",moral:"Do not boast; conquer your fear and be brave in deed"}
   ],
   hidden:[],
   dayIndex(){const n=new Date(),a=new Date(n.getFullYear(),n.getMonth(),n.getDate()),[y,m,d]=this.start,b=new Date(y,m-1,d);
