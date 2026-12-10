@@ -4,6 +4,7 @@ window.KATHA_HEADS=[
  {k:"rishi",sa:"ऋषयः",en:"Sages",g:"ऋ",c:["#ffd27a","#e2873a"],items:[
   {n:"Raikva the cart-man",s:"Chāndogya Upaniṣad 4.1–3 · Śruti",t:"Wisdom is not bought with wealth.",id:"s3"},
   {n:"Mudgala",s:"Mahābhārata, Vana-parva 246–247 · Vyāsa",t:"A chariot came to take him to heaven. He sent it back.",id:"s13"},
+  {n:"Agastya and Vātāpi",s:"Mahābhārata, Vana-parva 94–97 · Vyāsa",t:"A demon who burst out of his guests met a sage who could digest him.",id:"s22"},
   {n:"Bharadvāja",s:"Taittirīya Brāhmaṇa 3.10.11 · Śruti",t:"Three lifetimes of study, and Indra showed him three mountains."},
   {n:"Yavakrīta",s:"Mahābhārata, Vana-parva 135–136 · Vyāsa",t:"He wanted knowledge without study; an old man built a bridge of sand."},
   {n:"Ṛbhu and Nidāgha",s:"Viṣṇu Purāṇa 2.15–16 · Parāśara (trad.)",t:"“Which is the king, and which the elephant?”"},
@@ -12,7 +13,6 @@ window.KATHA_HEADS=[
   {n:"Jājali",s:"Mahābhārata, Śānti-parva 253–256 · Vyāsa",t:"Birds nested in his hair; a shopkeeper of Kāśī humbled him."},
   {n:"Aṇi-Māṇḍavya",s:"Mahābhārata, Ādi-parva 101 · Vyāsa",t:"Punished for a theft he never did, he put Yama on trial."},
   {n:"Pippalāda",s:"Praśna Upaniṣad 1 · Śruti",t:"Six seekers, six questions, and first a year of silence."},
-  {n:"Agastya and Vātāpi",s:"Mahābhārata, Vana-parva 96–97 · Vyāsa",t:"A demon who burst out of his guests met a sage who could digest him."},
   {n:"Mārkaṇḍeya",s:"Mahābhārata, Vana-parva 186–187; Bhāgavata 12.8–9 · Vyāsa",t:"On the endless flood he saw the whole world inside a child."},
   {n:"Vasiṣṭha",s:"Rāmāyaṇa, Bāla-kāṇḍa 51–56 · Vālmīki",t:"A rival destroyed his family, yet he would not curse him."}]},
  {k:"rishika",sa:"ब्रह्मवादिन्यः",en:"Women seers and scholars",g:"वा",c:["#f7b4d0","#b5487e"],items:[
