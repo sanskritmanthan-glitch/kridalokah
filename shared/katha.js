@@ -28,7 +28,8 @@ window.KATHA={
     {id:"s23",h:"ब्रह्मवादिन्यः · Women seers",sa:"मैत्रेयी",en:"Maitreyī's choice",src:"Bṛhadāraṇyaka Upaniṣad 2.4",moral:"Wealth can buy comfort, but not what lasts for ever"},
     {id:"s24",h:"वीराङ्गनाः · Women of courage",sa:"दमयन्ती",en:"Damayantī, who never gave up",src:"Mahābhārata, Vana-parva 50–78",moral:"Patience and a clever mind carry us through the darkest times"},
     {id:"s26",h:"वीराः · Heroes and courage",sa:"किरातार्जुनीयम्",en:"Arjuna and the mysterious hunter",src:"Mahābhārata, Vana-parva 39–41",moral:"Even the strongest must stay humble"},
-    {id:"s25",h:"राजर्षयः · Kings of dharma",sa:"भगीरथः",en:"Bhagīratha brings down the Gaṅgā",src:"Rāmāyaṇa, Bāla-kāṇḍa 42–44",moral:"Steady, patient effort can achieve even the impossible"}
+    {id:"s25",h:"राजर्षयः · Kings of dharma",sa:"भगीरथः",en:"Bhagīratha brings down the Gaṅgā",src:"Rāmāyaṇa, Bāla-kāṇḍa 42–44",moral:"Steady, patient effort can achieve even the impossible"},
+    {id:"s27",h:"शिष्याः · Students and teachers",sa:"उपमन्युः",en:"Upamanyu, the hungry student",src:"Mahābhārata, Ādi-parva 3",moral:"Keep your word even when no one is watching"}
   ],
   hidden:[],
   dayIndex(){const n=new Date(),a=new Date(n.getFullYear(),n.getMonth(),n.getDate()),[y,m,d]=this.start,b=new Date(y,m-1,d);

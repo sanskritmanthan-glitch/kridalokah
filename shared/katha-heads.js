@@ -62,7 +62,7 @@ window.KATHA_HEADS=[
  {k:"shishya",sa:"शिष्याः",en:"Students and teachers",g:"शि",c:["#b8f0b0","#2f8f4e"],items:[
   {n:"Āruṇi",s:"Mahābhārata, Ādi-parva 3 · Vyāsa",t:"The water was breaking the dyke, so the boy lay down in it.",id:"s8"},
   {n:"Satyakāma Jābāla",s:"Chāndogya Upaniṣad 4.4–9 · Śruti",t:"He didn't know his father's name, and honesty won him a teacher.",id:"s18"},
-  {n:"Upamanyu, Dhaumya's student",s:"Mahābhārata, Ādi-parva 3 · Vyāsa",t:"Hungry, blind, in a well, and still he kept his teacher's rule."},
+  {n:"Upamanyu, Dhaumya's student",s:"Mahābhārata, Ādi-parva 3 · Vyāsa",t:"Hungry, blind, in a well, and still he kept his teacher's rule.",id:"s27"},
   {n:"Veda, Dhaumya's student",s:"Mahābhārata, Ādi-parva 3 · Vyāsa",t:"He served through hardship and never troubled his own students."},
   {n:"Uttaṅka",s:"Mahābhārata, Ādi-parva 3 · Vyāsa",t:"A queen's earrings, a serpent thief, and his teacher's wife waiting."},
   {n:"Upakosala",s:"Chāndogya Upaniṣad 4.10–15 · Śruti",t:"His teacher left without teaching him, and the sacred fires spoke."},
