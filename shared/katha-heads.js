@@ -75,8 +75,8 @@ window.KATHA_HEADS=[
  {k:"bala",sa:"बालाः",en:"Brave children",g:"बा",c:["#ffd0a0","#d9672b"],items:[
   {n:"Naciketas",s:"Kaṭha Upaniṣad 1 · Śruti",t:"A boy at Death's door, and Death kept him waiting three days.",id:"s10"},
   {n:"Dhruva",s:"Viṣṇu Purāṇa 1.11–12 · Parāśara (trad.)",t:"Pushed off his father's lap, he became the star that never moves.",id:"s19"},
+  {n:"Aṣṭāvakra",s:"Mahābhārata, Vana-parva 132–134 · Vyāsa",t:"Mocked for his eight bends, a boy walked into the king's debate hall.",id:"s31"},
   
-  {n:"Aṣṭāvakra",s:"Mahābhārata, Vana-parva 132–134 · Vyāsa",t:"Mocked for his eight bends, a boy walked into the king's debate hall."},
   {n:"Bharata, son of Śakuntalā",s:"Mahābhārata, Ādi-parva 68 · Vyāsa",t:"A boy who played with lion cubs and counted their teeth."},
   {n:"Upamanyu, son of Vyāghrapāda",s:"Mahābhārata, Anuśāsana-parva 14 · Vyāsa",t:"A poor boy asked his mother for milk and went to Śiva for it."},
   {n:"Mārkaṇḍeya the boy",s:"Purāṇic tradition (Śiva and Padma Purāṇas)",t:"Destined to die at sixteen, he held on, and Death could not take him."}]},

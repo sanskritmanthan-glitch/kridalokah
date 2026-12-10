@@ -32,7 +32,8 @@ window.KATHA={
     {id:"s27",h:"शिष्याः · Students and teachers",sa:"उपमन्युः",en:"Upamanyu, the hungry student",src:"Mahābhārata, Ādi-parva 3",moral:"Keep your word even when no one is watching"},
     {id:"s28",h:"भक्ताः · Devotees",sa:"प्रह्लादः",en:"Prahlāda, the fearless boy",src:"Bhāgavata Purāṇa 7.4–9",moral:"One who sees the Lord everywhere is afraid of nothing"},
     {id:"s29",h:"भक्ताः · Devotees",sa:"शबरी",en:"Śabarī, who waited",src:"Rāmāyaṇa, Araṇya-kāṇḍa 74",moral:"Patient, faithful waiting is never wasted"},
-    {id:"s30",h:"दानवीराः · Givers and sacrifice",sa:"बलिः वामनश्च",en:"Bali and Vāmana",src:"Bhāgavata Purāṇa 8.18–22",moral:"There is no wrong greater than a broken promise"}
+    {id:"s30",h:"दानवीराः · Givers and sacrifice",sa:"बलिः वामनश्च",en:"Bali and Vāmana",src:"Bhāgavata Purāṇa 8.18–22",moral:"There is no wrong greater than a broken promise"},
+    {id:"s31",h:"बालाः · Brave children",sa:"अष्टावक्रः",en:"Aṣṭāvakra, the boy in the king's debate",src:"Mahābhārata, Vana-parva 132–134",moral:"Wisdom, not white hair, makes a person great"}
   ],
   hidden:[],
   dayIndex(){const n=new Date(),a=new Date(n.getFullYear(),n.getMonth(),n.getDate()),[y,m,d]=this.start,b=new Date(y,m-1,d);
