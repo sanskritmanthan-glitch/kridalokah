@@ -52,8 +52,8 @@ window.KATHA_HEADS=[
   {n:"Yudhiṣṭhira",s:"Mahābhārata, Mahāprasthānika-parva 3 · Vyāsa",t:"Heaven's gate opened for him but not for his dog. He turned back."}]},
  {k:"vira",sa:"वीराः",en:"Heroes and courage",g:"वी",c:["#9fd3ff","#2f6fb8"],items:[
   {n:"Prince Uttara",s:"Mahābhārata, Virāṭa-parva 33–41 · Vyāsa",t:"The prince who boasted, ran, and came back a hero.",id:"s17"},
-  {n:"Arjuna and the hunter",s:"Mahābhārata, Vana-parva 39–41 · Vyāsa",t:"He fought a hunter over a boar, and the hunter was Śiva."},
   {n:"Bhīma and the old monkey",s:"Mahābhārata, Vana-parva 146–150 · Vyāsa",t:"The strongest man alive could not lift a monkey's tail.",id:"s9"},
+  {n:"Arjuna and the hunter",s:"Mahābhārata, Vana-parva 39–41 · Vyāsa",t:"He fought a hunter over a boar, and the hunter was Śiva.",id:"s26"},
   {n:"Bhīma and Baka",s:"Mahābhārata, Ādi-parva 145–152 · Vyāsa",t:"A village fed the demon one person a week; Bhīma took the cart."},
   {n:"Parīkṣit and Kali",s:"Bhāgavata Purāṇa 1.16–17 · Vyāsa (trad.)",t:"Kali begged the king for a place to live."},
   {n:"Hanumān and Surasā",s:"Rāmāyaṇa, Sundara-kāṇḍa 1 · Vālmīki",t:"A sea-mother opened her mouth; he grew huge, then tiny."},
