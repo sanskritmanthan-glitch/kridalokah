@@ -25,7 +25,8 @@ window.KATHA={
     {id:"s20",h:"भक्ताः · Devotees",sa:"कृष्णस्य दरिद्रः सखा",en:"Kṛṣṇa's poor friend",src:"Bhāgavata Purāṇa 10.80–81",moral:"A small gift given with love is a great gift"},
     {id:"s21",h:"दानवीराः · Givers and sacrifice",sa:"शिबिः कपोतः श्येनश्च",en:"Śibi, the dove and the hawk",src:"Mahābhārata, Vana-parva 130–131",moral:"Never abandon one who comes to you for shelter"},
     {id:"s22",h:"ऋषयः · Sages",sa:"अगस्त्यः वातापिः च",en:"Agastya and the demon in the feast",src:"Mahābhārata, Vana-parva 94–97",moral:"Never take what would hurt others"},
-    {id:"s23",h:"ब्रह्मवादिन्यः · Women seers",sa:"मैत्रेयी",en:"Maitreyī's choice",src:"Bṛhadāraṇyaka Upaniṣad 2.4",moral:"Wealth can buy comfort, but not what lasts for ever"}
+    {id:"s23",h:"ब्रह्मवादिन्यः · Women seers",sa:"मैत्रेयी",en:"Maitreyī's choice",src:"Bṛhadāraṇyaka Upaniṣad 2.4",moral:"Wealth can buy comfort, but not what lasts for ever"},
+    {id:"s24",h:"वीराङ्गनाः · Women of courage",sa:"दमयन्ती",en:"Damayantī, who never gave up",src:"Mahābhārata, Vana-parva 50–78",moral:"Patience and a clever mind carry us through the darkest times"}
   ],
   hidden:[],
   dayIndex(){const n=new Date(),a=new Date(n.getFullYear(),n.getMonth(),n.getDate()),[y,m,d]=this.start,b=new Date(y,m-1,d);

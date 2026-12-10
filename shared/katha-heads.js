@@ -31,7 +31,7 @@ window.KATHA_HEADS=[
  {k:"virangana",sa:"वीराङ्गनाः",en:"Women of courage",g:"वी",c:["#ff9e8a","#b8323c"],items:[
   {n:"Sukanyā and Cyavana",s:"Śatapatha Brāhmaṇa 4.1.5 · Śruti",t:"Own your mistakes; keep your word.",id:"s2"},
   {n:"Sāvitrī",s:"Mahābhārata, Vana-parva 277–283 · Vyāsa",t:"She followed Death himself and argued him out of her husband's life.",id:"s15"},
-  {n:"Damayantī",s:"Mahābhārata, Vana-parva 50–78 · Vyāsa",t:"She chose a mortal over four gods, and found him again in disguise."},
+  {n:"Damayantī",s:"Mahābhārata, Vana-parva 50–78 · Vyāsa",t:"She chose a mortal over four gods, and found him again in disguise.",id:"s24"},
   {n:"Anasūyā",s:"Mārkaṇḍeya Purāṇa 16 · Vyāsa (trad.)",t:"To undo a curse, she held back the sunrise for ten days."},
   {n:"Draupadī's question",s:"Mahābhārata, Sabhā-parva 60–62 · Vyāsa",t:"“Did he lose himself first, or me?” The court fell silent."},
   {n:"Śarmiṣṭhā",s:"Mahābhārata, Ādi-parva 73–78 · Vyāsa",t:"A princess became a maid to save her people."},
