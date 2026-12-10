@@ -41,11 +41,11 @@ window.KATHA_HEADS=[
  {k:"rajarshi",sa:"राजर्षयः",en:"Kings of dharma",g:"रा",c:["#ffe08a","#c98a12"],items:[
   {n:"Rantideva",s:"Bhāgavata Purāṇa 9.21 · Vyāsa (trad.)",t:"Compassion for everyone, without distinction.",id:"s6"},
   {n:"Dilīpa",s:"Raghuvaṃśa, sarga 2 · Kālidāsa",t:"A lion seized the cow in his care; the king offered himself.",id:"s16"},
+  {n:"Bhagīratha",s:"Rāmāyaṇa, Bāla-kāṇḍa 42–44 · Vālmīki",t:"Sixty thousand ancestors in ashes, and a river to bring down from heaven.",id:"s25"},
   {n:"Raghu and Kautsa",s:"Raghuvaṃśa, sarga 5 · Kālidāsa",t:"He had given everything away; a student asked for 14 crore coins."},
   {n:"Janaka",s:"Mahābhārata, Śānti-parva 17 · Vyāsa",t:"“Mithilā is burning, and nothing of mine burns.”"},
   {n:"Aśvapati Kaikeya",s:"Chāndogya Upaniṣad 5.11 · Śruti",t:"“In my kingdom there is no thief, no miser, no drunkard.”"},
   {n:"Pṛthu",s:"Bhāgavata Purāṇa 4.17–18 · Vyāsa (trad.)",t:"The Earth fled from the king as a cow."},
-  {n:"Bhagīratha",s:"Rāmāyaṇa, Bāla-kāṇḍa 42–44 · Vālmīki",t:"Sixty thousand ancestors in ashes, and a river to bring down from heaven."},
   {n:"Mucukunda",s:"Bhāgavata Purāṇa 10.51 · Vyāsa (trad.)",t:"He slept for ages in a cave; whoever woke him would burn."},
   {n:"Nahuṣa",s:"Mahābhārata, Udyoga-parva 11–17 · Vyāsa",t:"King of heaven, he fell for making sages carry his palanquin."},
   {n:"Sudās",s:"Ṛgveda 7.18 · seer Vasiṣṭha",t:"Ten kings stood against one at a river."},
