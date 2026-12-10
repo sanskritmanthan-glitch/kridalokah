@@ -76,7 +76,6 @@ window.KATHA_HEADS=[
   {n:"Naciketas",s:"Kaṭha Upaniṣad 1 · Śruti",t:"A boy at Death's door, and Death kept him waiting three days.",id:"s10"},
   {n:"Dhruva",s:"Viṣṇu Purāṇa 1.11–12 · Parāśara (trad.)",t:"Pushed off his father's lap, he became the star that never moves.",id:"s19"},
   
-  {n:"Prahlāda",s:"Viṣṇu Purāṇa 1.16–20 · Parāśara (trad.)",t:"Fire, poison and elephants could not move one small boy."},
   {n:"Aṣṭāvakra",s:"Mahābhārata, Vana-parva 132–134 · Vyāsa",t:"Mocked for his eight bends, a boy walked into the king's debate hall."},
   {n:"Bharata, son of Śakuntalā",s:"Mahābhārata, Ādi-parva 68 · Vyāsa",t:"A boy who played with lion cubs and counted their teeth."},
   {n:"Upamanyu, son of Vyāghrapāda",s:"Mahābhārata, Anuśāsana-parva 14 · Vyāsa",t:"A poor boy asked his mother for milk and went to Śiva for it."},
@@ -84,6 +83,7 @@ window.KATHA_HEADS=[
  {k:"bhakta",sa:"भक्ताः",en:"Devotees",g:"भ",c:["#c9b8ff","#6a4bc4"],items:[
   {n:"Gajendra",s:"Bhāgavata Purāṇa 8.2–4 · Vyāsa (trad.)",t:"A crocodile held the king of elephants for a thousand years.",id:"s11"},
   {n:"Sudāmā, Kṛṣṇa's poor friend",s:"Bhāgavata Purāṇa 10.80–81 · Vyāsa (trad.)",t:"He brought a handful of flattened rice and was too shy to give it.",id:"s20"},
+  {n:"Prahlāda",s:"Bhāgavata Purāṇa 7.4–9 · Vyāsa (trad.)",t:"Fire, poison and elephants could not move one small boy.",id:"s28"},
   
   {n:"Ambarīṣa",s:"Bhāgavata Purāṇa 9.4–5 · Vyāsa (trad.)",t:"The angriest sage alive met a king's quiet patience, and had to run."},
   {n:"Śabarī",s:"Rāmāyaṇa, Araṇya-kāṇḍa 74 · Vālmīki",t:"She tasted every fruit before offering it."},
