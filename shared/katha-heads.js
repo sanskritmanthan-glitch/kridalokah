@@ -94,9 +94,9 @@ window.KATHA_HEADS=[
  {k:"dana",sa:"दानवीराः",en:"Givers and sacrifice",g:"दा",c:["#9ff0e0","#1f8f86"],items:[
   {n:"Dadhīci",s:"Mahābhārata, Vana-parva 98; Bhāgavata 6.9–10 · Vyāsa",t:"The gods needed his bones to make a weapon.",id:"s12"},
   {n:"Śibi",s:"Mahābhārata, Vana-parva 130–131 · Vyāsa",t:"A hawk, a dove, and a king who weighed his own flesh.",id:"s21"},
+  {n:"Bali and Vāmana",s:"Bhāgavata Purāṇa 8.18–22 · Vyāsa (trad.)",t:"A dwarf asked for three steps of land.",id:"s30"},
   
   {n:"Karṇa's armour",s:"Mahābhārata, Vana-parva 284–294 · Vyāsa",t:"He cut off the armour he was born with, for a beggar he knew was Indra."},
-  {n:"Bali and Vāmana",s:"Bhāgavata Purāṇa 8.18–22 · Vyāsa (trad.)",t:"A dwarf asked for three steps of land."},
   {n:"Jīmūtavāhana",s:"Kathāsaritsāgara · Somadeva; Nāgānanda · Harṣa",t:"He lay on the serpent's rock in place of a stranger."},
   {n:"Ruru",s:"Mahābhārata, Ādi-parva 8–12 · Vyāsa",t:"He gave half his own life to bring his bride back."}]}
 ];
