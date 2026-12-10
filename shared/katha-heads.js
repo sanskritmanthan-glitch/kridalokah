@@ -84,9 +84,9 @@ window.KATHA_HEADS=[
   {n:"Gajendra",s:"Bhāgavata Purāṇa 8.2–4 · Vyāsa (trad.)",t:"A crocodile held the king of elephants for a thousand years.",id:"s11"},
   {n:"Sudāmā, Kṛṣṇa's poor friend",s:"Bhāgavata Purāṇa 10.80–81 · Vyāsa (trad.)",t:"He brought a handful of flattened rice and was too shy to give it.",id:"s20"},
   {n:"Prahlāda",s:"Bhāgavata Purāṇa 7.4–9 · Vyāsa (trad.)",t:"Fire, poison and elephants could not move one small boy.",id:"s28"},
+  {n:"Śabarī",s:"Rāmāyaṇa, Araṇya-kāṇḍa 74 · Vālmīki",t:"Her teachers told her Rāma would come, and she waited all her life.",id:"s29"},
   
   {n:"Ambarīṣa",s:"Bhāgavata Purāṇa 9.4–5 · Vyāsa (trad.)",t:"The angriest sage alive met a king's quiet patience, and had to run."},
-  {n:"Śabarī",s:"Rāmāyaṇa, Araṇya-kāṇḍa 74 · Vālmīki",t:"She tasted every fruit before offering it."},
   {n:"Ajāmila",s:"Bhāgavata Purāṇa 6.1–2 · Vyāsa (trad.)",t:"He called his son's name at the last moment, and Death's messengers stopped."},
   {n:"Akrūra",s:"Bhāgavata Purāṇa 10.39 · Vyāsa (trad.)",t:"He bathed in the Yamunā and saw the Lord beneath the water."},
   {n:"Vibhīṣaṇa",s:"Rāmāyaṇa, Yuddha-kāṇḍa 11–18 · Vālmīki",t:"He left his brother's side and asked the enemy for refuge."},
