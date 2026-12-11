@@ -5,7 +5,7 @@ window.KATHA_HEADS=[
   {n:"Raikva the cart-man",s:"Chāndogya Upaniṣad 4.1–3 · Śruti",t:"Wisdom is not bought with wealth.",id:"s3"},
   {n:"Mudgala",s:"Mahābhārata, Vana-parva 246–247 · Vyāsa",t:"A chariot came to take him to heaven. He sent it back.",id:"s13"},
   {n:"Agastya and Vātāpi",s:"Mahābhārata, Vana-parva 94–97 · Vyāsa",t:"A demon who burst out of his guests met a sage who could digest him.",id:"s22"},
-  {n:"Bharadvāja",s:"Taittirīya Brāhmaṇa 3.10.11 · Śruti",t:"Three lifetimes of study, and Indra showed him three mountains."},
+  {n:"Bharadvāja",s:"Taittirīya Brāhmaṇa 3.10.11 · Śruti",t:"Three lifetimes of study, and Indra showed him three mountains.",id:"s32"},
   {n:"Yavakrīta",s:"Mahābhārata, Vana-parva 135–136 · Vyāsa",t:"He wanted knowledge without study; an old man built a bridge of sand."},
   {n:"Ṛbhu and Nidāgha",s:"Viṣṇu Purāṇa 2.15–16 · Parāśara (trad.)",t:"“Which is the king, and which the elephant?”"},
   {n:"Dattātreya",s:"Bhāgavata Purāṇa 11.7–9 · Vyāsa (trad.)",t:"His 24 teachers included a pigeon, a python and a honeybee."},
