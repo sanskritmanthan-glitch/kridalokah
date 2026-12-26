@@ -3,11 +3,11 @@
      the saved copy is used when offline (or when the network is too slow).
    - Pictures, fonts and sound: served from the saved copy at once and refreshed in the background.
    - Every game page you open is saved, with the art it names, so it can be played again offline. */
-const CORE = "kl-core-v2";        // the shell: home page, offline page, icons
+const CORE = "kl-core-v3";        // the shell: home page, offline page, icons
 const GAMES = "kl-games";         // grows as games are played; kept across updates
 const MAX_ENTRIES = 4000;
 const CORE_FILES = [
-  "/", "/games", "/stories", "/offline.html", "/manifest.webmanifest", "/favicon.svg",
+  "/", "/films", "/stories", "/games", "/offline.html", "/manifest.webmanifest", "/favicon.svg",
   "/shared/app.js",
   "/app/assets.json", "/app/icon-96.png", "/app/icon-192.png", "/app/icon-512.png", "/app/icon-maskable-512.png", "/app/apple-touch-icon.png"
 ];
@@ -133,7 +133,7 @@ self.addEventListener("fetch", e => {
   const url = new URL(req.url);
   const same = url.origin === self.location.origin;
   if (!same && !FONT_HOSTS.includes(url.hostname)) return;
-  if (same && url.pathname === "/sw.js") return;
+  if (same && (url.pathname === "/sw.js" || url.pathname.startsWith("/api/") || url.pathname.startsWith("/films-trial/"))) return;   // films are streamed, never saved
   if (req.mode === "navigate") return e.respondWith(page(e, req, url));
   if (!same || MEDIA.test(url.pathname)) return e.respondWith(media(e, req));
   e.respondWith(code(e, req));
