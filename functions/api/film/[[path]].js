@@ -10,22 +10,12 @@
 //   FILM_REVIEW  optional: the owner's code to watch a film before it opens (typed at /films/<id>?private, sent in a header)
 // If any of them is missing, every film stays closed.
 import { film, isOpen } from "../../../shared/films-data.js";
+import { sign, same, valid } from "../_pass.js";
 
 const HOURS = 6;
 const head = (type, extra) => ({ "Content-Type": type, "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff", "X-Robots-Tag": "noindex", ...extra });
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: head("application/json; charset=utf-8") });
 const deny = (status = 403) => new Response("Not available", { status, headers: head("text/plain; charset=utf-8") });
-
-async function sign(secret, text) {
-  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  return [...new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(text)))].map(b => b.toString(16).padStart(2, "0")).join("");
-}
-const same = (a, b) => { if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; };
-async function valid(secret, id, t) {
-  const [exp, mac] = String(t || "").split(".");
-  if (!exp || !mac || !(+exp > Date.now())) return false;
-  return same(mac, await sign(secret, id + "|" + exp));
-}
 
 export async function onRequestGet({ request, env, params }) {
   const url = new URL(request.url), [id, name, more] = params.path || [];

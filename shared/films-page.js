@@ -1,4 +1,5 @@
 // Kalālokaḥ pages: the moving flyer of the home page, the shelves of films and series, and the page of each title.
+import { words, totals, count, stars } from "/shared/film-stats.js";
 import { FILMS, MOVIES, SERIES, film, episode, isOpen } from "/shared/films-data.js";
 const DATE = d => new Date(d + "T00:00:00+05:30").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
 const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
@@ -8,7 +9,7 @@ const DIR = "Dr. Mantha Srinivasu";
 const opened = f => isOpen(f) || !!f.episodes?.some((_, i) => isOpen(episode(f, i + 1)));
 const kind = f => f.episodes ? `Series · ${f.episodes.length} episodes` : "Film";
 const poster = (f, tag = "a", eager) => `<${tag} class="pst"${tag === "a" ? ` href="/films/${f.id}"` : ""}><img src="/films-art/${f.id}-poster.webp" alt="" width="720" height="1080"${eager ? "" : ' loading="lazy"'}>
-  ${f.trailer && !opened(f) ? '<span class="tr">Trailer</span>' : ""}<span class="t"><b lang="sa"${f.sa.length > 10 ? ' class="s"' : ""}>${f.sa}</b><i>${f.en}</i><em>Direction: ${DIR}</em><strong>${status(f)}</strong></span></${tag}>`;
+  ${f.trailer && !opened(f) ? '<span class="tr">Trailer</span>' : ""}<span class="t"><b lang="sa"${f.sa.length > 10 ? ' class="s"' : ""}>${f.sa}</b><i>${f.en}</i><em>Direction: ${DIR}</em><strong>${status(f)}</strong><u data-nums="${f.id}"></u></span></${tag}>`;
 function when(f) {
   if (opened(f)) return `<p class="when">Now showing</p>`;
   if (!f.day) return `<p class="when">Coming soon<small>Release date to be announced</small></p>`;
@@ -47,7 +48,9 @@ export function reel(el) {
 }
 const eps = (f, now) => `<ol class="eps">${f.episodes.map((_, i) => { const e = episode(f, i + 1), o = isOpen(e);
   return `<li${now === i + 1 ? ' aria-current="true"' : ""}><a href="/films/${f.id}?e=${i + 1}"><img src="/films-art/${e.id}.webp" alt="" loading="lazy" width="640" height="360"><span><small>Episode ${i + 1}</small><b lang="sa">${e.sa}</b><i>${e.en}</i><strong>${o ? "Watch" : "Coming soon"}</strong></span></a></li>`; }).join("")}</ol>`;
-export const movies = el => { el.innerHTML = MOVIES.map(f => poster(f)).join(""); };
+// "★ 4.8 (12) · 340 views" on the posters, as soon as there is something to show
+const nums = async el => { const t = await totals(); el.querySelectorAll("[data-nums]").forEach(u => u.textContent = words(t[u.dataset.nums])); };
+export const movies = el => { el.innerHTML = MOVIES.map(f => poster(f)).join(""); nums(el); };
 export const series = el => { el.innerHTML = SERIES.map(f => `<article class="ser">${poster(f)}<div><h3><a href="/films/${f.id}"><span lang="sa">${f.sa}</span><small>${f.en} · ${f.gloss}</small></a></h3><p class="when">${kind(f)}<small>${status(f)}</small></p>${eps(f)}</div></article>`).join(""); };
 const mem = v => { try { if (v === undefined) return localStorage.getItem("film-private") || ""; v ? localStorage.setItem("film-private", v) : localStorage.removeItem("film-private"); } catch { return ""; } };
 const ask = stage => new Promise(ok => {
@@ -60,7 +63,7 @@ export async function page(id) {
   const v = n ? episode(f, n) : f, el = document.getElementById("film"), stage = document.getElementById("stage");
   el.innerHTML = `<article class="flm first">${poster(f, "div", true)}<div>
     <h2><span lang="sa" style="all:unset">${f.sa}</span><span>${f.en} · ${f.gloss}</span></h2>
-    ${f.ready ? `<p class="hook">${f.hook}</p>` : ""}${when(f)}
+    ${f.ready ? `<p class="hook">${f.hook}</p>` : ""}${when(f)}<p class="nums" id="nums"></p>
     ${f.ready && f.story ? `<div class="story">${f.story.map(p => `<p>${p}</p>`).join("")}<p class="end">${f.end}</p></div>` : ""}
     ${f.ready && f.line ? `<div class="line"><b lang="sa">${f.line}</b><span>${f.lineEn}</span></div>` : ""}
     <dl class="credits"><dt>Play</dt><dd>Mahākavi Bhāsa</dd><dt>Direction and production</dt><dd>${DIR}, in association with Claude (Anthropic)</dd>
@@ -69,6 +72,7 @@ export async function page(id) {
       <dt>Made with</dt><dd>AI assistance: pictures by ChatGPT (OpenAI) and Kling AI, movement and voices by Kling AI, script preparation and player by Claude (Anthropic)</dd>` : ""}</dl>
     ${n ? eps(f, q.has("e") ? n : 0) : ""}
     <div class="acts">${remind(f)}<button class="btn ghost" id="share">Share</button><a class="btn ghost" href="/films">All films and series</a></div></div></article>`;
+  totals().then(t => document.getElementById("nums").textContent = words(t[v.id]));
   const s = document.getElementById("share"), url = "https://kridalokah.in/films/" + id;
   s.onclick = async () => { try { if (navigator.share) await navigator.share({ title: f.sa + " · " + f.en, text: f.ready ? f.hook : f.gloss, url }); else { await navigator.clipboard.writeText((f.ready ? f.hook : f.sa + " · " + f.en) + "\n" + url); s.textContent = "Link copied"; } } catch {} };
   // Until the film opens, one śloka of it as a trailer.
@@ -77,6 +81,7 @@ export async function page(id) {
     stage.hidden = false; stage.insertAdjacentHTML("beforebegin", `<p class="trh" id="trh">Trailer: one śloka from the film</p>`);
     const { mount } = await import("/shared/film-player.js");
     await mount(stage, { film: { ...v, id: v.id + "-trailer", art: v.art || v.id, chapters: [], trailer: v.day ? `The film opens on ${DATE(v.day)}` : "Coming soon" }, src: `/films-trailer/${v.id}/master.m3u8`, poster: `/films-art/${v.art || v.id}-wide.webp`, subs: l => `/films-trailer/${v.id}/${l}.vtt` });
+    count(stage.querySelector("video"), v.id + "-trailer");
   };
   // Ask the service, not the clock of this device, whether the film is open.
   try {
@@ -91,5 +96,7 @@ export async function page(id) {
     const e = n && episode(f, n + 1), after = e && isOpen(e) ? { ...e, href: `/films/${id}?e=${n + 1}` } : [...FILMS.slice(FILMS.indexOf(f) + 1), ...FILMS].find(x => x.id !== id && opened(x));
     const { mount } = await import("/shared/film-player.js");
     await mount(stage, { film: v, src: r.src, t: r.t, poster: `/films-art/${id}-wide.webp`, next: after });
+    count(stage.querySelector("video"), v.id, r.t);
+    if (Object.keys(await totals()).length || await fetch("/api/stats").then(x => x.headers.get("Cache-Control")?.includes("max-age"))) stars(stage, v.id, r.t);
   } catch (e) { if (isOpen(v)) { stage.hidden = false; stage.innerHTML = `<p class="note">The film could not be reached. Please check your connection and load the page again.</p>`; } }
 }
