@@ -50,7 +50,6 @@ export const FILMS = [
     episodes: [
       { sa: "गुरुदक्षिणा", en: "The Teacher's Fee" },
       { sa: "गोग्रहणम्", en: "The Cattle Raid" },
-      { sa: "पितापुत्रसमागमः", en: "Father and Son" },
       { sa: "पञ्चरात्रोऽपि वर्तते", en: "The Five Nights Are Not Yet Over" }
     ] }
 ];
