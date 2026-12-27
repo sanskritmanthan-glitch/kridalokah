@@ -54,8 +54,15 @@ export const FILMS = [
     end: "What will he give?",
     cast: [["कर्णः","Karṇa"],["शल्यः","Śalya, his charioteer"],["शक्रः","The old Brāhmaṇa"],["भटः","A soldier"],["देवदूतः","A messenger"]],
     chapters: [], subs: ["en", "hi", "te"] },
-  { id: "urubhangam", kind: "movie", ready: false, sa: "ऊरुभङ्गम्", en: "Ūrubhaṅgam", gloss: "The Broken Thighs",
-    day: null, release: null, chapters: [], subs: [] }
+  { id: "urubhangam", kind: "movie", ready: true, trailer: true, sanskrit: "caption", sa: "ऊरुभङ्गम्", en: "Ūrubhaṅgam", gloss: "The Broken Thighs",
+    day: "2027-01-01", release: null, rasa: "करुणः", rasaEn: "Tragic",
+    hook: "He held a kingdom. Now he cannot hold his own little son on his lap.",
+    line: "येनैव मानेन समं प्रसूतस्तेनैव मानेन दिवं प्रयामि।", lineEn: "With that same honour with which I was born, I go to heaven.",
+    story: ["The war is over but for one last duel. Bhīma and Duryodhana meet with maces, while Kṛṣṇa, Vyāsa and Balarāma look on, and a rule is broken.",
+      "Duryodhana lies on the field with his thighs crushed. Across the ruined plain come his blind father, his mother, his queens, and a small boy calling for him."],
+    end: "What does a proud man say at the end?",
+    cast: [["दुर्योधनः","Duryodhana"],["बलदेवः","Balarāma"],["धृतराष्ट्रः","Dhṛtarāṣṭra"],["गान्धारी","Gāndhārī"],["दुर्जयः","Durjaya, his little son"],["अश्वत्थामा","Aśvatthāman"]],
+    chapters: [], subs: ["en", "hi", "te"] }
 ];
 export const MOVIES = FILMS.filter(f => f.kind === "movie"), SERIES = FILMS.filter(f => f.kind === "series");
 // one episode as a playable film: what it does not say itself comes from the series
