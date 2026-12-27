@@ -161,7 +161,7 @@ footer.kf{margin-top:34px;border-top:1px solid var(--line);font-size:13px;color:
 </style>
 <link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/app/apple-touch-icon.png"><script defer src="/shared/app.js"></script>
 
-<link rel="stylesheet" href="/shared/worlds.css"><link rel="stylesheet" href="/shared/cakra.css">
+<link rel="stylesheet" href="/shared/worlds.css"><link rel="stylesheet" href="/shared/reel.css">
 </head>
 <body>
 <header class="top"><nav class="in" aria-label="Films, stories, games">
@@ -178,11 +178,11 @@ footer.kf{margin-top:34px;border-top:1px solid var(--line);font-size:13px;color:
 
 <div class="world fl">
   <div class="wh"><i>दृ</i><div class="wt"><h2>दृश्यलोकः<small>DṚŚYALOKAḤ · SANSKRIT FILMS</small></h2>
-    <p>Bhāsa's one-act plays as films in Sanskrit. The curtain rises on 1 January 2027.</p></div>
-    <a class="btn play all" href="/films">All films</a></div>
-  <div class="bhasa"><div id="cakra"></div><div id="films"></div></div>
+    <p>Bhāsa's plays in Sanskrit: five one-act plays as films, and Pañcarātram as a series. The curtain rises on 1 January 2027.</p></div>
+    <a class="btn play all" href="/films">Films and series</a></div>
+  <div id="reel"></div>
 </div>
-<script type="module">import{list,wheel}from"/shared/films-page.js";wheel(document.getElementById("cakra"));list(document.getElementById("films"));</script>
+<script type="module">import{reel}from"/shared/films-page.js";reel(document.getElementById("reel"));</script>
 
 <div class="world st">
   <div class="wh"><i>कथा</i><div class="wt"><h2>कथालोकः<small>KATHĀLOKAḤ · STORIES OF BHĀRATA</small></h2>

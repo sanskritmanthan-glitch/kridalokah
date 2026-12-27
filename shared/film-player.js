@@ -112,7 +112,7 @@ export async function mount(box, { film, src, t, poster, next, subs: subAt = l =
   v.addEventListener("timeupdate", tick); v.addEventListener("progress", tick); addEventListener("pagehide", () => v.currentTime > 5 && !v.ended && put(pk, v.currentTime));
   v.addEventListener("ended", () => {
     put(pk, 0); state(); q(".fp-big").hidden = true;
-    say(`<p class="fin">॥ इति ${film.sa} ॥</p><button class="btn play" data-again>Watch again</button>${next ? ` <a class="btn ghost" href="/films/${next.id}">${next.en}</a>` : ""}`);
+    say(`<p class="fin">॥ इति ${film.sa} ॥</p><button class="btn play" data-again>Watch again</button>${next ? ` <a class="btn ghost" href="${next.href || "/films/" + next.id}">${next.en}</a>` : ""}`);
     msg.querySelector("[data-again]").onclick = () => { v.currentTime = 0; v.play(); };
   });
 
@@ -190,7 +190,7 @@ export async function mount(box, { film, src, t, poster, next, subs: subAt = l =
     if (m[k]) { if (k.startsWith("arrow") && (k.length > 9 || isFull())) e.preventDefault(); m[k](); wake(); }
   });
   if ("mediaSession" in navigator) {
-    navigator.mediaSession.metadata = new MediaMetadata({ title: film.sa + " · " + film.en, artist: "Bhāsa · Dṛśyalokaḥ", artwork: [{ src: `/films-art/${film.id}-poster.webp`, sizes: "720x1080", type: "image/webp" }] });
+    navigator.mediaSession.metadata = new MediaMetadata({ title: film.sa + " · " + film.en, artist: "Bhāsa · Dṛśyalokaḥ", artwork: [{ src: `/films-art/${film.art || film.id}-poster.webp`, sizes: "720x1080", type: "image/webp" }] });
     for (const [a, fn] of [["play", () => v.play()], ["pause", () => v.pause()], ["seekbackward", () => skip(-10)], ["seekforward", () => skip(10)]]) try { navigator.mediaSession.setActionHandler(a, fn); } catch {}
   }
   subs(); state(); document.body.classList.remove("lights-down");
