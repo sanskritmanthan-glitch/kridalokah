@@ -11,15 +11,15 @@
 // The order is the order of the story in the Mahābhārata: the forest years, the thirteenth year, the embassy,
 // Abhimanyu's fall, Karṇa's last day, the end of Duryodhana. Home page, films page and "next film" all follow it.
 export const FILMS = [
-  { id: "madhyamavyayoga", kind: "movie", ready: false, sa: "मध्यमव्यायोगः", en: "Madhyamavyāyoga", gloss: "The Middle One",
-    day: null, release: null, rasa: "वीरः · अद्भुतः", rasaEn: "Heroic, with wonder and laughter",
+  { id: "madhyamavyayoga", kind: "movie", ready: true, trailer: true, sanskrit: "caption", sa: "मध्यमव्यायोगः", en: "Madhyamavyāyoga", gloss: "The Middle One",
+    day: "2027-01-01", release: null, rasa: "वीरः · अद्भुतः", rasaEn: "Heroic, with wonder and laughter",
     hook: "A giant calls one name into the forest. The wrong man answers.",
     line: "भो भो मध्यम! मध्यम! शीघ्रमागच्छ।", lineEn: "You there, Middle One! Middle One! Come quickly!",
     story: ["A family of five is crossing the forest when a giant steps onto the path. His mother is fasting, he says politely, and he must bring her one human being. The family may choose which.",
       "The father will not part with the eldest. The mother clings to the youngest. The middle son understands, and asks only for a moment to drink some water."],
     end: "Who comes when the giant calls?",
-    cast: [["घटोत्कचः","Ghaṭotkaca"],["भीमसेनः","Bhīmasena"],["हिडिम्बा","Hiḍimbā"],["वृद्धः","Keśavadāsa, the father"],["मध्यमः","The middle son"]],
-    chapters: [], subs: [] },
+    cast: [["घटोत्कचः","Ghaṭotkaca"],["भीमसेनः","Bhīmasena"],["हिडिम्बा","Hiḍimbā"],["केशवदासः","Keśavadāsa, the father"],["मध्यमः","The middle son"]],
+    chapters: [], subs: ["en", "hi", "te"] },
   { id: "pancaratram", kind: "series", ready: false, sa: "पञ्चरात्रम्", en: "Pañcarātram", gloss: "Five Nights",
     day: null, release: null, chapters: [], subs: [],
     episodes: [
