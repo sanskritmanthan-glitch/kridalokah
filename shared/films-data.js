@@ -15,8 +15,16 @@
 // Abhimanyu's fall, Karṇa's last day, the end of Duryodhana. Home page, films page and "next film" all follow it.
 export const SLOT = "10:00 AM IST";
 export const FILMS = [
-  { id: "kiratarjuniyam", kind: "movie", ready: false, sa: "किरातार्जुनीयम्", en: "Kirātārjunīyam", gloss: "Arjuna and the Hunter", by: "Kavi Vatsarāja",
-    day: null, release: null, chapters: [], subs: [] },
+  { id: "kiratarjuniyam", kind: "movie", ready: true, trailer: true, sanskrit: "caption", sa: "किरातार्जुनीयव्यायोगः", en: "Kirātārjunīya-vyāyogaḥ", gloss: "Arjuna and the Hunter",
+    by: "Kavi Vatsarāja", text: "Rūpakaṣaṭkam, Gaekwad's Oriental Series 8, ed. Chimanlal D. Dalal, Baroda, 1918", mins: 41,
+    day: "2027-01-01", release: null, rasa: "वीरः · अद्भुतः", rasaEn: "Heroic, with wonder",
+    hook: "One boar. Two arrows. Two hunters, and neither will step aside.",
+    line: "गाण्डीव! तस्य भवतः किटिपाटनार्थमारोपयन्नपि गुणं व्यपरोपयामि॥", lineEn: "Gāṇḍīva, I string you to split a boar. I give you your string and take away your honour.",
+    story: ["High in the Himālaya, Arjuna sits in penance with his great bow beside him. Heavenly women, an old sage and Indra himself come to try his resolve. He asks for only one thing: the weapon that will win back his brothers' kingdom.",
+      "Then a monstrous boar charges out of the forest, and the sages run. Arjuna strings Gāṇḍīva. But a mountain hunter has raised his bow at the same moment, and he says the boar is his."],
+    end: "Who is the hunter?",
+    cast: [["अर्जुनः","Arjuna"],["किरातः","The Kirāta"],["सिद्धादेशः","Siddhādeśa"],["महेन्द्रः","Indra"],["शार्दूलः","Śārdūla"],["कण्ठीरवः","Kaṇṭhīrava"]],
+    chapters: [], subs: ["en", "hi", "te"] },
   { id: "saugandhikaharanam", kind: "movie", ready: true, trailer: true, sanskrit: "caption", sa: "सौगन्धिकाहरणम्", en: "Saugandhikāharaṇam", gloss: "The Quest for the Golden Lotus",
     by: "Kavi Viśvanātha", text: "Kāvyamālā 74, Nirṇayasāgara Press, 1902", mins: 28,
     day: "2027-01-01", release: null, rasa: "वीरः · अद्भुतः", rasaEn: "Heroic, with wonder",

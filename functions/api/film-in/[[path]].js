@@ -3,7 +3,7 @@
 //   /api/film-in/pub       → the public half of a key pair; the private half stays in the private bucket
 //   /api/film-in/seal      → opens the sealed parcel (keys, playlists, captions) into the private bucket
 //   /api/film-in/take?i=N  → copies parcel N of encrypted pieces into the media bucket, checking each by MD5
-const PIN = "c8dcc3a77331d078e2ac09e7d58b27137d757023";            // commit of branch film-intake
+const PIN = "1650443e213ac08e7ea6657ae96fd02f818c2fc7";            // commit of branch film-intake
 const RAW = `https://raw.githubusercontent.com/sanskritmanthan-glitch/kridalokah/${PIN}/`;
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 const KEY = "_intake/key.json", ALG = { name: "RSA-OAEP", hash: "SHA-256" };
