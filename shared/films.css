@@ -24,6 +24,7 @@ a{color:var(--gold)}
 .pst .t i{display:block;font:600 5cqw/1.35 "Noto Sans Devanagari",system-ui,sans-serif;font-style:normal}
 .pst .t em{display:block;font:500 max(3.7cqw,10px)/1.5 "Noto Sans Devanagari",system-ui,sans-serif;font-style:normal;color:#e8d8c4;margin-top:1.5cqw}
 .pst .t strong{display:block;margin-top:2.5cqw;padding-top:2.5cqw;border-top:1px solid #e9b85a77;font:800 max(4.4cqw,11px)/1.4 "Noto Sans Devanagari",system-ui,sans-serif;text-wrap:balance;color:var(--gold)}
+.pst .t .mn{display:block;font:600 max(3.7cqw,10px)/1.5 "Noto Sans Devanagari",system-ui,sans-serif;color:#e8d8c4}
 .pst .tr{position:absolute;z-index:1;top:10px;left:10px;padding:3px 11px;border-radius:999px;background:#ffc93c;color:#2a1606;font:700 13px/1.5 "Noto Sans Devanagari",system-ui,sans-serif}
 .trh{max-width:min(1120px,calc((100vh - 120px)*16/9));margin:20px auto -10px;font-weight:700;color:#ffe3a3}
 /* the shelves: films, then series */

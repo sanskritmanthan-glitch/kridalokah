@@ -4,7 +4,7 @@
 //   /api/film/<id>/key          → the key that unlocks the pieces, only with a pass
 //   /api/film/<id>/<lang>.vtt   → captions, only with a pass
 // Settings on Cloudflare (never in this public repository):
-//   FILMS        private R2 bucket: <id>/master.m3u8, <id>/v720.m3u8 …, <id>/key.bin, <id>/en.vtt …
+//   FILMS        private R2 bucket: <id>/master.m3u8, <id>/v720.m3u8 …, <id>/key.bin, <id>/key2.bin, <id>/en.vtt …
 //   MEDIA_BASE   public address of the bucket with the encrypted pieces: <MEDIA_BASE>/<id>/…
 //   FILM_SECRET  long random text that signs the passes
 //   FILM_REVIEW  optional: the owner's code to watch a film before it opens (typed at /films/<id>?private, sent in a header)
@@ -37,8 +37,8 @@ export async function onRequestGet({ request, env, params }) {
   const t = url.searchParams.get("t");
   if (!(await valid(env.FILM_SECRET, id, t))) return deny();
 
-  if (name === "key") {
-    const o = await env.FILMS.get(id + "/key.bin");
+  if (name === "key" || name === "key2") {     // key2 unlocks the common opening that stands before the film
+    const o = await env.FILMS.get(`${id}/${name}.bin`);
     return o ? new Response(o.body, { headers: head("application/octet-stream") }) : deny(404);
   }
   if (/^[a-z]{2}\.vtt$/.test(name)) {
@@ -51,7 +51,7 @@ export async function onRequestGet({ request, env, params }) {
     const base = env.MEDIA_BASE.replace(/\/$/, "");
     const out = (await o.text()).split("\n").map(l => {
       l = l.trim();
-      if (l.startsWith("#EXT-X-KEY")) return l.replace(/URI="[^"]*"/, `URI="/api/film/${id}/key?t=${t}"`);
+      if (l.startsWith("#EXT-X-KEY")) return l.replace(/URI="([^"]*)"/, (_, k) => `URI="/api/film/${id}/${k === "key2" ? k : "key"}?t=${t}"`);
       if (!l || l[0] === "#") return l;
       return l.endsWith(".m3u8") ? `/api/film/${id}/${l}?t=${t}` : `${base}/${id}/${l}`;
     }).join("\n");

@@ -1,20 +1,21 @@
 // Kalālokaḥ pages: the moving flyer of the home page, the shelves of films and series, and the page of each title.
 import { words, totals, count, stars } from "/shared/film-stats.js";
-import { FILMS, MOVIES, SERIES, film, episode, isOpen } from "/shared/films-data.js";
+import { FILMS, MOVIES, SERIES, SLOT, film, episode, isOpen } from "/shared/films-data.js";
 const DATE = d => new Date(d + "T00:00:00+05:30").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
 const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
 const left = d => Math.round((Date.parse(d) - Date.parse(today())) / 864e5);
 const status = f => opened(f) ? "Now showing" : f.day ? `Coming soon · ${DATE(f.day)}` : "Coming soon";
 const DIR = "Dr. Mantha Srinivasu";
 const opened = f => isOpen(f) || !!f.episodes?.some((_, i) => isOpen(episode(f, i + 1)));
-const kind = f => f.episodes ? `Series · ${f.episodes.length} episodes` : "Film";
+const len = m => !m ? "" : m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`;
+const kind = f => (f.episodes ? `Series · ${f.episodes.length} episodes` : "Film") + (f.mins ? " · " + len(f.mins) : "");
 const poster = (f, tag = "a", eager) => `<${tag} class="pst"${tag === "a" ? ` href="/films/${f.id}"` : ""}><img src="/films-art/${f.id}-poster.webp" alt="" width="720" height="1080"${eager ? "" : ' loading="lazy"'}>
-  ${f.trailer && !opened(f) ? '<span class="tr">Trailer</span>' : ""}<span class="t"><b lang="sa"${f.sa.length > 10 ? ' class="s"' : ""}>${f.sa}</b><i>${f.en}</i><em>Direction: ${DIR}</em><strong>${status(f)}</strong><u data-nums="${f.id}"></u></span></${tag}>`;
+  ${f.trailer && !opened(f) ? '<span class="tr">Trailer</span>' : ""}<span class="t"><b lang="sa"${f.sa.length > 10 ? ' class="s"' : ""}>${f.sa}</b><i>${f.en}</i><em>Direction: ${DIR}</em><strong>${status(f)}</strong>${f.mins ? `<small class="mn">${len(f.mins)}${f.day && !opened(f) ? " · " + SLOT : ""}</small>` : ""}<u data-nums="${f.id}"></u></span></${tag}>`;
 function when(f) {
   if (opened(f)) return `<p class="when">Now showing</p>`;
   if (!f.day) return `<p class="when">Coming soon<small>Release date to be announced</small></p>`;
   const n = left(f.day);
-  return `<p class="when">Coming soon · ${DATE(f.day)}<small>${n > 1 ? n + " days to go. " : n === 1 ? "Tomorrow. " : n === 0 ? "Today. " : ""}${f.release ? new Date(f.release).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" }) + " IST" : "Time to be announced"}</small></p>`;
+  return `<p class="when">Coming soon · ${DATE(f.day)}<small>${n > 1 ? n + " days to go. " : n === 1 ? "Tomorrow. " : n === 0 ? "Today. " : ""}${f.release ? new Date(f.release).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" }) + " IST" : SLOT}</small></p>`;
 }
 const cal = f => {
   const d = f.day.replace(/-/g, ""), n = new Date(Date.parse(f.day) + 864e5).toISOString().slice(0, 10).replace(/-/g, "");
@@ -47,7 +48,7 @@ export function reel(el) {
   go(0); mark(); run();
 }
 const eps = (f, now) => `<ol class="eps">${f.episodes.map((_, i) => { const e = episode(f, i + 1), o = isOpen(e);
-  return `<li${now === i + 1 ? ' aria-current="true"' : ""}><a href="/films/${f.id}?e=${i + 1}"><img src="/films-art/${e.id}.webp" alt="" loading="lazy" width="640" height="360"><span><small>Episode ${i + 1}</small><b lang="sa">${e.sa}</b><i>${e.en}</i><strong>${o ? "Watch" : "Coming soon"}</strong></span></a></li>`; }).join("")}</ol>`;
+  return `<li${now === i + 1 ? ' aria-current="true"' : ""}><a href="/films/${f.id}?e=${i + 1}"><img src="/films-art/${e.id}.webp" alt="" loading="lazy" width="640" height="360"><span><small>Episode ${i + 1}</small><b lang="sa">${e.sa}</b><i>${e.en}</i><strong>${o ? "Watch" : "Coming soon"}${e.mins ? " · " + len(e.mins) : ""}</strong></span></a></li>`; }).join("")}</ol>`;
 // "★ 4.8 (12) · 340 views" on the posters, as soon as there is something to show
 const nums = async el => { const t = await totals(); el.querySelectorAll("[data-nums]").forEach(u => u.textContent = words(t[u.dataset.nums])); };
 export const movies = el => { el.innerHTML = MOVIES.map(f => poster(f)).join(""); nums(el); };
@@ -66,9 +67,10 @@ export async function page(id) {
     ${f.ready ? `<p class="hook">${f.hook}</p>` : ""}${when(f)}<p class="nums" id="nums"></p>
     ${f.ready && f.story ? `<div class="story">${f.story.map(p => `<p>${p}</p>`).join("")}<p class="end">${f.end}</p></div>` : ""}
     ${f.ready && f.line ? `<div class="line"><b lang="sa">${f.line}</b><span>${f.lineEn}</span></div>` : ""}
-    <dl class="credits"><dt>Play</dt><dd>Mahākavi Bhāsa</dd><dt>Direction and production</dt><dd>${DIR}, in association with Claude (Anthropic)</dd>
+    <dl class="credits"><dt>Play</dt><dd>${f.by || "Mahākavi Bhāsa"}</dd><dt>Direction and production</dt><dd>${DIR}, in association with Claude (Anthropic)</dd>
       ${f.ready ? `<dt>Language</dt><dd>Sanskrit, with Sanskrit, English, Hindi and Telugu subtitles</dd><dt>Rasa</dt><dd><span lang="sa">${f.rasa}</span> · ${f.rasaEn}</dd>
-      <dt>Characters</dt><dd>${f.cast.map(c => c[1]).join(" · ")}</dd><dt>Text</dt><dd>Trivandrum Sanskrit Series 22, ed. T. Gaṇapati Śāstrī, 1912</dd>
+      ${v.mins ? `<dt>Running time</dt><dd>${f.episodes ? f.episodes.map((x, i) => `Episode ${i + 1}: ${len(x.mins)}`).join(" · ") : len(f.mins)}</dd>` : ""}
+      <dt>Characters</dt><dd>${f.cast.map(c => c[1]).join(" · ")}</dd><dt>Text</dt><dd>${f.text || "Trivandrum Sanskrit Series 22, ed. T. Gaṇapati Śāstrī, 1912"}</dd>
       <dt>Made with</dt><dd>AI assistance: pictures by ChatGPT (OpenAI) and Kling AI, movement and voices by Kling AI, script preparation and player by Claude (Anthropic)</dd>` : ""}</dl>
     ${n ? eps(f, q.has("e") ? n : 0) : ""}
     <div class="acts">${remind(f)}<button class="btn ghost" id="share">Share</button><a class="btn ghost" href="/films">All films and series</a></div></div></article>`;
