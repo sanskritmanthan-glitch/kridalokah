@@ -7,7 +7,7 @@
 //   FILMS        private R2 bucket: <id>/master.m3u8, <id>/v720.m3u8 …, <id>/key.bin, <id>/en.vtt …
 //   MEDIA_BASE   public address of the bucket with the encrypted pieces: <MEDIA_BASE>/<id>/…
 //   FILM_SECRET  long random text that signs the passes
-//   FILM_REVIEW  optional: the owner's code to watch a film before it opens (?review=…)
+//   FILM_REVIEW  optional: the owner's code to watch a film before it opens (typed at /films/<id>?private, sent in a header)
 // If any of them is missing, every film stays closed.
 import { film, isOpen } from "../../../shared/films-data.js";
 
@@ -36,7 +36,7 @@ export async function onRequestGet({ request, env, params }) {
   if (site && site !== "same-origin") return deny();
 
   if (name === "open") {
-    const review = env.FILM_REVIEW && same(url.searchParams.get("review") || "", env.FILM_REVIEW);
+    const review = env.FILM_REVIEW && same(request.headers.get("X-Film-Review") || "", env.FILM_REVIEW);
     if (!ready || !(isOpen(f) || review)) return json({ open: false, release: f.release });
     if (!(await env.FILMS.head(id + "/master.m3u8"))) return json({ open: false, release: f.release });
     const exp = Date.now() + HOURS * 36e5, t = exp + "." + await sign(env.FILM_SECRET, id + "|" + exp);

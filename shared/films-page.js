@@ -49,6 +49,12 @@ const eps = (f, now) => `<ol class="eps">${f.episodes.map((_, i) => { const e = 
   return `<li${now === i + 1 ? ' aria-current="true"' : ""}><a href="/films/${f.id}?e=${i + 1}"><img src="/films-art/${e.id}.webp" alt="" loading="lazy" width="640" height="360"><span><small>Episode ${i + 1}</small><b lang="sa">${e.sa}</b><i>${e.en}</i><strong>${o ? "Watch" : "Coming soon"}</strong></span></a></li>`; }).join("")}</ol>`;
 export const movies = el => { el.innerHTML = MOVIES.map(f => poster(f)).join(""); };
 export const series = el => { el.innerHTML = SERIES.map(f => `<article class="ser">${poster(f)}<div><h3><a href="/films/${f.id}"><span lang="sa">${f.sa}</span><small>${f.en} · ${f.gloss}</small></a></h3><p class="when">${kind(f)}<small>${status(f)}</small></p>${eps(f)}</div></article>`).join(""); };
+const mem = v => { try { if (v === undefined) return localStorage.getItem("film-private") || ""; v ? localStorage.setItem("film-private", v) : localStorage.removeItem("film-private"); } catch { return ""; } };
+const ask = stage => new Promise(ok => {
+  stage.hidden = false;
+  stage.innerHTML = `<form class="priv"><label for="pv">Private viewing. Your password:</label><input id="pv" type="password" autocomplete="current-password" required><button class="btn play">Watch the film</button></form>`;
+  stage.firstElementChild.onsubmit = e => { e.preventDefault(); const v = document.getElementById("pv").value.trim(); mem(v); stage.innerHTML = ""; ok(v); };
+});
 export async function page(id) {
   const f = film(id), q = new URLSearchParams(location.search), n = f.episodes ? Math.min(Math.max(parseInt(q.get("e")) || 1, 1), f.episodes.length) : 0;
   const v = n ? episode(f, n) : f, el = document.getElementById("film"), stage = document.getElementById("stage");
@@ -74,12 +80,15 @@ export async function page(id) {
   };
   // Ask the service, not the clock of this device, whether the film is open.
   try {
-    const review = q.get("review");
+    // The owner's private viewing: /films/<id>?private asks for his password and keeps it on this device.
+    let review = q.has("private") ? mem() : "";
+    if (q.has("private") && !review) review = await ask(stage);
     if (!isOpen(v) && !review && !v.trial) return await trailer();
-    const r = await (await fetch(`/api/film/${v.id}/open${review ? "?review=" + encodeURIComponent(review) : ""}`, { cache: "no-store" })).json();
+    const r = await (await fetch(`/api/film/${v.id}/open`, { cache: "no-store", headers: review ? { "X-Film-Review": review } : {} })).json();
+    if (!r.open && review) { mem(""); stage.classList.remove("ask"); stage.innerHTML = `<p class="note">The password was not accepted, or the film is not in the storage yet. <a href="?private">Try again</a></p>`; return; }
     if (!r.open) { if (isOpen(v)) { stage.hidden = false; stage.innerHTML = `<p class="note">The film will open here in a few minutes. Please load the page again.</p>`; } else await trailer(); return; }
     stage.hidden = false;
-    const e = n && episode(f, n + 1), after = e && isOpen(e) ? { ...e, href: `/films/${id}?e=${n + 1}` } : FILMS.find(x => x.id !== id && opened(x));
+    const e = n && episode(f, n + 1), after = e && isOpen(e) ? { ...e, href: `/films/${id}?e=${n + 1}` } : [...FILMS.slice(FILMS.indexOf(f) + 1), ...FILMS].find(x => x.id !== id && opened(x));
     const { mount } = await import("/shared/film-player.js");
     await mount(stage, { film: v, src: r.src, t: r.t, poster: `/films-art/${id}-wide.webp`, next: after });
   } catch (e) { if (isOpen(v)) { stage.hidden = false; stage.innerHTML = `<p class="note">The film could not be reached. Please check your connection and load the page again.</p>`; } }

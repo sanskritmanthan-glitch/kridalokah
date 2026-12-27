@@ -8,16 +8,25 @@
 // trailer: true = one śloka of the film, open to all, in /films-trailer/<id>/.
 // kind: "movie" (one film) or "series" (episodes). Episode n of a series has the id <series>-<n>;
 //   it is prepared, stored and streamed under that id, and may have its own release, chapters and subs.
+// The order is the order of the story in the Mahābhārata: the forest years, the thirteenth year, the embassy,
+// Abhimanyu's fall, Karṇa's last day, the end of Duryodhana. Home page, films page and "next film" all follow it.
 export const FILMS = [
-  { id: "karnabharam", kind: "movie", ready: true, trailer: true, sanskrit: "picture", sa: "कर्णभारम्", en: "Karṇabhāram", gloss: "The Burden of Karṇa",
-    day: "2027-01-01", release: null, rasa: "वीरः · करुणः", rasaEn: "Heroic and tragic",
-    hook: "He has never refused a beggar. Today the beggar asks for his life.",
-    line: "हुतं च दत्तं च तथैव तिष्ठति।", lineEn: "What is offered, and what is given: that alone endures.",
-    story: ["The last great battle is waiting. Karṇa's chariot is ready, the horses are restless, and for the first time in his life the greatest giver on earth is afraid.",
-      "He carries a mother's secret, a teacher's curse, and golden armour no weapon can pierce. Then, from the side of the road, an old man's voice calls out for alms."],
-    end: "What will he give?",
-    cast: [["कर्णः","Karṇa"],["शल्यः","Śalya, his charioteer"],["शक्रः","The old Brāhmaṇa"],["भटः","A soldier"],["देवदूतः","A messenger"]],
-    chapters: [], subs: ["en", "hi", "te"] },
+  { id: "madhyamavyayoga", kind: "movie", ready: false, sa: "मध्यमव्यायोगः", en: "Madhyamavyāyoga", gloss: "The Middle One",
+    day: null, release: null, rasa: "वीरः · अद्भुतः", rasaEn: "Heroic, with wonder and laughter",
+    hook: "A giant calls one name into the forest. The wrong man answers.",
+    line: "भो भो मध्यम! मध्यम! शीघ्रमागच्छ।", lineEn: "You there, Middle One! Middle One! Come quickly!",
+    story: ["A family of five is crossing the forest when a giant steps onto the path. His mother is fasting, he says politely, and he must bring her one human being. The family may choose which.",
+      "The father will not part with the eldest. The mother clings to the youngest. The middle son understands, and asks only for a moment to drink some water."],
+    end: "Who comes when the giant calls?",
+    cast: [["घटोत्कचः","Ghaṭotkaca"],["भीमसेनः","Bhīmasena"],["हिडिम्बा","Hiḍimbā"],["वृद्धः","Keśavadāsa, the father"],["मध्यमः","The middle son"]],
+    chapters: [], subs: [] },
+  { id: "pancaratram", kind: "series", ready: false, sa: "पञ्चरात्रम्", en: "Pañcarātram", gloss: "Five Nights",
+    day: null, release: null, chapters: [], subs: [],
+    episodes: [
+      { sa: "गुरुदक्षिणा", en: "The Teacher's Fee" },
+      { sa: "गोग्रहणम्", en: "The Cattle Raid" },
+      { sa: "पञ्चरात्रोऽपि वर्तते", en: "The Five Nights Are Not Yet Over" }
+    ] },
   { id: "dutavakyam", kind: "movie", ready: true, trailer: true, sanskrit: "picture", sa: "दूतवाक्यम्", en: "Dūtavākyam", gloss: "The Envoy's Words",
     day: "2027-01-01", release: null, rasa: "वीरः · अद्भुतः", rasaEn: "Heroic, with wonder",
     hook: "One envoy. One hundred enemies. Everyone is forbidden to stand.",
@@ -36,24 +45,17 @@ export const FILMS = [
     end: "Will they let him finish?",
     cast: [["घटोत्कचः","Ghaṭotkaca"],["धृतराष्ट्रः","Dhṛtarāṣṭra"],["गान्धारी","Gāndhārī"],["दुःशला","Duḥśalā"],["दुर्योधनः","Duryodhana"]],
     chapters: [], subs: ["en", "hi", "te"] },
-  { id: "madhyamavyayoga", kind: "movie", ready: false, sa: "मध्यमव्यायोगः", en: "Madhyamavyāyoga", gloss: "The Middle One",
-    day: null, release: null, rasa: "वीरः · अद्भुतः", rasaEn: "Heroic, with wonder and laughter",
-    hook: "A giant calls one name into the forest. The wrong man answers.",
-    line: "भो भो मध्यम! मध्यम! शीघ्रमागच्छ।", lineEn: "You there, Middle One! Middle One! Come quickly!",
-    story: ["A family of five is crossing the forest when a giant steps onto the path. His mother is fasting, he says politely, and he must bring her one human being. The family may choose which.",
-      "The father will not part with the eldest. The mother clings to the youngest. The middle son understands, and asks only for a moment to drink some water."],
-    end: "Who comes when the giant calls?",
-    cast: [["घटोत्कचः","Ghaṭotkaca"],["भीमसेनः","Bhīmasena"],["हिडिम्बा","Hiḍimbā"],["वृद्धः","Keśavadāsa, the father"],["मध्यमः","The middle son"]],
-    chapters: [], subs: [] },
+  { id: "karnabharam", kind: "movie", ready: true, trailer: true, sanskrit: "picture", sa: "कर्णभारम्", en: "Karṇabhāram", gloss: "The Burden of Karṇa",
+    day: "2027-01-01", release: null, rasa: "वीरः · करुणः", rasaEn: "Heroic and tragic",
+    hook: "He has never refused a beggar. Today the beggar asks for his life.",
+    line: "हुतं च दत्तं च तथैव तिष्ठति।", lineEn: "What is offered, and what is given: that alone endures.",
+    story: ["The last great battle is waiting. Karṇa's chariot is ready, the horses are restless, and for the first time in his life the greatest giver on earth is afraid.",
+      "He carries a mother's secret, a teacher's curse, and golden armour no weapon can pierce. Then, from the side of the road, an old man's voice calls out for alms."],
+    end: "What will he give?",
+    cast: [["कर्णः","Karṇa"],["शल्यः","Śalya, his charioteer"],["शक्रः","The old Brāhmaṇa"],["भटः","A soldier"],["देवदूतः","A messenger"]],
+    chapters: [], subs: ["en", "hi", "te"] },
   { id: "urubhangam", kind: "movie", ready: false, sa: "ऊरुभङ्गम्", en: "Ūrubhaṅgam", gloss: "The Broken Thighs",
-    day: null, release: null, chapters: [], subs: [] },
-  { id: "pancaratram", kind: "series", ready: false, sa: "पञ्चरात्रम्", en: "Pañcarātram", gloss: "Five Nights",
-    day: null, release: null, chapters: [], subs: [],
-    episodes: [
-      { sa: "गुरुदक्षिणा", en: "The Teacher's Fee" },
-      { sa: "गोग्रहणम्", en: "The Cattle Raid" },
-      { sa: "पञ्चरात्रोऽपि वर्तते", en: "The Five Nights Are Not Yet Over" }
-    ] }
+    day: null, release: null, chapters: [], subs: [] }
 ];
 export const MOVIES = FILMS.filter(f => f.kind === "movie"), SERIES = FILMS.filter(f => f.kind === "series");
 // one episode as a playable film: what it does not say itself comes from the series

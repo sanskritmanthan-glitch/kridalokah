@@ -115,3 +115,5 @@ body::before{content:"";position:fixed;inset:0;background:#000;opacity:0;pointer
 body.lights-down::before{opacity:.82}.stage{position:relative;z-index:21}
 body.lights-down .top{z-index:19}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}.fp-mark{animation:none}}
+.priv{display:grid;gap:12px;justify-items:center;max-width:420px;margin:30px auto;padding:26px;border:1px solid var(--line);border-radius:16px;background:#1a0f12}
+.priv label{font-weight:700}.priv input{width:100%;font:18px system-ui,sans-serif;padding:11px 14px;border-radius:10px;border:1px solid #ffffff55;background:#0a0608;color:#fff}
