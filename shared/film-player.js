@@ -1,4 +1,4 @@
-// Dṛśyalokaḥ player: adaptive quality, two caption languages at once, scenes, resume, keyboard and touch.
+// Citralokaḥ player: adaptive quality, two caption languages at once, scenes, resume, keyboard and touch.
 import { SUB_NAMES } from "/shared/films-data.js";
 const I = {
   play: '<path d="M7 4.5v15l13-7.5z"/>', pause: '<path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/>',
@@ -190,7 +190,7 @@ export async function mount(box, { film, src, t, poster, next, subs: subAt = l =
     if (m[k]) { if (k.startsWith("arrow") && (k.length > 9 || isFull())) e.preventDefault(); m[k](); wake(); }
   });
   if ("mediaSession" in navigator) {
-    navigator.mediaSession.metadata = new MediaMetadata({ title: film.sa + " · " + film.en, artist: "Bhāsa · Dṛśyalokaḥ", artwork: [{ src: `/films-art/${film.art || film.id}-poster.webp`, sizes: "720x1080", type: "image/webp" }] });
+    navigator.mediaSession.metadata = new MediaMetadata({ title: film.sa + " · " + film.en, artist: "Bhāsa · Citralokaḥ", artwork: [{ src: `/films-art/${film.art || film.id}-poster.webp`, sizes: "720x1080", type: "image/webp" }] });
     for (const [a, fn] of [["play", () => v.play()], ["pause", () => v.pause()], ["seekbackward", () => skip(-10)], ["seekforward", () => skip(10)]]) try { navigator.mediaSession.setActionHandler(a, fn); } catch {}
   }
   subs(); state(); document.body.classList.remove("lights-down");

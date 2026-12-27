@@ -1,4 +1,4 @@
-// Dṛśyalokaḥ pages: the moving flyer of the home page, the shelves of films and series, and the page of each title.
+// Citralokaḥ pages: the moving flyer of the home page, the shelves of films and series, and the page of each title.
 import { FILMS, MOVIES, SERIES, film, episode, isOpen } from "/shared/films-data.js";
 const DATE = d => new Date(d + "T00:00:00+05:30").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
 const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });

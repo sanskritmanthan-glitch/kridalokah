@@ -1,4 +1,4 @@
-// Dṛśyalokaḥ: the films. Used by the pages AND by the streaming service (functions/api/film).
+// Citralokaḥ: the films. Used by the pages AND by the streaming service (functions/api/film).
 // release: the exact opening moment, e.g. "2027-01-01T18:00:00+05:30".
 //   null = locked. While it is null nothing can be played, whatever else is ready.
 // day: the date shown on the pages while the time is not fixed.
