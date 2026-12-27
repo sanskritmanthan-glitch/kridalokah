@@ -4,10 +4,12 @@
 // day: the date shown on the pages while the time is not fixed.
 // ready: true = the film is finished, so its page tells the story. Otherwise the page shows only
 //   the title, the direction and "Coming soon".
+// sanskrit: "picture" = the Sanskrit subtitles are part of the picture; "caption" = the player draws them, always.
+// trailer: true = one śloka of the film, open to all, in /films-trailer/<id>/.
 // kind: "movie" (one film) or "series" (episodes). Episode n of a series has the id <series>-<n>;
 //   it is prepared, stored and streamed under that id, and may have its own release, chapters and subs.
 export const FILMS = [
-  { id: "karnabharam", kind: "movie", ready: true, sa: "कर्णभारम्", en: "Karṇabhāram", gloss: "The Burden of Karṇa",
+  { id: "karnabharam", kind: "movie", ready: true, trailer: true, sanskrit: "picture", sa: "कर्णभारम्", en: "Karṇabhāram", gloss: "The Burden of Karṇa",
     day: "2027-01-01", release: null, rasa: "वीरः · करुणः", rasaEn: "Heroic and tragic",
     hook: "He has never refused a beggar. Today the beggar asks for his life.",
     line: "हुतं च दत्तं च तथैव तिष्ठति।", lineEn: "What is offered, and what is given: that alone endures.",
@@ -15,8 +17,8 @@ export const FILMS = [
       "He carries a mother's secret, a teacher's curse, and golden armour no weapon can pierce. Then, from the side of the road, an old man's voice calls out for alms."],
     end: "What will he give?",
     cast: [["कर्णः","Karṇa"],["शल्यः","Śalya, his charioteer"],["शक्रः","The old Brāhmaṇa"],["भटः","A soldier"],["देवदूतः","A messenger"]],
-    chapters: [], subs: [] },
-  { id: "dutavakyam", kind: "movie", ready: true, sa: "दूतवाक्यम्", en: "Dūtavākyam", gloss: "The Envoy's Words",
+    chapters: [], subs: ["en", "hi", "te"] },
+  { id: "dutavakyam", kind: "movie", ready: true, trailer: true, sanskrit: "picture", sa: "दूतवाक्यम्", en: "Dūtavākyam", gloss: "The Envoy's Words",
     day: "2027-01-01", release: null, rasa: "वीरः · अद्भुतः", rasaEn: "Heroic, with wonder",
     hook: "One envoy. One hundred enemies. Everyone is forbidden to stand.",
     line: "त्वदर्थात् कुरुवंशोऽयमचिरान्नाशमेष्यति॥", lineEn: "Because of you, this house of Kuru will soon be no more.",
@@ -24,9 +26,18 @@ export const FILMS = [
       "The doors open. Kṛṣṇa has come alone, with one last offer of peace. The king has ropes ready."],
     end: "Can you tie up the one who holds the world?",
     cast: [["वासुदेवः","Kṛṣṇa"],["दुर्योधनः","Duryodhana"],["धृतराष्ट्रः","Dhṛtarāṣṭra"],["बादरायणः","Bādarāyaṇa, the chamberlain"],["सुदर्शनः","Sudarśana"]],
-    chapters: [], subs: [] },
+    chapters: [], subs: ["en", "hi", "te"] },
+  { id: "dutaghatotkacam", kind: "movie", ready: true, trailer: true, sanskrit: "caption", sa: "दूतघटोत्कचम्", en: "Dūtaghaṭotkacam", gloss: "Ghaṭotkaca the Envoy",
+    day: "2027-01-01", release: null, rasa: "करुणः · वीरः", rasaEn: "Tragic and heroic",
+    hook: "A boy has been killed. The one who brings the answer is not a man.",
+    line: "हैडिम्बोऽस्मि घटोत्कचो यदुपतेर्वाक्यं गृहीत्वागतो", lineEn: "I am Hiḍimbā's son, Ghaṭotkaca, and I have come with the word of the lord of the Yadus.",
+    story: ["Abhimanyu has fallen, one against many. In the Kaurava camp some rejoice. The blind old king does not: he can already hear what is coming.",
+      "Then a messenger walks in from the other side. He is Bhīma's son, half giant, and he carries the words of Kṛṣṇa."],
+    end: "Will they let him finish?",
+    cast: [["घटोत्कचः","Ghaṭotkaca"],["धृतराष्ट्रः","Dhṛtarāṣṭra"],["गान्धारी","Gāndhārī"],["दुःशला","Duḥśalā"],["दुर्योधनः","Duryodhana"]],
+    chapters: [], subs: ["en", "hi", "te"] },
   { id: "madhyamavyayoga", kind: "movie", ready: false, sa: "मध्यमव्यायोगः", en: "Madhyamavyāyoga", gloss: "The Middle One",
-    day: "2027-01-01", release: null, rasa: "वीरः · अद्भुतः", rasaEn: "Heroic, with wonder and laughter",
+    day: null, release: null, rasa: "वीरः · अद्भुतः", rasaEn: "Heroic, with wonder and laughter",
     hook: "A giant calls one name into the forest. The wrong man answers.",
     line: "भो भो मध्यम! मध्यम! शीघ्रमागच्छ।", lineEn: "You there, Middle One! Middle One! Come quickly!",
     story: ["A family of five is crossing the forest when a giant steps onto the path. His mother is fasting, he says politely, and he must bring her one human being. The family may choose which.",
@@ -34,19 +45,10 @@ export const FILMS = [
     end: "Who comes when the giant calls?",
     cast: [["घटोत्कचः","Ghaṭotkaca"],["भीमसेनः","Bhīmasena"],["हिडिम्बा","Hiḍimbā"],["वृद्धः","Keśavadāsa, the father"],["मध्यमः","The middle son"]],
     chapters: [], subs: [] },
-  { id: "dutaghatotkacam", kind: "movie", ready: false, sa: "दूतघटोत्कचम्", en: "Dūtaghaṭotkacam", gloss: "Ghaṭotkaca the Envoy",
-    day: "2027-01-01", release: null, rasa: "करुणः · वीरः", rasaEn: "Tragic and heroic",
-    hook: "A boy has been killed. The one who brings the answer is not a man.",
-    line: "", lineEn: "",
-    story: ["Abhimanyu has fallen, one against many. In the Kaurava camp some rejoice. The blind old king does not: he can already hear what is coming.",
-      "Then a messenger walks in from the other side. He is Bhīma's son, half giant, and he carries the words of Kṛṣṇa."],
-    end: "Will they let him finish?",
-    cast: [["घटोत्कचः","Ghaṭotkaca"],["धृतराष्ट्रः","Dhṛtarāṣṭra"],["गान्धारी","Gāndhārī"],["दुःशला","Duḥśalā"],["दुर्योधनः","Duryodhana"]],
-    chapters: [], subs: [] },
   { id: "urubhangam", kind: "movie", ready: false, sa: "ऊरुभङ्गम्", en: "Ūrubhaṅgam", gloss: "The Broken Thighs",
-    day: "2027-01-01", release: null, chapters: [], subs: [] },
+    day: null, release: null, chapters: [], subs: [] },
   { id: "pancaratram", kind: "series", ready: false, sa: "पञ्चरात्रम्", en: "Pañcarātram", gloss: "Five Nights",
-    day: "2027-01-01", release: null, chapters: [], subs: [],
+    day: null, release: null, chapters: [], subs: [],
     episodes: [
       { sa: "गुरुदक्षिणा", en: "The Teacher's Fee" },
       { sa: "गोग्रहणम्", en: "The Cattle Raid" },

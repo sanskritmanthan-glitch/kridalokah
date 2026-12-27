@@ -133,7 +133,7 @@ self.addEventListener("fetch", e => {
   const url = new URL(req.url);
   const same = url.origin === self.location.origin;
   if (!same && !FONT_HOSTS.includes(url.hostname)) return;
-  if (same && (url.pathname === "/sw.js" || url.pathname.startsWith("/api/") || url.pathname.startsWith("/films-trial/"))) return;   // films are streamed, never saved
+  if (same && (url.pathname === "/sw.js" || url.pathname.startsWith("/api/") || /^\/films-tr(ial|ailer)\//.test(url.pathname))) return;   // films are streamed, never saved
   if (req.mode === "navigate") return e.respondWith(page(e, req, url));
   if (!same || MEDIA.test(url.pathname)) return e.respondWith(media(e, req));
   e.respondWith(code(e, req));

@@ -8,7 +8,7 @@ const DIR = "Dr. Mantha Srinivasu";
 const opened = f => isOpen(f) || !!f.episodes?.some((_, i) => isOpen(episode(f, i + 1)));
 const kind = f => f.episodes ? `Series · ${f.episodes.length} episodes` : "Film";
 const poster = (f, tag = "a", eager) => `<${tag} class="pst"${tag === "a" ? ` href="/films/${f.id}"` : ""}><img src="/films-art/${f.id}-poster.webp" alt="" width="720" height="1080"${eager ? "" : ' loading="lazy"'}>
-  <span class="t"><b lang="sa"${f.sa.length > 10 ? ' class="s"' : ""}>${f.sa}</b><i>${f.en}</i><em>Direction: ${DIR}</em><strong>${status(f)}</strong></span></${tag}>`;
+  ${f.trailer && !opened(f) ? '<span class="tr">Trailer</span>' : ""}<span class="t"><b lang="sa"${f.sa.length > 10 ? ' class="s"' : ""}>${f.sa}</b><i>${f.en}</i><em>Direction: ${DIR}</em><strong>${status(f)}</strong></span></${tag}>`;
 function when(f) {
   if (opened(f)) return `<p class="when">Now showing</p>`;
   if (!f.day) return `<p class="when">Coming soon<small>Release date to be announced</small></p>`;
@@ -65,12 +65,19 @@ export async function page(id) {
     <div class="acts">${remind(f)}<button class="btn ghost" id="share">Share</button><a class="btn ghost" href="/films">All films and series</a></div></div></article>`;
   const s = document.getElementById("share"), url = "https://kridalokah.in/films/" + id;
   s.onclick = async () => { try { if (navigator.share) await navigator.share({ title: f.sa + " · " + f.en, text: f.ready ? f.hook : f.gloss, url }); else { await navigator.clipboard.writeText((f.ready ? f.hook : f.sa + " · " + f.en) + "\n" + url); s.textContent = "Link copied"; } } catch {} };
+  // Until the film opens, one śloka of it as a trailer.
+  const trailer = async () => {
+    if (!v.trailer) return;
+    stage.hidden = false; stage.insertAdjacentHTML("beforebegin", `<p class="trh" id="trh">Trailer: one śloka from the film</p>`);
+    const { mount } = await import("/shared/film-player.js");
+    await mount(stage, { film: { ...v, id: v.id + "-trailer", art: v.art || v.id, chapters: [], trailer: v.day ? `The film opens on ${DATE(v.day)}` : "Coming soon" }, src: `/films-trailer/${v.id}/master.m3u8`, poster: `/films-art/${v.art || v.id}-wide.webp`, subs: l => `/films-trailer/${v.id}/${l}.vtt` });
+  };
   // Ask the service, not the clock of this device, whether the film is open.
   try {
     const review = q.get("review");
-    if (!isOpen(v) && !review && !v.trial) return;
+    if (!isOpen(v) && !review && !v.trial) return await trailer();
     const r = await (await fetch(`/api/film/${v.id}/open${review ? "?review=" + encodeURIComponent(review) : ""}`, { cache: "no-store" })).json();
-    if (!r.open) { if (isOpen(v)) { stage.hidden = false; stage.innerHTML = `<p class="note">The film will open here in a few minutes. Please load the page again.</p>`; } return; }
+    if (!r.open) { if (isOpen(v)) { stage.hidden = false; stage.innerHTML = `<p class="note">The film will open here in a few minutes. Please load the page again.</p>`; } else await trailer(); return; }
     stage.hidden = false;
     const e = n && episode(f, n + 1), after = e && isOpen(e) ? { ...e, href: `/films/${id}?e=${n + 1}` } : FILMS.find(x => x.id !== id && opened(x));
     const { mount } = await import("/shared/film-player.js");

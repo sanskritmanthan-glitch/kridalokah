@@ -65,18 +65,20 @@ export async function mount(box, { film, src, t, poster, next, subs: subAt = l =
   } else if (v.canPlayType("application/vnd.apple.mpegurl")) v.src = src;
   else { say("<p>This browser cannot play the film. Please open the page in a current Chrome, Edge, Safari or Firefox.</p>"); return; }
 
-  // ---- captions: one or two languages together ----
-  let on = get("film-subs", ["en"]).filter(l => film.subs.includes(l));
+  // ---- captions: the Sanskrit always stays on the screen (in the picture, or drawn here); the viewer adds one more language ----
+  const always = film.sanskrit === "caption" ? ["sa"] : [], many = film.sanskrit ? 1 : 2;
+  box.classList.toggle("pic", film.sanskrit === "picture");
+  let on = get("film-subs", ["en"]).filter(l => film.subs.includes(l)).slice(-many);
   const tracks = {};
-  for (const l of film.subs) {
+  for (const l of [...always, ...film.subs]) {
     const e = document.createElement("track"); e.kind = "subtitles"; e.srclang = l; e.label = SUB_NAMES[l] || l; e.src = subAt(l);
     v.append(e); tracks[l] = e.track; e.track.mode = "disabled"; e.track.oncuechange = draw;
   }
   const native = () => v.webkitDisplayingFullscreen;
-  function subs() { for (const l in tracks) tracks[l].mode = on.includes(l) ? (native() ? "showing" : "hidden") : "disabled"; btn("cc")?.classList.toggle("on", !!on.length); draw(); }
+  function subs() { for (const l in tracks) tracks[l].mode = always.includes(l) || on.includes(l) ? (native() ? "showing" : "hidden") : "disabled"; btn("cc")?.classList.toggle("on", !!on.length); draw(); }
   function draw() {
     const c = q(".fp-cap"); c.textContent = "";
-    for (const l of on) for (const cue of tracks[l]?.activeCues || []) { const d = document.createElement("div"); d.lang = l; d.textContent = cue.text.replace(/<[^>]+>/g, ""); c.append(d); }
+    for (const l of [...always, ...on]) for (const cue of tracks[l]?.activeCues || []) { const d = document.createElement("div"); d.lang = l; d.textContent = cue.text.replace(/<[^>]+>/g, ""); c.append(d); }
   }
 
   // ---- play state ----
@@ -94,7 +96,7 @@ export async function mount(box, { film, src, t, poster, next, subs: subAt = l =
   v.addEventListener("loadedmetadata", () => {
     bar.setAttribute("aria-valuemax", Math.floor(v.duration)); marks(); tick();
     const at = get(pk, 0);
-    if (at > 20 && at < v.duration - 30) {
+    if (!film.trailer && at > 20 && at < v.duration - 30) {
       say(`<p>You stopped at ${mmss(at)}.</p><button class="btn play" data-r="1">Continue</button> <button class="btn ghost" data-r="0">From the beginning</button>`);
       q(".fp-big").hidden = true;
       msg.onclick = e => { const b = e.target.closest("[data-r]"); if (!b) return; if (b.dataset.r === "1") v.currentTime = at; msg.onclick = null; v.play().catch(() => {}); };
@@ -112,7 +114,7 @@ export async function mount(box, { film, src, t, poster, next, subs: subAt = l =
   v.addEventListener("timeupdate", tick); v.addEventListener("progress", tick); addEventListener("pagehide", () => v.currentTime > 5 && !v.ended && put(pk, v.currentTime));
   v.addEventListener("ended", () => {
     put(pk, 0); state(); q(".fp-big").hidden = true;
-    say(`<p class="fin">॥ इति ${film.sa} ॥</p><button class="btn play" data-again>Watch again</button>${next ? ` <a class="btn ghost" href="${next.href || "/films/" + next.id}">${next.en}</a>` : ""}`);
+    say(`<p class="fin">${film.trailer ? film.sa : `॥ इति ${film.sa} ॥`}</p>${film.trailer ? `<p>${film.trailer}</p>` : ""}<button class="btn play" data-again>Watch again</button>${next ? ` <a class="btn ghost" href="${next.href || "/films/" + next.id}">${next.en}</a>` : ""}`);
     msg.querySelector("[data-again]").onclick = () => { v.currentTime = 0; v.play(); };
   });
 
@@ -133,7 +135,7 @@ export async function mount(box, { film, src, t, poster, next, subs: subAt = l =
     if (!open) return wake();
     const item = (g, val, label, sel) => `<button data-g="${g}" data-v="${val}" aria-pressed="${!!sel}">${label}</button>`;
     if (k === "scenes") { const c = scene(v.currentTime); menu.innerHTML = `<h4>Scenes</h4>` + film.chapters.map(x => item("at", x.at, `<b>${x.sa}</b> ${x.en}<small>${mmss(x.at)}</small>`, x === c)).join(""); }
-    if (k === "cc") menu.innerHTML = `<h4>Captions</h4>` + item("sub", "", "Off", !on.length) + film.subs.map(l => item("sub", l, SUB_NAMES[l], on.includes(l))).join("") + `<p>Choose one, or two together.</p>`;
+    if (k === "cc") menu.innerHTML = `<h4>Captions</h4>` + item("sub", "", film.sanskrit ? "Sanskrit only" : "Off", !on.length) + film.subs.map(l => item("sub", l, SUB_NAMES[l], on.includes(l))).join("") + `<p>${film.sanskrit ? "The Sanskrit always stays on the screen." : "Choose one, or two together."}</p>`;
     if (k === "set") {
       const L = hls ? hls.levels.map((x, i) => [i, x.height]).sort((a, b) => b[1] - a[1]) : [];
       menu.innerHTML = (L.length > 1 ? `<h4>Quality</h4>` + item("q", -1, "Auto" + (hls.autoLevelEnabled && hls.levels[hls.currentLevel] ? ` (${hls.levels[hls.currentLevel].height}p)` : ""), hls.autoLevelEnabled) + L.map(([i, h]) => item("q", i, h + "p" + (h <= 480 ? " · saves data" : ""), !hls.autoLevelEnabled && hls.currentLevel === i)).join("") : "")
@@ -143,7 +145,7 @@ export async function mount(box, { film, src, t, poster, next, subs: subAt = l =
   menu.addEventListener("click", e => {
     const b = e.target.closest("[data-g]"); if (!b) return; const { g, v: x } = b.dataset, k = open;
     if (g === "at") { v.currentTime = +x; v.play().catch(() => {}); return show(k); }
-    if (g === "sub") { on = !x ? [] : on.includes(x) ? on.filter(l => l !== x) : [...on, x].slice(-2); on.sort((a, b) => film.subs.indexOf(a) - film.subs.indexOf(b)); put("film-subs", on); subs(); }
+    if (g === "sub") { on = !x ? [] : on.includes(x) ? on.filter(l => l !== x) : [...on, x].slice(-many); on.sort((a, b) => film.subs.indexOf(a) - film.subs.indexOf(b)); put("film-subs", on); subs(); }
     if (g === "q") { hls.capLevelToPlayerSize = +x < 0; hls.nextLevel = +x; if (+x < 0) hls.autoLevelCapping = -1; b.parentNode.querySelectorAll("[data-g=q]").forEach(y => y.setAttribute("aria-pressed", y === b)); return; }
     if (g === "sp") v.playbackRate = +x;
     open = ""; show(k);
