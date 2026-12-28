@@ -23,19 +23,19 @@ const cal = f => {
 };
 const remind = f => !opened(f) && f.day && left(f.day) > 0 ? `<a class="btn play" href="${cal(f)}" download="${f.id}.ics">Add to calendar</a>` : "";
 
-// The moving flyer: every film and series in turn, with its poster below to go to it at once.
+// The moving flyer: every film and series in turn, with its poster below. Both lead to that title on the films page (/films#id).
 export function reel(el) {
   el.innerHTML = `<div class="reel" role="group" aria-roledescription="carousel" aria-label="Films and series"><div class="rs">${FILMS.map((f, i) => `
-    <a class="rl" href="/films/${f.id}" aria-label="${f.en}, ${kind(f)}. ${status(f)}"><picture><source media="(max-width:620px)" srcset="/films-art/${f.id}-poster.webp"><img src="/films-art/${f.id}-wide.webp" alt="" width="1600" height="900"${i ? ' loading="lazy"' : ""}></picture>
+    <a class="rl" href="/films#${f.id}" aria-label="${f.en}, ${kind(f)}. ${status(f)}"><picture><source media="(max-width:620px)" srcset="/films-art/${f.id}-poster.webp"><img src="/films-art/${f.id}-wide.webp" alt="" width="1600" height="900"${i ? ' loading="lazy"' : ""}></picture>
       <span class="rt"><small>${kind(f)}</small><b lang="sa">${f.sa}</b><i>${f.en} · ${f.gloss}</i><em>Direction: ${DIR}</em><strong>${status(f)}</strong></span></a>`).join("")}
     <button class="rp" aria-label="Pause"></button></div>
-    <div class="rn">${FILMS.map(f => `<button aria-label="${f.en}"><img src="/films-art/${f.id}-poster.webp" alt="" loading="lazy" width="720" height="1080"></button>`).join("")}</div></div>`;
-  const box = el.firstElementChild, sl = [...box.querySelectorAll(".rl")], nav = [...box.querySelectorAll(".rn button")], pb = box.querySelector(".rp");
+    <div class="rn">${FILMS.map(f => `<a href="/films#${f.id}" aria-label="${f.en}"><img src="/films-art/${f.id}-poster.webp" alt="" loading="lazy" width="720" height="1080"></a>`).join("")}</div></div>`;
+  const box = el.firstElementChild, sl = [...box.querySelectorAll(".rl")], nav = [...box.querySelectorAll(".rn a")], pb = box.querySelector(".rp");
   let at = 0, held = matchMedia("(prefers-reduced-motion:reduce)").matches, over = false, x0 = null, swiped = false;
   const go = n => { at = (n + sl.length) % sl.length; sl.forEach((s, i) => { s.classList.toggle("on", i === at); s.inert = i !== at; }); nav.forEach((b, i) => i === at ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current")); };
   const mark = () => { pb.textContent = held ? "▶" : "❚❚"; pb.setAttribute("aria-label", held ? "Play the flyer" : "Pause the flyer"); box.classList.toggle("held", held); };
   let timer; const run = () => { clearInterval(timer); timer = setInterval(() => { if (!held && !over && !document.hidden) go(at + 1); }, 6000); };
-  nav.forEach((b, i) => b.onclick = () => { go(i); run(); });
+  nav.forEach((b, i) => b.onpointerenter = e => { if (e.pointerType === "mouse") { go(i); run(); } }); // a poster shows its film above; a click goes to it on the films page
   pb.onclick = () => { held = !held; mark(); };
   box.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") over = true; }); box.addEventListener("pointerleave", () => over = false);
   box.addEventListener("focusin", e => over = e.target.matches(":focus-visible")); box.addEventListener("focusout", () => over = false);
@@ -51,6 +51,15 @@ const eps = (f, now) => `<ol class="eps">${f.episodes.map((_, i) => { const e = 
   return `<li${now === i + 1 ? ' aria-current="true"' : ""}><a href="/films/${f.id}?e=${i + 1}"><img src="/films-art/${e.id}.webp" alt="" loading="lazy" width="640" height="360"><span><small>Episode ${i + 1}</small><b lang="sa">${e.sa}</b><i>${e.en}</i><strong>${o ? "Watch" : "Coming soon"}${e.mins ? " · " + len(e.mins) : ""}</strong></span></a></li>`; }).join("")}</ol>`;
 // "★ 4.8 (12) · 340 views" on the posters, as soon as there is something to show
 const nums = async el => { const t = await totals(); el.querySelectorAll("[data-nums]").forEach(u => u.textContent = words(t[u.dataset.nums])); };
+// Coming from the home page (/films#id): bring that title into view and mark it.
+export function here() {
+  const id = decodeURIComponent(location.hash.slice(1)), f = film(id);
+  document.querySelectorAll(".here").forEach(x => x.classList.remove("here"));
+  if (!f) return;
+  const a = document.querySelector(`.shelf a.pst[href="/films/${f.id}"]`), box = a?.closest(".ser") || a;
+  if (!box) return;
+  box.classList.add("here"); box.scrollIntoView({ block: box.offsetHeight > innerHeight * .75 ? "start" : "center" }); a.focus({ preventScroll: true });
+}
 export const movies = el => { el.innerHTML = MOVIES.map(f => poster(f)).join(""); nums(el); };
 export const series = el => { el.innerHTML = SERIES.map(f => `<article class="ser">${poster(f)}<div><h3><a href="/films/${f.id}"><span lang="sa">${f.sa}</span><small>${f.en} · ${f.gloss}</small></a></h3><p class="when">${kind(f)}<small>${status(f)}</small></p>${eps(f)}</div></article>`).join(""); };
 const mem = v => { try { if (v === undefined) return localStorage.getItem("film-private") || ""; v ? localStorage.setItem("film-private", v) : localStorage.removeItem("film-private"); } catch { return ""; } };
