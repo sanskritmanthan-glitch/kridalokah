@@ -67,7 +67,10 @@ window.KATHA={
     {id:"s63",h:"राजर्षयः · Kings of dharma",sa:"अश्वपतिः कैकेयः",en:"Aśvapati, the king without a thief",src:"Chāndogya Upaniṣad 5.11",moral:"To learn, first be humble"},
     {id:"s65",h:"शिष्याः · Students and teachers",sa:"कर्णः परशुरामः च",en:"Karṇa and the sleeping teacher",src:"Mahābhārata, Śānti-parva 2–3",moral:"Learning won by a lie fails when it is needed most"},
     {id:"s66",h:"शिष्याः · Students and teachers",sa:"इन्द्रः विरोचनः च",en:"Indra, Virocana and the bowl of water",src:"Chāndogya Upaniṣad 8.7–12",moral:"The one who keeps asking finds the truth"},
-    {id:"s67",h:"ऋषयः · Sages",sa:"मार्कण्डेयः वटपत्रशिशुः च",en:"Mārkaṇḍeya and the child on the banyan tree",src:"Mahābhārata, Vana-parva 186–187",moral:"The whole world rests safely in God"}
+    {id:"s67",h:"ऋषयः · Sages",sa:"मार्कण्डेयः वटपत्रशिशुः च",en:"Mārkaṇḍeya and the child on the banyan tree",src:"Mahābhārata, Vana-parva 186–187",moral:"The whole world rests safely in God"},
+    {id:"s62",h:"वीराङ्गनाः · Women of courage",sa:"शर्मिष्ठा",en:"Śarmiṣṭhā, the princess who became a maid",src:"Mahābhārata, Ādi-parva 73–75",moral:"Own your mistake, and do what is good for your people"},
+    {id:"s64",h:"वीराः · Heroes and courage",sa:"अभिमन्युः",en:"Abhimanyu and the wheel of warriors",src:"Mahābhārata, Droṇa-parva 33–50",moral:"Courage shines only when it is joined with fairness"},
+    {id:"s68",h:"शिष्याः · Students and teachers",sa:"उपकोसलः",en:"Upakosala, taught by the sacred fires",src:"Chāndogya Upaniṣad 4.10–15",moral:"Faithful service is never wasted"}
   ],
   hidden:[],
   dayIndex(){const n=new Date(),a=new Date(n.getFullYear(),n.getMonth(),n.getDate()),[y,m,d]=this.start,b=new Date(y,m-1,d);
