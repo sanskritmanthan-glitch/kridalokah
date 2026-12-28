@@ -14,7 +14,7 @@ window.KATHA_HEADS=[
   {n:"Aṇi-Māṇḍavya",s:"Mahābhārata, Ādi-parva 101 · Vyāsa",t:"Punished for a theft he never did, he put Yama on trial."},
   {n:"Pippalāda",s:"Praśna Upaniṣad 1 · Śruti",t:"Six seekers, six questions, and first a year of silence."},
   {n:"Mārkaṇḍeya",s:"Mahābhārata, Vana-parva 186–187; Bhāgavata 12.8–9 · Vyāsa",t:"On the endless flood he saw the whole world inside a child."},
-  {n:"Vasiṣṭha",s:"Rāmāyaṇa, Bāla-kāṇḍa 51–56 · Vālmīki",t:"A rival destroyed his family, yet he would not curse him.",id:"s51"}]},
+  {n:"Vasiṣṭha",s:"Rāmāyaṇa, Bāla-kāṇḍa 51–56 · Vālmīki",t:"A king wanted his wishing cow; one wooden staff stopped every weapon.",id:"s51"}]},
  {k:"rishika",sa:"ब्रह्मवादिन्यः",en:"Women seers and scholars",g:"वा",c:["#f7b4d0","#b5487e"],items:[
   {n:"Madālasā's lullaby",s:"Mārkaṇḍeya Purāṇa 25–37 · Vyāsa (trad.)",t:"A mother is the first guru.",id:"s7"},
   {n:"Gārgī",s:"Bṛhadāraṇyaka Upaniṣad 3.6, 3.8 · Śruti",t:"Warned that one more question would cost her her head, she asked two more.",id:"s14"},
@@ -22,7 +22,7 @@ window.KATHA_HEADS=[
   
   {n:"Apālā",s:"Ṛgveda 8.91 · seer Apālā Ātreyī",t:"A girl, a soma stalk by the river, and Indra came.",id:"s34"},
   {n:"Ghoṣā",s:"Ṛgveda 10.39–40 · seer Ghoṣā Kākṣīvatī",t:"Unmarried in old age, the seer-poet called on the Aśvins."},
-  {n:"Lopāmudrā",s:"Ṛgveda 1.179; Mahābhārata, Vana-parva 94–97 · Lopāmudrā, Agastya; Vyāsa",t:"She would marry the sage on one condition.",id:"s52"},
+  {n:"Lopāmudrā",s:"Ṛgveda 1.179; Mahābhārata, Vana-parva 94–97 · Lopāmudrā, Agastya; Vyāsa",t:"A princess put on bark-cloth, and chose one good son over a thousand.",id:"s52"},
   {n:"Sulabhā",s:"Mahābhārata, Śānti-parva 320 · Vyāsa",t:"She walked into Janaka's court to test whether he was truly free."},
   {n:"Vāc",s:"Ṛgveda 10.125 · seer Vāk Āmbhṛṇī",t:"The hymn of Speech: “I move with all the gods.”"},
   {n:"Viśvavārā",s:"Ṛgveda 5.28 · seer Viśvavārā Ātreyī",t:"The woman seer who kindled the sacred fire and sang its hymn."},
@@ -45,7 +45,7 @@ window.KATHA_HEADS=[
   {n:"Raghu and Kautsa",s:"Raghuvaṃśa, sarga 5 · Kālidāsa",t:"He had given everything away; a student asked for 14 crore coins."},
   {n:"Janaka",s:"Mahābhārata, Śānti-parva 17 · Vyāsa",t:"“Mithilā is burning, and nothing of mine burns.”"},
   {n:"Aśvapati Kaikeya",s:"Chāndogya Upaniṣad 5.11 · Śruti",t:"“In my kingdom there is no thief, no miser, no drunkard.”"},
-  {n:"Pṛthu",s:"Bhāgavata Purāṇa 4.17–18 · Vyāsa (trad.)",t:"The Earth fled from the king as a cow.",id:"s54"},
+  {n:"Pṛthu",s:"Viṣṇu Purāṇa 1.13; Bhāgavata Purāṇa 4.17–18 · Vyāsa (trad.)",t:"The Earth fled from the king as a cow.",id:"s54"},
   {n:"Mucukunda",s:"Bhāgavata Purāṇa 10.51 · Vyāsa (trad.)",t:"He slept for ages in a cave; whoever woke him would burn."},
   {n:"Nahuṣa",s:"Mahābhārata, Udyoga-parva 11–17 · Vyāsa",t:"King of heaven, he fell for making sages carry his palanquin.",id:"s45"},
   {n:"Sudās",s:"Ṛgveda 7.18 · seer Vasiṣṭha",t:"Ten kings stood against one at a river."},
@@ -77,7 +77,7 @@ window.KATHA_HEADS=[
   {n:"Dhruva",s:"Viṣṇu Purāṇa 1.11–12 · Parāśara (trad.)",t:"Pushed off his father's lap, he became the star that never moves.",id:"s19"},
   {n:"Aṣṭāvakra",s:"Mahābhārata, Vana-parva 132–134 · Vyāsa",t:"Mocked for his eight bends, a boy walked into the king's debate hall.",id:"s31"},
   
-  {n:"Bharata, son of Śakuntalā",s:"Mahābhārata, Ādi-parva 68 · Vyāsa",t:"A boy who played with lion cubs and counted their teeth.",id:"s39"},
+  {n:"Bharata, son of Śakuntalā",s:"Mahābhārata, Ādi-parva 68 · Vyāsa",t:"At six he rode on lions and tigers and tamed them all.",id:"s39"},
   {n:"Upamanyu, son of Vyāghrapāda",s:"Mahābhārata, Anuśāsana-parva 14 · Vyāsa",t:"A poor boy asked his mother for milk and went to Śiva for it.",id:"s48"},
   {n:"Mārkaṇḍeya the boy",s:"Purāṇic tradition (Śiva and Padma Purāṇas)",t:"Destined to die at sixteen, he held on, and Death could not take him."}]},
  {k:"bhakta",sa:"भक्ताः",en:"Devotees",g:"भ",c:["#c9b8ff","#6a4bc4"],items:[
