@@ -95,6 +95,9 @@ export const FILMS = [
     cast: [["दुर्योधनः","Duryodhana"],["बलदेवः","Balarāma"],["धृतराष्ट्रः","Dhṛtarāṣṭra"],["गान्धारी","Gāndhārī"],["दुर्जयः","Durjaya, his little son"],["अश्वत्थामा","Aśvatthāman"]],
     chapters: [], subs: ["en", "hi", "te"] }
 ];
+// The great slider in the middle of the films page: a title in the making, not yet a film with a page of its own.
+// slides: pictures shown in turn (one picture = it stands still). When its trailer is ready, move it into FILMS above.
+export const NEXT = { id: "sundarakandam", sa: "सुन्दरकाण्डम्", en: "Sundarakāṇḍam", gloss: "from the Rāmāyaṇa of Maharṣi Vālmīki", slides: ["/films-art/sundarakandam-square.webp"] };
 export const MOVIES = FILMS.filter(f => f.kind === "movie"), SERIES = FILMS.filter(f => f.kind === "series");
 // one episode as a playable film: what it does not say itself comes from the series
 export const episode = (f, n) => f?.episodes?.[n - 1] && { ...f, episodes: undefined, ...f.episodes[n - 1], id: `${f.id}-${n}`, art: f.id, series: f.id, n };
