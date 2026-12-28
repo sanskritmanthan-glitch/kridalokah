@@ -1,6 +1,6 @@
 // Kalālokaḥ pages: the moving flyer of the home page, the shelves of films and series, and the page of each title.
 import { words, totals, count, stars } from "/shared/film-stats.js";
-import { FILMS, NEXT, MOVIES, SERIES, SLOT, film, episode, isOpen } from "/shared/films-data.js?v=20261228b";
+import { FILMS, NEXT, SOON, SLOT, film, episode, isOpen } from "/shared/films-data.js?v=20261228c";
 const DATE = d => new Date(d + "T00:00:00+05:30").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
 const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
 const left = d => Math.round((Date.parse(d) - Date.parse(today())) / 864e5);
@@ -56,20 +56,21 @@ export function here() {
   const id = decodeURIComponent(location.hash.slice(1)), f = film(id);
   document.querySelectorAll(".here").forEach(x => x.classList.remove("here"));
   if (!f) return;
-  const a = document.querySelector(`.shelf a.pst[href="/films/${f.id}"]`), box = a?.closest(".ser") || a;
+  const box = document.querySelector(`.mov a[href="/films/${f.id}"]`), a = box;
   if (!box) return;
   box.classList.add("here"); box.scrollIntoView({ block: box.offsetHeight > innerHeight * .75 ? "start" : "center" }); a.focus({ preventScroll: true });
 }
-// The great slider and the films around it (places: grid areas in films.css).
+// The films page (the director's arrangement): four titles above, two on each side of the great picture, four below.
+// The places are grid areas in films.css, named by the id of each title.
+const card = f => `<a class="wc" href="/films/${f.id}" style="grid-area:${f.id}"><img src="/films-art/${f.id}-wide.webp" alt="" width="1600" height="900" loading="lazy">${f.trailer && !opened(f) ? '<span class="tr">Trailer</span>' : ""}<span class="t"><b lang="sa">${f.sa}</b><i>${f.en}</i><small>${opened(f) ? "Now showing" : f.day ? `<span>${DATE(f.day)}</span> <span>${SLOT}</span>` : "Coming soon"}</small><u data-nums="${f.id}"></u></span></a>`;
+const soon = f => `<div class="wc no" style="grid-area:${f.id};background:linear-gradient(160deg,${f.color})"><span class="tr">Coming soon</span><span class="t"><b lang="sa">${f.sa}</b><i>${f.en}</i><small>Direction: <span>${DIR}</span></small></span></div>`;
 const great = () => `<div class="great" id="${NEXT.id}">${NEXT.slides.map((s, i) => `<img src="${s}" alt=""${i ? ' loading="lazy"' : ' class="on"'}>`).join("")}<span class="gt"><b lang="sa">${NEXT.sa}</b><i>${NEXT.en}</i><small>${NEXT.gloss}</small><em>Direction: ${DIR}</em><strong>Coming soon</strong></span></div>`;
 export const movies = el => {
-  el.innerHTML = great() + MOVIES.map(f => poster(f)).join("");
-  el.querySelectorAll("a.pst").forEach((a, i) => a.style.gridArea = MOVIES[i].id);
+  el.innerHTML = great() + SOON.map(soon).join("") + FILMS.map(card).join("");
   const im = [...el.querySelectorAll(".great img")];
   if (im.length > 1 && !matchMedia("(prefers-reduced-motion:reduce)").matches) { let n = 0; setInterval(() => { if (!document.hidden) { im[n].classList.remove("on"); im[n = (n + 1) % im.length].classList.add("on"); } }, 6000); }
   nums(el);
 };
-export const series = el => { el.innerHTML = SERIES.map(f => `<article class="ser">${poster(f)}<div><h3><a href="/films/${f.id}"><span lang="sa">${f.sa}</span><small>${f.en} · ${f.gloss}</small></a></h3><p class="when">${kind(f)}<small>${status(f)}</small></p>${eps(f)}</div></article>`).join(""); };
 const mem = v => { try { if (v === undefined) return localStorage.getItem("film-private") || ""; v ? localStorage.setItem("film-private", v) : localStorage.removeItem("film-private"); } catch { return ""; } };
 const ask = stage => new Promise(ok => {
   stage.hidden = false;
