@@ -14,8 +14,8 @@
 .rt strong{display:block;margin-top:4px;font-size:clamp(14px,1.6vw,18px);color:#ffc93c}
 .rp{position:absolute;z-index:2;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff55;background:#0009;color:#fff;font-size:13px;cursor:pointer}
 .rn{display:flex;justify-content:center;gap:clamp(6px,1.2vw,14px);margin-top:14px}
-.rn button{flex:0 1 84px;padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:none;cursor:pointer;opacity:.6;transition:opacity .2s}
-.rn button:hover{opacity:1}.rn button[aria-current]{opacity:1;border-color:#ffc93c}
+.rn a{flex:0 1 84px;padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:none;cursor:pointer;opacity:.6;transition:opacity .2s}
+.rn a:hover{opacity:1}.rn a[aria-current]{opacity:1;border-color:#ffc93c}
 .rn img{display:block;width:100%;height:auto}
 .reel :focus-visible{outline:3px solid #ffc93c;outline-offset:2px}.rl:focus-visible{outline-offset:-5px!important}
 @media (max-width:620px){.rs{aspect-ratio:4/5;border-radius:16px}.rl img{object-position:50% 0}}
