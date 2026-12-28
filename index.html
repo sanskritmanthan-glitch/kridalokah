@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>क्रीडालोकः · कथालोकः · Sanskrit games and stories</title>
-<meta name="description" content="Two worlds in Sanskrit: Krīḍālokaḥ, painted grammar and strategy games where every move is a real Pāṇinian form, and Kathālokaḥ, lesser-known stories from the Vedas, Upaniṣads, Purāṇas and epics.">
+<title>क्रीडालोकः · Sanskrit films, stories and games</title>
+<meta name="description" content="Three worlds in Sanskrit: Kalālokaḥ, films of Sanskrit plays; Krīḍālokaḥ, painted grammar and strategy games where every move is a real Pāṇinian form, and Kathālokaḥ, lesser-known stories from the Vedas, Upaniṣads, Purāṇas and epics.">
 <meta name="theme-color" content="#0b0d26">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;800&family=Noto+Serif+Devanagari:wght@600;800&display=swap" rel="stylesheet">
@@ -40,6 +40,7 @@ a{color:var(--gold)}
 .wh{display:flex;align-items:center;gap:14px;margin:0 0 12px}
 .wh i{flex:0 0 auto;width:54px;height:54px;border-radius:15px;display:grid;place-items:center;font-style:normal;font-family:"Noto Serif Devanagari";font-weight:800;font-size:22px;color:#120c2a;background:conic-gradient(from 45deg,#ffd76b,#ff7a59,#c77dff,#59c3ff,#ffd76b)}
 .world.st .wh i{background:linear-gradient(135deg,#ffd27a,#ff8a3d 45%,#b8323c);color:#2a0d0d;font-size:20px}
+.world.fl .wh i{background:linear-gradient(135deg,#fff1c2,#e9a33a 50%,#8d1f1a)}
 .wh .wt{flex:1 1 auto;min-width:0}
 .wh h2{margin:0;font-family:"Noto Serif Devanagari";font-size:clamp(22px,3vw,30px);line-height:1.15}
 .wh h2 small{font-family:system-ui,sans-serif;font-size:11px;letter-spacing:.18em;color:var(--muted);font-weight:700;margin-left:10px}
@@ -160,27 +161,28 @@ footer.kf{margin-top:34px;border-top:1px solid var(--line);font-size:13px;color:
 </style>
 <link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/app/apple-touch-icon.png"><script defer src="/shared/app.js"></script>
 
+<link rel="stylesheet" href="/shared/worlds.css"><link rel="stylesheet" href="/shared/reel.css">
 </head>
 <body>
-<header class="top"><div class="in">
-  <a class="logo" href="/"><i>क्री</i><span><b>क्रीडालोकः</b><small>KRĪḌĀLOKAḤ · THE WORLD OF PLAY</small></span></a>
-  <a class="logo s" href="/stories" title="Kathālokaḥ · stories"><i>कथा</i><span><b>कथालोकः</b><small>KATHĀLOKAḤ · STORIES</small></span></a>
-</div></header>
+<header class="top"><nav class="in" aria-label="Films, stories, games">
+  <a class="w3h" href="/" aria-label="Home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 11h2.8v9h5v-6h3.4v6h5v-9h2.8z"/></svg></a>
+  <a class="w3 f" href="/films"><i>कला</i><span><b lang="sa">कलालोकः</b><small>Films</small></span></a>
+  <a class="w3 s" href="/stories"><i>कथा</i><span><b lang="sa">कथालोकः</b><small>Stories</small></span></a>
+  <a class="w3 g" href="/games"><i>क्री</i><span><b lang="sa">क्रीडालोकः</b><small>Games</small></span></a>
+</nav></header>
 
 <section class="door">
-  <div class="dv">क्रीडया वर्धते मतिः, कथया वर्धते संस्कृतिः।</div>
-  <p>Play sharpens the mind; stories grow a culture. Two worlds of Sanskrit for children and families: games where every move is real grammar, and the old stories of India, told in pictures.</p>
+  <div class="dv">नाट्येन वर्धते रसः, कथया वर्धते संस्कृतिः, क्रीडया वर्धते मतिः।</div>
+  <p>Drama deepens feeling, stories grow a culture, play sharpens the mind. Three worlds of Sanskrit for children and families: films, stories told in pictures, and games where every move is real grammar.</p>
 </section>
 
-<div class="world gm">
-  <div class="wh"><i>क्री</i><div class="wt"><h2>क्रीडालोकः<small>KRĪḌĀLOKAḤ · THE WORLD OF PLAY</small></h2>
-    <p><b>क्रीडया शिक्षते बालः।</b> Painted Sanskrit games for every part of grammar, each move checked against Pāṇini's sūtras, and eight battle-formation strategy games from the Mahābhārata.</p></div>
-    <a class="btn play all" href="/games">All games</a></div>
-<section class="hero" aria-label="Featured games">
-  <div class="slides" id="slides"></div>
-  <div class="dots" id="dots"></div>
-</section>
+<div class="world fl">
+  <div class="wh"><i>कला</i><div class="wt"><h2>कलालोकः<small>KALĀLOKAḤ · SANSKRIT FILMS</small></h2>
+    <p>The plays of Bhāsa, Viśvanātha and Vatsarāja in Sanskrit: seven one-act plays as films, and Pañcarātram as a series. The curtain rises on 1 January 2027.</p></div>
+    <a class="btn play all" href="/films">Films and series</a></div>
+  <div id="reel"></div>
 </div>
+<script type="module">import{reel}from"/shared/films-page.js";reel(document.getElementById("reel"));</script>
 
 <div class="world st">
   <div class="wh"><i>कथा</i><div class="wt"><h2>कथालोकः<small>KATHĀLOKAḤ · STORIES OF BHĀRATA</small></h2>
@@ -192,11 +194,21 @@ footer.kf{margin-top:34px;border-top:1px solid var(--line);font-size:13px;color:
     <div class="dots" id="kdots"></div>
   </section>
 </div>
+<div class="world gm">
+  <div class="wh"><i>क्री</i><div class="wt"><h2>क्रीडालोकः<small>KRĪḌĀLOKAḤ · THE WORLD OF PLAY</small></h2>
+    <p><b>क्रीडया शिक्षते बालः।</b> Painted Sanskrit games for every part of grammar, each move checked against Pāṇini's sūtras, and eight battle-formation strategy games from the Mahābhārata.</p></div>
+    <a class="btn play all" href="/games">All games</a></div>
+<section class="hero" aria-label="Featured games">
+  <div class="slides" id="slides"></div>
+  <div class="dots" id="dots"></div>
+</section>
+</div>
+
 <script src="/shared/katha.js?v=20261211a"></script>
 
 
 <main class="wrap">
-  <footer class="kf"><div class="ed"><div class="ed-who"><span class="ed-pic"><img src="/shared/editor.jpg" alt="Dr. Mantha Srinivasu" loading="lazy"></span><div><strong>Dr. Mantha Srinivasu</strong><span>M.A., M.Phil. (Sanskrit), Ph.D. (Education)</span><span>Creator, <a href="https://jnanamanthan.in/" target="_blank" rel="noopener" class="site-j">jnanamanthan.in</a>, <a href="https://sanskritmanthan.in/" target="_blank" rel="noopener" class="site-s">sanskritmanthan.in</a> and <a class="site-k" href="/">kridalokah.in</a></span></div></div><div class="ed-col"><em>Write</em><a href="mailto:sanskritmanthan@gmail.com">sanskritmanthan@gmail.com</a><a href="mailto:jnanmanthan@gmail.com">jnanmanthan@gmail.com</a></div><div class="ed-col"><em>Profiles</em><a href="https://scholar.google.com/citations?user=ObbnuCcAAAAJ" target="_blank" rel="noopener">Google Scholar</a><a href="https://orcid.org/0000-0002-8834-3782" target="_blank" rel="noopener">ORCID 0000-0002-8834-3782</a><a href="https://vidwan.inflibnet.ac.in/profile/753432" target="_blank" rel="noopener">Vidwan 753432</a><a href="https://www.webofscience.com/wos/author/record/RPY-7412-2026" target="_blank" rel="noopener">ResearcherID RPY-7412-2026</a></div><div class="ed-col"><em>Sites</em><a href="https://sanskritmanthan.in/" target="_blank" rel="noopener" class="site-s">sanskritmanthan.in</a><a href="https://jnanamanthan.in/" target="_blank" rel="noopener" class="site-j">jnanamanthan.in</a><a class="site-k" href="/">kridalokah.in <span style="color:var(--muted);font-weight:400">(Games &amp; Stories)</span></a></div></div><div class="ed-copy">© <span id="fy">2026</span> Dr. Mantha Srinivasu · All rights reserved</div><div class="cred">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI) and Grammar from the vidyut-prakriyā Pāṇinian engine (MIT)</div></footer><script>document.getElementById("fy").textContent=new Date().getFullYear()</script>
+  <footer class="kf"><div class="ed"><div class="ed-who"><span class="ed-pic"><img src="/shared/editor.jpg" alt="Dr. Mantha Srinivasu" loading="lazy"></span><div><strong>Dr. Mantha Srinivasu</strong><span>M.A., M.Phil. (Sanskrit), Ph.D. (Education)</span><span>Creator, <a href="https://jnanamanthan.in/" target="_blank" rel="noopener" class="site-j">jnanamanthan.in</a>, <a href="https://sanskritmanthan.in/" target="_blank" rel="noopener" class="site-s">sanskritmanthan.in</a> and <a class="site-k" href="/">kridalokah.in</a></span></div></div><div class="ed-col"><em>Write</em><a href="mailto:sanskritmanthan@gmail.com">sanskritmanthan@gmail.com</a><a href="mailto:jnanmanthan@gmail.com">jnanmanthan@gmail.com</a></div><div class="ed-col"><em>Profiles</em><a href="https://scholar.google.com/citations?user=ObbnuCcAAAAJ" target="_blank" rel="noopener">Google Scholar</a><a href="https://orcid.org/0000-0002-8834-3782" target="_blank" rel="noopener">ORCID 0000-0002-8834-3782</a><a href="https://vidwan.inflibnet.ac.in/profile/753432" target="_blank" rel="noopener">Vidwan 753432</a><a href="https://www.webofscience.com/wos/author/record/RPY-7412-2026" target="_blank" rel="noopener">ResearcherID RPY-7412-2026</a></div><div class="ed-col"><em>Sites</em><a href="https://sanskritmanthan.in/" target="_blank" rel="noopener" class="site-s">sanskritmanthan.in</a><a href="https://jnanamanthan.in/" target="_blank" rel="noopener" class="site-j">jnanamanthan.in</a><a class="site-k" href="/">kridalokah.in <span style="color:var(--muted);font-weight:400">(Films, Stories &amp; Games)</span></a></div></div><div class="ed-copy">© <span id="fy">2026</span> Dr. Mantha Srinivasu · All rights reserved</div><div class="cred">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI) and Grammar from the vidyut-prakriyā Pāṇinian engine (MIT)</div></footer><script>document.getElementById("fy").textContent=new Date().getFullYear()</script>
 </main>
 
 <script>

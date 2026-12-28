@@ -1,0 +1,124 @@
+:root{--bg:#0a0608;--card:#1a0f12;--ink:#fbf2e6;--muted:#cbb8a3;--line:#4a2e30;--gold:#ffc93c;--saffron:#ff9f45}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:clip}
+body{background:radial-gradient(90% 60% at 50% -10%,#5a1a16 0,transparent 70%),var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans Devanagari",system-ui,sans-serif;min-height:100vh}
+a{color:var(--gold)}
+.dv,[lang=sa]{font-family:"Noto Serif Devanagari",serif}
+.top{position:sticky;top:0;z-index:30;background:#0a0608d9;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #ffffff14}
+.top .in{max-width:1180px;margin:0 auto;padding:8px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px 40px}
+.head{text-align:center;padding:34px 0 8px}
+.head h1{font:800 clamp(34px,6vw,58px)/1.2 "Noto Serif Devanagari",serif;margin:0;color:#ffe3a3}
+.head p{color:var(--muted);max-width:620px;margin:8px auto 0}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:800 15px/1.2 "Noto Sans Devanagari",system-ui,sans-serif;border-radius:999px;padding:12px 22px;border:0;cursor:pointer}
+.btn.play{background:linear-gradient(#ffd77a,#f0a53a);color:#2a1606}
+.btn.ghost{color:var(--ink);border:1px solid #ffffff55;background:#ffffff12}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+/* the one poster of each film */
+.pst{position:relative;display:block;aspect-ratio:2/3;border-radius:14px;overflow:hidden;color:#fff;text-decoration:none;text-align:center;background:#1a0f12;border:1px solid #e9b85a66;box-shadow:0 24px 60px #000c;container-type:inline-size}
+.pst img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pst::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080304 6%,#080304d9 26%,transparent 56%)}
+.pst .t{position:absolute;z-index:1;left:4%;right:4%;bottom:4.5%}
+.pst .t b{display:block;font:800 13.5cqw/1.25 "Noto Serif Devanagari",serif;color:#ffd98a;text-shadow:0 2px 14px #000}
+.pst .t b.s{font-size:11.2cqw}
+.pst .t i{display:block;font:600 5cqw/1.35 "Noto Sans Devanagari",system-ui,sans-serif;font-style:normal}
+.pst .t em{display:block;font:500 max(3.7cqw,10px)/1.5 "Noto Sans Devanagari",system-ui,sans-serif;font-style:normal;color:#e8d8c4;margin-top:1.5cqw}
+.pst .t strong{display:block;margin-top:2.5cqw;padding-top:2.5cqw;border-top:1px solid #e9b85a77;font:800 max(4.4cqw,11px)/1.4 "Noto Sans Devanagari",system-ui,sans-serif;text-wrap:balance;color:var(--gold)}
+.pst .t .mn{display:block;font:600 max(3.7cqw,10px)/1.5 "Noto Sans Devanagari",system-ui,sans-serif;color:#e8d8c4}
+.pst .tr{position:absolute;z-index:1;top:10px;left:10px;padding:3px 11px;border-radius:999px;background:#ffc93c;color:#2a1606;font:700 13px/1.5 "Noto Sans Devanagari",system-ui,sans-serif}
+.trh{max-width:min(1120px,calc((100vh - 120px)*16/9));margin:20px auto -10px;font-weight:700;color:#ffe3a3}
+/* the shelves: films, then series */
+.shelf{margin-top:34px}
+.shelf>h2{margin:0 0 16px;font:800 clamp(24px,3.4vw,34px)/1.3 "Noto Serif Devanagari",serif;color:#ffe3a3}
+.shelf>h2 small{font:600 16px/1.3 "Noto Sans Devanagari",system-ui,sans-serif;color:var(--muted);margin-left:12px}
+.mov{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.6vw,18px)}
+.mov .pst,.ser .pst{transition:transform .2s,border-color .2s}.mov .pst:hover,.ser .pst:hover{transform:translateY(-4px);border-color:var(--gold)}
+@media (max-width:980px){.mov{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:620px){.mov{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ser{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:center;padding:clamp(16px,2.6vw,28px);border:1px solid var(--line);border-radius:20px;background:#1a0f12b3}
+.ser h3{margin:0 0 6px;font:800 clamp(28px,4vw,42px)/1.3 "Noto Serif Devanagari",serif}.ser h3 a{color:#ffe3a3;text-decoration:none}
+.ser h3 small{display:block;font:600 17px/1.4 "Noto Sans Devanagari",system-ui,sans-serif;color:var(--muted)}
+.eps{list-style:none;margin:6px 0 0;padding:0;max-width:640px}
+.eps li{border-top:1px solid #ffffff1f}
+.eps a{display:flex;gap:16px;align-items:center;padding:10px 8px;border-radius:10px;color:var(--ink);text-decoration:none}.eps a:hover{background:#ffffff0f}
+.eps li[aria-current] a{background:#ffc93c1a}
+.eps img{flex:0 0 auto;width:clamp(104px,18vw,150px);height:auto;border-radius:8px}
+.eps small,.eps b,.eps i,.eps strong{display:block;font-style:normal;line-height:1.4}
+.eps small{font-size:13px;color:var(--muted)}.eps b{font:700 19px/1.4 "Noto Serif Devanagari",serif;color:#ffe3a3}.eps i{font-size:15px}.eps strong{font-size:13.5px;color:var(--gold)}
+@media (max-width:760px){.ser{grid-template-columns:1fr}.ser>.pst{max-width:260px;width:100%;justify-self:center}}
+/* list of films */
+.flm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(24px,5vw,60px);align-items:center;padding:34px 0}
+.flm + .flm{border-top:1px solid var(--line)}
+.flm .pst{width:100%;max-width:400px;justify-self:center}
+.flm:not(.first) .pst{max-width:290px}
+.flm h2{font:800 clamp(30px,4.6vw,50px)/1.25 "Noto Serif Devanagari",serif;margin:0;color:#ffe3a3}
+.flm:not(.first) h2{font-size:clamp(26px,3.6vw,36px)}
+.flm h2 a{color:inherit;text-decoration:none}
+.flm h2 span{display:block;font:600 .46em/1.4 "Noto Sans Devanagari",system-ui,sans-serif;color:var(--muted)}
+.hook{font-size:clamp(19px,2.3vw,25px);line-height:1.4;font-weight:600;margin:14px 0;max-width:24em;text-wrap:balance}
+.when{display:inline-block;margin:0 0 12px;color:var(--gold);font-weight:800;font-size:17px}
+.when small{display:block;font-size:14px;font-weight:500;color:var(--muted)}
+.story{max-width:60ch}.story p{margin:0 0 12px}.story .end{font-weight:700;color:#ffe3a3}
+.line{margin:18px 0;padding:14px 18px;border:1px solid #e9b85a44;border-radius:12px;background:#ffffff08;max-width:60ch}
+.line b{display:block;font:700 clamp(19px,2.4vw,24px)/1.6 "Noto Serif Devanagari",serif;color:#ffe3a3}
+.line span{color:var(--muted)}
+.credits{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin:18px 0;font-size:15px;max-width:60ch}
+.credits dt{color:var(--muted)}.credits dd{margin:0}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.note{color:var(--muted);font-size:13.5px;max-width:70ch;margin:20px auto 0;text-align:center}
+@media (max-width:720px){.flm{grid-template-columns:1fr;gap:20px;padding:26px 0}.flm .pst{max-width:min(320px,82vw)}.flm:not(.first) .pst{max-width:min(260px,70vw)}.head{padding-top:22px}}
+/* player */
+.stage{max-width:min(1120px,calc((100vh - 120px)*16/9));margin:20px auto 0;scroll-margin-top:70px}
+.fp{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;user-select:none;-webkit-user-select:none;container-type:inline-size;box-shadow:0 30px 80px #000c}
+.fp:fullscreen{border-radius:0;width:100%;height:100%;aspect-ratio:auto}
+.fp video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.fp [hidden]{display:none!important}
+.fp-mark{position:absolute;top:4%;right:3%;font-size:max(11px,1.3cqw);color:#fff;opacity:.28;pointer-events:none;text-shadow:0 1px 3px #000;animation:mk 240s steps(1) infinite}
+@keyframes mk{0%{top:4%;right:3%}25%{top:80%;right:84%}50%{top:4%;right:84%}75%{top:46%;right:3%}}
+.fp-cap{position:absolute;left:5%;right:5%;bottom:max(92px,12%);text-align:center;pointer-events:none;transition:bottom .25s}
+.fp.quiet .fp-cap{bottom:5%}
+/* the Sanskrit is in the picture, at about 82-86% of its height: the added language stands below it, or above it while the controls show */
+.fp.pic .fp-cap{bottom:max(96px,21%)}.fp.pic.quiet .fp-cap{bottom:1.5%}.fp.pic .fp-cap div{margin:0 auto;font-size:clamp(12px,2.1cqw,29px);line-height:1.35}
+.fp-cap div{display:table;margin:3px auto;padding:1px 12px;border-radius:6px;background:#000000b8;color:#fff;white-space:pre-line;font:600 clamp(14px,2.5cqw,34px)/1.45 "Noto Sans Devanagari",system-ui,sans-serif}
+.fp-cap [lang=sa]{font-family:"Noto Serif Devanagari",serif;color:#ffe3a3}
+.fp button{cursor:pointer;color:#fff}
+.fp-big{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:0;background:linear-gradient(#ffd77a,#f0a53a);box-shadow:0 10px 40px #000a}
+.fp-big svg{width:42px;fill:#2a1606;display:block;margin:auto}
+.fp-msg{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;background:#000a;padding:0 20px 60px;font-weight:600}
+.fp-msg p{margin:0 0 6px;font-size:18px}.fp-msg .fin{font:800 clamp(20px,4cqw,40px)/1.5 "Noto Serif Devanagari",serif;color:#ffe3a3}
+.fp-msg .btn.play{color:#2a1606}
+.fp-ui{position:absolute;left:0;right:0;bottom:0;padding:46px 14px 8px;background:linear-gradient(0deg,#000d,transparent);transition:opacity .25s}
+.fp-title{position:absolute;left:18px;top:14px;font-size:14px;color:#eadfce}.fp-title b{font:700 17px "Noto Serif Devanagari",serif;color:#ffe3a3}
+.fp.quiet{cursor:none}.fp.quiet .fp-ui{opacity:0;pointer-events:none}
+.fp-bar{position:relative;height:24px;margin:0 4px;cursor:pointer;touch-action:none}
+.fp-bar::before,.fp-bar .buf,.fp-bar .pos{content:"";position:absolute;left:0;top:10px;height:4px;border-radius:3px}
+.fp-bar::before{right:0;background:#ffffff33}.fp-bar .buf{background:#ffffff55}.fp-bar .pos{background:var(--gold)}
+.fp-bar .knob{position:absolute;top:5px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--gold)}
+.fp-bar .mk{position:absolute;top:9px;width:3px;height:6px;background:#000}
+.fp-bar .tip{position:absolute;bottom:24px;transform:translateX(-50%);background:#000c;border-radius:6px;padding:1px 9px;font-size:13px;white-space:nowrap;opacity:0;pointer-events:none}
+@media (hover:hover){.fp-bar:hover .tip{opacity:1}}
+.fp-row{display:flex;align-items:center;gap:2px}
+.fp-row button{background:none;border:0;width:44px;height:44px;border-radius:10px;padding:9px;flex:0 0 auto}
+.fp-row button:hover{background:#ffffff22}.fp-row button.on{box-shadow:inset 0 -3px var(--gold)}
+.fp-row svg{width:26px;height:26px;fill:currentColor;display:block}.fp-row svg text{font:800 7.5px system-ui,sans-serif;text-anchor:middle}
+.fp-row .gap{flex:1}.fp-time{font-size:14px;font-variant-numeric:tabular-nums;margin-left:8px;white-space:nowrap}
+.fp-vol{width:80px;accent-color:var(--gold)}
+.fp-menu{position:absolute;right:14px;bottom:84px;width:min(300px,80%);max-height:calc(100% - 100px);overflow:auto;background:#150c0ff2;border:1px solid var(--line);border-radius:12px;padding:8px}
+.fp-menu h4{margin:6px 10px 4px;font-size:13px;color:var(--muted)}
+.fp-menu button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:9px 12px 9px 32px;font:600 15px/1.35 "Noto Sans Devanagari",system-ui,sans-serif;position:relative}
+.fp-menu button:hover{background:#ffffff18}.fp-menu button[aria-pressed=true]::before{content:"✓";position:absolute;left:11px;color:var(--gold)}
+.fp-menu small{float:right;color:var(--muted)}.fp-menu p{margin:4px 10px 6px;font-size:13px;color:var(--muted)}
+.fp-hint{position:absolute;top:50%;translate:0 -50%;font-weight:800;font-size:22px;background:#000a;border-radius:999px;padding:12px 18px;opacity:0;pointer-events:none}
+.fp-hint.l{left:12%}.fp-hint.r{right:12%}.fp-hint.go{animation:hint .7s}@keyframes hint{20%{opacity:1}}
+.fp-spin{position:absolute;inset:0;margin:auto;width:54px;height:54px;border-radius:50%;border:5px solid #fff3;border-top-color:var(--gold);animation:sp 1s linear infinite;pointer-events:none}@keyframes sp{to{rotate:360deg}}
+@container (max-width:560px){.fp-vol,.fp-row [data-a=back],.fp-row [data-a=fwd]{display:none}.fp-title{display:none}.fp-big{width:64px;height:64px}.fp-big svg{width:32px}.fp-ui{padding:20px 6px 2px}.fp-menu{bottom:70px;right:6px;max-height:calc(100% - 78px)}.fp-cap{bottom:74px}.fp-cap div{font-size:13px;padding:1px 8px}.fp.pic .fp-cap{bottom:max(74px,21%)}.fp-row button{width:42px}.fp-time{margin-left:4px;font-size:13px}}
+body::before{content:"";position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity 1s;z-index:20}
+body.lights-down::before{opacity:.82}.stage{position:relative;z-index:21}
+body.lights-down .top{z-index:19}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}.fp-mark{animation:none}}
+.priv{display:grid;gap:12px;justify-items:center;max-width:420px;margin:30px auto;padding:26px;border:1px solid var(--line);border-radius:16px;background:#1a0f12}
+.priv label{font-weight:700}.priv input{width:100%;font:18px system-ui,sans-serif;padding:11px 14px;border-radius:10px;border:1px solid #ffffff55;background:#0a0608;color:#fff}
+.pst .t u{display:block;text-decoration:none;font:600 max(3.6cqw,11px)/1.5 "Noto Sans Devanagari",system-ui,sans-serif;color:#fff}.pst .t u:empty,.nums:empty{display:none}
+.nums{margin:0 0 12px;font-weight:700;font-size:17px}
+.stars{border:0;margin:16px auto 0;padding:0;text-align:center}.stars legend{margin:0 auto;font-weight:700;color:#ffe3a3}
+.stars button{background:none;border:0;padding:4px 7px;min-width:44px;min-height:44px;font-size:34px;line-height:1;color:#6d5552;cursor:pointer}.stars button.on{color:var(--gold)}.stars span{display:block;min-height:1.6em;color:var(--muted)}
