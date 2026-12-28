@@ -70,7 +70,16 @@ window.KATHA={
     {id:"s67",h:"ऋषयः · Sages",sa:"मार्कण्डेयः वटपत्रशिशुः च",en:"Mārkaṇḍeya and the child on the banyan tree",src:"Mahābhārata, Vana-parva 186–187",moral:"The whole world rests safely in God"},
     {id:"s62",h:"वीराङ्गनाः · Women of courage",sa:"शर्मिष्ठा",en:"Śarmiṣṭhā, the princess who became a maid",src:"Mahābhārata, Ādi-parva 73–75",moral:"Own your mistake, and do what is good for your people"},
     {id:"s64",h:"वीराः · Heroes and courage",sa:"अभिमन्युः",en:"Abhimanyu and the wheel of warriors",src:"Mahābhārata, Droṇa-parva 33–50",moral:"Courage shines only when it is joined with fairness"},
-    {id:"s68",h:"शिष्याः · Students and teachers",sa:"उपकोसलः",en:"Upakosala, taught by the sacred fires",src:"Chāndogya Upaniṣad 4.10–15",moral:"Faithful service is never wasted"}
+    {id:"s68",h:"शिष्याः · Students and teachers",sa:"उपकोसलः",en:"Upakosala, taught by the sacred fires",src:"Chāndogya Upaniṣad 4.10–15",moral:"Faithful service is never wasted"},
+    {id:"s69",h:"ऋषयः · Sages",sa:"अणीमाण्डव्यः",en:"Māṇḍavya, who questioned Dharma himself",src:"Mahābhārata, Ādi-parva 101",moral:"A punishment must never be greater than the fault"},
+    {id:"s70",h:"ब्रह्मवादिन्यः · Women seers",sa:"घोषा काक्षीवती",en:"Ghoṣā, who called the Aśvins",src:"Ṛgveda 10.39–40",moral:"Do not give up hope, and do not be ashamed to ask for help"},
+    {id:"s71",h:"ब्रह्मवादिन्यः · Women seers",sa:"सुलभा जनकः च",en:"Sulabhā, who tested a king",src:"Mahābhārata, Śānti-parva 308 (320)",moral:"One who is truly free sees no difference between self and others"},
+    {id:"s72",h:"ब्रह्मवादिन्यः · Women seers",sa:"विश्ववारा आत्रेयी",en:"Viśvavārā and the morning fire",src:"Ṛgveda 5.28",moral:"Work done every day with devotion brings light"},
+    {id:"s73",h:"ब्रह्मवादिन्यः · Women seers",sa:"देवहूतिः कपिलः च",en:"Devahūti, whose son became her teacher",src:"Bhāgavata Purāṇa 3.23–33",moral:"The mind can bind us, and the mind can set us free"},
+    {id:"s74",h:"वीराङ्गनाः · Women of courage",sa:"शकुन्तला दुःषन्तः च",en:"Śakuntalā speaks the truth",src:"Mahābhārata, Ādi-parva 67–69",moral:"There is no duty higher than truth"},
+    {id:"s75",h:"राजर्षयः · Kings of dharma",sa:"जनकस्य राज्यम्",en:"Janaka looks for his kingdom",src:"Mahābhārata, Āśvamedhika-parva 32; Śānti-parva 17",moral:"There is great joy in letting go of “mine”"},
+    {id:"s76",h:"राजर्षयः · Kings of dharma",sa:"सुदाः दश राजानः च",en:"Sudās and the ten kings",src:"Ṛgveda 7.18, 7.83",moral:"Faith and courage win, not numbers"},
+    {id:"s77",h:"शिष्याः · Students and teachers",sa:"भृगुः वारुणिः",en:"Bhṛgu, who went deeper five times",src:"Taittirīya Upaniṣad 3.1–6",moral:"Think deeper: joy is at the heart of everything"}
   ],
   hidden:[],
   dayIndex(){const n=new Date(),a=new Date(n.getFullYear(),n.getMonth(),n.getDate()),[y,m,d]=this.start,b=new Date(y,m-1,d);
