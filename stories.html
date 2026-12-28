@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;800&family=Noto+Serif+Devanagari:wght@600;800&display=swap" rel="stylesheet">
-<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/app/apple-touch-icon.png"><script defer src="/shared/app.js"></script><script src="/shared/katha.js?v=20261228e"></script><script src="/shared/katha-heads.js?v=20261228e"></script>
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/app/apple-touch-icon.png"><script defer src="/shared/app.js"></script><script src="/shared/katha.js?v=20261228f"></script><script src="/shared/katha-heads.js?v=20261228f"></script>
 <style>
 :root{--bg:#160d10;--card:#24151a;--ink:#fbf2e6;--muted:#c9b59e;--line:#4a2e30;--gold:#ffc93c;--saffron:#ff9f45}
 *{box-sizing:border-box}
@@ -688,7 +688,7 @@ function build(){
   document.title=`${S.sa} · कथालोकः`;
   $("stage").querySelectorAll(".frame").forEach(f=>f.remove());
   frames=S.scenes.map((_,i)=>{const d=document.createElement("div");d.className="frame"+(i%2?" b":"");
-    const im=document.createElement("img");im.alt=`${S.en}, scene ${i+1}`;im.decoding="async";im.dataset.src=`/stories-art/${S.id}-${i+1}.webp`;
+    const im=document.createElement("img");im.alt=`${S.en}, scene ${i+1}`;im.decoding="async";im.dataset.src=`/stories-art/${S.id}-${i+1}.webp${S.id.slice(1)>68?"?v=2":""}`;
     d.appendChild(im);$("stage").insertBefore(d,$("num"));return d;});
   $("dots").innerHTML=S.scenes.map((_,i)=>`<i data-i="${i}"></i>`).join("");
   $("dots").querySelectorAll("i").forEach(d=>d.onclick=()=>go(+d.dataset.i));
@@ -720,7 +720,7 @@ function ending(){
 }
 function go(i){if(i<0||i>=S.scenes.length||i===k)return;k=i;show();}
 function shelf(){
-  $("shelf").innerHTML=SHOWN().map(x=>`<a class="card${x===S?" cur":""}" href="?s=${x.id}" data-id="${x.id}"><img loading="lazy" src="/stories-art/${x.id}-1.webp" alt=""><div><b>${x.sa}</b><small>${x.en} · ${x.src}</small></div></a>`).join("");
+  $("shelf").innerHTML=SHOWN().map(x=>`<a class="card${x===S?" cur":""}" href="?s=${x.id}" data-id="${x.id}"><img loading="lazy" src="/stories-art/${x.id}-1.webp${x.id.slice(1)>68?"?v=2":""}" alt=""><div><b>${x.sa}</b><small>${x.en} · ${x.src}</small></div></a>`).join("");
   $("shelf").querySelectorAll(".card").forEach(c=>c.onclick=e=>{e.preventDefault();S=STORIES.find(x=>x.id===c.dataset.id);history.replaceState(null,"","?s="+S.id);openReader();window.scrollTo({top:0,behavior:"smooth"});});
 }
 $("langs").innerHTML=LANGS.map(([c,n])=>`<button data-l="${c}" class="${c===lang?"on":""}">${n}</button>`).join("");
@@ -735,7 +735,7 @@ function openReader(){$("lib").before($("reader"));$("reader").hidden=false;$("m
 function banner(){
   const L=SHOWN(),box=$("mslides"),d=$("mdots");let c=0,tm=0;
   L.forEach((x,i)=>{const a=document.createElement("a");a.className="ms"+(i?"":" on");a.href="/stories?s="+x.id;a.setAttribute("aria-label",x.en);
-    const u=`/stories-art/${x.id}-1.webp`,lz=i?' loading="lazy"':'';a.innerHTML=`<img class="bg" src="${u}" alt=""${lz}><img class="fg" src="${u}" alt="${x.en}"${lz}>`;box.insertBefore(a,d);
+    const u=`/stories-art/${x.id}-1.webp${x.id.slice(1)>68?"?v=2":""}`,lz=i?' loading="lazy"':'';a.innerHTML=`<img class="bg" src="${u}" alt=""${lz}><img class="fg" src="${u}" alt="${x.en}"${lz}>`;box.insertBefore(a,d);
     const b=document.createElement("i");if(!i)b.className="on";b.onclick=()=>{sh(i);run()};d.append(b);});
   const cap=i=>{const x=L[i];$("mkick").textContent=headOf(x.id)+" · "+x.src;$("mtitle").innerHTML=`${x.sa}<span>${x.en}</span>`;$("mread").href="/stories?s="+x.id;};
   const sh=i=>{const a=box.querySelectorAll(".ms");a[c].classList.remove("on");d.children[c].classList.remove("on");c=i;a[c].classList.add("on");d.children[c].classList.add("on");cap(c)};

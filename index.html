@@ -205,7 +205,7 @@ footer.kf{margin-top:34px;border-top:1px solid var(--line);font-size:13px;color:
 </section>
 </div>
 
-<script src="/shared/katha.js?v=20261228e"></script>
+<script src="/shared/katha.js?v=20261228f"></script>
 
 
 <main class="wrap">
@@ -434,7 +434,7 @@ function stories(){
     $("kkick").textContent=(x.h||"Kathālokaḥ")+" · "+x.src;
     $("ktitle").innerHTML=`${x.sa}<span>${x.en}</span>`;$("kread").href="/stories?s="+x.id;};
   order.forEach((x,i)=>{const el=document.createElement("a");el.className="kslide"+(i?"":" on");el.href="/stories?s="+x.id;el.setAttribute("aria-label",x.en);
-    const u=`/stories-art/${x.id}-1.webp`,lz=i?'loading="lazy"':'';
+    const u=`/stories-art/${x.id}-1.webp${x.id.slice(1)>68?"?v=2":""}`,lz=i?'loading="lazy"':'';
     el.innerHTML=`<img class="bg" src="${u}" alt="" ${lz}><img class="fg" src="${u}" alt="${x.en}" ${lz} decoding="async">`;
     s.append(el);const b=document.createElement("button");b.setAttribute("aria-label","Show "+x.en);if(!i)b.className="on";
     b.onclick=()=>{show(i);run()};d.append(b);});
