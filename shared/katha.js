@@ -61,7 +61,13 @@ window.KATHA={
     {id:"s56",h:"शिष्याः · Students and teachers",sa:"श्वेतकेतुः",en:"Śvetaketu and the salt in the water",src:"Chāndogya Upaniṣad 6.1, 6.12–13",moral:"The truth hidden in everything is in you too"},
     {id:"s57",h:"ऋषयः · Sages",sa:"दत्तात्रेयस्य गुरवः",en:"Dattātreya and his twenty-four teachers",src:"Bhāgavata Purāṇa 11.7–9",moral:"The whole world teaches the one who wants to learn"},
     {id:"s58",h:"वीराः · Heroes and courage",sa:"परीक्षित् कलिः च",en:"King Parīkṣit and the one-legged bull",src:"Bhāgavata Purāṇa 1.16–17",moral:"Dharma stands on self-discipline, purity, kindness and truth"},
-    {id:"s59",h:"दानवीराः · Givers and sacrifice",sa:"जीमूतवाहनः",en:"Jīmūtavāhana, who gave himself",src:"Kathāsaritsāgara 4.2",moral:"Good people live to help others"}
+    {id:"s59",h:"दानवीराः · Givers and sacrifice",sa:"जीमूतवाहनः",en:"Jīmūtavāhana, who gave himself",src:"Kathāsaritsāgara 4.2",moral:"Good people live to help others"},
+    {id:"s60",h:"ऋषयः · Sages",sa:"ऋभुः निदाघः च",en:"Ṛbhu, Nidāgha and the king's elephant",src:"Viṣṇu Purāṇa 2.15–16",moral:"One and the same Self lives in everyone"},
+    {id:"s61",h:"ब्रह्मवादिन्यः · Women seers",sa:"वाक् आम्भृणी",en:"Vāc, the voice in everything",src:"Ṛgveda 10.125",moral:"Speech is sacred; use it with care"},
+    {id:"s63",h:"राजर्षयः · Kings of dharma",sa:"अश्वपतिः कैकेयः",en:"Aśvapati, the king without a thief",src:"Chāndogya Upaniṣad 5.11",moral:"To learn, first be humble"},
+    {id:"s65",h:"शिष्याः · Students and teachers",sa:"कर्णः परशुरामः च",en:"Karṇa and the sleeping teacher",src:"Mahābhārata, Śānti-parva 2–3",moral:"Learning won by a lie fails when it is needed most"},
+    {id:"s66",h:"शिष्याः · Students and teachers",sa:"इन्द्रः विरोचनः च",en:"Indra, Virocana and the bowl of water",src:"Chāndogya Upaniṣad 8.7–12",moral:"The one who keeps asking finds the truth"},
+    {id:"s67",h:"ऋषयः · Sages",sa:"मार्कण्डेयः वटपत्रशिशुः च",en:"Mārkaṇḍeya and the child on the banyan tree",src:"Mahābhārata, Vana-parva 186–187",moral:"The whole world rests safely in God"}
   ],
   hidden:[],
   dayIndex(){const n=new Date(),a=new Date(n.getFullYear(),n.getMonth(),n.getDate()),[y,m,d]=this.start,b=new Date(y,m-1,d);
