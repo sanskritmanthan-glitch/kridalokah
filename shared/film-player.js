@@ -65,10 +65,9 @@ export async function mount(box, { film, src, t, poster, next, subs: subAt = l =
   } else if (v.canPlayType("application/vnd.apple.mpegurl")) v.src = src;
   else { say("<p>This browser cannot play the film. Please open the page in a current Chrome, Edge, Safari or Firefox.</p>"); return; }
 
-  // ---- captions: the Sanskrit always stays on the screen (in the picture, or drawn here); the viewer adds one more language ----
-  const always = film.sanskrit === "caption" ? ["sa"] : [], many = film.sanskrit ? 1 : 2;
-  box.classList.toggle("pic", film.sanskrit === "picture");
-  let on = get("film-subs", ["en"]).filter(l => film.subs.includes(l)).slice(-many);
+  // ---- captions: none at first. The viewer may choose Sanskrit, one other language, or Sanskrit with one other ----
+  const always = [];
+  let on = get("film-captions", []).filter(l => film.subs.includes(l));
   const tracks = {};
   for (const l of [...always, ...film.subs]) {
     const e = document.createElement("track"); e.kind = "subtitles"; e.srclang = l; e.label = SUB_NAMES[l] || l; e.src = subAt(l);
@@ -135,7 +134,7 @@ export async function mount(box, { film, src, t, poster, next, subs: subAt = l =
     if (!open) return wake();
     const item = (g, val, label, sel) => `<button data-g="${g}" data-v="${val}" aria-pressed="${!!sel}">${label}</button>`;
     if (k === "scenes") { const c = scene(v.currentTime); menu.innerHTML = `<h4>Scenes</h4>` + film.chapters.map(x => item("at", x.at, `<b>${x.sa}</b> ${x.en}<small>${mmss(x.at)}</small>`, x === c)).join(""); }
-    if (k === "cc") menu.innerHTML = `<h4>Captions</h4>` + item("sub", "", film.sanskrit ? "Sanskrit only" : "Off", !on.length) + film.subs.map(l => item("sub", l, SUB_NAMES[l], on.includes(l))).join("") + `<p>${film.sanskrit ? "The Sanskrit always stays on the screen." : "Choose one, or two together."}</p>`;
+    if (k === "cc") menu.innerHTML = `<h4>Captions</h4>` + item("sub", "", "No subtitles", !on.length) + film.subs.map(l => item("sub", l, SUB_NAMES[l], on.includes(l))).join("") + `<p>Sanskrit, one other language, or both together.</p>`;
     if (k === "set") {
       const L = hls ? hls.levels.map((x, i) => [i, x.height]).sort((a, b) => b[1] - a[1]) : [];
       menu.innerHTML = (L.length > 1 ? `<h4>Quality</h4>` + item("q", -1, "Auto" + (hls.autoLevelEnabled && hls.levels[hls.currentLevel] ? ` (${hls.levels[hls.currentLevel].height}p)` : ""), hls.autoLevelEnabled) + L.map(([i, h]) => item("q", i, h + "p" + (h <= 480 ? " · saves data" : ""), !hls.autoLevelEnabled && hls.currentLevel === i)).join("") : "")
@@ -145,7 +144,7 @@ export async function mount(box, { film, src, t, poster, next, subs: subAt = l =
   menu.addEventListener("click", e => {
     const b = e.target.closest("[data-g]"); if (!b) return; const { g, v: x } = b.dataset, k = open;
     if (g === "at") { v.currentTime = +x; v.play().catch(() => {}); return show(k); }
-    if (g === "sub") { on = !x ? [] : on.includes(x) ? on.filter(l => l !== x) : [...on, x].slice(-many); on.sort((a, b) => film.subs.indexOf(a) - film.subs.indexOf(b)); put("film-subs", on); subs(); }
+    if (g === "sub") { on = !x ? [] : on.includes(x) ? on.filter(l => l !== x) : x === "sa" ? ["sa", ...on] : [...on.filter(l => l === "sa"), x]; put("film-captions", on); subs(); }
     if (g === "q") { hls.capLevelToPlayerSize = +x < 0; hls.nextLevel = +x; if (+x < 0) hls.autoLevelCapping = -1; b.parentNode.querySelectorAll("[data-g=q]").forEach(y => y.setAttribute("aria-pressed", y === b)); return; }
     if (g === "sp") v.playbackRate = +x;
     open = ""; show(k);

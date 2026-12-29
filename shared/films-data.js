@@ -15,7 +15,56 @@
 // Abhimanyu's fall, Karṇa's last day, the end of Duryodhana. Home page, films page and "next film" all follow it.
 export const SLOT = "10:00 AM IST";
 export const FILMS = [
-  { id: "kiratarjuniyam", kind: "movie", ready: true, trailer: true, sanskrit: "caption", sa: "किरातार्जुनीयव्यायोगः", en: "Kirātārjunīya-vyāyogaḥ", gloss: "Arjuna and the Hunter",
+  { id: "sundarakandam", poet: "valmiki", source: "ram", moods: ["devotion", "wonder", "heroic"], kind: "movie", ready: true, trailer: true, sanskrit: "caption", sa: "सुन्दरकाण्डम्", en: "Sundarakāṇḍam", gloss: "Hanumān's Leap to Laṅkā",
+    by: "Maharṣi Vālmīki", text: "Śrīmad Vālmīki Rāmāyaṇa, selected ślokas of the Sundarakāṇḍa", mins: 44,
+    day: "2027-01-01", release: null, rasa: "वीरः · अद्भुतः · भक्तिः", rasaEn: "Heroic, with wonder and devotion",
+    hook: "One leap across the ocean. One ring. One hope for Sītā.",
+    line: "जयत्यतिबलो रामो लक्ष्मणश्च महाबलः।", lineEn: "Victory to Rāma of surpassing might, and to mighty Lakṣmaṇa!",
+    story: ["Sītā has been carried away, and no one knows where. Hanumān stands on the shore, grows as tall as a mountain, and leaps over the sea to Laṅkā.",
+      "By night he searches the golden city, palace after palace, until he comes to a garden of aśoka trees, and to a lady in worn yellow silk who will not look at Rāvaṇa."],
+    end: "How does one messenger shake a whole city?",
+    cast: [["हनूमान्","Hanumān"],["सीता","Sītā"],["रावणः","Rāvaṇa"],["रामः","Rāma"],["लक्ष्मणः","Lakṣmaṇa"],["विभीषणः","Vibhīṣaṇa"]],
+    chapters: [], subs: ["sa", "en", "hi", "te"] },
+  { id: "meghadutam", poet: "kalidasa", source: "poem", moods: ["romantic", "nature"], kind: "movie", ready: true, trailer: true, sanskrit: "caption", sa: "मेघदूतम्", en: "Meghadūtam", gloss: "The Cloud Messenger",
+    by: "Mahākavi Kālidāsa", text: "54 selected verses, in the numbering of S. K. De's edition", mins: 34,
+    day: "2027-01-01", release: null, rasa: "शृङ्गारः", rasaEn: "Romantic: love in separation",
+    hook: "He has no one to carry his letter, so he asks a cloud.",
+    line: "आषाढस्य प्रथमदिवसे मेघमाश्लिष्टसानुम्", lineEn: "On the first day of Āṣāḍha he saw a cloud embracing the peak.",
+    story: ["A Yakṣa, careless in his duty, is banished for a year from his home and from his wife. On the hill of Rāmagiri the months pass, and the gold bracelet slips from his thin wrist.",
+      "Then the first cloud of the rains rests on the peak. He offers it flowers and shows it the road north, over rivers, cities and temples, all the way to Alakā, where she is counting the days."],
+    end: "What message would you give a cloud?",
+    cast: [["यक्षः","The Yakṣa"],["यक्षपत्नी","The Yakṣa's wife"],["मेघः","The cloud"],["कुबेरः","Kubera"],["शिवः","Śiva"]],
+    chapters: [], subs: ["sa", "en", "hi", "te"] },
+  { id: "mrcchakatikam", poet: "sudraka", source: "play", moods: ["romantic", "humour", "intrigue"], kind: "movie", ready: true, trailer: true, sanskrit: "caption", sa: "मृच्छकटिकम्", en: "Mṛcchakaṭikam", gloss: "The Little Clay Cart",
+    by: "Śūdraka", text: "Nirṇayasāgara Press, ed. Parab, 1936", mins: 78,
+    day: "2027-01-01", release: null, rasa: "शृङ्गारः · हास्यः", rasaEn: "Romantic, with laughter",
+    hook: "A child cries for a golden cart. The answer nearly costs a man his life.",
+    line: "सुखं हि दुःखान्यनुभूय शोभते घनान्धकारेष्विव दीपदर्शनम्।", lineEn: "Joy is beautiful after sorrow, like the sight of a lamp in deep darkness.",
+    story: ["In Ujjayinī lives Cārudatta, who has given away all his wealth, and Vasantasenā, who could have anyone and loves only him. The king's foolish brother-in-law wants her for himself.",
+      "She leaves her jewels in Cārudatta's care, and a thief breaks in. His little son has only a clay cart to play with, so she fills it with gold. Then, in a garden, everything goes wrong."],
+    end: "Who will believe a poor man?",
+    cast: [["चारुदत्तः","Cārudatta"],["वसन्तसेना","Vasantasenā"],["मैत्रेयः","Maitreya, his friend"],["शकारः","Śakāra"],["शर्विलकः","Śarvilaka, the thief"],["रोहसेनः","Rohasena, the little son"],["आर्यकः","Āryaka"]],
+    chapters: [], subs: ["sa", "en", "hi", "te"] },
+  { id: "mudrarakshasam", poet: "visakhadatta", source: "play", moods: ["intrigue", "heroic"], kind: "movie", ready: true, trailer: true, sanskrit: "caption", sa: "मुद्राराक्षसम्", en: "Mudrārākṣasam", gloss: "The Signet Ring of Rākṣasa",
+    by: "Viśākhadatta", text: "Bombay Sanskrit Series 27, 1918", mins: 54,
+    day: "2027-01-01", release: null, rasa: "वीरः", rasaEn: "Heroic: a battle of minds",
+    hook: "No battle is fought. One ring falls into the wrong hands.",
+    story: ["Candragupta sits on the throne of the Nandas, and Cāṇakya has put him there. But Rākṣasa, the old king's loyal minister, is still free, and he is planning his return.",
+      "Cāṇakya does not want Rākṣasa dead. He wants him for the king. He has a letter, a few spies whom nobody suspects, and a ring with Rākṣasa's name on it."],
+    end: "How do you win over a man who cannot be bought?",
+    cast: [["चाणक्यः","Cāṇakya"],["राक्षसः","Rākṣasa"],["चन्द्रगुप्तः","Candragupta"],["मलयकेतुः","Malayaketu"],["भागुरायणः","Bhāgurāyaṇa"],["चन्दनदासः","Candanadāsa"],["सिद्धार्थकः","Siddhārthaka"]],
+    chapters: [], subs: ["sa", "en", "hi", "te"] },
+  { id: "dutangadam", poet: "subhata", source: "ram", moods: ["heroic", "wonder"], kind: "movie", ready: true, trailer: true, sanskrit: "caption", sa: "दूताङ्गदम्", en: "Dūtāṅgadam", gloss: "Aṅgada the Envoy, a shadow play",
+    by: "Kavi Subhaṭa", mins: 32,
+    day: "2027-01-01", release: null, rasa: "वीरः", rasaEn: "Heroic",
+    hook: "One young Vānara walks alone into the court of ten heads.",
+    line: "उद्योगिनं पुरुषसिंहमुपैति लक्ष्मीः", lineEn: "Fortune comes to the lion among men who strives.",
+    story: ["The bridge is built and the army is at the gates of Laṅkā. Before the war, Rāma sends one last envoy: Aṅgada, son of Vālin.",
+      "Told with leather puppets on a lamplit screen, in the old way of the shadow theatre. Rāvaṇa has mockery ready, and a trick: a false Sītā."],
+    end: "Will the ten heads listen?",
+    cast: [["अङ्गदः","Aṅgada"],["रावणः","Rāvaṇa"],["रामः","Rāma"],["लक्ष्मणः","Lakṣmaṇa"],["मन्दोदरी","Mandodarī"],["विभीषणः","Vibhīṣaṇa"]],
+    chapters: [], subs: ["sa", "en", "hi", "te"] },
+  { id: "kiratarjuniyam", poet: "vatsaraja", source: "mbh", moods: ["heroic", "wonder"], kind: "movie", ready: true, trailer: true, sanskrit: "caption", sa: "किरातार्जुनीयव्यायोगः", en: "Kirātārjunīya-vyāyogaḥ", gloss: "Arjuna and the Hunter",
     by: "Kavi Vatsarāja", text: "Rūpakaṣaṭkam, Gaekwad's Oriental Series 8, ed. Chimanlal D. Dalal, Baroda, 1918", mins: 41,
     day: "2027-01-01", release: null, rasa: "वीरः · अद्भुतः", rasaEn: "Heroic, with wonder",
     hook: "One boar. Two arrows. Two hunters, and neither will step aside.",
@@ -24,8 +73,8 @@ export const FILMS = [
       "Then a monstrous boar charges out of the forest, and the sages run. Arjuna strings Gāṇḍīva. But a mountain hunter has raised his bow at the same moment, and he says the boar is his."],
     end: "Who is the hunter?",
     cast: [["अर्जुनः","Arjuna"],["किरातः","The Kirāta"],["सिद्धादेशः","Siddhādeśa"],["महेन्द्रः","Indra"],["शार्दूलः","Śārdūla"],["कण्ठीरवः","Kaṇṭhīrava"]],
-    chapters: [], subs: ["en", "hi", "te"] },
-  { id: "saugandhikaharanam", kind: "movie", ready: true, trailer: true, sanskrit: "caption", sa: "सौगन्धिकाहरणम्", en: "Saugandhikāharaṇam", gloss: "The Quest for the Golden Lotus",
+    chapters: [], subs: ["sa", "en", "hi", "te"] },
+  { id: "saugandhikaharanam", poet: "visvanatha", source: "mbh", moods: ["heroic", "wonder", "romantic"], kind: "movie", ready: true, trailer: true, sanskrit: "caption", sa: "सौगन्धिकाहरणम्", en: "Saugandhikāharaṇam", gloss: "The Quest for the Golden Lotus",
     by: "Kavi Viśvanātha", text: "Kāvyamālā 74, Nirṇayasāgara Press, 1902", mins: 28,
     day: "2027-01-01", release: null, rasa: "वीरः · अद्भुतः", rasaEn: "Heroic, with wonder",
     hook: "She asked for a flower. An old monkey's tail lies across the path.",
@@ -34,8 +83,8 @@ export const FILMS = [
       "An old monkey sits by the path with his tail stretched across it, and he will not move. Beyond him, somewhere, is a hidden lake that the Yakṣas guard for Kubera."],
     end: "Who is the old one on the path?",
     cast: [["भीमसेनः","Bhīmasena"],["हनूमान्","Hanumān"],["द्रौपदी","Draupadī"],["कुबेरः","Kubera"],["कञ्चुकी","The chamberlain"],["युधिष्ठिरः","Yudhiṣṭhira"]],
-    chapters: [], subs: ["en", "hi", "te"] },
-  { id: "madhyamavyayoga", kind: "movie", ready: true, trailer: true, sanskrit: "caption", sa: "मध्यमव्यायोगः", en: "Madhyamavyāyoga", gloss: "The Middle One", mins: 33,
+    chapters: [], subs: ["sa", "en", "hi", "te"] },
+  { id: "madhyamavyayoga", poet: "bhasa", source: "mbh", moods: ["heroic", "humour", "family"], kind: "movie", ready: true, trailer: true, sanskrit: "caption", sa: "मध्यमव्यायोगः", en: "Madhyamavyāyoga", gloss: "The Middle One", mins: 33,
     day: "2027-01-01", release: null, rasa: "वीरः · अद्भुतः", rasaEn: "Heroic, with wonder and laughter",
     hook: "A giant calls one name into the forest. The wrong man answers.",
     line: "भो भो मध्यम! मध्यम! शीघ्रमागच्छ।", lineEn: "You there, Middle One! Middle One! Come quickly!",
@@ -43,8 +92,8 @@ export const FILMS = [
       "The father will not part with the eldest. The mother clings to the youngest. The middle son understands, and asks only for a moment to drink some water."],
     end: "Who comes when the giant calls?",
     cast: [["घटोत्कचः","Ghaṭotkaca"],["भीमसेनः","Bhīmasena"],["हिडिम्बा","Hiḍimbā"],["केशवदासः","Keśavadāsa, the father"],["मध्यमः","The middle son"]],
-    chapters: [], subs: ["en", "hi", "te"] },
-  { id: "pancaratram", kind: "series", ready: true, trailer: true, sanskrit: "caption", sa: "पञ्चरात्रम्", en: "Pañcarātram", gloss: "Five Nights", mins: 84,
+    chapters: [], subs: ["sa", "en", "hi", "te"] },
+  { id: "pancaratram", poet: "bhasa", source: "mbh", moods: ["heroic", "intrigue", "family"], kind: "movie", ready: true, trailer: true, sanskrit: "caption", sa: "पञ्चरात्रम्", en: "Pañcarātram", gloss: "Five Nights", mins: 77,
     day: "2027-01-01", release: null, rasa: "वीरः", rasaEn: "Heroic",
     hook: "A teacher asks his fee: half a kingdom. He has five nights to earn it.",
     line: "त्वं पाण्डवानां कुरु संविभागमेषा च भिक्षा मम दक्षिणा च॥", lineEn: "Give the Pāṇḍavas their share. This is my alms, this is my fee.",
@@ -52,13 +101,8 @@ export const FILMS = [
       "The king agrees on one condition. The five brothers, hidden for a year where no one can find them, must be found within five nights. Then news comes of a strange fighter in the city of Virāṭa."],
     end: "Can five men in hiding be found in five nights?",
     cast: [["दुर्योधनः","Duryodhana"],["द्रोणः","Droṇa"],["भीष्मः","Bhīṣma"],["शकुनिः","Śakuni"],["विराटः","Virāṭa"],["बृहन्नला","Bṛhannalā"],["अभिमन्युः","Abhimanyu"]],
-    chapters: [], subs: ["en", "hi", "te"],
-    episodes: [
-      { sa: "गुरुदक्षिणा", en: "The Teacher's Fee", mins: 32 },
-      { sa: "गोग्रहणम्", en: "The Cattle Raid", mins: 38 },
-      { sa: "पञ्चरात्रोऽपि वर्तते", en: "The Five Nights Are Not Yet Over", mins: 14 }
-    ] },
-  { id: "dutavakyam", kind: "movie", ready: true, trailer: true, sanskrit: "picture", sa: "दूतवाक्यम्", en: "Dūtavākyam", gloss: "The Envoy's Words", mins: 40,
+    chapters: [], subs: ["sa", "en", "hi", "te"] },
+  { id: "dutavakyam", poet: "bhasa", source: "mbh", moods: ["heroic", "wonder", "intrigue"], kind: "movie", ready: true, trailer: true, sanskrit: "caption", sa: "दूतवाक्यम्", en: "Dūtavākyam", gloss: "The Envoy's Words", mins: 40,
     day: "2027-01-01", release: null, rasa: "वीरः · अद्भुतः", rasaEn: "Heroic, with wonder",
     hook: "One envoy. One hundred enemies. Everyone is forbidden to stand.",
     line: "त्वदर्थात् कुरुवंशोऽयमचिरान्नाशमेष्यति॥", lineEn: "Because of you, this house of Kuru will soon be no more.",
@@ -66,8 +110,8 @@ export const FILMS = [
       "The doors open. Kṛṣṇa has come alone, with one last offer of peace. The king has ropes ready."],
     end: "Can you tie up the one who holds the world?",
     cast: [["वासुदेवः","Kṛṣṇa"],["दुर्योधनः","Duryodhana"],["धृतराष्ट्रः","Dhṛtarāṣṭra"],["बादरायणः","Bādarāyaṇa, the chamberlain"],["सुदर्शनः","Sudarśana"]],
-    chapters: [], subs: ["en", "hi", "te"] },
-  { id: "dutaghatotkacam", kind: "movie", ready: true, trailer: true, sanskrit: "caption", sa: "दूतघटोत्कचम्", en: "Dūtaghaṭotkacam", gloss: "Ghaṭotkaca the Envoy", mins: 37,
+    chapters: [], subs: ["sa", "en", "hi", "te"] },
+  { id: "dutaghatotkacam", poet: "bhasa", source: "mbh", moods: ["tragic", "heroic"], kind: "movie", ready: true, trailer: true, sanskrit: "caption", sa: "दूतघटोत्कचम्", en: "Dūtaghaṭotkacam", gloss: "Ghaṭotkaca the Envoy", mins: 37,
     day: "2027-01-01", release: null, rasa: "करुणः · वीरः", rasaEn: "Tragic and heroic",
     hook: "A boy has been killed. The one who brings the answer is not a man.",
     line: "हैडिम्बोऽस्मि घटोत्कचो यदुपतेर्वाक्यं गृहीत्वागतो", lineEn: "I am Hiḍimbā's son, Ghaṭotkaca, and I have come with the word of the lord of the Yadus.",
@@ -75,8 +119,8 @@ export const FILMS = [
       "Then a messenger walks in from the other side. He is Bhīma's son, half giant, and he carries the words of Kṛṣṇa."],
     end: "Will they let him finish?",
     cast: [["घटोत्कचः","Ghaṭotkaca"],["धृतराष्ट्रः","Dhṛtarāṣṭra"],["गान्धारी","Gāndhārī"],["दुःशला","Duḥśalā"],["दुर्योधनः","Duryodhana"]],
-    chapters: [], subs: ["en", "hi", "te"] },
-  { id: "karnabharam", kind: "movie", ready: true, trailer: true, sanskrit: "picture", sa: "कर्णभारम्", en: "Karṇabhāram", gloss: "The Burden of Karṇa", mins: 25,
+    chapters: [], subs: ["sa", "en", "hi", "te"] },
+  { id: "karnabharam", poet: "bhasa", source: "mbh", moods: ["tragic", "heroic"], kind: "movie", ready: true, trailer: true, sanskrit: "caption", sa: "कर्णभारम्", en: "Karṇabhāram", gloss: "The Burden of Karṇa", mins: 25,
     day: "2027-01-01", release: null, rasa: "वीरः · करुणः", rasaEn: "Heroic and tragic",
     hook: "He has never refused a beggar. Today the beggar asks for his life.",
     line: "हुतं च दत्तं च तथैव तिष्ठति।", lineEn: "What is offered, and what is given: that alone endures.",
@@ -84,8 +128,8 @@ export const FILMS = [
       "He carries a mother's secret, a teacher's curse, and golden armour no weapon can pierce. Then, from the side of the road, an old man's voice calls out for alms."],
     end: "What will he give?",
     cast: [["कर्णः","Karṇa"],["शल्यः","Śalya, his charioteer"],["शक्रः","The old Brāhmaṇa"],["भटः","A soldier"],["देवदूतः","A messenger"]],
-    chapters: [], subs: ["en", "hi", "te"] },
-  { id: "urubhangam", kind: "movie", ready: true, trailer: true, sanskrit: "caption", sa: "ऊरुभङ्गम्", en: "Ūrubhaṅgam", gloss: "The Broken Thighs", mins: 47,
+    chapters: [], subs: ["sa", "en", "hi", "te"] },
+  { id: "urubhangam", poet: "bhasa", source: "mbh", moods: ["tragic", "family"], kind: "movie", ready: true, trailer: true, sanskrit: "caption", sa: "ऊरुभङ्गम्", en: "Ūrubhaṅgam", gloss: "The Broken Thighs", mins: 47,
     day: "2027-01-01", release: null, rasa: "करुणः", rasaEn: "Tragic",
     hook: "He held a kingdom. Now he cannot hold his own little son on his lap.",
     line: "येनैव मानेन समं प्रसूतस्तेनैव मानेन दिवं प्रयामि।", lineEn: "With that same honour with which I was born, I go to heaven.",
@@ -93,19 +137,19 @@ export const FILMS = [
       "Duryodhana lies on the field with his thighs crushed. Across the ruined plain come his blind father, his mother, his queens, and a small boy calling for him."],
     end: "What does a proud man say at the end?",
     cast: [["दुर्योधनः","Duryodhana"],["बलदेवः","Balarāma"],["धृतराष्ट्रः","Dhṛtarāṣṭra"],["गान्धारी","Gāndhārī"],["दुर्जयः","Durjaya, his little son"],["अश्वत्थामा","Aśvatthāman"]],
-    chapters: [], subs: ["en", "hi", "te"] }
+    chapters: [], subs: ["sa", "en", "hi", "te"] }
 ];
-// The great picture in the middle of the films page: a title in the making, not yet a film with a page of its own.
-// slides: pictures shown in turn (one picture = it stands still). When its trailer is ready, move it into FILMS above.
-export const NEXT = { id: "sundarakandam", sa: "सुन्दरकाण्डम्", en: "Sundarakāṇḍam", gloss: "from the Rāmāyaṇa of Maharṣi Vālmīki", slides: ["/films-art/sundarakandam-square.webp"] };
-// The other titles in the making: on the films page they show only the name, the direction and "Coming soon".
-// color: the ground of the card until the title has a picture. When one is finished, move it into FILMS.
-export const SOON = [
-  { id: "dutangadam", sa: "दूताङ्गदम्", en: "Dūtāṅgadam", color: "#6b1f3a,#1a0a16" },
-  { id: "mudrarakshasam", sa: "मुद्राराक्षसम्", en: "Mudrārākṣasam", color: "#5a1020,#1c0610" },
-  { id: "mrcchakatikam", sa: "मृच्छकटिकम्", en: "Mṛcchakaṭikam", color: "#7a3d12,#241006" },
-  { id: "meghadutam", sa: "मेघदूतम्", en: "Meghadūtam", color: "#1f4266,#0a1524" }
-];
+// The great picture in the middle of the films page.
+export const GREAT = "sundarakandam", GREAT_SLIDES = ["/films-art/sundarakandam-wide.webp", "/films-art/sundarakandam-wide-2.webp"];
+// For the search: poets, sources and moods, each with the words people may type.
+export const POETS = {
+  bhasa: ["भासः", "Bhāsa"], kalidasa: ["कालिदासः", "Kālidāsa"], valmiki: ["वाल्मीकिः", "Vālmīki"], sudraka: ["शूद्रकः", "Śūdraka"], visakhadatta: ["विशाखदत्तः", "Viśākhadatta"],
+  vatsaraja: ["वत्सराजः", "Vatsarāja"], visvanatha: ["विश्वनाथः", "Viśvanātha"], subhata: ["सुभटः", "Subhaṭa"] };
+export const SOURCES = { mbh: ["महाभारतम्", "Mahābhārata"], ram: ["रामायणम्", "Rāmāyaṇa"], play: ["नाटकम्", "Classical play"], poem: ["काव्यम्", "Poem"] };
+export const MOODS = {
+  romantic: ["शृङ्गारः", "Romantic", "love romance shringara srngara prema"], heroic: ["वीरः", "Heroic", "war battle fight veera vira yuddha brave"], tragic: ["करुणः", "Tragic", "sad karuna death sorrow"],
+  wonder: ["अद्भुतः", "Wonder", "magic adbhuta adventure"], humour: ["हास्यः", "Humour", "funny comedy laugh hasya humor"], intrigue: ["नीतिः", "Intrigue", "politics court plot spy niti politcs"],
+  devotion: ["भक्तिः", "Devotion", "bhakti god hanuman devotional"], family: ["कुटुम्बम्", "Family", "father mother son children"], nature: ["प्रकृतिः", "Nature", "rain cloud monsoon season river"] };
 export const MOVIES = FILMS.filter(f => f.kind === "movie"), SERIES = FILMS.filter(f => f.kind === "series");
 // one episode as a playable film: what it does not say itself comes from the series
 export const episode = (f, n) => f?.episodes?.[n - 1] && { ...f, episodes: undefined, ...f.episodes[n - 1], id: `${f.id}-${n}`, art: f.id, series: f.id, n };

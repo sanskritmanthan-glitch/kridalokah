@@ -56,7 +56,7 @@ a.wc::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg
 .gt small{display:block;font-size:clamp(14px,2.7cqw,17px);line-height:1.5;color:#f0dcc0}
 .gt em{display:block;font-style:normal;font-size:clamp(13px,2.4cqw,15px);line-height:1.6;color:#e8d8c4}
 .gt strong{display:block;margin-top:4px;font-size:clamp(15px,3.2cqw,20px);color:var(--gold)}
-@media (max-width:760px){.mov{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"great great" "dutangadam mudrarakshasam" "mrcchakatikam meghadutam" "karnabharam dutaghatotkacam" "urubhangam madhyamavyayoga" "pancaratram dutavakyam" "kiratarjuniyam saugandhikaharanam"}.great{aspect-ratio:16/11}.wc{aspect-ratio:4/3.4}}
+@media (max-width:760px){.mov{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"great great" "dutangadam mudrarakshasam" "mrcchakatikam meghadutam" "karnabharam dutaghatotkacam" "urubhangam madhyamavyayoga" "pancaratram dutavakyam" "kiratarjuniyam saugandhikaharanam"}.great{aspect-ratio:16/10}.wc{aspect-ratio:4/3.4}}
 .ser{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:center;padding:clamp(16px,2.6vw,28px);border:1px solid var(--line);border-radius:20px;background:#1a0f12b3}
 .ser h3{margin:0 0 6px;font:800 clamp(28px,4vw,42px)/1.3 "Noto Serif Devanagari",serif}.ser h3 a{color:#ffe3a3;text-decoration:none}
 .ser h3 small{display:block;font:600 17px/1.4 "Noto Sans Devanagari",system-ui,sans-serif;color:var(--muted)}
@@ -148,3 +148,30 @@ body.lights-down .top{z-index:19}
 .stars button{background:none;border:0;padding:4px 7px;min-width:44px;min-height:44px;font-size:34px;line-height:1;color:#6d5552;cursor:pointer}.stars button.on{color:var(--gold)}.stars span{display:block;min-height:1.6em;color:var(--muted)}
 /* the title chosen on the home page */
 .mov .pst.here,.ser.here{scroll-margin-top:84px;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold),0 24px 60px #000c}
+
+/* the search of the films page */
+.sch{margin-top:22px}
+.sb{position:relative;max-width:640px;margin:0 auto}.sb svg{position:absolute;left:18px;top:50%;translate:0 -50%;width:22px;fill:var(--muted);pointer-events:none}
+.sb input{width:100%;height:52px;padding:0 20px 0 52px;border-radius:999px;border:1px solid #e9b85a66;background:#150b0ecc;color:var(--ink);font:500 17px/1.4 "Noto Sans Devanagari",system-ui,sans-serif}
+.sb input::placeholder{color:#b09c88}.sb input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.ch{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+.ch button,.tags a{border:1px solid #ffffff33;border-radius:999px;background:#ffffff0d;color:#eadfce;font:500 14px/1.3 "Noto Sans Devanagari",system-ui,sans-serif;padding:8px 15px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.ch button b{font:600 14px/1.3 "Noto Serif Devanagari",serif;color:#ffe3a3;margin-right:3px}
+.ch button:hover,.tags a:hover{border-color:var(--gold)}.ch button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2a1606;font-weight:700}.ch button[aria-pressed=true] b{color:#2a1606}
+.sr{margin:16px 0 0;text-align:center;color:var(--muted);font-size:15px}.sr:empty{display:none}
+.tls{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:26px 20px;margin-top:20px;align-items:start}.tls:empty{display:none}
+.ti{position:relative;display:block;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#1a0f12}.ti img{width:100%;height:100%;object-fit:cover;display:block;transition:scale .5s}.tl:hover .ti img{scale:1.04}
+.ti .tr,.great .tr{position:absolute;z-index:2;top:8px;left:8px;padding:1px 10px;border-radius:99px;background:var(--gold);color:#2a1606;font:700 12.5px/1.6 "Noto Sans Devanagari",system-ui,sans-serif}
+.tb h3{margin:10px 0 0;font-weight:400}.tb h3 a{color:inherit;text-decoration:none}.tb h3 b{font:700 20px/1.4 "Noto Serif Devanagari",serif;color:#ffe3a3}.tb h3 i{font-style:normal;font-size:14.5px;color:var(--muted);white-space:nowrap}
+.tm{margin:2px 0 0;font-size:13.5px;color:var(--gold)}.th{margin:6px 0 0;font-size:15px;line-height:1.5}
+.tx p{margin:8px 0 0;font-size:14.5px;line-height:1.6;color:#e2d3bf}.tc span{color:var(--muted)}
+.more{margin:4px 0 0;padding:8px 0;min-height:40px;border:0;background:none;color:var(--gold);font:600 14.5px/1.4 "Noto Sans Devanagari",system-ui,sans-serif;cursor:pointer}.more::after{content:" ⌄"}.more[aria-expanded=true]::after{content:" ⌃"}
+a.great{display:block;text-decoration:none}a.great:hover{border-color:var(--gold)}
+/* finer lettering on the cards */
+.wc b{font-weight:700;font-size:clamp(15px,6.6cqw,24px)}.wc i{font-weight:500;font-size:clamp(12.5px,3.9cqw,15px)}.wc small,.wc u{font-size:12.5px}
+.gt b{font-weight:700;font-size:clamp(28px,6.6cqw,46px)}.gt i{font-weight:500;font-size:clamp(15px,3cqw,20px)}
+/* the page of a film: the trailer above, the words below in one column */
+.flm.one{display:block;max-width:760px;margin:0 auto;padding-top:26px}.flm.one h2{font-weight:700;font-size:clamp(26px,3.6vw,38px)}.flm.one .hook{font-size:clamp(17px,2vw,20px);font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}.cast{display:flex;flex-wrap:wrap;gap:2px 16px}.cast span{white-space:nowrap}.cast b{font:600 15px/1.6 "Noto Serif Devanagari",serif;color:#ffe3a3}
+.mov[hidden]{display:none}
+@media (max-width:620px){.ch{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin:12px -18px 0;padding:0 18px 4px;scrollbar-width:none}.ch::-webkit-scrollbar{display:none}}
