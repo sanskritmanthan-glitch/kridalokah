@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Place the films in the storage</title>
+<style>body{background:#0a0608;color:#fbf2e6;font:18px/1.6 system-ui,sans-serif;max-width:720px;margin:8vh auto;padding:0 20px}h1{color:#ffe3a3;font-size:30px}label{display:inline-block;background:#ffc93c;color:#2a1606;font-weight:700;border-radius:999px;padding:14px 28px;cursor:pointer}input{position:absolute;opacity:0;width:1px}progress{width:100%;height:20px;accent-color:#ffc93c;margin:22px 0 6px}li{margin:4px 0}small{color:#cbb8a3}</style></head><body>
+<h1>Place the films in the storage</h1>
+<p>Press the button and choose the folder <b>READY</b> in <b>E:\KALALOKA\SITE FILMS UPLOAD</b>. Then leave this page open. The films stay locked until 1 January 2027, 12 noon.</p>
+<label>Choose the folder READY<input type="file" id="f" webkitdirectory multiple></label>
+<progress id="p" value="0" max="1"></progress><p id="s">Waiting for the folder.</p><ol id="l"></ol>
+<script type="module">
+const $=i=>document.getElementById(i),say=t=>$("s").textContent=t;let W=null;
+const call=async(q,o={},P)=>{for(let k=0;;k++){try{const r=await fetch("/api/film-put?"+q,{...o,cache:"no-store",headers:{"x-pass":P}});if(!r.ok)throw Error(r.status+" "+(await r.text()).slice(0,80));return await r.json()}catch(e){if(k>=40||/^(400|403)/.test(e.message))throw e;await new Promise(f=>setTimeout(f,Math.min(30000,2000*(k+1))))}}};
+$("f").onchange=async()=>{try{
+  $("f").disabled=true;const F=new Map([...$("f").files].map(x=>[x.webkitRelativePath.split("/").slice(1).join("/"),x]));
+  const M=F.get("manifest.json"),T=F.get("pass.txt");if(!M||!T)throw Error("This is not the folder READY. Please load the page again and choose READY.");
+  const man=JSON.parse(await M.text()),P=(await T.text()).trim();try{W=await navigator.wakeLock?.request("screen")}catch{}
+  onbeforeunload=e=>e.preventDefault();
+  const total=man.reduce((a,m)=>a+m.files.reduce((b,x)=>b+x[1],0),0);let done=0,sent=0,t0=Date.now();$("p").max=total;
+  const show=n=>{$("p").value=done;const v=sent/((Date.now()-t0)/1000),r=v>0?(total-done)/v:0;say(`${n}: ${(done/1e9).toFixed(2)} of ${(total/1e9).toFixed(2)} GB`+(sent>5e7?`, about ${r>5400?(r/3600).toFixed(1)+" hours":Math.ceil(r/60)+" minutes"} left`:""))};
+  for(const m of man){const li=document.createElement("li");li.textContent=m.title+" …";$("l").append(li);
+    const have=await call("id="+m.id,{},P),pieces=m.files.filter(x=>x[0].endsWith(".ts")),rest=m.files.filter(x=>!x[0].endsWith(".ts"));
+    const one=async x=>{const[n,size,md5]=x;if(have[n]===md5){done+=size;return show(m.title)}const f=F.get(n);if(!f||f.size!==size)throw Error("File missing on the computer: "+n);
+      for(let k=0;;k++){const r=await call("name="+encodeURIComponent(n),{method:"PUT",body:f},P);if(r.etag===md5)break;if(k>3)throw Error("Faulty piece "+n)}done+=size;sent+=size;show(m.title)};
+    let i=0;await Promise.all([1,2,3,4].map(async()=>{while(i<pieces.length)await one(pieces[i++])}));for(const x of rest)await one(x);
+    li.textContent=m.title+": complete, every piece checked"}
+  onbeforeunload=null;say("ALL FILMS ARE IN THE STORAGE. You may close this page.");document.title="Complete"
+}catch(e){onbeforeunload=null;say("Stopped: "+e.message+". Load the page again and choose the folder; it goes on from here.")}};
+</script></body></html>
