@@ -175,3 +175,19 @@ a.great{display:block;text-decoration:none}a.great:hover{border-color:var(--gold
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}.cast{display:flex;flex-wrap:wrap;gap:2px 16px}.cast span{white-space:nowrap}.cast b{font:600 15px/1.6 "Noto Serif Devanagari",serif;color:#ffe3a3}
 .mov[hidden]{display:none}
 @media (max-width:620px){.ch{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin:12px -18px 0;padding:0 18px 4px;scrollbar-width:none}.ch::-webkit-scrollbar{display:none}}
+
+/* Sanskrit Manthan Creations presents: above the films box */
+.prs{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 16px;text-align:left}
+.prs img{width:52px;height:52px;border-radius:12px;border:1px solid #e9b85a88;display:block}
+.prs b{display:block;font:600 clamp(15px,1.7vw,19px)/1.3 "Cinzel","Noto Serif Devanagari",serif;letter-spacing:.12em;text-transform:uppercase;color:#f3d48a}
+.prs i{display:block;font:italic 500 15px/1.4 "Noto Serif Devanagari",Georgia,serif;color:#d9c6ab}
+@media (max-width:620px){.prs{gap:10px;margin-bottom:12px}.prs img{width:42px;height:42px;border-radius:10px}.prs b{font-size:14px;letter-spacing:.07em}}
+.shelf .prs{margin-top:0}.shelf{margin-top:26px}
+/* choosing the subtitles */
+.fp-row button.cc{width:auto;display:flex;align-items:center;gap:6px}.fp-row .cc span{font:600 14px/1 "Noto Sans Devanagari",system-ui,sans-serif}
+.fp-pick{position:relative;z-index:21;display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:min(1120px,calc((100vh - 120px)*16/9));margin:14px auto 0}
+.fp-pick span{font-weight:700;font-size:15px;color:#ffe3a3;margin-right:4px}
+.fp-pick button{min-height:42px;padding:7px 17px;border-radius:999px;border:1px solid #ffffff40;background:#ffffff0d;color:var(--ink);font:500 15px/1.4 "Noto Sans Devanagari",system-ui,sans-serif;cursor:pointer}
+.fp-pick button:hover{border-color:var(--gold)}.fp-pick button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2a1606;font-weight:700}
+.fp-pick small{flex-basis:100%;font-size:13.5px;line-height:1.5;color:var(--muted)}
+@container (max-width:560px){.fp-row .cc span{font-size:13px}.fp-row button.cc{width:auto;padding:9px 6px}}

@@ -38,7 +38,7 @@ export async function mount(box, { film, src, t, poster, next, subs: subAt = l =
       <button data-a="mute" aria-label="Mute">${svg("vol")}</button><input class="fp-vol" type="range" min="0" max="1" step=".05" aria-label="Volume">
       <span class="fp-time">0:00 / 0:00</span><span class="gap"></span>
       ${film.chapters.length ? `<button data-a="scenes" aria-label="Scenes" aria-expanded="false">${svg("list")}</button>` : ""}
-      ${film.subs.length ? `<button data-a="cc" aria-label="Captions" aria-expanded="false">${svg("cc")}</button>` : ""}
+      ${film.subs.length ? `<button data-a="cc" class="cc" aria-label="Subtitles" aria-expanded="false">${svg("cc")}<span>Subtitles</span></button>` : ""}
       <button data-a="set" aria-label="Quality and speed" aria-expanded="false">${svg("gear")}</button>
       <button data-a="full" aria-label="Full screen">${svg("full")}</button>
     </div>
@@ -65,6 +65,10 @@ export async function mount(box, { film, src, t, poster, next, subs: subAt = l =
   } else if (v.canPlayType("application/vnd.apple.mpegurl")) v.src = src;
   else { say("<p>This browser cannot play the film. Please open the page in a current Chrome, Edge, Safari or Firefox.</p>"); return; }
 
+  // the choice of subtitles also stands under the picture, in words, so that nobody has to look for a button
+  document.getElementById("fp-pick")?.remove();
+  const pickRow = document.createElement("div"); pickRow.className = "fp-pick"; pickRow.id = "fp-pick"; pickRow.setAttribute("role", "group"); pickRow.setAttribute("aria-label", "Subtitles");
+  if (film.subs.length) box.after(pickRow);
   // ---- captions: none at first. The viewer may choose Sanskrit, one other language, or Sanskrit with one other ----
   const always = [];
   let on = get("film-captions", []).filter(l => film.subs.includes(l));
@@ -74,7 +78,15 @@ export async function mount(box, { film, src, t, poster, next, subs: subAt = l =
     v.append(e); tracks[l] = e.track; e.track.mode = "disabled"; e.track.oncuechange = draw;
   }
   const native = () => v.webkitDisplayingFullscreen;
-  function subs() { for (const l in tracks) tracks[l].mode = always.includes(l) || on.includes(l) ? (native() ? "showing" : "hidden") : "disabled"; btn("cc")?.classList.toggle("on", !!on.length); draw(); }
+  function subs() { for (const l in tracks) tracks[l].mode = always.includes(l) || on.includes(l) ? (native() ? "showing" : "hidden") : "disabled"; btn("cc")?.classList.toggle("on", !!on.length); draw(); pickRows(); }
+  const choose = x => { on = !x ? [] : on.includes(x) ? on.filter(l => l !== x) : x === "sa" ? ["sa", ...on] : [...on.filter(l => l === "sa"), x]; put("film-captions", on); subs(); };
+  function pickRows() {
+    if (!pickRow.firstChild) {
+      pickRow.innerHTML = `<span>Subtitles</span>` + ["", ...film.subs].map(l => `<button data-l="${l}"${l ? ` lang="${l}"` : ""}>${l ? SUB_NAMES[l] : "Off"}</button>`).join("") + `<small>Choose Sanskrit, one other language, or Sanskrit with one other. In full screen, use the Subtitles button on the picture.</small>`;
+      pickRow.onclick = e => { const b = e.target.closest("[data-l]"); if (b) choose(b.dataset.l); };
+    }
+    pickRow.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l ? on.includes(b.dataset.l) : !on.length));
+  }
   function draw() {
     const c = q(".fp-cap"); c.textContent = "";
     for (const l of [...always, ...on]) for (const cue of tracks[l]?.activeCues || []) { const d = document.createElement("div"); d.lang = l; d.textContent = cue.text.replace(/<[^>]+>/g, ""); c.append(d); }
@@ -134,7 +146,7 @@ export async function mount(box, { film, src, t, poster, next, subs: subAt = l =
     if (!open) return wake();
     const item = (g, val, label, sel) => `<button data-g="${g}" data-v="${val}" aria-pressed="${!!sel}">${label}</button>`;
     if (k === "scenes") { const c = scene(v.currentTime); menu.innerHTML = `<h4>Scenes</h4>` + film.chapters.map(x => item("at", x.at, `<b>${x.sa}</b> ${x.en}<small>${mmss(x.at)}</small>`, x === c)).join(""); }
-    if (k === "cc") menu.innerHTML = `<h4>Captions</h4>` + item("sub", "", "No subtitles", !on.length) + film.subs.map(l => item("sub", l, SUB_NAMES[l], on.includes(l))).join("") + `<p>Sanskrit, one other language, or both together.</p>`;
+    if (k === "cc") menu.innerHTML = `<h4>Subtitles</h4>` + item("sub", "", "No subtitles", !on.length) + film.subs.map(l => item("sub", l, SUB_NAMES[l], on.includes(l))).join("") + `<p>Sanskrit, one other language, or both together.</p>`;
     if (k === "set") {
       const L = hls ? hls.levels.map((x, i) => [i, x.height]).sort((a, b) => b[1] - a[1]) : [];
       menu.innerHTML = (L.length > 1 ? `<h4>Quality</h4>` + item("q", -1, "Auto" + (hls.autoLevelEnabled && hls.levels[hls.currentLevel] ? ` (${hls.levels[hls.currentLevel].height}p)` : ""), hls.autoLevelEnabled) + L.map(([i, h]) => item("q", i, h + "p" + (h <= 480 ? " · saves data" : ""), !hls.autoLevelEnabled && hls.currentLevel === i)).join("") : "")
@@ -144,7 +156,7 @@ export async function mount(box, { film, src, t, poster, next, subs: subAt = l =
   menu.addEventListener("click", e => {
     const b = e.target.closest("[data-g]"); if (!b) return; const { g, v: x } = b.dataset, k = open;
     if (g === "at") { v.currentTime = +x; v.play().catch(() => {}); return show(k); }
-    if (g === "sub") { on = !x ? [] : on.includes(x) ? on.filter(l => l !== x) : x === "sa" ? ["sa", ...on] : [...on.filter(l => l === "sa"), x]; put("film-captions", on); subs(); }
+    if (g === "sub") choose(x);
     if (g === "q") { hls.capLevelToPlayerSize = +x < 0; hls.nextLevel = +x; if (+x < 0) hls.autoLevelCapping = -1; b.parentNode.querySelectorAll("[data-g=q]").forEach(y => y.setAttribute("aria-pressed", y === b)); return; }
     if (g === "sp") v.playbackRate = +x;
     open = ""; show(k);
@@ -191,7 +203,7 @@ export async function mount(box, { film, src, t, poster, next, subs: subAt = l =
     if (m[k]) { if (k.startsWith("arrow") && (k.length > 9 || isFull())) e.preventDefault(); m[k](); wake(); }
   });
   if ("mediaSession" in navigator) {
-    navigator.mediaSession.metadata = new MediaMetadata({ title: film.sa + " · " + film.en, artist: "Bhāsa · Kalālokaḥ", artwork: [{ src: `/films-art/${film.art || film.id}-poster.webp`, sizes: "720x1080", type: "image/webp" }] });
+    navigator.mediaSession.metadata = new MediaMetadata({ title: film.sa + " · " + film.en, artist: "Sanskrit Manthan Creations", artwork: [{ src: `/films-art/${film.art || film.id}-wide.webp`, sizes: "1600x900", type: "image/webp" }] });
     for (const [a, fn] of [["play", () => v.play()], ["pause", () => v.pause()], ["seekbackward", () => skip(-10)], ["seekforward", () => skip(10)]]) try { navigator.mediaSession.setActionHandler(a, fn); } catch {}
   }
   subs(); state(); document.body.classList.remove("lights-down");

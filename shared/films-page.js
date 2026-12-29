@@ -1,6 +1,6 @@
 // Kalālokaḥ pages: the moving flyer of the home page, the shelves of films and series, and the page of each title.
 import { words, totals, count, stars } from "/shared/film-stats.js";
-import { FILMS, GREAT, GREAT_SLIDES, POETS, SOURCES, MOODS, SLOT, film, episode, isOpen } from "/shared/films-data.js?v=20261229a";
+import { FILMS, GREAT, GREAT_SLIDES, POETS, SOURCES, MOODS, SLOT, OPENS, film, episode, isOpen } from "/shared/films-data.js?v=20261229b";
 const DATE = d => new Date(d + "T00:00:00+05:30").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
 const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
 const left = d => Math.round((Date.parse(d) - Date.parse(today())) / 864e5);
@@ -9,12 +9,16 @@ const DIR = "Dr. Mantha Srinivasu";
 const opened = f => isOpen(f) || !!f.episodes?.some((_, i) => isOpen(episode(f, i + 1)));
 const len = m => !m ? "" : m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`;
 const kind = f => (f.episodes ? `Series · ${f.episodes.length} episodes` : "Film") + (f.mins ? " · " + len(f.mins) : "");
+// At the opening moment a page that is already on the screen loads itself again, spread over a few seconds.
+const wait = Date.parse(OPENS) - Date.now();
+if (wait > 0 && wait < 2e9) setTimeout(() => { if (![...document.querySelectorAll("video")].some(v => !v.paused)) location.reload(); }, wait + 1500 + Math.random() * 6000);
+export const presents = () => `<p class="prs"><img src="/films-art/manthan-logo.webp" alt="" width="240" height="240"><span><b>Sanskrit Manthan Creations</b><i>presents</i></span></p>`;
 const wide = (f, eager) => `<img src="/films-art/${f.id}-wide.webp" alt="" width="1600" height="900"${eager ? "" : ' loading="lazy"'}>`;
 function when(f) {
   if (opened(f)) return `<p class="when">Now showing</p>`;
   if (!f.day) return `<p class="when">Coming soon<small>Release date to be announced</small></p>`;
   const n = left(f.day);
-  return `<p class="when">Coming soon · ${DATE(f.day)}<small>${n > 1 ? n + " days to go. " : n === 1 ? "Tomorrow. " : n === 0 ? "Today. " : ""}${f.release ? new Date(f.release).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" }) + " IST" : SLOT}</small></p>`;
+  return `<p class="when">Coming soon · ${DATE(f.day)}<small>${n > 1 ? n + " days to go. " : n === 1 ? "Tomorrow. " : n === 0 ? "Today. " : ""}${SLOT}</small></p>`;
 }
 const cal = f => {
   const d = f.day.replace(/-/g, ""), n = new Date(Date.parse(f.day) + 864e5).toISOString().slice(0, 10).replace(/-/g, "");
@@ -24,12 +28,12 @@ const remind = f => !opened(f) && f.day && left(f.day) > 0 ? `<a class="btn play
 
 // The moving flyer: every film and series in turn, with its poster below. Both lead to that title on the films page (/films#id).
 export function reel(el) {
-  el.innerHTML = `<div class="reel" role="group" aria-roledescription="carousel" aria-label="Films and series"><div class="rs">${FILMS.map((f, i) => `
+  el.innerHTML = presents() + `<div class="reel" role="group" aria-roledescription="carousel" aria-label="Films and series"><div class="rs">${FILMS.map((f, i) => `
     <a class="rl" href="/films#${f.id}" aria-label="${f.en}, ${kind(f)}. ${status(f)}">${wide(f, !i)}
       <span class="rt"><small>${kind(f)}</small><b lang="sa">${f.sa}</b><i>${f.en} · ${f.gloss}</i><em>Direction: ${DIR}</em><strong>${status(f)}</strong></span></a>`).join("")}
     <button class="rp" aria-label="Pause"></button></div>
     <div class="rn">${FILMS.map(f => `<a href="/films#${f.id}" aria-label="${f.en}">${wide(f)}</a>`).join("")}</div></div>`;
-  const box = el.firstElementChild, sl = [...box.querySelectorAll(".rl")], nav = [...box.querySelectorAll(".rn a")], pb = box.querySelector(".rp");
+  const box = el.querySelector(".reel"), sl = [...box.querySelectorAll(".rl")], nav = [...box.querySelectorAll(".rn a")], pb = box.querySelector(".rp");
   let at = 0, held = matchMedia("(prefers-reduced-motion:reduce)").matches, over = false, x0 = null, swiped = false;
   const go = n => { at = (n + sl.length) % sl.length; sl.forEach((s, i) => { s.classList.toggle("on", i === at); s.inert = i !== at; }); nav.forEach((b, i) => i === at ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current")); };
   const mark = () => { pb.textContent = held ? "▶" : "❚❚"; pb.setAttribute("aria-label", held ? "Play the flyer" : "Pause the flyer"); box.classList.toggle("held", held); };
@@ -134,8 +138,8 @@ export async function page(id) {
   const trailer = async () => {
     if (!v.trailer) return;
     stage.hidden = false; stage.insertAdjacentHTML("beforebegin", `<p class="trh" id="trh">Trailer</p>`);
-    const { mount } = await import("/shared/film-player.js?v=20261229a");
-    await mount(stage, { film: { ...v, id: v.id + "-trailer", art: v.art || v.id, chapters: [], trailer: v.day ? `The film opens on ${DATE(v.day)}` : "Coming soon" }, src: `/films-trailer/${v.id}/master.m3u8`, poster: `/films-art/${v.art || v.id}-wide.webp`, subs: l => `/films-trailer/${v.id}/${l}.vtt` });
+    const { mount } = await import("/shared/film-player.js?v=20261229b");
+    await mount(stage, { film: { ...v, id: v.id + "-trailer", art: v.art || v.id, chapters: [], trailer: v.day ? `The film opens on ${DATE(v.day)}, ${SLOT}` : "Coming soon" }, src: `/films-trailer/${v.id}/master.m3u8`, poster: `/films-art/${v.art || v.id}-wide.webp`, subs: l => `/films-trailer/${v.id}/${l}.vtt` });
     count(stage.querySelector("video"), v.id + "-trailer");
   };
   // Ask the service, not the clock of this device, whether the film is open.
@@ -146,10 +150,10 @@ export async function page(id) {
     if (!isOpen(v) && !review && !v.trial) return await trailer();
     const r = await (await fetch(`/api/film/${v.id}/open`, { cache: "no-store", headers: review ? { "X-Film-Review": review } : {} })).json();
     if (!r.open && review) { mem(""); stage.classList.remove("ask"); stage.innerHTML = `<p class="note">The password was not accepted, or the film is not in the storage yet. <a href="?private">Try again</a></p>`; return; }
-    if (!r.open) { if (isOpen(v)) { stage.hidden = false; stage.innerHTML = `<p class="note">The film will open here in a few minutes. Please load the page again.</p>`; } else await trailer(); return; }
+    if (!r.open) { if (isOpen(v)) { stage.hidden = false; stage.innerHTML = `<p class="note">The film will open here in a few minutes. This page looks again by itself.</p>`; setTimeout(() => location.reload(), 60000 + Math.random() * 30000); } else await trailer(); return; }
     stage.hidden = false;
     const e = n && episode(f, n + 1), after = e && isOpen(e) ? { ...e, href: `/films/${id}?e=${n + 1}` } : [...FILMS.slice(FILMS.indexOf(f) + 1), ...FILMS].find(x => x.id !== id && opened(x));
-    const { mount } = await import("/shared/film-player.js?v=20261229a");
+    const { mount } = await import("/shared/film-player.js?v=20261229b");
     await mount(stage, { film: v, src: r.src, t: r.t, poster: `/films-art/${id}-wide.webp`, next: after });
     count(stage.querySelector("video"), v.id, r.t);
     if (Object.keys(await totals()).length || await fetch("/api/stats").then(x => x.headers.get("Cache-Control")?.includes("max-age"))) stars(stage, v.id, r.t);
