@@ -162,4 +162,10 @@ export const MOVIES = FILMS.filter(f => f.kind === "movie"), SERIES = FILMS.filt
 export const episode = (f, n) => f?.episodes?.[n - 1] && { ...f, episodes: undefined, ...f.episodes[n - 1], id: `${f.id}-${n}`, art: f.id, series: f.id, n };
 export const film = id => FILMS.find(f => f.id === id) || (m => m && episode(FILMS.find(f => f.id === m[1]), +m[2]))(/^([a-z]+)-([1-9]\d?)$/.exec(id || ""));
 export const isOpen = (f, now = Date.now()) => !!(f && f.release && Date.parse(f.release) <= now);
-export const SUB_NAMES = { sa: "संस्कृतम्", en: "English", hi: "हिन्दी", te: "తెలుగు" };
+export const SUB_NAMES = { sa: "संस्कृतम्", en: "English", hi: "हिन्दी", te: "తెలుగు",
+  kn: "ಕನ್ನಡ", ta: "தமிழ்", ml: "മലയാളം", mr: "मराठी", bn: "বাংলা", gu: "ગુજરાતી", or: "ଓଡ଼ିଆ", pa: "ਪੰਜਾਬੀ", de: "Deutsch", fr: "Français", es: "Español", ja: "日本語" };
+// Further subtitle languages. A film (or its trailer) is listed here only when all these files are in their place;
+// until then the player offers the languages in its own "subs" alone.
+const MORE = ["kn", "ta", "ml", "mr", "bn", "gu", "or", "pa", "de", "fr", "es", "ja"];
+const MORE_FILM = [], MORE_TRAILER = ["karnabharam"];
+export const subsOf = (f, trailer) => (trailer ? MORE_TRAILER : MORE_FILM).includes(f.id) ? [...f.subs, ...MORE] : f.subs;

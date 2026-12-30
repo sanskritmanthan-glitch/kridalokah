@@ -82,7 +82,10 @@ export async function mount(box, { film, src, t, poster, next, subs: subAt = l =
   const choose = x => { on = !x ? [] : on.includes(x) ? on.filter(l => l !== x) : x === "sa" ? ["sa", ...on] : [...on.filter(l => l === "sa"), x]; put("film-captions", on); subs(); };
   function pickRows() {
     if (!pickRow.firstChild) {
-      pickRow.innerHTML = `<span>Subtitles</span>` + ["", ...film.subs].map(l => `<button data-l="${l}"${l ? ` lang="${l}"` : ""}>${l ? SUB_NAMES[l] : "Off"}</button>`).join("") + `<small>Choose Sanskrit, one other language, or Sanskrit with one other. In full screen, use the Subtitles button on the picture.</small>`;
+      pickRow.innerHTML = `<span>Subtitles</span>` + ["", ...film.subs].map(l => `<button data-l="${l}"${l ? ` lang="${l}"` : ""}>${l ? SUB_NAMES[l] : "Off"}</button>`).join("") + (film.subs.length > 5 ? `<button data-more aria-expanded="false">More languages</button>` : "") + `<small>Choose Sanskrit, one other language, or Sanskrit with one other. In full screen, use the Subtitles button on the picture.</small>`;
+      const extra = [...pickRow.querySelectorAll("[data-l]")].slice(5), more = pickRow.querySelector("[data-more]");
+      const unfold = () => { extra.forEach(b => { b.hidden = false; }); more?.remove(); };
+      if (more) { extra.forEach(b => { b.hidden = true; }); more.onclick = unfold; if (extra.some(b => on.includes(b.dataset.l))) unfold(); }
       pickRow.onclick = e => { const b = e.target.closest("[data-l]"); if (b) choose(b.dataset.l); };
     }
     pickRow.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l ? on.includes(b.dataset.l) : !on.length));
