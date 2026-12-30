@@ -1,6 +1,6 @@
 // Kalālokaḥ pages: the moving flyer of the home page, the shelves of films and series, and the page of each title.
 import { words, totals, count, stars } from "/shared/film-stats.js";
-import { FILMS, GREAT, GREAT_SLIDES, POETS, SOURCES, MOODS, SLOT, OPENS, film, episode, isOpen } from "/shared/films-data.js?v=20261229b";
+import { FILMS, GREAT, GREAT_SLIDES, POETS, SOURCES, MOODS, SLOT, OPENS, film, episode, isOpen } from "/shared/films-data.js?v=20261230a";
 const DATE = d => new Date(d + "T00:00:00+05:30").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
 const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
 const left = d => Math.round((Date.parse(d) - Date.parse(today())) / 864e5);
@@ -117,9 +117,11 @@ const ask = stage => new Promise(ok => {
 export async function page(id) {
   const f = film(id), q = new URLSearchParams(location.search), n = f.episodes ? Math.min(Math.max(parseInt(q.get("e")) || 1, 1), f.episodes.length) : 0;
   const v = n ? episode(f, n) : f, el = document.getElementById("film"), stage = document.getElementById("stage");
+  // After the opening the trailer stays, at /films/<id>?trailer; the plain address always plays the film.
+  const both = v.trailer && isOpen(v), asked = both && q.has("trailer"), full = `/films/${id}${n ? "?e=" + n : ""}`;
   el.innerHTML = `<article class="flm one"><div>
     <h2><span lang="sa" style="all:unset">${f.sa}</span><span>${f.en} · ${f.gloss}</span></h2>
-    ${f.ready ? `<p class="hook">${f.hook}</p>` : ""}${when(f)}<p class="nums" id="nums"></p>
+    ${f.ready ? `<p class="hook">${f.hook}</p>` : ""}${when(f)}${both ? `<p class="tf">${asked ? `<a class="btn play" href="${full}">Watch the full film</a>` : `<a class="btn ghost" href="${full}${n ? "&" : "?"}trailer">Watch the trailer</a>`}</p>` : ""}<p class="nums" id="nums"></p>
     ${f.ready && f.story ? `<div class="story"><p>${f.story[0]}</p><div id="rest" hidden>${f.story.slice(1).map(p => `<p>${p}</p>`).join("")}<p class="end">${f.end}</p></div><button class="more" id="more" aria-expanded="false" aria-controls="rest">More</button></div>
     <p class="tags"><a href="/films?poet=${f.poet}">${POETS[f.poet][1]}</a>${f.moods.map(m => `<a href="/films?mood=${m}">${MOODS[m][1]}</a>`).join("")}</p>` : ""}
     ${f.ready && f.line ? `<div class="line"><b lang="sa">${f.line}</b><span>${f.lineEn}</span></div>` : ""}
@@ -138,12 +140,13 @@ export async function page(id) {
   const trailer = async () => {
     if (!v.trailer) return;
     stage.hidden = false; stage.insertAdjacentHTML("beforebegin", `<p class="trh" id="trh">Trailer</p>`);
-    const { mount } = await import("/shared/film-player.js?v=20261229b");
-    await mount(stage, { film: { ...v, id: v.id + "-trailer", art: v.art || v.id, chapters: [], trailer: v.day ? `The film opens on ${DATE(v.day)}, ${SLOT}` : "Coming soon" }, src: `/films-trailer/${v.id}/master.m3u8`, poster: `/films-art/${v.art || v.id}-wide.webp`, subs: l => `/films-trailer/${v.id}/${l}.vtt` });
+    const { mount } = await import("/shared/film-player.js?v=20261230a");
+    await mount(stage, { film: { ...v, id: v.id + "-trailer", art: v.art || v.id, chapters: [], trailer: asked ? "The full film is open now, free to watch." : v.day ? `The film opens on ${DATE(v.day)}, ${SLOT}` : "Coming soon" }, src: `/films-trailer/${v.id}/master.m3u8`, poster: `/films-art/${v.art || v.id}-wide.webp`, subs: l => `/films-trailer/${v.id}/${l}.vtt`, next: asked ? { href: full, en: "Watch the full film" } : null });
     count(stage.querySelector("video"), v.id + "-trailer");
   };
   // Ask the service, not the clock of this device, whether the film is open.
   try {
+    if (asked) return await trailer();
     // The owner's private viewing: /films/<id>?private asks for his password and keeps it on this device.
     let review = q.has("private") ? mem() : "";
     if (q.has("private") && !review) review = await ask(stage);
@@ -153,8 +156,8 @@ export async function page(id) {
     if (!r.open) { if (isOpen(v)) { stage.hidden = false; stage.innerHTML = `<p class="note">The film will open here in a few minutes. This page looks again by itself.</p>`; setTimeout(() => location.reload(), 60000 + Math.random() * 30000); } else await trailer(); return; }
     stage.hidden = false;
     const e = n && episode(f, n + 1), after = e && isOpen(e) ? { ...e, href: `/films/${id}?e=${n + 1}` } : [...FILMS.slice(FILMS.indexOf(f) + 1), ...FILMS].find(x => x.id !== id && opened(x));
-    const { mount } = await import("/shared/film-player.js?v=20261229b");
-    await mount(stage, { film: v, src: r.src, t: r.t, poster: `/films-art/${id}-wide.webp`, next: after });
+    const { mount } = await import("/shared/film-player.js?v=20261230a");
+    await mount(stage, { film: { ...v, trailer: "" }, src: r.src, t: r.t, poster: `/films-art/${id}-wide.webp`, next: after });
     count(stage.querySelector("video"), v.id, r.t);
     if (Object.keys(await totals()).length || await fetch("/api/stats").then(x => x.headers.get("Cache-Control")?.includes("max-age"))) stars(stage, v.id, r.t);
   } catch (e) { if (isOpen(v)) { stage.hidden = false; stage.innerHTML = `<p class="note">The film could not be reached. Please check your connection and load the page again.</p>`; } }

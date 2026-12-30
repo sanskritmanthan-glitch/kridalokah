@@ -191,3 +191,4 @@ a.great{display:block;text-decoration:none}a.great:hover{border-color:var(--gold
 .fp-pick button:hover{border-color:var(--gold)}.fp-pick button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2a1606;font-weight:700}
 .fp-pick small{flex-basis:100%;font-size:13.5px;line-height:1.5;color:var(--muted)}
 @container (max-width:560px){.fp-row .cc span{font-size:13px}.fp-row button.cc{width:auto;padding:9px 6px}}
+.tf{margin:0 0 14px}

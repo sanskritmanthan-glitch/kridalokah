@@ -125,7 +125,7 @@ export async function mount(box, { film, src, t, poster, next, subs: subAt = l =
   v.addEventListener("timeupdate", tick); v.addEventListener("progress", tick); addEventListener("pagehide", () => v.currentTime > 5 && !v.ended && put(pk, v.currentTime));
   v.addEventListener("ended", () => {
     put(pk, 0); state(); q(".fp-big").hidden = true;
-    say(`<p class="fin">${film.trailer ? film.sa : `॥ इति ${film.sa} ॥`}</p>${film.trailer ? `<p>${film.trailer}</p>` : ""}<button class="btn play" data-again>Watch again</button>${next ? ` <a class="btn ghost" href="${next.href || "/films/" + next.id}">${next.en}</a>` : ""}`);
+    say(`<p class="fin">${film.trailer ? film.sa : `॥ इति ${film.sa} ॥`}</p>${film.trailer ? `<p>${film.trailer}</p>` : ""}<button class="btn ${film.trailer && next ? "ghost" : "play"}" data-again>Watch again</button>${next ? ` <a class="btn ${film.trailer ? "play" : "ghost"}" href="${next.href || "/films/" + next.id}">${next.en}</a>` : ""}`);
     msg.querySelector("[data-again]").onclick = () => { v.currentTime = 0; v.play(); };
   });
 
