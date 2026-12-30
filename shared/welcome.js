@@ -1,6 +1,6 @@
 // The welcome of the home page: the Telugu couplet lights up syllable by syllable with its music, once in a visit.
 // A browser does not let a page sound before the visitor touches it. Where it refuses, the visitor taps "Enter".
-// Lines > words > syllables: [syllable, second at which it is sung in welcome.mp3].
+// Lines > words > syllables: [syllable, second at which it is sung in welcome-couplet.mp3].
 const LINES = [
   [[["షో", 1.96], ["డ", 2.58], ["శ", 2.76], ["క", 3.06], ["ళా", 3.29], ["ని", 3.78], ["ధి", 4.06], ["కి", 4.33]],
    [["షో", 4.55], ["డ", 5.08], ["శో", 5.31], ["ప", 5.88], ["చా", 6.11], ["ర", 6.56], ["ము", 6.76], ["లు", 7.06]]],
@@ -20,7 +20,7 @@ if (!seen() && !location.hash) {
 .wl button:focus-visible{outline:3px solid #ffc93c;outline-offset:3px}@media(prefers-reduced-motion:reduce){.wl,.wl b{transition:none}}`;
   const font = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Noto+Serif+Telugu:wght@700&display=swap" });
   document.head.append(font, css);
-  const d = document.createElement("dialog"), au = new Audio("/sounds/welcome.mp3?v=4"); d.className = "wl"; d.setAttribute("aria-label", "Welcome"); au.preload = "auto";
+  const d = document.createElement("dialog"), au = new Audio("/sounds/welcome-couplet.mp3"); d.className = "wl"; d.setAttribute("aria-label", "Welcome"); au.preload = "auto";
   d.innerHTML = `<img src="/films-art/manthan-logo.webp" alt="Sanskrit Manthan" width="240" height="240"><p lang="te">${LINES.map(l => `<span>${l.map(w => `<i>${w.map(x => `<b data-t="${x[1]}">${x[0]}</b>`).join("")}</i>`).join(" ")}</span>`).join("")}</p><div><button class="go" hidden>Enter</button><button class="no">Skip</button></div>`;
   document.body.append(d); d.showModal();
   const go = d.querySelector(".go"), words = [...d.querySelectorAll("b")]; let over = false, raf;
