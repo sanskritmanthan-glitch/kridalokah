@@ -1,6 +1,6 @@
 // Kalālokaḥ pages: the moving flyer of the home page, the shelves of films and series, and the page of each title.
 import { words, totals, count, stars } from "/shared/film-stats.js";
-import { FILMS, GREAT, GREAT_SLIDES, POETS, SOURCES, MOODS, SLOT, OPENS, film, episode, isOpen } from "/shared/films-data.js?v=20261229b";
+import { FILMS, POETS, SOURCES, MOODS, SLOT, OPENS, film, episode, isOpen } from "/shared/films-data.js?v=20261230b";
 const DATE = d => new Date(d + "T00:00:00+05:30").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
 const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
 const left = d => Math.round((Date.parse(d) - Date.parse(today())) / 864e5);
@@ -27,12 +27,13 @@ const cal = f => {
 const remind = f => !opened(f) && f.day && left(f.day) > 0 ? `<a class="btn play" href="${cal(f)}" download="${f.id}.ics">Add to calendar</a>` : "";
 
 // The moving flyer: every film and series in turn, with its poster below. Both lead to that title on the films page (/films#id).
+const READY = FILMS.filter(f => f.ready); // a film still being made is shown on the films page only
 export function reel(el) {
-  el.innerHTML = presents() + `<div class="reel" role="group" aria-roledescription="carousel" aria-label="Films and series"><div class="rs">${FILMS.map((f, i) => `
+  el.innerHTML = presents() + `<div class="reel" role="group" aria-roledescription="carousel" aria-label="Films and series"><div class="rs">${READY.map((f, i) => `
     <a class="rl" href="/films#${f.id}" aria-label="${f.en}, ${kind(f)}. ${status(f)}">${wide(f, !i)}
       <span class="rt"><small>${kind(f)}</small><b lang="sa">${f.sa}</b><i>${f.en} · ${f.gloss}</i><em>Direction: ${DIR}</em><strong>${status(f)}</strong></span></a>`).join("")}
     <button class="rp" aria-label="Pause"></button></div>
-    <div class="rn">${FILMS.map(f => `<a href="/films#${f.id}" aria-label="${f.en}">${wide(f)}</a>`).join("")}</div></div>`;
+    <div class="rn">${READY.map(f => `<a href="/films#${f.id}" aria-label="${f.en}">${wide(f)}</a>`).join("")}</div></div>`;
   const box = el.querySelector(".reel"), sl = [...box.querySelectorAll(".rl")], nav = [...box.querySelectorAll(".rn a")], pb = box.querySelector(".rp");
   let at = 0, held = matchMedia("(prefers-reduced-motion:reduce)").matches, over = false, x0 = null, swiped = false;
   const go = n => { at = (n + sl.length) % sl.length; sl.forEach((s, i) => { s.classList.toggle("on", i === at); s.inert = i !== at; }); nav.forEach((b, i) => i === at ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current")); };
@@ -63,29 +64,27 @@ export function here() {
   if (!box) return;
   box.classList.add("here"); box.scrollIntoView({ block: box.offsetHeight > innerHeight * .75 ? "start" : "center" }); a.focus({ preventScroll: true });
 }
-// The films page (the director's arrangement): four titles above, two on each side of the great picture, four below.
+// The films page (the director's arrangement, 30 Dec 2026): sixteen equal boxes, four by four; in the middle Śivatāṇḍava and
+// Daśāvatāra above, Sundarakāṇḍa and Gajendramokṣa below.
 // The places are grid areas in films.css, named by the id of each title.
 const card = f => `<a class="wc" href="/films/${f.id}" style="grid-area:${f.id}"><img src="/films-art/${f.id}-wide.webp" alt="" width="1600" height="900" loading="lazy">${f.trailer && !opened(f) ? '<span class="tr">Trailer</span>' : ""}<span class="t"><b lang="sa">${f.sa}</b><i>${f.en}</i><small>${opened(f) ? "Now showing" : f.day ? `<span>${DATE(f.day)}</span> <span>${SLOT}</span>` : "Coming soon"}</small><u data-nums="${f.id}"></u></span></a>`;
-const great = () => { const f = film(GREAT); return `<a class="great" id="${f.id}" href="/films/${f.id}">${GREAT_SLIDES.map((x, i) => `<img src="${x}" alt=""${i ? ' loading="lazy"' : ' class="on"'}>`).join("")}${f.trailer && !opened(f) ? '<span class="tr">Trailer</span>' : ""}<span class="gt"><b lang="sa">${f.sa}</b><i>${f.en}</i><small>${f.by}</small><strong>${status(f)}</strong></span></a>`; };
 export const movies = el => {
-  el.innerHTML = great() + FILMS.filter(f => f.id !== GREAT).map(card).join("");
-  const im = [...el.querySelectorAll(".great img")];
-  if (im.length > 1 && !matchMedia("(prefers-reduced-motion:reduce)").matches) { let n = 0; setInterval(() => { if (!document.hidden) { im[n].classList.remove("on"); im[n = (n + 1) % im.length].classList.add("on"); } }, 6000); }
+  el.innerHTML = FILMS.map(card).join("");
   nums(el);
 };
 // ---------- the search: by title, poet, mood, source or character; in Devanagari or in plain English letters
 const flat = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/ṛ|r̥/g, "r").replace(/[^a-z0-9\u0900-\u0963]+/g, " ").trim();
 // the ways one Sanskrit name is typed: Krishna or Kṛṣṇa, Shiva or Śiva, Mricchakatika or Mṛcchakaṭika, Sita or Seetha
 const loose = t => flat(t).replace(/chh|cch|ch/g, "c").replace(/sh/g, "s").replace(/ri(?=[^aeiou ])/g, "r").replace(/ee|ii/g, "i").replace(/oo|uu/g, "u").replace(/aa/g, "a").replace(/w/g, "v").replace(/([kgtdbpj])h/g, "$1").replace(/(.)\1/g, "$1");
-const TEXT = new Map(FILMS.map(f => [f.id, loose([f.sa, f.en, f.gloss, f.by || "Mahākavi Bhāsa", ...POETS[f.poet], ...SOURCES[f.source], ...f.moods.flatMap(m => MOODS[m]), ...f.cast.flat(), f.rasaEn].join(" ")).split(" ")]));
+const TEXT = new Map(FILMS.map(f => [f.id, loose([f.sa, f.en, f.gloss, f.by || "Mahākavi Bhāsa", ...POETS[f.poet], ...SOURCES[f.source], ...f.moods.flatMap(m => MOODS[m]), ...f.cast.flat(), f.rasaEn || ""].join(" ")).split(" ")]));
 const found = q => { const w = loose(q).split(" ").filter(x => x && !/^(of|the|by|a|film|films|movie|movies|sanskrit|like)$/.test(x)); return f => w.every(x => TEXT.get(f.id).some(y => y.startsWith(x) || (x.length > 3 && y.includes(x)))); };
 const poetOf = f => POETS[f.poet], moodLine = f => f.moods.map(m => MOODS[m][1]).join(" · ");
 const tile = f => `<article class="tl"><a class="ti" href="/films/${f.id}" aria-label="${f.en}">${wide(f)}${f.trailer && !opened(f) ? '<span class="tr">Trailer</span>' : ""}</a>
-  <div class="tb"><h3><a href="/films/${f.id}"><b lang="sa">${f.sa}</b> <i>${f.en}</i></a></h3><p class="tm">${poetOf(f)[1]} · ${moodLine(f)}${f.mins ? " · " + len(f.mins) : ""}</p><p class="th">${f.hook}</p>
-  <div class="tx" id="x-${f.id}" hidden><p>${f.story[0]}</p><p class="tc"><span>Characters</span> ${f.cast.slice(0, 5).map(c => c[1]).join(", ")}</p></div>
-  <button class="more" aria-expanded="false" aria-controls="x-${f.id}">More</button></div></article>`;
+  <div class="tb"><h3><a href="/films/${f.id}"><b lang="sa">${f.sa}</b> <i>${f.en}</i></a></h3><p class="tm">${poetOf(f)[1]} · ${moodLine(f)}${f.mins ? " · " + len(f.mins) : ""}</p><p class="th">${f.hook || f.gloss}</p>
+  ${f.story ? `<div class="tx" id="x-${f.id}" hidden><p>${f.story[0]}</p><p class="tc"><span>Characters</span> ${f.cast.slice(0, 5).map(c => c[1]).join(", ")}</p></div>
+  <button class="more" aria-expanded="false" aria-controls="x-${f.id}">More</button>` : ""}</div></article>`;
 export function search(el, home) {
-  const count = (k, v) => FILMS.filter(f => k === "moods" ? f.moods.includes(v) : f[k] === v).length;
+  const count = (k, v) => READY.filter(f => k === "moods" ? f.moods.includes(v) : f[k] === v).length;
   const chips = (k, o) => Object.entries(o).filter(([v]) => count(k, v)).map(([v, t]) => `<button data-k="${k}" data-v="${v}" aria-pressed="false">${k === "poet" ? `<b lang="sa">${t[0]}</b> ` : ""}${t[1]}</button>`).join("");
   el.innerHTML = `<form class="sb" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.1l4.8 4.8-1.4 1.4-4.8-4.8A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg>
     <input type="search" placeholder="Kālidāsa, romantic, Hanumān, चाणक्यः …" aria-label="Search films by title, poet, mood or character" enterkeyhint="search" autocomplete="off"></form>
@@ -138,7 +137,7 @@ export async function page(id) {
   const trailer = async () => {
     if (!v.trailer) return;
     stage.hidden = false; stage.insertAdjacentHTML("beforebegin", `<p class="trh" id="trh">Trailer</p>`);
-    const { mount } = await import("/shared/film-player.js?v=20261229b");
+    const { mount } = await import("/shared/film-player.js?v=20261230b");
     await mount(stage, { film: { ...v, id: v.id + "-trailer", art: v.art || v.id, chapters: [], trailer: v.day ? `The film opens on ${DATE(v.day)}, ${SLOT}` : "Coming soon" }, src: `/films-trailer/${v.id}/master.m3u8`, poster: `/films-art/${v.art || v.id}-wide.webp`, subs: l => `/films-trailer/${v.id}/${l}.vtt` });
     count(stage.querySelector("video"), v.id + "-trailer");
   };
@@ -153,7 +152,7 @@ export async function page(id) {
     if (!r.open) { if (isOpen(v)) { stage.hidden = false; stage.innerHTML = `<p class="note">The film will open here in a few minutes. This page looks again by itself.</p>`; setTimeout(() => location.reload(), 60000 + Math.random() * 30000); } else await trailer(); return; }
     stage.hidden = false;
     const e = n && episode(f, n + 1), after = e && isOpen(e) ? { ...e, href: `/films/${id}?e=${n + 1}` } : [...FILMS.slice(FILMS.indexOf(f) + 1), ...FILMS].find(x => x.id !== id && opened(x));
-    const { mount } = await import("/shared/film-player.js?v=20261229b");
+    const { mount } = await import("/shared/film-player.js?v=20261230b");
     await mount(stage, { film: v, src: r.src, t: r.t, poster: `/films-art/${id}-wide.webp`, next: after });
     count(stage.querySelector("video"), v.id, r.t);
     if (Object.keys(await totals()).length || await fetch("/api/stats").then(x => x.headers.get("Cache-Control")?.includes("max-age"))) stars(stage, v.id, r.t);

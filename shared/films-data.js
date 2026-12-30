@@ -141,15 +141,18 @@ export const FILMS = [
       "Duryodhana lies on the field with his thighs crushed. Across the ruined plain come his blind father, his mother, his queens, and a small boy calling for him."],
     end: "What does a proud man say at the end?",
     cast: [["दुर्योधनः","Duryodhana"],["बलदेवः","Balarāma"],["धृतराष्ट्रः","Dhṛtarāṣṭra"],["गान्धारी","Gāndhārī"],["दुर्जयः","Durjaya, his little son"],["अश्वत्थामा","Aśvatthāman"]],
-    chapters: [], subs: ["sa", "en", "hi", "te"] }
+    chapters: [], subs: ["sa", "en", "hi", "te"] },
+  // Being made (30 Dec 2026): title and direction only, no date, no trailer. When one is finished: ready, mins, hook, story, cast, day, release.
+  { id: "sivatandavam", poet: "ravana", source: "stotra", moods: ["devotion", "wonder"], kind: "movie", ready: false, sanskrit: "caption", sa: "शिवताण्डवस्तोत्रम्", en: "Śivatāṇḍavastotram", gloss: "The Dance of Śiva", by: "Rāvaṇa, by tradition", cast: [["शिवः","Śiva"],["रावणः","Rāvaṇa"]], chapters: [], subs: [] },
+  { id: "dasavataram", poet: "jayadeva", source: "stotra", moods: ["devotion", "wonder"], kind: "movie", ready: false, sanskrit: "caption", sa: "दशावतारस्तोत्रम्", en: "Daśāvatārastotram", gloss: "The Ten Descents of Viṣṇu", by: "Mahākavi Jayadeva", cast: [["विष्णुः","Viṣṇu"],["केशवः","Keśava"]], chapters: [], subs: [] },
+  { id: "gajendramoksam", poet: "vyasa", source: "stotra", moods: ["devotion", "wonder"], kind: "movie", ready: false, sanskrit: "caption", sa: "गजेन्द्रमोक्षः", en: "Gajendramokṣaḥ", gloss: "The Freeing of the Elephant King", by: "Maharṣi Vyāsa, Śrīmad Bhāgavatam", cast: [["गजेन्द्रः","Gajendra"],["विष्णुः","Viṣṇu"]], chapters: [], subs: [] }
 ];
-// The great picture in the middle of the films page.
-export const GREAT = "sundarakandam", GREAT_SLIDES = ["/films-art/sundarakandam-wide.webp", "/films-art/sundarakandam-wide-2.webp"];
 // For the search: poets, sources and moods, each with the words people may type.
 export const POETS = {
   bhasa: ["भासः", "Bhāsa"], kalidasa: ["कालिदासः", "Kālidāsa"], valmiki: ["वाल्मीकिः", "Vālmīki"], sudraka: ["शूद्रकः", "Śūdraka"], visakhadatta: ["विशाखदत्तः", "Viśākhadatta"],
-  vatsaraja: ["वत्सराजः", "Vatsarāja"], visvanatha: ["विश्वनाथः", "Viśvanātha"], subhata: ["सुभटः", "Subhaṭa"] };
-export const SOURCES = { mbh: ["महाभारतम्", "Mahābhārata"], ram: ["रामायणम्", "Rāmāyaṇa"], play: ["नाटकम्", "Classical play"], poem: ["काव्यम्", "Poem"] };
+  vatsaraja: ["वत्सराजः", "Vatsarāja"], visvanatha: ["विश्वनाथः", "Viśvanātha"], subhata: ["सुभटः", "Subhaṭa"],
+  jayadeva: ["जयदेवः", "Jayadeva"], vyasa: ["व्यासः", "Vyāsa"], ravana: ["रावणः", "Rāvaṇa"] };
+export const SOURCES = { mbh: ["महाभारतम्", "Mahābhārata"], ram: ["रामायणम्", "Rāmāyaṇa"], play: ["नाटकम्", "Classical play"], poem: ["काव्यम्", "Poem"], stotra: ["स्तोत्रम्", "Hymn stotra"] };
 export const MOODS = {
   romantic: ["शृङ्गारः", "Romantic", "love romance shringara srngara prema"], heroic: ["वीरः", "Heroic", "war battle fight veera vira yuddha brave"], tragic: ["करुणः", "Tragic", "sad karuna death sorrow"],
   wonder: ["अद्भुतः", "Wonder", "magic adbhuta adventure"], humour: ["हास्यः", "Humour", "funny comedy laugh hasya humor"], intrigue: ["नीतिः", "Intrigue", "politics court plot spy niti politcs"],
