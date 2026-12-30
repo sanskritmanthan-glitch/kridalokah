@@ -72,4 +72,4 @@ Spoken Sanskrit words (files v-*.mp3, a-*.mp3): synthesised with Piper TTS, voic
 
 Music: generated in code by /shared/music.js.
 
-welcome.mp3: made for this site by Claude (Anthropic); own composition, computed, no samples.
+welcome.mp3: voice by Kling AI; tanpura, strings and bell made for this site by Claude (Anthropic), computed, no samples.
