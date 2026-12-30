@@ -1,7 +1,7 @@
 // The welcome of the home page: the Telugu couplet lights up word by word with its music, once in a visit.
 // A browser does not let a page sound before the visitor touches it. Where it refuses, the visitor taps "Enter".
 // words: [text, second at which it lights up]. The seconds follow the voice in welcome.mp3.
-const LINES = [[["షోడశకళానిధికి", 2.3], ["షోడశోపచారములు", 5.75]], [["జాడతోడ", 11.3], ["నిచ్చలును", 13.05], ["సమర్పయామి", 14.35]]];
+const LINES = [[["షోడశకళానిధికి", 1.95], ["షోడశోపచారములు", 4.55]], [["జాడతోడ", 7.8], ["నిచ్చలును", 9.2], ["సమర్పయామి", 10.7]]];
 const seen = () => { try { return sessionStorage.getItem("welcome"); } catch { return ""; } }, mark = () => { try { sessionStorage.setItem("welcome", "1"); } catch {} };
 if (!seen() && !location.hash) {
   const css = document.createElement("style");
@@ -15,7 +15,7 @@ if (!seen() && !location.hash) {
 .wl button:focus-visible{outline:3px solid #ffc93c;outline-offset:3px}@media(prefers-reduced-motion:reduce){.wl,.wl b{transition:none}}`;
   const font = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Noto+Serif+Telugu:wght@700&display=swap" });
   document.head.append(font, css);
-  const d = document.createElement("dialog"), au = new Audio("/sounds/welcome.mp3?v=2"); d.className = "wl"; d.setAttribute("aria-label", "Welcome"); au.preload = "auto";
+  const d = document.createElement("dialog"), au = new Audio("/sounds/welcome.mp3?v=3"); d.className = "wl"; d.setAttribute("aria-label", "Welcome"); au.preload = "auto";
   d.innerHTML = `<img src="/films-art/manthan-logo.webp" alt="Sanskrit Manthan" width="240" height="240"><p lang="te">${LINES.map(l => `<span>${l.map(w => `<b data-t="${w[1]}">${w[0]}</b>`).join(" ")}</span>`).join("")}</p><div><button class="go" hidden>Enter</button><button class="no">Skip</button></div>`;
   document.body.append(d); d.showModal();
   const go = d.querySelector(".go"), words = [...d.querySelectorAll("b")]; let over = false, raf;
