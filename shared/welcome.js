@@ -1,0 +1,32 @@
+// The welcome of the home page: the Telugu couplet lights up word by word with its music, once in a visit.
+// A browser does not let a page sound before the visitor touches it. Where it refuses, the visitor taps "Enter".
+// words: [text, second at which it lights up]. When the voice is joined to welcome.mp3, set the seconds by the voice.
+const LINES = [[["షోడశకళానిధికి", 1.4], ["షోడశోపచారములు", 4.6]], [["జాడతోడ", 8.9], ["నిచ్చలును", 11.4], ["సమర్పయామి", 14]]];
+const seen = () => { try { return sessionStorage.getItem("welcome"); } catch { return ""; } }, mark = () => { try { sessionStorage.setItem("welcome", "1"); } catch {} };
+if (!seen() && !location.hash) {
+  const css = document.createElement("style");
+  css.textContent = `.wl{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:24px;box-sizing:border-box;background:radial-gradient(70% 60% at 50% 45%,#6b2a14 0,#250d10 55%,#0a0608);color:#fff;overflow:hidden;opacity:1;transition:opacity 1.2s}
+.wl[open]{display:grid;place-content:center;justify-items:center;gap:clamp(22px,4vh,40px)}.wl.bye{opacity:0}.wl::backdrop{background:#0a0608}
+.wl img{width:clamp(84px,13vh,128px);height:auto;border-radius:22px;border:1px solid #e9b85a;box-shadow:0 0 70px #ffb84766}
+.wl p{margin:0;text-align:center;font:700 clamp(23px,5vw,62px)/1.75 "Noto Serif Telugu","Nirmala UI",serif}.wl p span{display:block}
+.wl b{font-weight:700;color:#ffd98a;opacity:.22;transition:opacity 1.1s,text-shadow 1.1s}.wl b.on{opacity:1;text-shadow:0 0 34px #ffb847aa}
+.wl.wait b{opacity:.85}
+.wl div{display:flex;gap:12px;min-height:50px}.wl button{font:700 17px/1.2 "Noto Sans Devanagari",system-ui,sans-serif;padding:14px 30px;border-radius:999px;cursor:pointer;border:1px solid #ffffff66;background:#0000;color:#fff}.wl .go{background:linear-gradient(#ffd77a,#f0a53a);color:#2a1606;border-color:#0000}.wl button[hidden]{display:none}
+.wl button:focus-visible{outline:3px solid #ffc93c;outline-offset:3px}@media(prefers-reduced-motion:reduce){.wl,.wl b{transition:none}}`;
+  const font = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Noto+Serif+Telugu:wght@700&display=swap" });
+  document.head.append(font, css);
+  const d = document.createElement("dialog"), au = new Audio("/sounds/welcome.mp3"); d.className = "wl"; d.setAttribute("aria-label", "Welcome"); au.preload = "auto";
+  d.innerHTML = `<img src="/films-art/manthan-logo.webp" alt="Sanskrit Manthan" width="240" height="240"><p lang="te">${LINES.map(l => `<span>${l.map(w => `<b data-t="${w[1]}">${w[0]}</b>`).join(" ")}</span>`).join("")}</p><div><button class="go" hidden>Enter</button><button class="no">Skip</button></div>`;
+  document.body.append(d); d.showModal();
+  const go = d.querySelector(".go"), words = [...d.querySelectorAll("b")]; let over = false, raf;
+  const bye = () => {
+    if (over) return; over = true; mark(); cancelAnimationFrame(raf); d.classList.add("bye");
+    const v = au.volume, t0 = performance.now(), f = setInterval(() => { const k = 1 - (performance.now() - t0) / 1000; if (k <= 0) { clearInterval(f); au.pause(); d.remove(); } else au.volume = v * k; }, 50);
+  };
+  const tick = () => { words.forEach(w => w.classList.toggle("on", au.currentTime >= +w.dataset.t)); raf = requestAnimationFrame(tick); };
+  const play = () => au.play().then(() => { if (over) return au.pause(); go.hidden = true; d.classList.remove("wait"); tick(); });
+  go.onclick = () => play().catch(bye);
+  d.querySelector(".no").onclick = bye; d.addEventListener("cancel", e => { e.preventDefault(); bye(); });
+  au.onended = bye; au.onerror = bye;
+  play().catch(e => { if (e.name === "NotAllowedError") { go.hidden = false; d.classList.add("wait"); go.focus(); } else bye(); });
+}

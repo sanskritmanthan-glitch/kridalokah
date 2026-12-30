@@ -71,3 +71,5 @@ wrong: "" by  — https://freesound.org/s//
 Spoken Sanskrit words (files v-*.mp3, a-*.mp3): synthesised with Piper TTS, voice mr_IN-google-medium, licensed CC BY-SA 4.0. These clips are shared under the same licence.
 
 Music: generated in code by /shared/music.js.
+
+welcome.mp3: made for this site by Claude (Anthropic); own composition, computed, no samples.
