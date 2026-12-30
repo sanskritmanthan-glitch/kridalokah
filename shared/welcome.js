@@ -1,4 +1,4 @@
-// The welcome of the home page: the Telugu couplet lights up syllable by syllable with its music, once in a visit.
+// The welcome of the films page (only there, by the owner's word; no Skip button): the Telugu couplet lights up syllable by syllable with its music, once in a visit.
 // A browser does not let a page sound before the visitor touches it. Where it refuses, the visitor taps "Enter".
 // Lines > words > syllables: [syllable, second at which it is sung in welcome-couplet.mp3].
 const LINES = [
@@ -7,8 +7,8 @@ const LINES = [
   [[["జా", 7.77], ["డ", 8.31], ["తో", 8.61], ["డ", 9.09]],
    [["ని", 9.26], ["చ్చ", 9.71], ["లు", 9.99], ["ను", 10.34]],
    [["స", 10.69], ["మ", 10.99], ["ర్ప", 11.39], ["యా", 11.67], ["మి", 12.14]]]];
-const seen = () => { try { return sessionStorage.getItem("welcome"); } catch { return ""; } }, mark = () => { try { sessionStorage.setItem("welcome", "1"); } catch {} };
-if (!seen() && !location.hash) {
+const seen = () => { try { return sessionStorage.getItem("welcome-films"); } catch { return ""; } }, mark = () => { try { sessionStorage.setItem("welcome-films", "1"); } catch {} };
+if (!seen()) {
   const css = document.createElement("style");
   css.textContent = `.wl{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:24px;box-sizing:border-box;background:radial-gradient(70% 60% at 50% 45%,#6b2a14 0,#250d10 55%,#0a0608);color:#fff;overflow:hidden;opacity:1;transition:opacity 1.2s}
 .wl[open]{display:grid;place-content:center;justify-items:center;gap:clamp(22px,4vh,40px)}.wl.bye{opacity:0}.wl::backdrop{background:#0a0608}
@@ -21,7 +21,7 @@ if (!seen() && !location.hash) {
   const font = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Noto+Serif+Telugu:wght@700&display=swap" });
   document.head.append(font, css);
   const d = document.createElement("dialog"), au = new Audio("/sounds/welcome-couplet.mp3"); d.className = "wl"; d.setAttribute("aria-label", "Welcome"); au.preload = "auto";
-  d.innerHTML = `<img src="/films-art/manthan-logo.webp" alt="Sanskrit Manthan" width="240" height="240"><p lang="te">${LINES.map(l => `<span>${l.map(w => `<i>${w.map(x => `<b data-t="${x[1]}">${x[0]}</b>`).join("")}</i>`).join(" ")}</span>`).join("")}</p><div><button class="go" hidden>Enter</button><button class="no">Skip</button></div>`;
+  d.innerHTML = `<img src="/films-art/manthan-logo.webp" alt="Sanskrit Manthan" width="240" height="240"><p lang="te">${LINES.map(l => `<span>${l.map(w => `<i>${w.map(x => `<b data-t="${x[1]}">${x[0]}</b>`).join("")}</i>`).join(" ")}</span>`).join("")}</p><div><button class="go" hidden>Enter</button></div>`;
   document.body.append(d); d.showModal();
   const go = d.querySelector(".go"), words = [...d.querySelectorAll("b")]; let over = false, raf;
   const bye = () => {
@@ -31,7 +31,9 @@ if (!seen() && !location.hash) {
   const tick = () => { words.forEach(w => w.classList.toggle("on", au.currentTime >= +w.dataset.t)); raf = requestAnimationFrame(tick); };
   const play = () => au.play().then(() => { if (over) return au.pause(); go.hidden = true; d.classList.remove("wait"); tick(); });
   go.onclick = () => play().catch(bye);
-  d.querySelector(".no").onclick = bye; d.addEventListener("cancel", e => { e.preventDefault(); bye(); });
+  d.addEventListener("cancel", e => { e.preventDefault(); bye(); });
   au.onended = bye; au.onerror = bye;
+  // If the sound stops coming (a poor connection), the page opens all the same.
+  let last = -1, still = 0; const watch = setInterval(() => { if (over) return clearInterval(watch); if (!go.hidden) return; still = au.currentTime === last ? still + 1 : 0; last = au.currentTime; if (still >= 8) bye(); }, 1000);
   play().catch(e => { if (e.name === "NotAllowedError") { go.hidden = false; d.classList.add("wait"); go.focus(); } else bye(); });
 }
