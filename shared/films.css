@@ -184,3 +184,6 @@ body.lights-down .top{z-index:19}
 /* the nine Durgās, three by three, between the two Telugu lines */
 .nd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1vw,14px);max-width:1020px;margin:clamp(12px,1.6vw,22px) auto;text-shadow:none;cursor:default}
 @media (max-width:760px){.nd .wc{aspect-ratio:1}.nd .wc b{font-size:14px}.nd .wc i{font-size:12px}}
+/* the trailer beside the open film */
+.stage[hidden]{display:none!important}.trb{display:flex;justify-content:center;margin:14px auto 0;position:relative;z-index:21}.trb .btn{min-height:44px}
+.fp-msg .two{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}@container (max-width:560px){.fp-msg:has(.two) .fin{display:none}.fp-msg .two .btn{padding:10px 14px;font-size:13.5px}}

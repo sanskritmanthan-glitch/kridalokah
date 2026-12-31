@@ -1,5 +1,5 @@
 // Kalālokaḥ player: adaptive quality, two caption languages at once, scenes, resume, keyboard and touch.
-import { SUB_NAMES } from "/shared/films-data.js?v=20261231j";
+import { SUB_NAMES } from "/shared/films-data.js?v=20270101a";
 const I = {
   play: '<path d="M7 4.5v15l13-7.5z"/>', pause: '<path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/>',
   back: '<path d="M12 5V1.6L6.6 6 12 10.4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/><text x="12" y="16.2">10</text>',
@@ -23,7 +23,7 @@ const lib = () => window.Hls ? Promise.resolve() : new Promise((ok, no) => { con
 // subtitles, and a chosen language is taken away by choosing it again.
 const COLS = [["bn", "gu", "hi", "kn", "ml"], ["mr", "or", "pa", "ta", "te"], ["en", "fr", "de", "ja", "es"]];
 const SUB_NOTE = "Choose any one language, alone or together with Sanskrit.<br>Tap it again to remove it.";
-export async function mount(box, { film, src, t, poster, next, subs: subAt = l => `/api/film/${film.id}/${l}.vtt?t=${t}` }) {
+export async function mount(box, { film, src, t, poster, next, full: toFull, subs: subAt = l => `/api/film/${film.id}/${l}.vtt?t=${t}` }) {
   const pk = "film-at-" + film.id;
   box.classList.add("fp");
   box.innerHTML = `
@@ -119,7 +119,8 @@ export async function mount(box, { film, src, t, poster, next, subs: subAt = l =
   v.addEventListener("timeupdate", tick); v.addEventListener("progress", tick); addEventListener("pagehide", () => v.currentTime > 5 && !v.ended && put(pk, v.currentTime));
   v.addEventListener("ended", () => {
     put(pk, 0); state(); q(".fp-big").hidden = true;
-    say(`<p class="fin">${film.trailer ? film.sa : `॥ इति ${film.sa} ॥`}</p>${film.trailer ? `<p>${film.trailer}</p>` : ""}<button class="btn play" data-again>Watch again</button>${next ? ` <a class="btn ghost" href="${next.href || "/films/" + next.id}">${next.en}</a>` : ""}`);
+    say(`<p class="fin">${film.trailer ? film.sa : `॥ इति ${film.sa} ॥`}</p>${film.trailer ? `<p>${film.trailer}</p>` : ""}${toFull ? `<div class="two"><button class="btn play" data-full>Watch the full movie</button><button class="btn ghost" data-again>Trailer again</button></div>` : `<button class="btn play" data-again>Watch again</button>`}${next ? ` <a class="btn ghost" href="${next.href || "/films/" + next.id}">${next.en}</a>` : ""}`);
+    if (toFull) msg.querySelector("[data-full]").onclick = toFull;
     msg.querySelector("[data-again]").onclick = () => { v.currentTime = 0; v.play(); };
   });
 
@@ -195,6 +196,7 @@ export async function mount(box, { film, src, t, poster, next, subs: subAt = l =
   box.addEventListener("focusin", wake);
   box.addEventListener("contextmenu", e => e.preventDefault());
   addEventListener("keydown", e => {
+    if (!box.getClientRects().length) return;      // the film and its trailer share a page: only the one on view listens
     if (e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && e.target.type !== "range") return;
     const k = e.key.toLowerCase(), onBtn = /^(BUTTON|A)$/.test(e.target.tagName);
     const m = { k: toggle, arrowleft: () => skip(-10), arrowright: () => skip(10), m: act.mute, f: full, c: () => film.subs.length && show("cc"), escape: () => open && show(open),
@@ -203,9 +205,10 @@ export async function mount(box, { film, src, t, poster, next, subs: subAt = l =
     if (e.target.type === "range" && k.startsWith("arrow")) return;
     if (m[k]) { if (k.startsWith("arrow") && (k.length > 9 || isFull())) e.preventDefault(); m[k](); wake(); }
   });
-  if ("mediaSession" in navigator) {
+  const session = () => { if (!("mediaSession" in navigator)) return;
     navigator.mediaSession.metadata = new MediaMetadata({ title: film.sa + " · " + film.en, artist: "Sanskrit Manthan Creations", artwork: [{ src: `/films-art/${film.art || film.id}-wide.webp`, sizes: "1600x900", type: "image/webp" }] });
     for (const [a, fn] of [["play", () => v.play()], ["pause", () => v.pause()], ["seekbackward", () => skip(-10)], ["seekforward", () => skip(10)]]) try { navigator.mediaSession.setActionHandler(a, fn); } catch {}
-  }
+  };
+  session(); v.addEventListener("play", session);
   subs(); state(); document.body.classList.remove("lights-down");
 }

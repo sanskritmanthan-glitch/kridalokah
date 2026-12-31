@@ -201,3 +201,6 @@ export const SUB_NAMES = { sa: "संस्कृतम्", en: "English", hi:
 const MORE = ["kn", "ta", "ml", "mr", "bn", "gu", "or", "pa", "de", "fr", "es", "ja"];
 const MORE_FILM = FILMS.map(f => f.id), MORE_TRAILER = FILMS.map(f => f.id);
 export const subsOf = (f, trailer) => (trailer ? MORE_TRAILER : MORE_FILM).includes(f.id) ? [...f.subs, ...MORE] : f.subs;
+
+// Exact length of each trailer in seconds, measured from its own files (1 January 2027).
+export const TRAILER_SECS = { dasavataram: 73, dutaghatotkacam: 73, dutangadam: 71, dutavakyam: 78, gajendramoksam: 81, karnabharam: 69, kiratarjuniyam: 78, madhyamavyayoga: 81, meghadutam: 89, mrcchakatikam: 117, mudrarakshasam: 99, pancaratram: 122, saugandhikaharanam: 68, sivatandavam: 77, sundarakandam: 93, urubhangam: 81 };
