@@ -123,6 +123,11 @@ a.wc::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg
 .fp-menu button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:9px 12px 9px 32px;font:600 15px/1.35 "Noto Sans Devanagari",system-ui,sans-serif;position:relative}
 .fp-menu button:hover{background:#ffffff18}.fp-menu button[aria-pressed=true]::before{content:"✓";position:absolute;left:11px;color:var(--gold)}
 .fp-menu small{float:right;color:var(--muted)}.fp-menu p{margin:4px 10px 6px;font-size:13px;color:var(--muted)}
+/* subtitles: Sanskrit in the middle, then three columns */
+.fp-menu.cc3{width:min(480px,94%);padding:8px 12px 10px}.cc3 .x{position:absolute;top:4px;right:6px;width:34px;height:34px;padding:0;text-align:center;color:var(--muted)}
+.cc3 .sa{text-align:center;border-bottom:1px solid #ffffff1f;margin:0 0 6px;padding-bottom:6px}.cc3 .sa button{width:auto;margin:0 auto;padding:6px 34px;font:700 18px/1.4 "Noto Serif Devanagari",serif;color:#ffe3a3}.cc3 .sa span{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:6px}
+.cc3 .cols{display:flex;gap:4px}.cc3 .cols div{flex:1 1 0;min-width:0}.cc3 .cols div+div{border-left:1px solid #ffffff14;padding-left:4px}.cc3 .cols button{padding:7px 4px 7px 28px;white-space:nowrap}.cc3 .cols button::before{left:8px!important}
+.cc3 p{text-align:center;margin:8px 4px 0}
 .fp-hint{position:absolute;top:50%;translate:0 -50%;font-weight:800;font-size:22px;background:#000a;border-radius:999px;padding:12px 18px;opacity:0;pointer-events:none}
 .fp-hint.l{left:12%}.fp-hint.r{right:12%}.fp-hint.go{animation:hint .7s}@keyframes hint{20%{opacity:1}}
 .fp-spin{position:absolute;inset:0;margin:auto;width:54px;height:54px;border-radius:50%;border:5px solid #fff3;border-top-color:var(--gold);animation:sp 1s linear infinite;pointer-events:none}@keyframes sp{to{rotate:360deg}}
@@ -130,6 +135,7 @@ a.wc::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg
 body::before{content:"";position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity 1s;z-index:20}
 body.lights-down::before{opacity:.82}.stage{position:relative;z-index:21}
 body.lights-down .top{z-index:19}
+@container (max-width:560px){.fp-menu.cc3{inset:4px;width:auto;max-height:none;padding:2px 6px}.cc3 h4{position:absolute;left:4px;top:4px;margin:4px 6px}.cc3 .x{top:0;right:2px}.cc3 .sa{margin-bottom:2px;padding-bottom:3px}.cc3 .sa button{font-size:16px;padding:3px 30px}.cc3 .cols button{padding:5px 2px 5px 20px;font-size:13.5px}.cc3 .cols button::before{left:4px!important}.cc3 p{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}.fp-mark{animation:none}}
 .priv{display:grid;gap:12px;justify-items:center;max-width:420px;margin:30px auto;padding:26px;border:1px solid var(--line);border-radius:16px;background:#1a0f12}
 .priv label{font-weight:700}.priv input{width:100%;font:18px system-ui,sans-serif;padding:11px 14px;border-radius:10px;border:1px solid #ffffff55;background:#0a0608;color:#fff}

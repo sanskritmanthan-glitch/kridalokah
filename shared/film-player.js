@@ -18,6 +18,11 @@ const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; }
 const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 const lib = () => window.Hls ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = "/shared/hls.light.min.js"; s.onload = ok; s.onerror = no; document.head.append(s); });
 
+// The subtitle menu on the picture (the owner, 31 Dec 2026): Sanskrit in the middle above, then three columns: India from north
+// and west to the east and south in two, the languages of other countries in the third. No "off" button: a film starts without
+// subtitles, and a chosen language is taken away by choosing it again.
+const COLS = [["hi", "pa", "gu", "mr", "bn"], ["or", "te", "kn", "ta", "ml"], ["en", "fr", "de", "ja", "es"]];
+const SUB_NOTE = "Choose any one language, alone or together with Sanskrit. Tap it again to remove it.";
 export async function mount(box, { film, src, t, poster, next, subs: subAt = l => `/api/film/${film.id}/${l}.vtt?t=${t}` }) {
   const pk = "film-at-" + film.id;
   box.classList.add("fp");
@@ -71,7 +76,7 @@ export async function mount(box, { film, src, t, poster, next, subs: subAt = l =
   if (film.subs.length) box.after(pickRow);
   // ---- captions: none at first. The viewer may choose Sanskrit, one other language, or Sanskrit with one other ----
   const always = [];
-  let on = get("film-captions", []).filter(l => film.subs.includes(l));
+  let on = [];
   const tracks = {};
   for (const l of [...always, ...film.subs]) {
     const e = document.createElement("track"); e.kind = "subtitles"; e.srclang = l; e.label = SUB_NAMES[l] || l; e.src = subAt(l);
@@ -79,13 +84,13 @@ export async function mount(box, { film, src, t, poster, next, subs: subAt = l =
   }
   const native = () => v.webkitDisplayingFullscreen;
   function subs() { for (const l in tracks) tracks[l].mode = always.includes(l) || on.includes(l) ? (native() ? "showing" : "hidden") : "disabled"; btn("cc")?.classList.toggle("on", !!on.length); draw(); pickRows(); }
-  const choose = x => { on = !x ? [] : on.includes(x) ? on.filter(l => l !== x) : x === "sa" ? ["sa", ...on] : [...on.filter(l => l === "sa"), x]; put("film-captions", on); subs(); };
+  const choose = x => { on = on.includes(x) ? on.filter(l => l !== x) : x === "sa" ? ["sa", ...on] : [...on.filter(l => l === "sa"), x]; subs(); };
   function pickRows() {
     if (!pickRow.firstChild) {
-      pickRow.innerHTML = `<span>Subtitles</span>` + ["", ...film.subs].map(l => `<button data-l="${l}"${l ? ` lang="${l}"` : ""}>${l ? SUB_NAMES[l] : "Off"}</button>`).join("") + `<small>Choose Sanskrit, one other language, or Sanskrit with one other. In full screen, use the Subtitles button on the picture.</small>`;
+      pickRow.innerHTML = `<span>Subtitles</span>` + film.subs.map(l => `<button data-l="${l}" lang="${l}">${SUB_NAMES[l]}</button>`).join("") + `<small>${SUB_NOTE} In full screen, use the Subtitles button on the picture.</small>`;
       pickRow.onclick = e => { const b = e.target.closest("[data-l]"); if (b) choose(b.dataset.l); };
     }
-    pickRow.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l ? on.includes(b.dataset.l) : !on.length));
+    pickRow.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", on.includes(b.dataset.l)));
   }
   function draw() {
     const c = q(".fp-cap"); c.textContent = "";
@@ -146,7 +151,12 @@ export async function mount(box, { film, src, t, poster, next, subs: subAt = l =
     if (!open) return wake();
     const item = (g, val, label, sel) => `<button data-g="${g}" data-v="${val}" aria-pressed="${!!sel}">${label}</button>`;
     if (k === "scenes") { const c = scene(v.currentTime); menu.innerHTML = `<h4>Scenes</h4>` + film.chapters.map(x => item("at", x.at, `<b>${x.sa}</b> ${x.en}<small>${mmss(x.at)}</small>`, x === c)).join(""); }
-    if (k === "cc") menu.innerHTML = `<h4>Subtitles</h4>` + item("sub", "", "No subtitles", !on.length) + film.subs.map(l => item("sub", l, SUB_NAMES[l], on.includes(l))).join("") + `<p>Sanskrit, one other language, or both together.</p>`;
+    menu.classList.toggle("cc3", k === "cc");
+    if (k === "cc") {
+      const sub = l => item("sub", l, `<span lang="${l}">${SUB_NAMES[l]}</span>`, on.includes(l)), rest = film.subs.filter(l => l !== "sa" && !COLS.flat().includes(l));
+      menu.innerHTML = `<h4>Subtitles</h4><button class="x" data-g="close" aria-label="Close">✕</button>` + (film.subs.includes("sa") ? `<div class="sa">${sub("sa")}</div>` : "")
+        + `<div class="cols">${COLS.map((c, i) => [...c, ...(i === 2 ? rest : [])].filter(l => film.subs.includes(l))).filter(c => c.length).map(c => `<div>${c.map(sub).join("")}</div>`).join("")}</div><p>${SUB_NOTE}</p>`;
+    }
     if (k === "set") {
       const L = hls ? hls.levels.map((x, i) => [i, x.height]).sort((a, b) => b[1] - a[1]) : [];
       menu.innerHTML = (L.length > 1 ? `<h4>Quality</h4>` + item("q", -1, "Auto" + (hls.autoLevelEnabled && hls.levels[hls.currentLevel] ? ` (${hls.levels[hls.currentLevel].height}p)` : ""), hls.autoLevelEnabled) + L.map(([i, h]) => item("q", i, h + "p" + (h <= 480 ? " · saves data" : ""), !hls.autoLevelEnabled && hls.currentLevel === i)).join("") : "")
@@ -155,11 +165,13 @@ export async function mount(box, { film, src, t, poster, next, subs: subAt = l =
   }
   menu.addEventListener("click", e => {
     const b = e.target.closest("[data-g]"); if (!b) return; const { g, v: x } = b.dataset, k = open;
+    if (g === "close") return show(k);
     if (g === "at") { v.currentTime = +x; v.play().catch(() => {}); return show(k); }
     if (g === "sub") choose(x);
     if (g === "q") { hls.capLevelToPlayerSize = +x < 0; hls.nextLevel = +x; if (+x < 0) hls.autoLevelCapping = -1; b.parentNode.querySelectorAll("[data-g=q]").forEach(y => y.setAttribute("aria-pressed", y === b)); return; }
     if (g === "sp") v.playbackRate = +x;
-    open = ""; show(k);
+    const was = document.activeElement === b; open = ""; show(k);
+    if (was) [...menu.querySelectorAll("[data-g]")].find(y => y.dataset.g === g && y.dataset.v === x)?.focus({ preventScroll: true });
   });
 
   // ---- full screen (iPhone uses its own) ----
