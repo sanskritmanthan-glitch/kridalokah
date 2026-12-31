@@ -1,6 +1,6 @@
 // Kalālokaḥ pages: the moving flyer of the home page, the shelves of films and series, and the page of each title.
 import { words, totals, count, stars } from "/shared/film-stats.js";
-import { FILMS, POETS, MOODS, SLOT, OPENS, film, episode, isOpen } from "/shared/films-data.js?v=20261231g";
+import { FILMS, POETS, MOODS, SLOT, OPENS, film, episode, isOpen } from "/shared/films-data.js?v=20261231i";
 const DATE = d => new Date(d + "T00:00:00+05:30").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
 const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
 const left = d => Math.round((Date.parse(d) - Date.parse(today())) / 864e5);
@@ -72,7 +72,7 @@ export const movies = el => {
   el.innerHTML = FILMS.map(card).join("");
   nums(el);
 };
-// ---------- the finder: two rows of buttons, poets and genres (no search box: the owner, 31 Dec 2026)
+// ---------- the finder: poets (five in the first line, six in the second) and genres, no search box (the owner, 31 Dec 2026)
 const poetOf = f => POETS[f.poet], moodLine = f => f.moods.map(m => MOODS[m][1]).join(" · ");
 const tile = f => `<article class="tl"><a class="ti" href="/films/${f.id}" aria-label="${f.en}">${wide(f)}${f.trailer && !opened(f) ? '<span class="tr">Trailer</span>' : ""}</a>
   <div class="tb"><h3><a href="/films/${f.id}"><b lang="sa">${f.sa}</b> <i>${f.en}</i></a></h3><p class="tm">${poetOf(f)[1]} · ${moodLine(f)}${f.mins ? " · " + len(f.mins) : ""}</p><p class="th">${f.hook || f.gloss}</p>
@@ -81,7 +81,7 @@ const tile = f => `<article class="tl"><a class="ti" href="/films/${f.id}" aria-
 export function search(el, home) {
   const has = (f, k, v) => k === "moods" ? f.moods.includes(v) : f[k] === v;
   const chips = (k, o) => Object.entries(o).map(([v, t]) => [v, t, FILMS.filter(f => has(f, k, v)).length]).filter(x => x[2])
-    .map(([v, t, n]) => `<button data-k="${k}" data-v="${v}" aria-pressed="false"><b lang="sa">${t[0]}</b> ${t[1]}${k === "moods" ? ` <small>${n}</small>` : ""}</button>`).join("");
+    .map(([v, t, n], i) => `${k === "poet" && i === 5 ? '<i class="nl"></i>' : ""}<button data-k="${k}" data-v="${v}" aria-pressed="false"><b lang="sa">${t[0]}</b> ${t[1]}${k === "moods" ? ` <small>${n}</small>` : ""}</button>`).join("");
   el.innerHTML = `<div class="ch" role="group" aria-label="Poet">${chips("poet", POETS)}</div><div class="ch" role="group" aria-label="Genre, with the number of films">${chips("moods", MOODS)}</div>
   <p class="sr" role="status"></p><div class="tls"></div>`;
   const out = el.querySelector(".tls"), say = el.querySelector(".sr");
@@ -133,7 +133,7 @@ export async function page(id) {
   const trailer = async () => {
     if (!v.trailer) return;
     stage.hidden = false; stage.insertAdjacentHTML("beforebegin", `<p class="trh" id="trh">Trailer</p>`);
-    const { mount } = await import("/shared/film-player.js?v=20261231g");
+    const { mount } = await import("/shared/film-player.js?v=20261231i");
     await mount(stage, { film: { ...v, id: v.id + "-trailer", art: v.art || v.id, chapters: [], trailer: v.day ? `The film opens on ${DATE(v.day)}, ${SLOT}` : "Coming soon" }, src: `/films-trailer/${v.id}/master.m3u8`, poster: `/films-art/${v.art || v.id}-wide.webp`, subs: l => `/films-trailer/${v.id}/${l}.vtt` });
     count(stage.querySelector("video"), v.id + "-trailer");
   };
@@ -148,7 +148,7 @@ export async function page(id) {
     if (!r.open) { if (isOpen(v)) { stage.hidden = false; stage.innerHTML = `<p class="note">The film will open here in a few minutes. This page looks again by itself.</p>`; setTimeout(() => location.reload(), 60000 + Math.random() * 30000); } else await trailer(); return; }
     stage.hidden = false;
     const e = n && episode(f, n + 1), after = e && isOpen(e) ? { ...e, href: `/films/${id}?e=${n + 1}` } : [...FILMS.slice(FILMS.indexOf(f) + 1), ...FILMS].find(x => x.id !== id && opened(x));
-    const { mount } = await import("/shared/film-player.js?v=20261231g");
+    const { mount } = await import("/shared/film-player.js?v=20261231i");
     await mount(stage, { film: v, src: r.src, t: r.t, poster: `/films-art/${id}-wide.webp`, next: after });
     count(stage.querySelector("video"), v.id, r.t);
     if (Object.keys(await totals()).length || await fetch("/api/stats").then(x => x.headers.get("Cache-Control")?.includes("max-age"))) stars(stage, v.id, r.t);
