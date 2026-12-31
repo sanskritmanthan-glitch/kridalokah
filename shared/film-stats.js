@@ -39,5 +39,22 @@ export function stars(after, id, t) {
     try { const r = await fetch(url(id, t), { method: "POST", body: JSON.stringify({ e: "star", n, id: me }) }); if (!r.ok) throw 0; const j = await r.json(); mine = n; keep("film-stars-" + id, n); paint(n); say.textContent = "धन्यवादः। Thank you."; sum = { ...sum, ...j }; res.innerHTML = result(sum); document.getElementById("nums")?.replaceChildren(words(sum)); }
     catch { say.textContent = "Your stars could not be saved. Please try again."; } };
   box.onpointerover = e => e.pointerType === "mouse" && paint(+e.target.dataset?.n || mine); box.onpointerleave = () => paint(mine);
-  after.after(box, res); paint(mine);
+  after.after(box, res); comments(res, id, t, me); paint(mine);
+}
+
+// a few words from the viewers: no login; shown only after the owner has read them
+function comments(after, id, t, who) {
+  const el = document.createElement("section"); el.className = "cm";
+  el.innerHTML = `<h3>Comments</h3><form><label>Your comment<textarea name="text" rows="3" maxlength="500" required placeholder="What did you feel about this film?"></textarea></label><label>Your name, if you wish<input name="name" maxlength="40" autocomplete="off"></label><div><button class="btn play">Send</button><span role="status"></span></div><p class="nt">No login. Please do not write phone numbers or other private details. A comment is shown here after it has been read.</p></form><div class="ls"></div>`;
+  after.after(el);
+  const form = el.querySelector("form"), say = el.querySelector("[role=status]"), ls = el.querySelector(".ls");
+  const list = (head, a) => { if (!a?.length) return; const h = document.createElement("h4"); h.textContent = head; ls.append(h);
+    for (const c of a) { const q = document.createElement("blockquote"), p = document.createElement("p"), f = document.createElement("footer"); p.textContent = c.text; p.dir = "auto";
+      f.textContent = (c.name || "A viewer") + " · " + new Date(c.day + "T00:00:00+05:30").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" }); q.append(p, f); ls.append(q); } };
+  fetch("/api/comments/" + id).then(r => r.ok ? r.json() : {}).then(d => { list("Best comments", d.best); list("Latest comments", d.latest); }).catch(() => {});
+  form.onsubmit = async e => { e.preventDefault(); const b = form.querySelector("button"); b.disabled = true; say.textContent = "";
+    try { const r = await fetch(`/api/comments/${id}?t=${encodeURIComponent(t)}`, { method: "POST", body: JSON.stringify({ text: form.elements.text.value, name: form.elements.name.value, who }) }), j = await r.json();
+      if (r.ok) { form.reset(); say.textContent = "धन्यवादः। Thank you. It will be shown after it has been read."; }
+      else say.textContent = j.error === "link" ? "Please write without web addresses." : j.error === "many" ? "Thank you, you have already written about this film today." : "It could not be sent. Please load the page again and try once more."; }
+    catch { say.textContent = "It could not be sent. Please try again."; } b.disabled = false; };
 }
