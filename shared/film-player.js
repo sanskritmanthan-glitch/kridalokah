@@ -88,7 +88,7 @@ export async function mount(box, { film, src, t, poster, next, subs: subAt = l =
       if (more) { extra.forEach(b => { b.hidden = true; }); more.onclick = unfold; if (extra.some(b => on.includes(b.dataset.l))) unfold(); }
       pickRow.onclick = e => { const b = e.target.closest("[data-l]"); if (b) choose(b.dataset.l); };
     }
-    pickRow.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l ? on.includes(b.dataset.l) : !on.length));
+    pickRow.querySelectorAll("[data-l]").forEach(b => b.setAttribute("aria-pressed", b.dataset.l ? on.includes(b.dataset.l) : !on.length));
   }
   function draw() {
     const c = q(".fp-cap"); c.textContent = "";
