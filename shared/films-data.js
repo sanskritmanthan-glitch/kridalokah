@@ -142,7 +142,7 @@ export const FILMS = [
     end: "What does a proud man say at the end?",
     cast: [["दुर्योधनः","Duryodhana"],["बलदेवः","Balarāma"],["धृतराष्ट्रः","Dhṛtarāṣṭra"],["गान्धारी","Gāndhārī"],["दुर्जयः","Durjaya, his little son"],["अश्वत्थामा","Aśvatthāman"]],
     chapters: [], subs: ["sa", "en", "hi", "te"] },
-  { id: "sivatandavam", poet: "ravana", source: "stotra", moods: ["devotion", "wonder"], kind: "movie", ready: true, sanskrit: "caption", sa: "शिवताण्डवस्तोत्रम्", en: "Śivatāṇḍavastotram", gloss: "The Dance of Śiva",
+  { id: "sivatandavam", poet: "ravana", source: "stotra", moods: ["devotion", "wonder"], kind: "movie", ready: true, trailer: true, sanskrit: "caption", sa: "शिवताण्डवस्तोत्रम्", en: "Śivatāṇḍavastotram", gloss: "The Dance of Śiva",
     by: "Rāvaṇa, by tradition", text: "15 verses", mins: 12,
     day: "2027-01-01", release: OPENS, rasa: "भक्तिः · अद्भुतः", rasaEn: "Devotion, with wonder",
     hook: "The drum sounds, and the whole sky begins to dance.",
@@ -151,7 +151,7 @@ export const FILMS = [
       "Rāvaṇa, the ten-headed king, sings what he sees, faster and faster, until pride has no place left in the song."],
     end: "When shall I be happy, saying only: Śiva?",
     cast: [["शिवः","Śiva"],["रावणः","Rāvaṇa"]], chapters: [], subs: ["sa", "en", "hi", "te"] },
-  { id: "dasavataram", poet: "jayadeva", source: "stotra", moods: ["devotion", "wonder"], kind: "movie", ready: true, sanskrit: "caption", sa: "दशावतारस्तोत्रम्", en: "Daśāvatārastotram", gloss: "The Ten Descents of Viṣṇu",
+  { id: "dasavataram", poet: "jayadeva", source: "stotra", moods: ["devotion", "wonder"], kind: "movie", ready: true, trailer: true, sanskrit: "caption", sa: "दशावतारस्तोत्रम्", en: "Daśāvatārastotram", gloss: "The Ten Descents of Viṣṇu",
     by: "Mahākavi Jayadeva", text: "Gītagovinda, the song of the ten avatāras", mins: 10,
     day: "2027-01-01", release: OPENS, rasa: "भक्तिः · अद्भुतः", rasaEn: "Devotion, with wonder",
     hook: "Ten times the world was in danger. Ten times He came.",
@@ -160,7 +160,7 @@ export const FILMS = [
       "From the pillar comes the man-lion, from the sacrifice the dwarf, and so through ten descents to the rider with the sword. Jayadeva sings them one after another, with one refrain for all."],
     end: "In which form will you know Him?",
     cast: [["केशवः","Keśava, in ten forms"]], chapters: [], subs: ["sa", "en", "hi", "te"] },
-  { id: "gajendramoksam", poet: "vyasa", source: "stotra", moods: ["devotion", "wonder"], kind: "movie", ready: true, sanskrit: "caption", sa: "गजेन्द्रमोक्षः", en: "Gajendramokṣaḥ", gloss: "The Freeing of the Elephant King",
+  { id: "gajendramoksam", poet: "vyasa", source: "stotra", moods: ["devotion", "wonder"], kind: "movie", ready: true, trailer: true, sanskrit: "caption", sa: "गजेन्द्रमोक्षः", en: "Gajendramokṣaḥ", gloss: "The Freeing of the Elephant King",
     by: "Maharṣi Vyāsa", text: "Śrīmad Bhāgavatam, Book 8", mins: 29,
     day: "2027-01-01", release: OPENS, rasa: "भक्तिः · अद्भुतः", rasaEn: "Devotion, with wonder",
     hook: "The strongest of the herd cannot free one foot.",
@@ -197,6 +197,5 @@ export const SUB_NAMES = { sa: "संस्कृतम्", en: "English", hi:
 // Further subtitle languages. A film (or its trailer) is listed here only when all these files are in their place;
 // until then the player offers the languages in its own "subs" alone.
 const MORE = ["kn", "ta", "ml", "mr", "bn", "gu", "or", "pa", "de", "fr", "es", "ja"];
-const MORE_FILM = FILMS.map(f => f.id), MORE_TRAILER = ["karnabharam", "dutaghatotkacam", "urubhangam", "madhyamavyayoga",
-  "dutangadam", "dutavakyam", "kiratarjuniyam", "meghadutam", "mrcchakatikam", "mudrarakshasam", "pancaratram", "saugandhikaharanam", "sundarakandam"];
+const MORE_FILM = FILMS.map(f => f.id), MORE_TRAILER = FILMS.map(f => f.id);
 export const subsOf = (f, trailer) => (trailer ? MORE_TRAILER : MORE_FILM).includes(f.id) ? [...f.subs, ...MORE] : f.subs;
