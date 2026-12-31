@@ -173,7 +173,7 @@ function menu(){
    <p>The walled city has ten districts, one for each <b>gaṇa</b> of the Dhātupāṭha. Travellers arrive at the gate carrying a dhātu and its present form (भवति, अत्ति, जुहोति, दीव्यति, सुनोति, तुदति, रुणद्धि, तनोति, क्रीणाति, चोरयति …). <b>Tap the district where the verb belongs.</b> Its sign lights up with the vikaraṇa that marks the gaṇa. Look at the form: what comes between the root and ति tells you the way home.</p>
    <table class="tbl"><tr><th>गणः</th><th>विकरणः</th><th>e.g.</th></tr>${Object.entries(GN).map(([g,v])=>`<tr><td>${DN(g)} · ${v[0]}</td><td>${v[1]} (${v[2]})</td><td>${(DH.find(d=>d[0]==g)||[])[3]||''}</td></tr>`).join('')}</table>
    <div class="lvls">${LV.map((l,i)=>`<button class="lv ${i>open?'lock':''}" data-i="${i}"><img src="/gana-art/${ic[i]}.webp" alt=""><div><b>${DN(i+1)} · ${l.sa}</b><small>${l.en}</small></div><span class="st">${i>open?'🔒':'★'.repeat(SAVE.st[i]||0)}</span></button>`).join('')}</div>
-   <p class="cred">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI) · dhātus and forms from the Vidyut engine (MIT)</p>
+   <p class="cred">Dhātus and forms from the Vidyut engine (MIT)</p>
   </div></div>`;
   $('ov').classList.remove('hide');$('ov').querySelectorAll('.lv').forEach(b=>b.onclick=()=>start(+b.dataset.i));
 }

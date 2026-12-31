@@ -231,7 +231,7 @@ function menu(){
    <details><summary style="cursor:pointer;font-weight:700;color:#a0341a">The six charms and their sūtras</summary>
    <table class="rules">${SUF.map(s=>`<tr><td><img src="/stri-art/${s.img}.webp" alt=""> <b>${s.n}</b> ${s.v}</td><td>${s.sut}<br><span style="color:#8a6a5a">e.g. ${W.filter(w=>w.x===s.id).slice(0,4).map(w=>w.f).join(', ')}</span></td></tr>`).join('')}</table>
    <p style="font-size:12.5px">Forms are shown in their dictionary shape (अजा, कुमारी, कुरूः, युवतिः). Examples follow the Aṣṭādhyāyī and the Siddhāntakaumudī.</p></details>
-   <p class="cred">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI)</p>
+   
   </div></div>`;
   $('ov').classList.remove('hide');$('ov').querySelectorAll('.lv').forEach(b=>b.onclick=()=>start(+b.dataset.i));
 }

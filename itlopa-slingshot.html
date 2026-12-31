@@ -232,7 +232,7 @@ function menu(){
    <p>Every pratyaya and dhātu in Pāṇini's grammar is taught with extra marker letters, the <b>it</b>s, which tell us how it behaves and then vanish (तस्य लोपः). Here the item stands letter by letter on clay pots. <b>Knock off only the it-letters</b> with your slingshot. Break a real letter and you lose a heart. Watch out: in vibhaktis a final त-group letter, स् or म् is <i>not</i> it.</p>
    <div class="lvls">${LV.map((l,i)=>`<button class="lv ${i>open?'lock':''}" data-i="${i}"><img src="/itlopa-art/${ic[i]}.webp" alt=""><div><b>${DN(i+1)} · ${l.sa}</b><small>${l.en}</small></div><span class="st">${i>open?'🔒':'★'.repeat(SAVE.st[i]||0)}</span></button>`).join('')}</div>
    <details><summary style="cursor:pointer;font-weight:700;color:#5a6a1a">The it-rules</summary><table class="rules">${Object.entries(SU).map(([k,v])=>`<tr><td>${v.split(':')[0]}</td><td>${v.split(':').slice(1).join(':')}</td></tr>`).join('')}</table></details>
-   <p class="cred">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI)</p>
+   
   </div></div>`;
   $('ov').classList.remove('hide');$('ov').querySelectorAll('.lv').forEach(b=>b.onclick=()=>start(+b.dataset.i));
 }

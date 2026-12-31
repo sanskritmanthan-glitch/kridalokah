@@ -179,7 +179,7 @@ function home() {
       <button data-g="katha" class="${game === "katha" ? "on" : ""}">कथाजालम्<small>Story & śāstra</small></button>
     </div><div class="wgcard" style="background-image:url(/wordgames-art/${{wheel:"wheel",cross:"cross",katha:"story"}[game]||"wheel"}-card.webp)"></div>${body}
     <p class="foot">Words and clues come from the Amarakośa (stems, प्रातिपदिकम्). Every grid cell holds one akṣara. Any other real word you can make from the letters also earns points.</p>
-    <p class="foot wgcred">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI)</p>`;
+    `;
   app.querySelectorAll("[data-g]").forEach((b) => (b.onclick = () => { store.set("game", b.dataset.g); home(); }));
   app.querySelectorAll("[data-l]").forEach((b) => (b.onclick = () => { const k = b.dataset.l; store.set("set." + game, game === "cross" ? { basic: "cb", medium: "cm", advanced: "ca", varga: "cv" }[k] : (k === "basic" ? "b2" : k)); home(); }));
   app.querySelectorAll("[data-s]").forEach((b) => (b.onclick = () => { store.set("set." + game, b.dataset.s); home(); }));

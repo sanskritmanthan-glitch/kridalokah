@@ -19,7 +19,7 @@ export const OPENS = "2027-01-01T12:00:00+05:30";
 export const store = id => id + "-hd";
 export const SLOT = "12 noon IST";
 export const FILMS = [
-  { id: "sundarakandam", poet: "valmiki", source: "ram", moods: ["devotion", "wonder", "heroic"], kind: "movie", ready: true, trailer: true, sanskrit: "caption", sa: "सुन्दरकाण्डम्", en: "Sundarakāṇḍam", gloss: "Hanumān's Leap to Laṅkā",
+  { id: "sundarakandam", poet: "valmiki", source: "ram", moods: ["devotion", "envoy", "heroic", "wonder"], kind: "movie", ready: true, trailer: true, sanskrit: "caption", sa: "सुन्दरकाण्डम्", en: "Sundarakāṇḍam", gloss: "Hanumān's Leap to Laṅkā",
     by: "Maharṣi Vālmīki", text: "Śrīmad Vālmīki Rāmāyaṇa, selected ślokas of the Sundarakāṇḍa", mins: 44,
     day: "2027-01-01", release: OPENS, rasa: "वीरः · अद्भुतः · भक्तिः", rasaEn: "Heroic, with wonder and devotion",
     hook: "One leap across the ocean. One ring. One hope for Sītā.",
@@ -29,7 +29,7 @@ export const FILMS = [
     end: "How does one messenger shake a whole city?",
     cast: [["हनूमान्","Hanumān"],["सीता","Sītā"],["रावणः","Rāvaṇa"],["रामः","Rāma"],["लक्ष्मणः","Lakṣmaṇa"],["विभीषणः","Vibhīṣaṇa"]],
     chapters: [], subs: ["sa", "en", "hi", "te"] },
-  { id: "meghadutam", poet: "kalidasa", source: "poem", moods: ["romantic", "nature"], kind: "movie", ready: true, trailer: true, sanskrit: "caption", sa: "मेघदूतम्", en: "Meghadūtam", gloss: "The Cloud Messenger",
+  { id: "meghadutam", poet: "kalidasa", source: "poem", moods: ["romantic", "envoy"], kind: "movie", ready: true, trailer: true, sanskrit: "caption", sa: "मेघदूतम्", en: "Meghadūtam", gloss: "The Cloud Messenger",
     by: "Mahākavi Kālidāsa", text: "54 selected verses, in the numbering of S. K. De's edition", mins: 34,
     day: "2027-01-01", release: OPENS, rasa: "शृङ्गारः", rasaEn: "Romantic: love in separation",
     hook: "He has no one to carry his letter, so he asks a cloud.",
@@ -58,7 +58,7 @@ export const FILMS = [
     end: "How do you win over a man who cannot be bought?",
     cast: [["चाणक्यः","Cāṇakya"],["राक्षसः","Rākṣasa"],["चन्द्रगुप्तः","Candragupta"],["मलयकेतुः","Malayaketu"],["भागुरायणः","Bhāgurāyaṇa"],["चन्दनदासः","Candanadāsa"],["सिद्धार्थकः","Siddhārthaka"]],
     chapters: [], subs: ["sa", "en", "hi", "te"] },
-  { id: "dutangadam", poet: "subhata", source: "ram", moods: ["heroic", "wonder"], kind: "movie", ready: true, trailer: true, sanskrit: "caption", sa: "दूताङ्गदम्", en: "Dūtāṅgadam", gloss: "Aṅgada the Envoy, a shadow play",
+  { id: "dutangadam", poet: "subhata", source: "ram", moods: ["envoy", "heroic", "wonder"], kind: "movie", ready: true, trailer: true, sanskrit: "caption", sa: "दूताङ्गदम्", en: "Dūtāṅgadam", gloss: "Aṅgada the Envoy, a shadow play",
     by: "Kavi Subhaṭa", mins: 32,
     day: "2027-01-01", release: OPENS, rasa: "वीरः", rasaEn: "Heroic",
     hook: "One young Vānara walks alone into the court of ten heads.",
@@ -106,7 +106,7 @@ export const FILMS = [
     end: "Can five men in hiding be found in five nights?",
     cast: [["दुर्योधनः","Duryodhana"],["द्रोणः","Droṇa"],["भीष्मः","Bhīṣma"],["शकुनिः","Śakuni"],["विराटः","Virāṭa"],["बृहन्नला","Bṛhannalā"],["अभिमन्युः","Abhimanyu"]],
     chapters: [], subs: ["sa", "en", "hi", "te"] },
-  { id: "dutavakyam", poet: "bhasa", source: "mbh", moods: ["heroic", "wonder", "intrigue"], kind: "movie", ready: true, trailer: true, sanskrit: "caption", sa: "दूतवाक्यम्", en: "Dūtavākyam", gloss: "The Envoy's Words", mins: 40,
+  { id: "dutavakyam", poet: "bhasa", source: "mbh", moods: ["envoy", "heroic", "intrigue", "wonder"], kind: "movie", ready: true, trailer: true, sanskrit: "caption", sa: "दूतवाक्यम्", en: "Dūtavākyam", gloss: "The Envoy's Words", mins: 40,
     day: "2027-01-01", release: OPENS, rasa: "वीरः · अद्भुतः", rasaEn: "Heroic, with wonder",
     hook: "One envoy. One hundred enemies. Everyone is forbidden to stand.",
     line: "त्वदर्थात् कुरुवंशोऽयमचिरान्नाशमेष्यति॥", lineEn: "Because of you, this house of Kuru will soon be no more.",
@@ -115,7 +115,7 @@ export const FILMS = [
     end: "Can you tie up the one who holds the world?",
     cast: [["वासुदेवः","Kṛṣṇa"],["दुर्योधनः","Duryodhana"],["धृतराष्ट्रः","Dhṛtarāṣṭra"],["बादरायणः","Bādarāyaṇa, the chamberlain"],["सुदर्शनः","Sudarśana"]],
     chapters: [], subs: ["sa", "en", "hi", "te"] },
-  { id: "dutaghatotkacam", poet: "bhasa", source: "mbh", moods: ["tragic", "heroic"], kind: "movie", ready: true, trailer: true, sanskrit: "caption", sa: "दूतघटोत्कचम्", en: "Dūtaghaṭotkacam", gloss: "Ghaṭotkaca the Envoy", mins: 37,
+  { id: "dutaghatotkacam", poet: "bhasa", source: "mbh", moods: ["tragic", "envoy", "heroic"], kind: "movie", ready: true, trailer: true, sanskrit: "caption", sa: "दूतघटोत्कचम्", en: "Dūtaghaṭotkacam", gloss: "Ghaṭotkaca the Envoy", mins: 37,
     day: "2027-01-01", release: OPENS, rasa: "करुणः · वीरः", rasaEn: "Tragic and heroic",
     hook: "A boy has been killed. The one who brings the answer is not a man.",
     line: "हैडिम्बोऽस्मि घटोत्कचो यदुपतेर्वाक्यं गृहीत्वागतो", lineEn: "I am Hiḍimbā's son, Ghaṭotkaca, and I have come with the word of the lord of the Yadus.",
@@ -176,16 +176,18 @@ export const NAVADURGA = { id: "navadurga", poet: "", source: "stotra", moods: [
   day: "2027-01-01", release: OPENS, rasa: "भक्तिः · अद्भुतः", rasaEn: "Devotion, with wonder", hook: "Nine nights, nine forms, one Mother.", cast: [["दुर्गा","Durgā, in nine forms"]], chapters: [], subs: [],
   voice: "Dr. Prachiti Dabir",
   episodes: [{ sa: "शैलपुत्री", en: "Śailaputrī", mins: 2 }, { sa: "ब्रह्मचारिणी", en: "Brahmacāriṇī", mins: 2 }, { sa: "चन्द्रघण्टा", en: "Candraghaṇṭā", mins: 2 }, { sa: "कूष्माण्डा", en: "Kūṣmāṇḍā", mins: 2 }, { sa: "स्कन्दमाता", en: "Skandamātā", mins: 2 }, { sa: "कात्यायनी", en: "Kātyāyanī", mins: 2 }, { sa: "कालरात्रिः", en: "Kālarātri", mins: 2 }, { sa: "महागौरी", en: "Mahāgaurī", mins: 2 }, { sa: "सिद्धिदात्री", en: "Siddhidātrī", mins: 2 }] };
-// For the search: poets, sources and moods, each with the words people may type.
+// The two rows of buttons on the films page, each in alphabetical order (the owner, 31 Dec 2026): every film has its poet and
+// at least one genre here, and every genre has at least two films. Give a new film both.
 export const POETS = {
-  bhasa: ["भासः", "Bhāsa"], kalidasa: ["कालिदासः", "Kālidāsa"], valmiki: ["वाल्मीकिः", "Vālmīki"], sudraka: ["शूद्रकः", "Śūdraka"], visakhadatta: ["विशाखदत्तः", "Viśākhadatta"],
-  vatsaraja: ["वत्सराजः", "Vatsarāja"], visvanatha: ["विश्वनाथः", "Viśvanātha"], subhata: ["सुभटः", "Subhaṭa"],
-  jayadeva: ["जयदेवः", "Jayadeva"], vyasa: ["व्यासः", "Vyāsa"], ravana: ["रावणः", "Rāvaṇa"] };
+  bhasa: ["भासः", "Bhāsa"], jayadeva: ["जयदेवः", "Jayadeva"], kalidasa: ["कालिदासः", "Kālidāsa"], ravana: ["रावणः", "Rāvaṇa"], subhata: ["सुभटः", "Subhaṭa"],
+  sudraka: ["शूद्रकः", "Śūdraka"], valmiki: ["वाल्मीकिः", "Vālmīki"], vatsaraja: ["वत्सराजः", "Vatsarāja"], visakhadatta: ["विशाखदत्तः", "Viśākhadatta"],
+  visvanatha: ["विश्वनाथः", "Viśvanātha"], vyasa: ["व्यासः", "Vyāsa"]
+};
 export const SOURCES = { mbh: ["महाभारतम्", "Mahābhārata"], ram: ["रामायणम्", "Rāmāyaṇa"], play: ["नाटकम्", "Classical play"], poem: ["काव्यम्", "Poem"], stotra: ["स्तोत्रम्", "Hymn stotra"] };
 export const MOODS = {
-  romantic: ["शृङ्गारः", "Romantic", "love romance shringara srngara prema"], heroic: ["वीरः", "Heroic", "war battle fight veera vira yuddha brave"], tragic: ["करुणः", "Tragic", "sad karuna death sorrow"],
-  wonder: ["अद्भुतः", "Wonder", "magic adbhuta adventure"], humour: ["हास्यः", "Humour", "funny comedy laugh hasya humor"], intrigue: ["नीतिः", "Intrigue", "politics court plot spy niti politcs"],
-  devotion: ["भक्तिः", "Devotion", "bhakti god hanuman devotional"], family: ["कुटुम्बम्", "Family", "father mother son children"], nature: ["प्रकृतिः", "Nature", "rain cloud monsoon season river"] };
+  devotion: ["भक्तिः", "Devotion"], envoy: ["दौत्यम्", "Envoys"], family: ["कुटुम्बम्", "Family"], heroic: ["वीरः", "Heroic"], humour: ["हास्यः", "Humour"],
+  intrigue: ["नीतिः", "Intrigue"], romantic: ["शृङ्गारः", "Romantic"], tragic: ["करुणः", "Tragic"], wonder: ["अद्भुतः", "Wonder"]
+};
 export const MOVIES = FILMS.filter(f => f.kind === "movie"), SERIES = FILMS.filter(f => f.kind === "series");
 // one episode as a playable film: what it does not say itself comes from the series
 export const episode = (f, n) => f?.episodes?.[n - 1] && { ...f, episodes: undefined, ...f.episodes[n - 1], id: `${f.id}-${n}`, art: f.id, series: f.id, n };

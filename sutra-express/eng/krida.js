@@ -239,7 +239,7 @@ function render(){const d=el(),top=d.scrollTop;let h='<div id="krin"><div id="kr
     h+='</div><div class="krh">'+L('GRAND JUNCTION · many trains at once · do not let them crash','महासङ्गमः · एक साथ कई गाड़ियाँ · टकराने मत दीजिए')+'</div><div class="krg">';
     (window.SANGAMA?SANGAMA.LINES:[]).forEach((t,i)=>{h+='<button class="krc big" data-k="line" data-a="'+(i+1)+'"><b>'+dn(i+1)+' · '+esc(t)+'</b><span>'+L(i<6?'Beginner':i<12?'Middle':'Advanced',i<6?'प्रारम्भिक':i<12?'मध्यम':'उन्नत')+'</span><i>'+star(st('L'+(i+1)))+'</i></button>';});
     h+='<button class="krc big" data-k="line" data-a="0"><b>∞ · '+L('Endless','अनन्त-रेखा')+'</b><span>'+L('All topics, stations keep changing','सभी विषय, स्थानक बदलते रहते हैं')+'</span><i>'+L('best','सर्वोत्तम')+' '+dn(sv.best||0)+'</i></button></div>';
-    h+='</div><p class="krcred">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI) · derivations by the Vidyut engine (MIT) · sūtra data: ashtadhyayi.com</p><div>';
+    h+='</div><p class="krcred">Derivations by the Vidyut engine (MIT) · sūtra data: ashtadhyayi.com</p><div>';
   }else if(S.v==='wait')h+='<p class="krsub" style="margin-top:40px">'+L('Loading …','लोड हो रहा है …')+'</p>';
   else if(S.v==='fail')h+='<p class="krsub" style="margin-top:40px;color:#ffb4a8">'+L('Could not load. Check the connection and try again.','लोड नहीं हो सका। सम्पर्क जाँचकर पुनः प्रयास कीजिए।')+'</p>';
   else if(S.v==='unit'){const u=S.u;let open=true;

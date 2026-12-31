@@ -123,6 +123,11 @@ a.wc::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg
 .fp-menu button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:9px 12px 9px 32px;font:600 15px/1.35 "Noto Sans Devanagari",system-ui,sans-serif;position:relative}
 .fp-menu button:hover{background:#ffffff18}.fp-menu button[aria-pressed=true]::before{content:"✓";position:absolute;left:11px;color:var(--gold)}
 .fp-menu small{float:right;color:var(--muted)}.fp-menu p{margin:4px 10px 6px;font-size:13px;color:var(--muted)}
+/* subtitles: Sanskrit in the middle, then three columns */
+.fp-menu.cc3{width:min(480px,94%);padding:8px 12px 10px}.cc3 .x{position:absolute;top:4px;right:6px;width:34px;height:34px;padding:0;text-align:center;color:var(--muted)}
+.cc3 .sa{text-align:center;border-bottom:1px solid #ffffff1f;margin:0 0 6px;padding-bottom:6px}.cc3 .sa button{width:auto;margin:0 auto;padding:6px 34px;font:700 18px/1.4 "Noto Serif Devanagari",serif;color:#ffe3a3}.cc3 .sa span{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:6px}
+.cc3 .cols{display:flex;gap:4px}.cc3 .cols div{flex:1 1 0;min-width:0}.cc3 .cols div+div{border-left:1px solid #ffffff14;padding-left:4px}.cc3 .cols button{padding:7px 4px 7px 28px;white-space:nowrap}.cc3 .cols button::before{left:8px!important}
+.cc3 p{text-align:center;margin:8px 4px 0}
 .fp-hint{position:absolute;top:50%;translate:0 -50%;font-weight:800;font-size:22px;background:#000a;border-radius:999px;padding:12px 18px;opacity:0;pointer-events:none}
 .fp-hint.l{left:12%}.fp-hint.r{right:12%}.fp-hint.go{animation:hint .7s}@keyframes hint{20%{opacity:1}}
 .fp-spin{position:absolute;inset:0;margin:auto;width:54px;height:54px;border-radius:50%;border:5px solid #fff3;border-top-color:var(--gold);animation:sp 1s linear infinite;pointer-events:none}@keyframes sp{to{rotate:360deg}}
@@ -130,6 +135,7 @@ a.wc::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg
 body::before{content:"";position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity 1s;z-index:20}
 body.lights-down::before{opacity:.82}.stage{position:relative;z-index:21}
 body.lights-down .top{z-index:19}
+@container (max-width:560px){.fp-menu.cc3{inset:4px;width:auto;max-height:none;padding:2px 6px}.cc3 h4{position:absolute;left:4px;top:4px;margin:4px 6px}.cc3 .x{top:0;right:2px}.cc3 .sa{margin-bottom:2px;padding-bottom:3px}.cc3 .sa button{font-size:16px;padding:3px 30px}.cc3 .cols button{padding:5px 2px 5px 20px;font-size:13.5px}.cc3 .cols button::before{left:4px!important}.cc3 p{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}.fp-mark{animation:none}}
 .priv{display:grid;gap:12px;justify-items:center;max-width:420px;margin:30px auto;padding:26px;border:1px solid var(--line);border-radius:16px;background:#1a0f12}
 .priv label{font-weight:700}.priv input{width:100%;font:18px system-ui,sans-serif;padding:11px 14px;border-radius:10px;border:1px solid #ffffff55;background:#0a0608;color:#fff}
@@ -142,14 +148,11 @@ body.lights-down .top{z-index:19}
 
 /* the search of the films page */
 .sch{margin-top:22px}
-.sb{position:relative;max-width:640px;margin:0 auto}.sb svg{position:absolute;left:18px;top:50%;translate:0 -50%;width:22px;fill:var(--muted);pointer-events:none}
-.sb input{width:100%;height:52px;padding:0 20px 0 52px;border-radius:999px;border:1px solid #e9b85a66;background:#150b0ecc;color:var(--ink);font:500 17px/1.4 "Noto Sans Devanagari",system-ui,sans-serif}
-.sb input::placeholder{color:#b09c88}.sb input:focus{outline:2px solid var(--gold);outline-offset:1px}
 .ch{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
 .ch button,.tags a{border:1px solid #ffffff33;border-radius:999px;background:#ffffff0d;color:#eadfce;font:500 14px/1.3 "Noto Sans Devanagari",system-ui,sans-serif;padding:8px 15px;cursor:pointer;text-decoration:none;white-space:nowrap}
 .ch button b{font:600 14px/1.3 "Noto Serif Devanagari",serif;color:#ffe3a3;margin-right:3px}
 .ch button:hover,.tags a:hover{border-color:var(--gold)}.ch button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2a1606;font-weight:700}.ch button[aria-pressed=true] b{color:#2a1606}
-.sr{margin:16px 0 0;text-align:center;color:var(--muted);font-size:15px}.sr:empty{display:none}
+.sr{margin:16px 0 0;text-align:center;color:var(--muted);font-size:15px}.sr:empty{display:none}.ch .nl{display:none}@media (min-width:1000px){.ch .nl{display:block;flex-basis:100%;height:0;margin-top:-8px}}.ch small{font:inherit;font-size:12.5px;opacity:.7}.ch button[aria-pressed=true] small{opacity:1}.sr .all{margin-left:8px;border:0;background:none;padding:4px;color:var(--gold);font:inherit;text-decoration:underline;cursor:pointer}
 .tls{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:26px 20px;margin-top:20px;align-items:start}.tls:empty{display:none}
 .ti{position:relative;display:block;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#1a0f12}.ti img{width:100%;height:100%;object-fit:cover;display:block;transition:scale .5s}.tl:hover .ti img{scale:1.04}
 .ti .tr{position:absolute;z-index:2;top:8px;left:8px;padding:1px 10px;border-radius:99px;background:var(--gold);color:#2a1606;font:700 12.5px/1.6 "Noto Sans Devanagari",system-ui,sans-serif}
@@ -174,16 +177,10 @@ body.lights-down .top{z-index:19}
 .shelf .prs{margin-top:0}.shelf{margin-top:26px}
 /* choosing the subtitles */
 .fp-row button.cc{width:auto;display:flex;align-items:center;gap:6px}.fp-row .cc span{font:600 14px/1 "Noto Sans Devanagari",system-ui,sans-serif}
-.fp-pick{position:relative;z-index:21;display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:min(1120px,calc((100vh - 120px)*16/9));margin:14px auto 0}
-.fp-pick span{font-weight:700;font-size:15px;color:#ffe3a3;margin-right:4px}
-.fp-pick button{min-height:42px;padding:7px 17px;border-radius:999px;border:1px solid #ffffff40;background:#ffffff0d;color:var(--ink);font:500 15px/1.4 "Noto Sans Devanagari",system-ui,sans-serif;cursor:pointer}
-.fp-pick button:hover{border-color:var(--gold)}.fp-pick button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2a1606;font-weight:700}
-.fp-pick small{flex-basis:100%;font-size:13.5px;line-height:1.5;color:var(--muted)}
 @container (max-width:560px){.fp-row .cc span{font-size:13px}.fp-row button.cc{width:auto;padding:9px 6px}}
 /* below all the films: sixteen offerings, in gold */
 .soda{margin:clamp(20px,2.6vw,34px) auto 0;padding:clamp(18px,2.4vw,30px) 16px;border-block:1px solid #e9b85a88;background:radial-gradient(60% 120% at 50% 50%,#7a3a1466,transparent 75%);text-align:center;color:#ffd98a;font:700 clamp(18px,3.1vw,38px)/1.65 "Noto Serif Telugu","Nirmala UI",serif;text-shadow:0 0 26px #ffb84766,0 2px 10px #000}
 .soda>span{display:block;text-wrap:balance}.mov[hidden]+.soda{display:none}
-.fp-pick button[hidden]{display:none}
 /* the nine Durgās, three by three, between the two Telugu lines */
 .nd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1vw,14px);max-width:1020px;margin:clamp(12px,1.6vw,22px) auto;text-shadow:none;cursor:default}
 @media (max-width:760px){.nd .wc{aspect-ratio:1}.nd .wc b{font-size:14px}.nd .wc i{font-size:12px}}

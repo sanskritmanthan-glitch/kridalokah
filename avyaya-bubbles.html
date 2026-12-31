@@ -222,7 +222,7 @@ function menu(){
     <p>Word-bubbles rise from the lotus pond. <b>Pop the avyayas</b>, the words that never change their form (अद्य, अत्र, शनैः, च, अपि …), and let the inflected words float away: declined nouns (रामः, वनम्) and conjugated verbs (गच्छति). A wrong pop costs a heart. Three pops in a row light the flame for bonus points, and gold bubbles count double.</p>
     <div class="legend">${['T','D','M','N'].map(k=>`<span><img src="/avyaya-art/bg${K[k].b}.webp" alt="">${K[k].sa} · ${K[k].en}</span>`).join('')}</div>
     <div class="lvls">${LV.map((l,i)=>`<button class="lv ${i>open?'lock':''}" data-i="${i}"><img src="/avyaya-art/${icon(l)}.webp" alt=""><div><b>${DN(i+1)} · ${l.sa}</b><small>${l.en}</small></div><span class="st">${i>open?'🔒':'★'.repeat(SAVE.st[i]||0)}</span></button>`).join('')}</div>
-    <p class="cred">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI)</p>
+    
   </div></div>`;
   ov.classList.remove('hide');ov.querySelectorAll('.lv').forEach(b=>b.onclick=()=>start(+b.dataset.i));
 }

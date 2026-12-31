@@ -218,7 +218,7 @@ function menu(){
    <p>Every face at the fair hides a pronoun form. The storyteller gives one clue at a time: its stem (तद्, यद्, किम् …), its gender, its case and its number. <b>Flip down every face that no longer fits</b>, then ask for the next clue. The last face standing is the answer. Flipping one that still fits costs a heart. Forms that belong to several cells (ते, तयोः, तस्याः …) count as fitting if any of their meanings fits.</p>
    <div class="lvls">${LV.map((l,i)=>`<button class="lv ${i>open?'lock':''}" data-i="${i}"><img src="/sarvanama-art/p${String(i*2).padStart(2,'0')}.webp" alt=""><div><b>${DN(i+1)} · ${l.sa}</b><small>${l.en}</small></div><span class="st">${i>open?'🔒':'★'.repeat(SAVE.st[i]||0)}</span></button>`).join('')}</div>
    <details><summary style="cursor:pointer;font-weight:700;color:#8a2a1a">Tables: तद् (masculine), इदम् (masculine), अस्मद्, युष्मद्</summary>${['तद्','इदम्','अस्मद्','युष्मद्'].map(p=>`<p style="margin:8px 0 0"><b>${p}</b></p>`+table(p)).join('')}</details>
-   <p class="cred">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI)</p>
+   
   </div></div>`;
   $('ov').classList.remove('hide');$('ov').querySelectorAll('.lv').forEach(b=>b.onclick=()=>start(+b.dataset.i));
 }

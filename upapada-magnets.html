@@ -274,7 +274,7 @@ function menu(){
    <p>Some words pull the noun beside them into a fixed case, like a magnet: <b>रामेण सह</b>, <b>गुरवे नमः</b>, <b>ग्रामात् बहिः</b>, <b>वृक्षस्य उपरि</b>. This is <b>उपपदविभक्तिः</b>, the case decided by a nearby word rather than by the action. <b>Tap the form that the magnet attracts.</b> A wrong form is repelled! In the reverse rounds, one form waits and you pick the magnet that pulls it.</p>
    <table class="tbl"><tr><th>विभक्तिः</th><th>उपपदानि</th></tr>${rows}</table>
    <div class="lvls">${LV.map((l,i)=>`<button class="lv ${i>open?'lock':''}" data-i="${i}"><img src="/upapada-art/${l.ic}.webp" alt=""><div><b>${DN(i+1)} · ${l.sa}</b><small>${l.en}</small></div><span class="st">${i>open?'🔒':'★'.repeat(SAVE.st[i]||0)}</span></button>`).join('')}</div>
-   <p class="cred">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI)</p>
+   
   </div></div>`;
   $('ov').classList.remove('hide');$('ov').querySelectorAll('.lv').forEach(b=>b.onclick=()=>start(+b.dataset.i));
 }

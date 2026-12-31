@@ -234,7 +234,7 @@ function menu(){
    <p>Grandma's recipe card gives a meaning: "The boys read books in the school." Each word waits in three bowls, in three different forms. <b>Drop the right form of each word into the pot</b>, one by one: the doer, the place or tool, the object, and last the verb, which must agree with the doer. The right bowl makes the pot bubble; a wrong one boils over and costs a heart.</p>
    <div class="lvls">${LV.map((l,i)=>`<button class="lv ${i>open?'lock':''}" data-i="${i}"><img src="/kitchen-art/${ic[i]}.webp" alt=""><div><b>${DN(i+1)} · ${l.sa}</b><small>${l.en}</small></div><span class="st">${i>open?'🔒':'★'.repeat(SAVE.st[i]||0)}</span></button>`).join('')}</div>
    <details><summary style="cursor:pointer;font-weight:700;color:#8a4a0a">Which case for which role (kāraka)</summary><table class="rules">${RULE.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table></details>
-   <p class="cred">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI) · verb forms by the Vidyut engine (MIT)</p>
+   <p class="cred">Verb forms by the Vidyut engine (MIT)</p>
   </div></div>`;
   $('ov').classList.remove('hide');$('ov').querySelectorAll('.lv').forEach(b=>b.onclick=()=>start(+b.dataset.i));
 }
