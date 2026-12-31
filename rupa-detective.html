@@ -213,7 +213,7 @@ function menu(){
    <h1>रूपान्वेषी<small>RŪPA DETECTIVE</small></h1>
    <p>Every case is a mysterious word form. Pin up the evidence row by row: for a noun its <b>stem, vibhakti and vacana</b>; for a verb its <b>root, lakāra, person and number</b>. When the identity is complete the case is stamped solved. A wrong card costs a heart (you have four). Where one form fits more than one analysis (रामौ, वने, हरेः …), any right one is accepted and the others are shown.</p>
    <div class="lvls">${LV.map((l,i)=>`<button class="lv ${i>open?'lock':''}" data-i="${i}"><img src="/detective-art/${ic[i]}.webp" alt=""><div><b>${DN(i+1)} · ${l.sa}</b><small>${l.en}</small></div><span class="st">${i>open?'🔒':'★'.repeat(SAVE.st[i]||0)}</span></button>`).join('')}</div>
-   <p class="cred">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI) · verb forms by the Vidyut engine (MIT)</p>
+   <p class="cred">Verb forms by the Vidyut engine (MIT)</p>
   </div></div>`;
   $('ov').classList.remove('hide');$('ov').querySelectorAll('.lv').forEach(b=>b.onclick=()=>start(+b.dataset.i));
 }

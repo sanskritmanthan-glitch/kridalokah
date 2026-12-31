@@ -222,7 +222,7 @@ function menu(){
    <table class="tbl"><tr><th></th><th>अ</th><th>इ ई</th><th>उ ऊ</th><th>ऋ ॠ</th></tr><tr><th>गुणः</th><td>अ</td><td>ए</td><td>ओ</td><td>अर्</td></tr><tr><th>वृद्धिः</th><td>आ</td><td>ऐ</td><td>औ</td><td>आर्</td></tr></table>
    <div class="lvls">${LV.map((l,i)=>`<button class="lv ${i>open?'lock':''}" data-i="${i}"><img src="/forge-art/${ic[i]}.webp" alt=""><div><b>${DN(i+1)} · ${l.sa}</b><small>${l.en}</small></div><span class="st">${i>open?'🔒':'★'.repeat(SAVE.st[i]||0)}</span></button>`).join('')}</div>
    <details><summary style="cursor:pointer;font-weight:700;color:#8a3a0a">The sūtras of the forge</summary><p>${Object.values(R).map(r=>'• '+r).join('<br>')}</p></details>
-   <p class="cred">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI)</p>
+   
   </div></div>`;
   $('ov').classList.remove('hide');$('ov').querySelectorAll('.lv').forEach(b=>b.onclick=()=>start(+b.dataset.i));
 }

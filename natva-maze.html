@@ -240,7 +240,7 @@ function menu(){
    <p>The explorer walks the palace maze on her own. At every gate a word waits with one letter missing: <b>न or ण? स or ष?</b> The plaques over the two doors show the choices. Pick the door that follows Pāṇini's rule. A wrong door is a dead end and costs a heart. Pass every gate to open the treasure chest at the centre.</p>
    <div class="lvls">${LV.map((l,i)=>`<button class="lv ${i>open?'lock':''}" data-i="${i}"><img src="/maze-art/${ic[i]}.webp" alt=""><div><b>${DN(i+1)} · ${l.sa}</b><small>${l.en}</small></div><span class="st">${i>open?'🔒':'★'.repeat(SAVE.st[i]||0)}</span></button>`).join('')}</div>
    <details><summary style="cursor:pointer;font-weight:700;color:#2f6a1e">The rules (sūtras)</summary>${SUT}</details>
-   <p class="cred">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI)</p>
+   
   </div></div>`;
   $('ov').classList.remove('hide');$('ov').querySelectorAll('.lv').forEach(b=>b.onclick=()=>start(+b.dataset.i));
 }

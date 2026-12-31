@@ -253,7 +253,7 @@ function menu(){
    <div class="lvls">${LV.map((l,i)=>`<button class="lv ${i>open?'lock':''}" data-i="${i}"><img src="/ratna-art/g${i%5}.webp" alt=""><div><b>${DN(i+1)} · ${l.sa}</b><small>${l.en}</small></div><span class="st">${i>open?'🔒':'★'.repeat(SAVE.st[i]||0)}</span></button>`).join('')}</div>
    <details><summary style="cursor:pointer;font-weight:700;color:#8a1a3a">The eight kinds of sandhi in this game</summary>
    <table class="rules">${Object.values(T).map(t=>`<tr><td>${t.n}</td><td>${t.e}<br><span style="color:#9a7a6a">${t.s}</span></td></tr>`).join('')}</table></details>
-   <p class="cred">Developed for jnanamanthan.in by Dr. Mantha Srinivasu with AI assistance: game engine and code by Claude (Anthropic), artwork by ChatGPT (OpenAI)</p>
+   
   </div></div>`;
   $('ov').classList.remove('hide');$('ov').querySelectorAll('.lv').forEach(b=>b.onclick=()=>start(+b.dataset.i));
 }
