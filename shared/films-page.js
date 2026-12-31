@@ -1,6 +1,6 @@
 // Kalālokaḥ pages: the moving flyer of the home page, the shelves of films and series, and the page of each title.
 import { words, totals, count, stars } from "/shared/film-stats.js";
-import { TRAILER_SECS, FILMS, NAVADURGA, POETS, MOODS, SLOT, OPENS, film, episode, isOpen, subsOf } from "/shared/films-data.js?v=20270101b";
+import { TRAILER_SECS, FILMS, NAVADURGA, POETS, MOODS, SLOT, OPENS, film, episode, isOpen, subsOf } from "/shared/films-data.js?v=20270101c";
 const DATE = d => new Date(d + "T00:00:00+05:30").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
 const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
 const left = d => Math.round((Date.parse(d) - Date.parse(today())) / 864e5);
@@ -117,7 +117,7 @@ const ask = stage => new Promise(ok => {
 const tlen = v => { const s = TRAILER_SECS[v.id]; return s ? ` · ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : ""; };
 // Once the film is open: a "Watch trailer" button under it. The trailer has its own screen in the same place, so the film keeps its place.
 function besides(stage, v, poster) {
-  if (!v.trailer) return stage;
+  if (!v.trailer) return;
   const tr = document.createElement("div"), row = document.createElement("div"); let ready = null;
   tr.className = "stage"; tr.hidden = true; row.className = "trb";
   row.innerHTML = `<button class="btn ghost" type="button"></button>`; stage.after(tr, row);
@@ -131,14 +131,13 @@ function besides(stage, v, poster) {
   const toTrailer = async () => {
     stage.querySelector("video")?.pause(); await leave(); show(tr);
     ready ||= (async () => {
-      const { mount } = await import("/shared/film-player.js?v=20270101b");
+      const { mount } = await import("/shared/film-player.js?v=20270101c");
       await mount(tr, { film: { ...v, id: v.id + "-trailer", art: v.art || v.id, chapters: [], subs: subsOf(v, true), trailer: v.mins ? `Full movie: ${len(v.mins)}` : " " }, src: `/films-trailer/${v.id}/master.m3u8`, poster, subs: l => `/films-trailer/${v.id}/${l}.vtt`, full: toFull });
       count(tr.querySelector("video"), v.id + "-trailer");
     })().catch(() => { ready = null; });
     await ready; const m = tr.querySelector("video"); if (m && !tr.hidden) { if (m.ended) m.currentTime = 0; m.play().catch(() => {}); }
   };
   b.onclick = () => tr.hidden ? toTrailer() : toFull(); name();
-  return row;
 }
 export async function page(id) {
   const f = film(id), q = new URLSearchParams(location.search), n = f.episodes ? Math.min(Math.max(parseInt(q.get("e")) || 1, 1), f.episodes.length) : 0;
@@ -164,7 +163,7 @@ export async function page(id) {
   const trailer = async () => {
     if (!v.trailer) { stage.hidden = false; stage.innerHTML = `<img src="${pic(v)}" alt="" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px">`; return; }
     stage.hidden = false; stage.insertAdjacentHTML("beforebegin", `<p class="trh" id="trh">Trailer${tlen(v)}</p>`);
-    const { mount } = await import("/shared/film-player.js?v=20270101b");
+    const { mount } = await import("/shared/film-player.js?v=20270101c");
     await mount(stage, { film: { ...v, id: v.id + "-trailer", art: v.art || v.id, chapters: [], subs: subsOf(v, true), trailer: v.day ? `The film opens on ${DATE(v.day)}, ${SLOT}` : "Coming soon" }, src: `/films-trailer/${v.id}/master.m3u8`, poster: `/films-art/${v.art || v.id}-wide.webp`, subs: l => `/films-trailer/${v.id}/${l}.vtt` });
     count(stage.querySelector("video"), v.id + "-trailer");
   };
@@ -179,10 +178,11 @@ export async function page(id) {
     if (!r.open) { if (isOpen(v)) { stage.hidden = false; stage.innerHTML = `<p class="note">The film will open here in a few minutes. This page looks again by itself.</p>`; setTimeout(() => location.reload(), 60000 + Math.random() * 30000); } else await trailer(); return; }
     stage.hidden = false;
     const e = n && episode(f, n + 1), after = e && isOpen(e) ? { ...e, href: `/films/${id}?e=${n + 1}` } : [...FILMS.slice(FILMS.indexOf(f) + 1), ...FILMS].find(x => x.id !== id && opened(x));
-    const { mount } = await import("/shared/film-player.js?v=20270101b");
+    const { mount } = await import("/shared/film-player.js?v=20270101c");
     await mount(stage, { film: { ...v, subs: subsOf(v) }, src: r.src, t: r.t, poster: pic(v), next: after });
     count(stage.querySelector("video"), v.id, r.t);
-    const under = besides(stage, v, pic(v));
-    if (Object.keys(await totals()).length || await fetch("/api/stats").then(x => x.headers.get("Cache-Control")?.includes("max-age"))) stars(under, v.id, r.t);
+    besides(stage, v, pic(v));
+    // Stars: for the sixteen films only, below "Made with" (the owner, 1 January 2027).
+    if (FILMS.includes(f) && (Object.keys(await totals()).length || await fetch("/api/stats").then(x => x.headers.get("Cache-Control")?.includes("max-age")))) stars(el.querySelector(".credits"), v.id, r.t);
   } catch (e) { if (isOpen(v)) { stage.hidden = false; stage.innerHTML = `<p class="note">The film could not be reached. Please check your connection and load the page again.</p>`; } }
 }
