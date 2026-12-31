@@ -173,7 +173,8 @@ export const FILMS = [
 // The nine Durgās: nine short films, apart from the sixteen. On the films page they stand three by three between the two
 // Telugu lines (the owner, 31 Dec 2026). No trailers and no subtitles, by his word. Stored and streamed as navadurga-1 … navadurga-9.
 export const NAVADURGA = { id: "navadurga", poet: "", source: "stotra", moods: ["devotion", "wonder"], kind: "series", ready: true, sa: "नवदुर्गा", en: "Nava Durgā", gloss: "The Nine Forms of the Goddess", unit: "Durgā",
-  day: "2027-01-01", release: OPENS, rasa: "भक्तिः · अद्भुतः", rasaEn: "Devotion, with wonder", hook: "Nine nights, nine forms, one Mother.", cast: [["दुर्गा","Durgā, in nine forms"]], chapters: [], subs: [],
+  day: "2027-01-01", release: "2027-01-01T00:45:00+05:30", // open before the sixteen, by the owner's word of 1 January 2027
+  rasa: "भक्तिः · अद्भुतः", rasaEn: "Devotion, with wonder", hook: "Nine nights, nine forms, one Mother.", cast: [["दुर्गा","Durgā, in nine forms"]], chapters: [], subs: [],
   voice: "Dr. Prachiti Dabir",
   episodes: [{ sa: "शैलपुत्री", en: "Śailaputrī", mins: 2 }, { sa: "ब्रह्मचारिणी", en: "Brahmacāriṇī", mins: 2 }, { sa: "चन्द्रघण्टा", en: "Candraghaṇṭā", mins: 2 }, { sa: "कूष्माण्डा", en: "Kūṣmāṇḍā", mins: 2 }, { sa: "स्कन्दमाता", en: "Skandamātā", mins: 2 }, { sa: "कात्यायनी", en: "Kātyāyanī", mins: 2 }, { sa: "कालरात्रिः", en: "Kālarātri", mins: 2 }, { sa: "महागौरी", en: "Mahāgaurī", mins: 2 }, { sa: "सिद्धिदात्री", en: "Siddhidātrī", mins: 2 }] };
 // The two rows of buttons on the films page, each in alphabetical order (the owner, 31 Dec 2026): every film has its poet and
