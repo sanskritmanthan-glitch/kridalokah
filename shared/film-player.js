@@ -1,5 +1,5 @@
 // Kalālokaḥ player: adaptive quality, two caption languages at once, scenes, resume, keyboard and touch.
-import { SUB_NAMES } from "/shared/films-data.js";
+import { SUB_NAMES } from "/shared/films-data.js?v=20261231d";
 const I = {
   play: '<path d="M7 4.5v15l13-7.5z"/>', pause: '<path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/>',
   back: '<path d="M12 5V1.6L6.6 6 12 10.4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/><text x="12" y="16.2">10</text>',
@@ -18,10 +18,10 @@ const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; }
 const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 const lib = () => window.Hls ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = "/shared/hls.light.min.js"; s.onload = ok; s.onerror = no; document.head.append(s); });
 
-// The subtitle menu on the picture (the owner, 31 Dec 2026): Sanskrit in the middle above, then three columns: India from north
-// and west to the east and south in two, the languages of other countries in the third. No "off" button: a film starts without
+// The subtitle menu on the picture (the owner, 31 Dec 2026): Sanskrit in the middle above, then three columns of five: the ten
+// Indian languages in two, the five of other countries in the third, each in alphabetical order of the English names. No "off" button: a film starts without
 // subtitles, and a chosen language is taken away by choosing it again.
-const COLS = [["hi", "pa", "gu", "mr", "bn"], ["or", "te", "kn", "ta", "ml"], ["en", "fr", "de", "ja", "es"]];
+const COLS = [["bn", "gu", "hi", "kn", "ml"], ["mr", "or", "pa", "ta", "te"], ["en", "fr", "de", "ja", "es"]];
 const SUB_NOTE = "Choose any one language, alone or together with Sanskrit. Tap it again to remove it.";
 export async function mount(box, { film, src, t, poster, next, subs: subAt = l => `/api/film/${film.id}/${l}.vtt?t=${t}` }) {
   const pk = "film-at-" + film.id;
