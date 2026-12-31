@@ -142,11 +142,40 @@ export const FILMS = [
     end: "What does a proud man say at the end?",
     cast: [["दुर्योधनः","Duryodhana"],["बलदेवः","Balarāma"],["धृतराष्ट्रः","Dhṛtarāṣṭra"],["गान्धारी","Gāndhārī"],["दुर्जयः","Durjaya, his little son"],["अश्वत्थामा","Aśvatthāman"]],
     chapters: [], subs: ["sa", "en", "hi", "te"] },
-  // Being made (30 Dec 2026): title and direction only, no date, no trailer. When one is finished: ready, mins, hook, story, cast, day, release.
-  { id: "sivatandavam", poet: "ravana", source: "stotra", moods: ["devotion", "wonder"], kind: "movie", ready: false, sanskrit: "caption", sa: "शिवताण्डवस्तोत्रम्", en: "Śivatāṇḍavastotram", gloss: "The Dance of Śiva", by: "Rāvaṇa, by tradition", cast: [["शिवः","Śiva"],["रावणः","Rāvaṇa"]], chapters: [], subs: [] },
-  { id: "dasavataram", poet: "jayadeva", source: "stotra", moods: ["devotion", "wonder"], kind: "movie", ready: false, sanskrit: "caption", sa: "दशावतारस्तोत्रम्", en: "Daśāvatārastotram", gloss: "The Ten Descents of Viṣṇu", by: "Mahākavi Jayadeva", cast: [["विष्णुः","Viṣṇu"],["केशवः","Keśava"]], chapters: [], subs: [] },
-  { id: "gajendramoksam", poet: "vyasa", source: "stotra", moods: ["devotion", "wonder"], kind: "movie", ready: false, sanskrit: "caption", sa: "गजेन्द्रमोक्षः", en: "Gajendramokṣaḥ", gloss: "The Freeing of the Elephant King", by: "Maharṣi Vyāsa, Śrīmad Bhāgavatam", cast: [["गजेन्द्रः","Gajendra"],["विष्णुः","Viṣṇu"]], chapters: [], subs: [] }
+  { id: "sivatandavam", poet: "ravana", source: "stotra", moods: ["devotion", "wonder"], kind: "movie", ready: true, sanskrit: "caption", sa: "शिवताण्डवस्तोत्रम्", en: "Śivatāṇḍavastotram", gloss: "The Dance of Śiva",
+    by: "Rāvaṇa, by tradition", text: "15 verses", mins: 12,
+    day: "2027-01-01", release: OPENS, rasa: "भक्तिः · अद्भुतः", rasaEn: "Devotion, with wonder",
+    hook: "The drum sounds, and the whole sky begins to dance.",
+    line: "चकार चण्डताण्डवं तनोतु नः शिवः शिवम्॥", lineEn: "He danced the fierce Tāṇḍava. May that Śiva spread good upon us.",
+    story: ["Gaṅgā whirls in His matted hair, the young moon is His crest, and fire burns on His forehead. To the sound of the ḍamaru, Śiva begins the Tāṇḍava.",
+      "Rāvaṇa, the ten-headed king, sings what he sees, faster and faster, until pride has no place left in the song."],
+    end: "When shall I be happy, saying only: Śiva?",
+    cast: [["शिवः","Śiva"],["रावणः","Rāvaṇa"]], chapters: [], subs: ["sa", "en", "hi", "te"] },
+  { id: "dasavataram", poet: "jayadeva", source: "stotra", moods: ["devotion", "wonder"], kind: "movie", ready: true, sanskrit: "caption", sa: "दशावतारस्तोत्रम्", en: "Daśāvatārastotram", gloss: "The Ten Descents of Viṣṇu",
+    by: "Mahākavi Jayadeva", text: "Gītagovinda, the song of the ten avatāras", mins: 10,
+    day: "2027-01-01", release: OPENS, rasa: "भक्तिः · अद्भुतः", rasaEn: "Devotion, with wonder",
+    hook: "Ten times the world was in danger. Ten times He came.",
+    line: "केशव धृतदशविधरूप जय जगदीश हरे॥", lineEn: "O Keśava, who took ten forms, victory to You, Hari, Lord of the world!",
+    story: ["A great fish carries the Veda through the waters of the flood. A tortoise bears the earth on His back, and a boar lifts it on the tip of His tusk.",
+      "From the pillar comes the man-lion, from the sacrifice the dwarf, and so through ten descents to the rider with the sword. Jayadeva sings them one after another, with one refrain for all."],
+    end: "In which form will you know Him?",
+    cast: [["केशवः","Keśava, in ten forms"]], chapters: [], subs: ["sa", "en", "hi", "te"] },
+  { id: "gajendramoksam", poet: "vyasa", source: "stotra", moods: ["devotion", "wonder"], kind: "movie", ready: true, sanskrit: "caption", sa: "गजेन्द्रमोक्षः", en: "Gajendramokṣaḥ", gloss: "The Freeing of the Elephant King",
+    by: "Maharṣi Vyāsa", text: "Śrīmad Bhāgavatam, Book 8", mins: 29,
+    day: "2027-01-01", release: OPENS, rasa: "भक्तिः · अद्भुतः", rasaEn: "Devotion, with wonder",
+    hook: "The strongest of the herd cannot free one foot.",
+    line: "नारायणाखिलगुरो भगवन्नमस्ते॥", lineEn: "Nārāyaṇa, teacher of all, O Lord, salutation to You!",
+    story: ["On Mount Trikūṭa, in the ocean of milk, the king of the elephants leads his thirsty herd to a lake of golden lotuses. In the water something is waiting.",
+      "The crocodile takes his foot, and neither will let go. The years pass, his strength is failing, his family can do nothing. Then he remembers a prayer from another birth."],
+    end: "Who comes when no one else can?",
+    cast: [["गजेन्द्रः","Gajendra"],["श्रीहरिः","Śrī Hari"],["गरुडः","Garuḍa"],["ग्राहः","The crocodile"],["अगस्त्यः","Agastya"],["इन्द्रद्युम्नः","Indradyumna"]], chapters: [], subs: ["sa", "en", "hi", "te"] }
 ];
+// The nine Durgās: nine short films, apart from the sixteen. On the films page they stand three by three between the two
+// Telugu lines (the owner, 31 Dec 2026). No trailers and no subtitles, by his word. Stored and streamed as navadurga-1 … navadurga-9.
+export const NAVADURGA = { id: "navadurga", poet: "", source: "stotra", moods: ["devotion", "wonder"], kind: "series", ready: true, sa: "नवदुर्गा", en: "Nava Durgā", gloss: "The Nine Forms of the Goddess", unit: "Durgā",
+  day: "2027-01-01", release: OPENS, rasa: "भक्तिः · अद्भुतः", rasaEn: "Devotion, with wonder", hook: "Nine nights, nine forms, one Mother.", cast: [["दुर्गा","Durgā, in nine forms"]], chapters: [], subs: [],
+  voice: "Dr. Prachiti Dabir",
+  episodes: [{ sa: "शैलपुत्री", en: "Śailaputrī", mins: 2 }, { sa: "ब्रह्मचारिणी", en: "Brahmacāriṇī", mins: 2 }, { sa: "चन्द्रघण्टा", en: "Candraghaṇṭā", mins: 2 }, { sa: "कूष्माण्डा", en: "Kūṣmāṇḍā", mins: 2 }, { sa: "स्कन्दमाता", en: "Skandamātā", mins: 2 }, { sa: "कात्यायनी", en: "Kātyāyanī", mins: 2 }, { sa: "कालरात्रिः", en: "Kālarātri", mins: 2 }, { sa: "महागौरी", en: "Mahāgaurī", mins: 2 }, { sa: "सिद्धिदात्री", en: "Siddhidātrī", mins: 2 }] };
 // For the search: poets, sources and moods, each with the words people may type.
 export const POETS = {
   bhasa: ["भासः", "Bhāsa"], kalidasa: ["कालिदासः", "Kālidāsa"], valmiki: ["वाल्मीकिः", "Vālmīki"], sudraka: ["शूद्रकः", "Śūdraka"], visakhadatta: ["विशाखदत्तः", "Viśākhadatta"],
@@ -160,13 +189,14 @@ export const MOODS = {
 export const MOVIES = FILMS.filter(f => f.kind === "movie"), SERIES = FILMS.filter(f => f.kind === "series");
 // one episode as a playable film: what it does not say itself comes from the series
 export const episode = (f, n) => f?.episodes?.[n - 1] && { ...f, episodes: undefined, ...f.episodes[n - 1], id: `${f.id}-${n}`, art: f.id, series: f.id, n };
-export const film = id => FILMS.find(f => f.id === id) || (m => m && episode(FILMS.find(f => f.id === m[1]), +m[2]))(/^([a-z]+)-([1-9]\d?)$/.exec(id || ""));
+const title = id => FILMS.find(f => f.id === id) || (id === NAVADURGA.id ? NAVADURGA : undefined);
+export const film = id => title(id) || (m => m && episode(title(m[1]), +m[2]))(/^([a-z]+)-([1-9]\d?)$/.exec(id || ""));
 export const isOpen = (f, now = Date.now()) => !!(f && f.release && Date.parse(f.release) <= now);
 export const SUB_NAMES = { sa: "संस्कृतम्", en: "English", hi: "हिन्दी", te: "తెలుగు",
   kn: "ಕನ್ನಡ", ta: "தமிழ்", ml: "മലയാളം", mr: "मराठी", bn: "বাংলা", gu: "ગુજરાતી", or: "ଓଡ଼ିଆ", pa: "ਪੰਜਾਬੀ", de: "Deutsch", fr: "Français", es: "Español", ja: "日本語" };
 // Further subtitle languages. A film (or its trailer) is listed here only when all these files are in their place;
 // until then the player offers the languages in its own "subs" alone.
 const MORE = ["kn", "ta", "ml", "mr", "bn", "gu", "or", "pa", "de", "fr", "es", "ja"];
-const MORE_FILM = [], MORE_TRAILER = ["karnabharam", "dutaghatotkacam", "urubhangam", "madhyamavyayoga",
+const MORE_FILM = FILMS.map(f => f.id), MORE_TRAILER = ["karnabharam", "dutaghatotkacam", "urubhangam", "madhyamavyayoga",
   "dutangadam", "dutavakyam", "kiratarjuniyam", "meghadutam", "mrcchakatikam", "mudrarakshasam", "pancaratram", "saugandhikaharanam", "sundarakandam"];
 export const subsOf = (f, trailer) => (trailer ? MORE_TRAILER : MORE_FILM).includes(f.id) ? [...f.subs, ...MORE] : f.subs;

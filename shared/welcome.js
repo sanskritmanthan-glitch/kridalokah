@@ -28,10 +28,10 @@ css.textContent = `.cp i{font-style:normal;white-space:nowrap}.cp b{font-weight:
 .bd:not(.live) .say{animation:say 1.5s infinite}@keyframes say{50%{box-shadow:0 0 0 9px #ffb84733,0 0 26px #ffb847;background:#7a3a14}}
 @media(prefers-reduced-motion:reduce){.bd,.cp b{transition:none}.bd .say{animation:none!important}}`;
 document.head.append(css);
-const words = LINES.map(l => `<span>${l.map(w => `<i>${w.map(x => `<b data-t="${x[1]}">${x[0]}</b>`).join("")}</i>`).join(" ")}</span>`).join("");
+const lines2 = LINES.map(l => `<span>${l.map(w => `<i>${w.map(x => `<b data-t="${x[1]}">${x[0]}</b>`).join("")}</i>`).join(" ")}</span>`), words = lines2.join("");
 const sign = '<button class="say" aria-label="Listen to the shloka"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.3a8 8 0 0 1 0 11.4"/></svg></button>';
 const soda = document.querySelector(".soda"), au = new Audio("/sounds/welcome-couplet.mp3"); au.preload = "auto";
-if (soda) { soda.classList.add("cp"); soda.innerHTML = words + sign; }
+if (soda) { soda.classList.add("cp"); const nd = soda.querySelector(".nd"); soda.innerHTML = lines2[0] + lines2[1] + sign; if (nd) soda.children[0].after(nd); }
 const light = (box, t) => box.querySelectorAll("b").forEach(b => b.classList.toggle("on", t >= +b.dataset.t));
 
 // ---------- the voice on the live page: from the band, or from the couplet in its place
@@ -49,7 +49,7 @@ function sing() {
 const first = e => { if (e.type === "keydown" ? !/^(Tab|Shift|Control|Alt|Meta|Escape)$/.test(e.key) : !e.target.closest?.("a")) sing(); };
 const deaf = () => { removeEventListener("pointerup", first, true); removeEventListener("keydown", first, true); };
 const tuck = () => { deaf(); if (band) { const b = band; band = null; b.classList.add("off"); setTimeout(() => b.remove(), 1000); } };
-soda?.addEventListener("click", sing);
+soda?.addEventListener("click", e => { if (!e.target.closest(".nd")) sing(); });
 function foot() {
   if (band) return;
   band = document.createElement("div"); band.className = "bd off"; band.innerHTML = `<p lang="te" class="cp">${words}</p>${sign}`; document.body.append(band);
@@ -74,12 +74,14 @@ function opening() {
     if (over) return; over = true; mark(); light(text, 99);
     if (matchMedia("(prefers-reduced-motion:reduce)").matches) await d.animate([{ opacity: 1 }, { opacity: 0 }], 600).finished;
     else {
-      const a = text.getBoundingClientRect(), z = soda?.getBoundingClientRect(), k = soda ? parseFloat(getComputedStyle(soda).fontSize) / parseFloat(getComputedStyle(text).fontSize) : 1;
-      const lines = soda?.querySelectorAll("span"), top = z?.height ? lines[0].getBoundingClientRect().top : 0, goal = z?.height ? (top + lines[lines.length - 1].getBoundingClientRect().bottom) / 2 : Infinity;
-      const y = Math.min(goal, innerHeight + a.height) - (a.top + a.height / 2), o = { duration: 3200, easing: "cubic-bezier(.55,.05,.35,1)", fill: "forwards" };
+      // the two lines part on the way: one stands above the nine Durgās, the other below
+      const k = soda ? parseFloat(getComputedStyle(soda).fontSize) / parseFloat(getComputedStyle(text).fontSize) : 1, L = soda ? [...soda.children].filter(x => x.matches("span")) : [];
+      const o = { duration: 3200, easing: "cubic-bezier(.55,.05,.35,1)", fill: "forwards" };
       d.querySelector("img").animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700, fill: "forwards" });
       d.querySelector(".cur").animate([{ transform: "none" }, { transform: "translateY(125%)" }], o);
-      await text.animate([{ transform: "none" }, { transform: `translateY(${y}px) scale(${k})` }], o).finished;
+      const go = [...text.children].map((s, i) => { const a = s.getBoundingClientRect(), z = L[i]?.getBoundingClientRect(), goal = z?.height ? z.top + z.height / 2 : Infinity;
+        return [s, Math.min(goal, innerHeight + a.height * (i + 1)) - (a.top + a.height / 2)]; });
+      await Promise.all(go.map(([s, y]) => s.animate([{ transform: "none" }, { transform: `translateY(${y}px) scale(${k})` }], o).finished));
     }
     shut();
   };

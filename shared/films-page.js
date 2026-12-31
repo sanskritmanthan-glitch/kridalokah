@@ -1,6 +1,6 @@
 // Kalālokaḥ pages: the moving flyer of the home page, the shelves of films and series, and the page of each title.
 import { words, totals, count, stars } from "/shared/film-stats.js";
-import { FILMS, POETS, SOURCES, MOODS, SLOT, OPENS, film, episode, isOpen, subsOf } from "/shared/films-data.js?v=20261230c";
+import { FILMS, NAVADURGA, POETS, SOURCES, MOODS, SLOT, OPENS, film, episode, isOpen, subsOf } from "/shared/films-data.js?v=20261231a";
 const DATE = d => new Date(d + "T00:00:00+05:30").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
 const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
 const left = d => Math.round((Date.parse(d) - Date.parse(today())) / 864e5);
@@ -8,7 +8,7 @@ const status = f => opened(f) ? "Now showing" : f.day ? `Coming soon · ${DATE(f
 const DIR = "Dr. Mantha Srinivasu";
 const opened = f => isOpen(f) || !!f.episodes?.some((_, i) => isOpen(episode(f, i + 1)));
 const len = m => !m ? "" : m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`;
-const kind = f => (f.episodes ? `Series · ${f.episodes.length} episodes` : "Film") + (f.mins ? " · " + len(f.mins) : "");
+const kind = f => (f.episodes ? `${f.episodes.length} films` : "Film") + (f.mins ? " · " + len(f.mins) : "");
 // At the opening moment a page that is already on the screen loads itself again, spread over a few seconds.
 const wait = Date.parse(OPENS) - Date.now();
 if (wait > 0 && wait < 2e9) setTimeout(() => { if (![...document.querySelectorAll("video")].some(v => !v.paused)) location.reload(); }, wait + 1500 + Math.random() * 6000);
@@ -51,8 +51,9 @@ export function reel(el) {
   rs.addEventListener("click", e => { if (swiped) { e.preventDefault(); swiped = false; } }, true);
   go(0); mark(); run();
 }
+const pic = v => `/films-art/${v.series ? v.id : (v.art || v.id) + "-wide"}.webp`;
 const eps = (f, now) => `<ol class="eps">${f.episodes.map((_, i) => { const e = episode(f, i + 1), o = isOpen(e);
-  return `<li${now === i + 1 ? ' aria-current="true"' : ""}><a href="/films/${f.id}?e=${i + 1}"><img src="/films-art/${e.id}.webp" alt="" loading="lazy" width="640" height="360"><span><small>Episode ${i + 1}</small><b lang="sa">${e.sa}</b><i>${e.en}</i><strong>${o ? "Watch" : "Coming soon"}${e.mins ? " · " + len(e.mins) : ""}</strong></span></a></li>`; }).join("")}</ol>`;
+  return `<li${now === i + 1 ? ' aria-current="true"' : ""}><a href="/films/${f.id}?e=${i + 1}"><img src="/films-art/${e.id}.webp" alt="" loading="lazy" width="640" height="360"><span><small>${f.unit || "Episode"} ${i + 1}</small><b lang="sa">${e.sa}</b><i>${e.en}</i><strong>${o ? "Watch" : "Coming soon"}${e.mins ? " · " + len(e.mins) : ""}</strong></span></a></li>`; }).join("")}</ol>`;
 // "★ 4.8 (12) · 340 views" on the posters, as soon as there is something to show
 const nums = async el => { const t = await totals(); el.querySelectorAll("[data-nums]").forEach(u => u.textContent = words(t[u.dataset.nums])); };
 // Coming from the home page (/films#id): bring that title into view and mark it.
@@ -71,6 +72,10 @@ const card = f => `<a class="wc" href="/films/${f.id}" style="grid-area:${f.id}"
 export const movies = el => {
   el.innerHTML = FILMS.map(card).join("");
   nums(el);
+};
+// The nine Durgās, three by three, between the two Telugu lines.
+export const nine = el => {
+  el.innerHTML = NAVADURGA.episodes.map((e, i) => `<a class="wc" href="/films/navadurga?e=${i + 1}"><img src="/films-art/navadurga-${i + 1}.webp" alt="" width="1280" height="720" loading="lazy"><span class="t"><b lang="sa">${e.sa}</b><i>${e.en}</i></span></a>`).join("");
 };
 // ---------- the search: by title, poet, mood, source or character; in Devanagari or in plain English letters
 const flat = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/ṛ|r̥/g, "r").replace(/[^a-z0-9\u0900-\u0963]+/g, " ").trim();
@@ -117,14 +122,14 @@ export async function page(id) {
   const f = film(id), q = new URLSearchParams(location.search), n = f.episodes ? Math.min(Math.max(parseInt(q.get("e")) || 1, 1), f.episodes.length) : 0;
   const v = n ? episode(f, n) : f, el = document.getElementById("film"), stage = document.getElementById("stage");
   el.innerHTML = `<article class="flm one"><div>
-    <h2><span lang="sa" style="all:unset">${f.sa}</span><span>${f.en} · ${f.gloss}</span></h2>
+    <h2><span lang="sa" style="all:unset">${v.sa}</span><span>${n ? `${v.en} · ${f.en}` : `${f.en} · ${f.gloss}`}</span></h2>
     ${f.ready ? `<p class="hook">${f.hook}</p>` : ""}${when(f)}<p class="nums" id="nums"></p>
     ${f.ready && f.story ? `<div class="story"><p>${f.story[0]}</p><div id="rest" hidden>${f.story.slice(1).map(p => `<p>${p}</p>`).join("")}<p class="end">${f.end}</p></div><button class="more" id="more" aria-expanded="false" aria-controls="rest">More</button></div>
     <p class="tags"><a href="/films?poet=${f.poet}">${POETS[f.poet][1]}</a>${f.moods.map(m => `<a href="/films?mood=${m}">${MOODS[m][1]}</a>`).join("")}</p>` : ""}
     ${f.ready && f.line ? `<div class="line"><b lang="sa">${f.line}</b><span>${f.lineEn}</span></div>` : ""}
-    <dl class="credits"><dt>Poet</dt><dd>${f.by || "Mahākavi Bhāsa"}</dd><dt>Direction and production</dt><dd>${DIR}, in association with Claude (Anthropic)</dd>
-      ${f.ready ? `<dt>Language</dt><dd>Sanskrit. Subtitles if you choose them: Sanskrit, English, Hindi, Telugu</dd><dt>Rasa</dt><dd><span lang="sa">${f.rasa}</span> · ${f.rasaEn}</dd>
-      ${v.mins ? `<dt>Running time</dt><dd>${f.episodes ? f.episodes.map((x, i) => `Episode ${i + 1}: ${len(x.mins)}`).join(" · ") : len(f.mins)}</dd>` : ""}
+    <dl class="credits">${f.poet ? `<dt>Poet</dt><dd>${f.by || "Mahākavi Bhāsa"}</dd>` : ""}<dt>Direction and production</dt><dd>${DIR}, in association with Claude (Anthropic)</dd>${f.voice ? `<dt>Śloka recitation and voice guidance</dt><dd>${f.voice}</dd>` : ""}
+      ${f.ready ? `<dt>Language</dt><dd>Sanskrit${f.subs.length ? ". Subtitles if you choose them, in sixteen languages" : ", without subtitles"}</dd><dt>Rasa</dt><dd><span lang="sa">${f.rasa}</span> · ${f.rasaEn}</dd>
+      ${v.mins ? `<dt>Running time</dt><dd>${f.episodes ? f.episodes.map((x, i) => `${x.en || "Episode " + (i + 1)}: ${len(x.mins)}`).join(" · ") : len(f.mins)}</dd>` : ""}
       <dt>Characters</dt><dd class="cast">${f.cast.map(c => `<span><b lang="sa">${c[0]}</b> ${c[1]}</span>`).join("")}</dd>${f.text || f.poet === "bhasa" ? `<dt>Text</dt><dd>${f.text || "Trivandrum Sanskrit Series 22, ed. T. Gaṇapati Śāstrī, 1912"}</dd>` : ""}
       <dt>Made with</dt><dd>AI assistance: pictures by ChatGPT (OpenAI) and Kling AI, movement and voices by Kling AI, script preparation and player by Claude (Anthropic)</dd>` : ""}</dl>
     ${n ? eps(f, q.has("e") ? n : 0) : ""}
@@ -135,9 +140,9 @@ export async function page(id) {
   s.onclick = async () => { try { if (navigator.share) await navigator.share({ title: f.sa + " · " + f.en, text: f.ready ? f.hook : f.gloss, url }); else { await navigator.clipboard.writeText((f.ready ? f.hook : f.sa + " · " + f.en) + "\n" + url); s.textContent = "Link copied"; } } catch {} };
   // Until the film opens, its trailer.
   const trailer = async () => {
-    if (!v.trailer) return;
+    if (!v.trailer) { stage.hidden = false; stage.innerHTML = `<img src="${pic(v)}" alt="" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px">`; return; }
     stage.hidden = false; stage.insertAdjacentHTML("beforebegin", `<p class="trh" id="trh">Trailer</p>`);
-    const { mount } = await import("/shared/film-player.js?v=20261230c");
+    const { mount } = await import("/shared/film-player.js?v=20261231a");
     await mount(stage, { film: { ...v, id: v.id + "-trailer", art: v.art || v.id, chapters: [], subs: subsOf(v, true), trailer: v.day ? `The film opens on ${DATE(v.day)}, ${SLOT}` : "Coming soon" }, src: `/films-trailer/${v.id}/master.m3u8`, poster: `/films-art/${v.art || v.id}-wide.webp`, subs: l => `/films-trailer/${v.id}/${l}.vtt` });
     count(stage.querySelector("video"), v.id + "-trailer");
   };
@@ -152,8 +157,8 @@ export async function page(id) {
     if (!r.open) { if (isOpen(v)) { stage.hidden = false; stage.innerHTML = `<p class="note">The film will open here in a few minutes. This page looks again by itself.</p>`; setTimeout(() => location.reload(), 60000 + Math.random() * 30000); } else await trailer(); return; }
     stage.hidden = false;
     const e = n && episode(f, n + 1), after = e && isOpen(e) ? { ...e, href: `/films/${id}?e=${n + 1}` } : [...FILMS.slice(FILMS.indexOf(f) + 1), ...FILMS].find(x => x.id !== id && opened(x));
-    const { mount } = await import("/shared/film-player.js?v=20261230c");
-    await mount(stage, { film: { ...v, subs: subsOf(v) }, src: r.src, t: r.t, poster: `/films-art/${id}-wide.webp`, next: after });
+    const { mount } = await import("/shared/film-player.js?v=20261231a");
+    await mount(stage, { film: { ...v, subs: subsOf(v) }, src: r.src, t: r.t, poster: pic(v), next: after });
     count(stage.querySelector("video"), v.id, r.t);
     if (Object.keys(await totals()).length || await fetch("/api/stats").then(x => x.headers.get("Cache-Control")?.includes("max-age"))) stars(stage, v.id, r.t);
   } catch (e) { if (isOpen(v)) { stage.hidden = false; stage.innerHTML = `<p class="note">The film could not be reached. Please check your connection and load the page again.</p>`; } }

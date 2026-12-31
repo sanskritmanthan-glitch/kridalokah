@@ -182,5 +182,8 @@ body.lights-down .top{z-index:19}
 @container (max-width:560px){.fp-row .cc span{font-size:13px}.fp-row button.cc{width:auto;padding:9px 6px}}
 /* below all the films: sixteen offerings, in gold */
 .soda{margin:clamp(20px,2.6vw,34px) auto 0;padding:clamp(18px,2.4vw,30px) 16px;border-block:1px solid #e9b85a88;background:radial-gradient(60% 120% at 50% 50%,#7a3a1466,transparent 75%);text-align:center;color:#ffd98a;font:700 clamp(18px,3.1vw,38px)/1.65 "Noto Serif Telugu","Nirmala UI",serif;text-shadow:0 0 26px #ffb84766,0 2px 10px #000}
-.soda span{display:block;text-wrap:balance}.mov[hidden]+.soda{display:none}
+.soda>span{display:block;text-wrap:balance}.mov[hidden]+.soda{display:none}
 .fp-pick button[hidden]{display:none}
+/* the nine Durgās, three by three, between the two Telugu lines */
+.nd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1vw,14px);max-width:1020px;margin:clamp(12px,1.6vw,22px) auto;text-shadow:none;cursor:default}
+@media (max-width:760px){.nd .wc{aspect-ratio:1}.nd .wc b{font-size:14px}.nd .wc i{font-size:12px}}
