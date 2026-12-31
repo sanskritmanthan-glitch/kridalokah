@@ -1,6 +1,7 @@
 /* Common footer of sanskritmanthan.in, jnanamanthan.in and kridalokah.in (owner, 31 Dec 2026).
    The SAME file is kept in all three repos; change it in one, copy it to the other two.
    Usage: an element with data-site-footer="<address of the editor photo>"; the script fills it.
+   Sites stand like the flag: saffron above, blue in the middle, green below (owner, 31 Dec 2026).
    Colours follow the page: light or dark is read from the text colour around it. */
 (function(){
   var CSS='.msf{box-sizing:border-box;width:100%;max-width:1180px;margin:0 auto;font-size:13px;line-height:1.5;text-align:left;color:var(--msf-mute)}.msf *{box-sizing:border-box}'+
@@ -27,7 +28,7 @@
     el.innerHTML='<div class="msf-g"><div class="msf-w"><span><img src="'+el.getAttribute('data-site-footer')+'" alt="Dr. Mantha Srinivasu" loading="lazy"></span><div><b>Dr. Mantha Srinivasu</b><i>M.A., M.Phil. (Sanskrit), Ph.D. (Education)</i><i>Project Officer, Central Sanskrit University, New&nbsp;Delhi</i></div></div>'+
       '<div class="msf-c"><em>Write</em>'+a('mailto:sanskritmanthan@gmail.com','sanskritmanthan@gmail.com')+a('mailto:jnanmanthan@gmail.com','jnanmanthan@gmail.com')+'</div>'+
       '<div class="msf-c msf-p"><div class="msf-ids"><em>Profiles</em>'+a('https://scholar.google.com/citations?user=ObbnuCcAAAAJ','Google Scholar')+a('https://orcid.org/0000-0002-8834-3782','ORCID 0000-0002-8834-3782')+a('https://vidwan.inflibnet.ac.in/profile/753432','Vidwan 753432')+a('https://www.webofscience.com/wos/author/record/RPY-7412-2026','ResearcherID RPY-7412-2026')+'</div></div>'+
-      '<div class="msf-c"><em>Sites</em>'+a('https://sanskritmanthan.in/','sanskritmanthan.in','s')+a('https://jnanamanthan.in/','jnanamanthan.in','j')+a('https://kridalokah.in/','kridalokah.in','k')+'</div></div>'+
+      '<div class="msf-c"><em>Sites</em>'+a('https://jnanamanthan.in/','jnanamanthan.in','j')+a('https://kridalokah.in/','kridalokah.in','k')+a('https://sanskritmanthan.in/','sanskritmanthan.in','s')+'</div></div>'+
       '<div class="msf-y">© '+new Date().getFullYear()+' Dr. Mantha Srinivasu · All rights reserved</div>';
   }
   function run(){
