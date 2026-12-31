@@ -1,6 +1,6 @@
 // Kalālokaḥ pages: the moving flyer of the home page, the shelves of films and series, and the page of each title.
 import { words, totals, count, stars } from "/shared/film-stats.js";
-import { FILMS, POETS, SOURCES, MOODS, SLOT, OPENS, film, episode, isOpen } from "/shared/films-data.js?v=20261230b";
+import { FILMS, POETS, MOODS, SLOT, OPENS, film, episode, isOpen } from "/shared/films-data.js?v=20261231b";
 const DATE = d => new Date(d + "T00:00:00+05:30").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
 const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
 const left = d => Math.round((Date.parse(d) - Date.parse(today())) / 864e5);
@@ -72,40 +72,36 @@ export const movies = el => {
   el.innerHTML = FILMS.map(card).join("");
   nums(el);
 };
-// ---------- the search: by title, poet, mood, source or character; in Devanagari or in plain English letters
-const flat = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/ṛ|r̥/g, "r").replace(/[^a-z0-9\u0900-\u0963]+/g, " ").trim();
-// the ways one Sanskrit name is typed: Krishna or Kṛṣṇa, Shiva or Śiva, Mricchakatika or Mṛcchakaṭika, Sita or Seetha
-const loose = t => flat(t).replace(/chh|cch|ch/g, "c").replace(/sh/g, "s").replace(/ri(?=[^aeiou ])/g, "r").replace(/ee|ii/g, "i").replace(/oo|uu/g, "u").replace(/aa/g, "a").replace(/w/g, "v").replace(/([kgtdbpj])h/g, "$1").replace(/(.)\1/g, "$1");
-const TEXT = new Map(FILMS.map(f => [f.id, loose([f.sa, f.en, f.gloss, f.by || "Mahākavi Bhāsa", ...POETS[f.poet], ...SOURCES[f.source], ...f.moods.flatMap(m => MOODS[m]), ...f.cast.flat(), f.rasaEn || ""].join(" ")).split(" ")]));
-const found = q => { const w = loose(q).split(" ").filter(x => x && !/^(of|the|by|a|film|films|movie|movies|sanskrit|like)$/.test(x)); return f => w.every(x => TEXT.get(f.id).some(y => y.startsWith(x) || (x.length > 3 && y.includes(x)))); };
+// ---------- the finder: two rows of buttons, poets and genres (no search box: the owner, 31 Dec 2026)
 const poetOf = f => POETS[f.poet], moodLine = f => f.moods.map(m => MOODS[m][1]).join(" · ");
 const tile = f => `<article class="tl"><a class="ti" href="/films/${f.id}" aria-label="${f.en}">${wide(f)}${f.trailer && !opened(f) ? '<span class="tr">Trailer</span>' : ""}</a>
   <div class="tb"><h3><a href="/films/${f.id}"><b lang="sa">${f.sa}</b> <i>${f.en}</i></a></h3><p class="tm">${poetOf(f)[1]} · ${moodLine(f)}${f.mins ? " · " + len(f.mins) : ""}</p><p class="th">${f.hook || f.gloss}</p>
   ${f.story ? `<div class="tx" id="x-${f.id}" hidden><p>${f.story[0]}</p><p class="tc"><span>Characters</span> ${f.cast.slice(0, 5).map(c => c[1]).join(", ")}</p></div>
   <button class="more" aria-expanded="false" aria-controls="x-${f.id}">More</button>` : ""}</div></article>`;
 export function search(el, home) {
-  const count = (k, v) => READY.filter(f => k === "moods" ? f.moods.includes(v) : f[k] === v).length;
-  const chips = (k, o) => Object.entries(o).filter(([v]) => count(k, v)).map(([v, t]) => `<button data-k="${k}" data-v="${v}" aria-pressed="false">${k === "poet" ? `<b lang="sa">${t[0]}</b> ` : ""}${t[1]}</button>`).join("");
-  el.innerHTML = `<form class="sb" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.1l4.8 4.8-1.4 1.4-4.8-4.8A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg>
-    <input type="search" placeholder="Kālidāsa, romantic, Hanumān, चाणक्यः …" aria-label="Search films by title, poet, mood or character" enterkeyhint="search" autocomplete="off"></form>
-  <div class="ch" role="group" aria-label="Poet">${chips("poet", POETS)}</div><div class="ch" role="group" aria-label="Mood">${chips("moods", MOODS)}</div>
+  const has = (f, k, v) => k === "moods" ? f.moods.includes(v) : f[k] === v;
+  const chips = (k, o) => Object.entries(o).map(([v, t]) => [v, t, FILMS.filter(f => has(f, k, v)).length]).filter(x => x[2])
+    .map(([v, t, n]) => `<button data-k="${k}" data-v="${v}" aria-pressed="false"><b lang="sa">${t[0]}</b> ${t[1]}${k === "moods" ? ` <small>${n}</small>` : ""}</button>`).join("");
+  el.innerHTML = `<div class="ch" role="group" aria-label="Poet">${chips("poet", POETS)}</div><div class="ch" role="group" aria-label="Genre, with the number of films">${chips("moods", MOODS)}</div>
   <p class="sr" role="status"></p><div class="tls"></div>`;
-  const inp = el.querySelector("input"), out = el.querySelector(".tls"), say = el.querySelector(".sr"), pick = { poet: "", moods: "" };
+  const out = el.querySelector(".tls"), say = el.querySelector(".sr");
+  let k = "", v = ""; // one button at a time, a poet or a genre, so a choice always has films
   const run = () => {
-    const q = inp.value.trim(), on = q || pick.poet || pick.moods, ok = found(q);
-    const L = on ? FILMS.filter(f => (!pick.poet || f.poet === pick.poet) && (!pick.moods || f.moods.includes(pick.moods)) && ok(f)) : [];
-    home.hidden = !!on; say.textContent = !on ? "" : L.length ? `${L.length} ${L.length === 1 ? "film" : "films"}` : "No film matches. Try a poet, a mood or a character.";
-    out.innerHTML = L.map(tile).join("");
-    el.querySelectorAll(".ch button").forEach(b => b.setAttribute("aria-pressed", pick[b.dataset.k] === b.dataset.v));
-    try { const u = new URLSearchParams(); if (q) u.set("q", q); if (pick.poet) u.set("poet", pick.poet); if (pick.moods) u.set("mood", pick.moods); history.replaceState(null, "", "/films" + (u.size ? "?" + u : "") + (on ? "" : location.hash)); } catch {}
+    const L = k ? FILMS.filter(f => has(f, k, v)) : [];
+    home.hidden = !!k; out.innerHTML = L.map(tile).join("");
+    say.innerHTML = k ? `${L.length} ${L.length === 1 ? "film" : "films"} <button class="all">Show all ${FILMS.length}</button>` : "";
+    el.querySelectorAll(".ch button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k && b.dataset.v === v));
+    try { history.replaceState(null, "", "/films" + (k ? `?${k === "moods" ? "mood" : k}=${v}` : location.hash)); } catch {}
   };
-  inp.addEventListener("input", run); el.querySelector("form").onsubmit = e => { e.preventDefault(); inp.blur(); };
   el.addEventListener("click", e => {
     const c = e.target.closest(".ch button"), m = e.target.closest(".more");
-    if (c) { pick[c.dataset.k] = pick[c.dataset.k] === c.dataset.v ? "" : c.dataset.v; run(); }
+    if (c) { const same = c.dataset.k === k && c.dataset.v === v; k = same ? "" : c.dataset.k; v = same ? "" : c.dataset.v; run(); }
+    if (e.target.closest(".all")) { k = v = ""; run(); }
     if (m) { const x = document.getElementById(m.getAttribute("aria-controls")), o = x.hidden; x.hidden = !o; m.textContent = o ? "Less" : "More"; m.setAttribute("aria-expanded", o); }
   });
-  const u = new URLSearchParams(location.search); inp.value = u.get("q") || ""; if (POETS[u.get("poet")]) pick.poet = u.get("poet"); if (MOODS[u.get("mood")]) pick.moods = u.get("mood"); run();
+  const u = new URLSearchParams(location.search), p = u.get("poet"), g = u.get("mood");
+  if (Object.hasOwn(POETS, p)) { k = "poet"; v = p; } else if (Object.hasOwn(MOODS, g)) { k = "moods"; v = g; }
+  run();
 }
 const mem = v => { try { if (v === undefined) return localStorage.getItem("film-private") || ""; v ? localStorage.setItem("film-private", v) : localStorage.removeItem("film-private"); } catch { return ""; } };
 const ask = stage => new Promise(ok => {
