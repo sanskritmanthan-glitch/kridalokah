@@ -26,7 +26,7 @@
     var m=(getComputedStyle(el).color.match(/[\d.]+/g)||[0,0,0]).map(Number),dark=(m[0]*.3+m[1]*.59+m[2]*.11)>140;
     el.classList.add('msf');el.style.cssText+=';'+(dark?DARK:LIGHT);
     el.innerHTML='<div class="msf-g"><div class="msf-w"><span><img src="'+el.getAttribute('data-site-footer')+'" alt="Dr. Mantha Srinivasu" loading="lazy"></span><div><b>Dr. Mantha Srinivasu</b><i>M.A., M.Phil. (Sanskrit), Ph.D. (Education)</i><i>Project Officer, Central Sanskrit University, New&nbsp;Delhi</i></div></div>'+
-      '<div class="msf-c"><em>Write</em>'+a('mailto:sanskritmanthan@gmail.com','sanskritmanthan@gmail.com')+a('mailto:jnanmanthan@gmail.com','jnanmanthan@gmail.com')+'</div>'+
+      '<div class="msf-c msf-t"><em>Mail</em>'+a('mailto:sanskritmanthan@gmail.com','sanskritmanthan@gmail.com')+a('mailto:jnanmanthan@gmail.com','jnanmanthan@gmail.com')+'</div>'+
       '<div class="msf-c msf-p"><div class="msf-ids"><em>Profiles</em>'+a('https://scholar.google.com/citations?user=ObbnuCcAAAAJ','Google Scholar')+a('https://orcid.org/0000-0002-8834-3782','ORCID 0000-0002-8834-3782')+a('https://vidwan.inflibnet.ac.in/profile/753432','Vidwan 753432')+a('https://www.webofscience.com/wos/author/record/RPY-7412-2026','ResearcherID RPY-7412-2026')+'</div></div>'+
       '<div class="msf-c msf-t"><em>Sites</em>'+a('https://jnanamanthan.in/','jnanamanthan.in','j')+a('https://kridalokah.in/','kridalokah.in','k')+a('https://sanskritmanthan.in/','sanskritmanthan.in','s')+'</div></div>'+
       '<div class="msf-y">© '+new Date().getFullYear()+' Dr. Mantha Srinivasu · All rights reserved</div>';
