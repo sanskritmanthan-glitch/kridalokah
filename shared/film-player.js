@@ -1,5 +1,5 @@
 // Kalālokaḥ player: adaptive quality, two caption languages at once, scenes, resume, keyboard and touch.
-import { SUB_NAMES } from "/shared/films-data.js?v=20261231f";
+import { SUB_NAMES } from "/shared/films-data.js?v=20261231g";
 const I = {
   play: '<path d="M7 4.5v15l13-7.5z"/>', pause: '<path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/>',
   back: '<path d="M12 5V1.6L6.6 6 12 10.4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/><text x="12" y="16.2">10</text>',

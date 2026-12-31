@@ -107,10 +107,10 @@ async function page(e, req, url) {
   }
 }
 
-async function code(e, req) {          // network first
+async function code(e, req) {          // network first, and ask the server whether the browser's own copy is still the newest
   const saved = caches.match(req);
   try {
-    const res = await Promise.race([fetch(req), saved.then(s => s ? timeout(4000) : new Promise(() => {}))]);
+    const res = await Promise.race([fetch(req, { cache: "no-cache" }), saved.then(s => s ? timeout(4000) : new Promise(() => {}))]);
     if (cacheable(res)) e.waitUntil(save(req, res.clone()));
     return res;
   } catch (err) {
