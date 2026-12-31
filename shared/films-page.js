@@ -1,6 +1,6 @@
 // Kalālokaḥ pages: the moving flyer of the home page, the shelves of films and series, and the page of each title.
 import { words, totals, count, stars } from "/shared/film-stats.js";
-import { FILMS, NAVADURGA, POETS, SOURCES, MOODS, SLOT, OPENS, film, episode, isOpen, subsOf } from "/shared/films-data.js?v=20261231a";
+import { FILMS, NAVADURGA, POETS, SOURCES, MOODS, SLOT, OPENS, film, episode, isOpen, subsOf } from "/shared/films-data.js?v=20261231b";
 const DATE = d => new Date(d + "T00:00:00+05:30").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
 const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
 const left = d => Math.round((Date.parse(d) - Date.parse(today())) / 864e5);
@@ -142,7 +142,7 @@ export async function page(id) {
   const trailer = async () => {
     if (!v.trailer) { stage.hidden = false; stage.innerHTML = `<img src="${pic(v)}" alt="" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px">`; return; }
     stage.hidden = false; stage.insertAdjacentHTML("beforebegin", `<p class="trh" id="trh">Trailer</p>`);
-    const { mount } = await import("/shared/film-player.js?v=20261231a");
+    const { mount } = await import("/shared/film-player.js?v=20261231b");
     await mount(stage, { film: { ...v, id: v.id + "-trailer", art: v.art || v.id, chapters: [], subs: subsOf(v, true), trailer: v.day ? `The film opens on ${DATE(v.day)}, ${SLOT}` : "Coming soon" }, src: `/films-trailer/${v.id}/master.m3u8`, poster: `/films-art/${v.art || v.id}-wide.webp`, subs: l => `/films-trailer/${v.id}/${l}.vtt` });
     count(stage.querySelector("video"), v.id + "-trailer");
   };
@@ -157,7 +157,7 @@ export async function page(id) {
     if (!r.open) { if (isOpen(v)) { stage.hidden = false; stage.innerHTML = `<p class="note">The film will open here in a few minutes. This page looks again by itself.</p>`; setTimeout(() => location.reload(), 60000 + Math.random() * 30000); } else await trailer(); return; }
     stage.hidden = false;
     const e = n && episode(f, n + 1), after = e && isOpen(e) ? { ...e, href: `/films/${id}?e=${n + 1}` } : [...FILMS.slice(FILMS.indexOf(f) + 1), ...FILMS].find(x => x.id !== id && opened(x));
-    const { mount } = await import("/shared/film-player.js?v=20261231a");
+    const { mount } = await import("/shared/film-player.js?v=20261231b");
     await mount(stage, { film: { ...v, subs: subsOf(v) }, src: r.src, t: r.t, poster: pic(v), next: after });
     count(stage.querySelector("video"), v.id, r.t);
     if (Object.keys(await totals()).length || await fetch("/api/stats").then(x => x.headers.get("Cache-Control")?.includes("max-age"))) stars(stage, v.id, r.t);
