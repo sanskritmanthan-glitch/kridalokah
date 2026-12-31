@@ -187,3 +187,4 @@ body.lights-down .top{z-index:19}
 /* the trailer beside the open film */
 .stage[hidden]{display:none!important}.trb{display:flex;justify-content:center;margin:14px auto 0;position:relative;z-index:21}.trb .btn{min-height:44px}
 .fp-msg .two{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}@container (max-width:560px){.fp-msg:has(.two) .fin{display:none}.fp-msg .two .btn{padding:10px 14px;font-size:13.5px}}
+.rs{max-width:420px;margin:2px auto 22px;font-variant-numeric:tabular-nums}.rs p{margin:0 0 8px;text-align:center;color:var(--muted)}.rs-a b{color:var(--gold);font-size:20px}.rs-r{display:grid;grid-template-columns:36px 1fr 48px;align-items:center;gap:10px;font-size:15px;line-height:1.75}.rs-r span:first-child{text-align:right;white-space:nowrap}.rs-r span:last-child{color:var(--muted)}.rs-r i{height:10px;border-radius:6px;background:#ffffff1f;overflow:hidden}.rs-r u{display:block;height:100%;border-radius:6px;background:var(--gold)}

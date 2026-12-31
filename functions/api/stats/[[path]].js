@@ -8,6 +8,7 @@
 import { film } from "../../../shared/films-data.js";
 import { same, valid } from "../_pass.js";
 const json = (o, s = 200, c = "no-store") => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json", "Cache-Control": c } });
+const sums = b => { const c = b.reduce((t, x) => t + x, 0); return { stars: Math.round(b.reduce((t, x, i) => t + x * (i + 1), 0) / c * 10) / 10, votes: c, bars: b }; };
 const site = r => new URL(r.url).hostname === "kridalokah.in" ? "live" : "preview";
 let made = null;
 const db = async env => { made ||= env.STATS.batch([
@@ -24,9 +25,11 @@ export async function onRequestGet({ request, env, params }) {
     return json({ day: a.results, star: b.results });
   }
   if (what) return json({}, 404);
-  const s = site(request), [a, b] = await d.batch([d.prepare("SELECT film, SUM(views) v FROM day WHERE site = ? AND film NOT LIKE '%-trailer' GROUP BY film").bind(s), d.prepare("SELECT film, AVG(n) a, COUNT(*) c FROM star WHERE site = ? GROUP BY film").bind(s)]), o = {};
+  const s = site(request), [a, b] = await d.batch([d.prepare("SELECT film, SUM(views) v FROM day WHERE site = ? AND film NOT LIKE '%-trailer' GROUP BY film").bind(s), d.prepare("SELECT film, n, COUNT(*) c FROM star WHERE site = ? GROUP BY film, n").bind(s)]), o = {};
   for (const r of a.results) (o[r.film] ||= {}).views = r.v;
-  for (const r of b.results) Object.assign(o[r.film] ||= {}, { stars: Math.round(r.a * 10) / 10, votes: r.c });
+  // bars: how many gave 1, 2, 3, 4 and 5 stars
+  for (const r of b.results) ((o[r.film] ||= {}).bars ||= [0, 0, 0, 0, 0])[r.n - 1] = r.c;
+  for (const k in o) if (o[k].bars) Object.assign(o[k], sums(o[k].bars));
   return json(o, 200, "public, max-age=30");
 }
 
@@ -44,8 +47,9 @@ export async function onRequestPost({ request, env, params }) {
   }
   if (b.e === "star" && Number.isInteger(b.n) && b.n >= 1 && b.n <= 5 && /^[a-z0-9-]{16,40}$/.test(b.id || "")) {
     await d.prepare("INSERT INTO star (site, film, id, n) VALUES (?1, ?2, ?3, ?4) ON CONFLICT (site, film, id) DO UPDATE SET n = ?4").bind(s, id, b.id, b.n).run();
-    const r = await d.prepare("SELECT AVG(n) a, COUNT(*) c FROM star WHERE site = ? AND film = ?").bind(s, id).first();
-    return json({ stars: Math.round(r.a * 10) / 10, votes: r.c });
+    const r = await d.prepare("SELECT n, COUNT(*) c FROM star WHERE site = ? AND film = ? GROUP BY n").bind(s, id).all(), bars = [0, 0, 0, 0, 0];
+    for (const x of r.results) bars[x.n - 1] = x.c;
+    return json(sums(bars));
   }
   return json({}, 400);
 }
