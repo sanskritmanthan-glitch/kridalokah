@@ -1,5 +1,5 @@
 // Kalālokaḥ player: adaptive quality, two caption languages at once, scenes, resume, keyboard and touch.
-import { SUB_NAMES } from "/shared/films-data.js?v=20261231e";
+import { SUB_NAMES } from "/shared/films-data.js?v=20261231f";
 const I = {
   play: '<path d="M7 4.5v15l13-7.5z"/>', pause: '<path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/>',
   back: '<path d="M12 5V1.6L6.6 6 12 10.4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/><text x="12" y="16.2">10</text>',
@@ -70,10 +70,6 @@ export async function mount(box, { film, src, t, poster, next, subs: subAt = l =
   } else if (v.canPlayType("application/vnd.apple.mpegurl")) v.src = src;
   else { say("<p>This browser cannot play the film. Please open the page in a current Chrome, Edge, Safari or Firefox.</p>"); return; }
 
-  // the choice of subtitles also stands under the picture, in words, so that nobody has to look for a button
-  document.getElementById("fp-pick")?.remove();
-  const pickRow = document.createElement("div"); pickRow.className = "fp-pick"; pickRow.id = "fp-pick"; pickRow.setAttribute("role", "group"); pickRow.setAttribute("aria-label", "Subtitles");
-  if (film.subs.length) box.after(pickRow);
   // ---- captions: none at first. The viewer may choose Sanskrit, one other language, or Sanskrit with one other ----
   const always = [];
   let on = [];
@@ -83,15 +79,8 @@ export async function mount(box, { film, src, t, poster, next, subs: subAt = l =
     v.append(e); tracks[l] = e.track; e.track.mode = "disabled"; e.track.oncuechange = draw;
   }
   const native = () => v.webkitDisplayingFullscreen;
-  function subs() { for (const l in tracks) tracks[l].mode = always.includes(l) || on.includes(l) ? (native() ? "showing" : "hidden") : "disabled"; btn("cc")?.classList.toggle("on", !!on.length); draw(); pickRows(); }
+  function subs() { for (const l in tracks) tracks[l].mode = always.includes(l) || on.includes(l) ? (native() ? "showing" : "hidden") : "disabled"; btn("cc")?.classList.toggle("on", !!on.length); draw(); }
   const choose = x => { on = on.includes(x) ? on.filter(l => l !== x) : x === "sa" ? ["sa", ...on] : [...on.filter(l => l === "sa"), x]; subs(); };
-  function pickRows() {
-    if (!pickRow.firstChild) {
-      pickRow.innerHTML = `<span>Subtitles</span>` + film.subs.map(l => `<button data-l="${l}" lang="${l}">${SUB_NAMES[l]}</button>`).join("") + `<small>${SUB_NOTE} In full screen, use the Subtitles button on the picture.</small>`;
-      pickRow.onclick = e => { const b = e.target.closest("[data-l]"); if (b) choose(b.dataset.l); };
-    }
-    pickRow.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", on.includes(b.dataset.l)));
-  }
   function draw() {
     const c = q(".fp-cap"); c.textContent = "";
     for (const l of [...always, ...on]) for (const cue of tracks[l]?.activeCues || []) { const d = document.createElement("div"); d.lang = l; d.textContent = cue.text.replace(/<[^>]+>/g, ""); c.append(d); }
