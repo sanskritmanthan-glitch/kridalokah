@@ -6,7 +6,7 @@
   var CSS='.msf{box-sizing:border-box;width:100%;max-width:1180px;margin:0 auto;font-size:13px;line-height:1.5;text-align:left;color:var(--msf-mute)}.msf *{box-sizing:border-box}'+
   '.msf-g{display:grid;grid-template-columns:minmax(270px,1.35fr) auto auto auto;justify-content:space-between;gap:16px 30px;padding:18px 0 14px;border-top:1px solid var(--msf-line)}'+
   '.msf-w{display:flex;gap:12px;align-items:center}.msf-w>span{flex:0 0 58px;width:58px;height:58px;border-radius:50%;border:2px solid #e8a33d;overflow:hidden;display:block}.msf-w img{width:100%;height:100%;object-fit:cover;display:block;margin:0;border-radius:0}'+
-  '.msf-w b{display:block;font-size:15px;font-weight:700;color:var(--msf-ink)}.msf-w i{display:block;font-style:normal}'+
+  '.msf-w>div{text-align:center}.msf-w b{display:block;font-size:15px;font-weight:700;color:var(--msf-ink)}.msf-w i{display:block;font-style:normal}'+
   '.msf-c{display:flex;flex-direction:column;gap:3px}.msf em{display:block;font-style:normal;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--msf-head)}'+
   '.msf .msf-p{text-align:center}.msf-ids{--g:24px;display:grid;grid-template-columns:auto auto;gap:3px var(--g);justify-content:center;text-align:center}'+
   /* the word Profiles stands over the middle of the gap between the two columns */
@@ -24,7 +24,7 @@
     if(el.firstChild)return;
     var m=(getComputedStyle(el).color.match(/[\d.]+/g)||[0,0,0]).map(Number),dark=(m[0]*.3+m[1]*.59+m[2]*.11)>140;
     el.classList.add('msf');el.style.cssText+=';'+(dark?DARK:LIGHT);
-    el.innerHTML='<div class="msf-g"><div class="msf-w"><span><img src="'+el.getAttribute('data-site-footer')+'" alt="Dr. Mantha Srinivasu" loading="lazy"></span><div><b>Dr. Mantha Srinivasu</b><i>M.A., M.Phil. (Sanskrit), Ph.D. (Education)</i><i>Project Officer, Central Sanskrit University, New Delhi</i></div></div>'+
+    el.innerHTML='<div class="msf-g"><div class="msf-w"><span><img src="'+el.getAttribute('data-site-footer')+'" alt="Dr. Mantha Srinivasu" loading="lazy"></span><div><b>Dr. Mantha Srinivasu</b><i>M.A., M.Phil. (Sanskrit), Ph.D. (Education)</i><i>Project Officer, Central Sanskrit University, New&nbsp;Delhi</i></div></div>'+
       '<div class="msf-c"><em>Write</em>'+a('mailto:sanskritmanthan@gmail.com','sanskritmanthan@gmail.com')+a('mailto:jnanmanthan@gmail.com','jnanmanthan@gmail.com')+'</div>'+
       '<div class="msf-c msf-p"><div class="msf-ids"><em>Profiles</em>'+a('https://scholar.google.com/citations?user=ObbnuCcAAAAJ','Google Scholar')+a('https://orcid.org/0000-0002-8834-3782','ORCID 0000-0002-8834-3782')+a('https://vidwan.inflibnet.ac.in/profile/753432','Vidwan 753432')+a('https://www.webofscience.com/wos/author/record/RPY-7412-2026','ResearcherID RPY-7412-2026')+'</div></div>'+
       '<div class="msf-c"><em>Sites</em>'+a('https://sanskritmanthan.in/','sanskritmanthan.in','s')+a('https://jnanamanthan.in/','jnanamanthan.in','j')+a('https://kridalokah.in/','kridalokah.in','k')+'</div></div>'+
