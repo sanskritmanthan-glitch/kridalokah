@@ -91,4 +91,6 @@ function opening() {
   setTimeout(refuse, 4000);
   d.addEventListener("cancel", e => { e.preventDefault(); au.pause(); down(); });
 }
-if (!seen()) opening();
+// On the day of the inaugural film (shared/inaugural.js) the film is the opening: the couplet then waits in its place below the films.
+import { inaugural } from "/shared/inaugural.js?v=1";
+inaugural.then(shown => { if (shown) mark(); else if (!seen()) opening(); });
