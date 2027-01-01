@@ -1,7 +1,7 @@
 // The inaugural film (lokārpaṇam, 1 January 2027): played once in a visit before the films page opens. In its last seconds an
 // arrow clicks "kridalokah.in/films", the picture turns to gold, and the page opens out of the same gold.
 // SHOW: 0 = off, 30 or 60 = which film is shown (the owner's word). Files: /films-trailer/inaugural-30/, /films-trailer/inaugural-60/.
-const SHOW = 60;
+const SHOW = 0;
 // From this moment on (12 noon IST). Before it the page opens in its usual way; a page left open at noon starts the film by itself.
 // /films?inaugural shows it at any time, for a test.
 const START = Date.parse("2027-01-01T12:00:00+05:30"), TEST = /[?&]inaugural\b/.test(location.search), EARLY = Date.now() < START && !TEST;
