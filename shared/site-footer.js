@@ -26,7 +26,7 @@
       DARK='--msf-ink:#fff;--msf-mute:#c9c2b8;--msf-head:#8f97cc;--msf-line:rgba(255,255,255,.2);--msf-s:#3ecf5a;--msf-j:#ff9f45;--msf-k:#8fb0ff';
   function a(u,t,c){return '<a href="'+u+'"'+(c?' class="'+c+'"':'')+(/^http/.test(u)?' target="_blank" rel="noopener"':'')+'>'+t+'</a>';}
   var FOLLOW=/(^|\.)kridalokah\./.test(location.hostname)?'<nav class="msf-f" aria-label="Follow Kridalokah"><span>अनुसरन्तु · Follow us</span>'+
-      a('https://www.youtube.com/@SanskritManthanCreations','YouTube')+a('https://www.facebook.com/profile.php?id=100009540065197','Facebook')+a('https://x.com/sanskritmanthan','X')+'</nav>':'';
+      a('https://www.youtube.com/@SanskritManthanCreations','YouTube')+a('https://www.facebook.com/profile.php?id=100080280797734','Facebook')+a('https://x.com/sanskritmanthan','X')+'</nav>':'';
   function fill(el){
     if(el.firstChild)return;
     var m=(getComputedStyle(el).color.match(/[\d.]+/g)||[0,0,0]).map(Number),dark=(m[0]*.3+m[1]*.59+m[2]*.11)>140;
