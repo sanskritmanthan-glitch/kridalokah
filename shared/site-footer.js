@@ -17,6 +17,7 @@
   '.msf.msf a.s{color:var(--msf-s)!important;font-weight:700}.msf.msf a.j{color:var(--msf-j)!important;font-weight:700}.msf.msf a.k{color:var(--msf-k)!important;font-weight:700}'+
   '.msf-f{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;padding:16px 0;border-top:1px solid var(--msf-line)}.msf-f span{font-size:15px;color:var(--msf-ink);margin-right:6px}'+
   '.msf.msf .msf-f a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:64px;padding:0 20px;border:1px solid #c9a24a;border-radius:22px;font-size:14px}.msf.msf .msf-f a:hover,.msf.msf .msf-f a:focus-visible{background:#c9a24a;color:#0b0d26!important;text-decoration:none!important}'+
+  '.msf-v{text-align:center;font-size:15px;padding:14px 0;color:var(--msf-ink);min-height:51px}.msf-v b{color:#e0a93f;font-size:19px;font-variant-numeric:tabular-nums;margin-left:5px}.msf-v span{display:inline-block;margin:0 14px}'+
   '@media(max-width:480px){.msf-f span{flex:0 0 100%;text-align:center;margin:0}}'+
   '.msf-y{text-align:center;font-size:12px;border-top:1px solid var(--msf-line);padding:10px 0 12px}'+
   '@media(max-width:1080px){.msf-g{grid-template-columns:auto auto auto}.msf-w{grid-column:1/-1}}'+
@@ -27,15 +28,24 @@
   function a(u,t,c){return '<a href="'+u+'"'+(c?' class="'+c+'"':'')+(/^http/.test(u)?' target="_blank" rel="noopener"':'')+'>'+t+'</a>';}
   var FOLLOW=/(^|\.)kridalokah\./.test(location.hostname)?'<nav class="msf-f" aria-label="Follow Kridalokah"><span>अनुसरन्तु · Follow us</span>'+
       a('https://www.youtube.com/@SanskritManthanCreations','YouTube')+a('https://www.facebook.com/profile.php?id=100080280797734','Facebook')+a('https://x.com/sanskritmanthan','X')+'</nav>':'';
+  /* kridalokah only: visitors of the whole site and views of the films, above the footer (owner, 1 Jan 2027). One browser counts once a day. */
+  function visits(el){
+    var K='kl-visit',t=new Date(Date.now()+198e5).toISOString().slice(0,10),old='';try{old=localStorage.getItem(K)||'';}catch(e){}
+    fetch('/api/visits',old===t?{}:{method:'POST'}).then(function(r){return r.ok?r.json():{};}).then(function(d){
+      if(typeof d.n!=='number')return;try{localStorage.setItem(K,t);}catch(e){}
+      var f=new Intl.NumberFormat('en-IN');el.innerHTML='<span>दर्शकाः · Visitors <b>'+f.format(d.n)+'</b></span>'+(d.views?'<span>चलच्चित्रदर्शनानि · Film views <b>'+f.format(d.views)+'</b></span>':'');
+    }).catch(function(){});
+  }
   function fill(el){
     if(el.firstChild)return;
     var m=(getComputedStyle(el).color.match(/[\d.]+/g)||[0,0,0]).map(Number),dark=(m[0]*.3+m[1]*.59+m[2]*.11)>140;
     el.classList.add('msf');el.style.cssText+=';'+(dark?DARK:LIGHT);
-    el.innerHTML=FOLLOW+'<div class="msf-g"><div class="msf-w"><span><img src="'+el.getAttribute('data-site-footer')+'" alt="Dr. Mantha Srinivasu" loading="lazy"></span><div><b>Dr. Mantha Srinivasu</b><i>M.A., M.Phil. (Sanskrit), Ph.D. (Education)</i><i>Project Officer, Central Sanskrit University, New&nbsp;Delhi</i></div></div>'+
+    el.innerHTML=(FOLLOW?'<div class="msf-v" aria-live="polite"></div>':'')+FOLLOW+'<div class="msf-g"><div class="msf-w"><span><img src="'+el.getAttribute('data-site-footer')+'" alt="Dr. Mantha Srinivasu" loading="lazy"></span><div><b>Dr. Mantha Srinivasu</b><i>M.A., M.Phil. (Sanskrit), Ph.D. (Education)</i><i>Project Officer, Central Sanskrit University, New&nbsp;Delhi</i></div></div>'+
       '<div class="msf-c msf-t"><em>Mail</em>'+a('mailto:sanskritmanthan@gmail.com','sanskritmanthan@gmail.com')+a('mailto:jnanmanthan@gmail.com','jnanmanthan@gmail.com')+'</div>'+
       '<div class="msf-c msf-p"><div class="msf-ids"><em>Profiles</em>'+a('https://scholar.google.com/citations?user=ObbnuCcAAAAJ','Google Scholar')+a('https://orcid.org/0000-0002-8834-3782','ORCID 0000-0002-8834-3782')+a('https://vidwan.inflibnet.ac.in/profile/753432','Vidwan 753432')+a('https://www.webofscience.com/wos/author/record/RPY-7412-2026','ResearcherID RPY-7412-2026')+'</div></div>'+
       '<div class="msf-c msf-t"><em>Sites</em>'+a('https://jnanamanthan.in/','jnanamanthan.in','j')+a('https://kridalokah.in/','kridalokah.in','k')+a('https://sanskritmanthan.in/','sanskritmanthan.in','s')+'</div></div>'+
       '<div class="msf-y">© '+new Date().getFullYear()+' Dr. Mantha Srinivasu · All rights reserved</div>';
+    var v=el.querySelector('.msf-v');if(v)visits(v);
   }
   function run(){
     if(!document.getElementById('msf-css')){var s=document.createElement('style');s.id='msf-css';s.textContent=CSS;document.head.appendChild(s);}
