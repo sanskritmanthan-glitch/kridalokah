@@ -7,7 +7,7 @@ const T=s=>s<3600?Math.round(s/60)+" min":(s/3600).toFixed(1)+" hours",N=n=>n.to
 const name=id=>{const t=id.endsWith("-trailer"),f=film(id.replace(/-trailer$/,""));return(f?f.en:id)+(t?" (trailer)":"")};
 function ask(m=""){o.innerHTML=`<form class="priv"><label for="p">${m} Your private password:</label><input id="p" type="password" required><button class="btn play">Show</button></form>`;o.firstElementChild.onsubmit=e=>{e.preventDefault();load(document.getElementById("p").value.trim())}}
 async function load(pw){const r=await fetch("/api/stats/owner",{headers:{"X-Film-Review":pw}});if(!r.ok)return ask("Not accepted.");try{localStorage.setItem(K,pw)}catch{}const d=await r.json();if(!d.day){o.textContent="The counter is not connected yet.";return}
-const draw=site=>{const D=d.day.filter(x=>x.site===site),S=d.star.filter(x=>x.site===site),ids=[...new Set(D.map(x=>x.film))].sort((a,b)=>a.endsWith("-trailer")-b.endsWith("-trailer")||FILMS.findIndex(f=>a.startsWith(f.id))-FILMS.findIndex(f=>b.startsWith(f.id)));
+const draw=site=>{const D=d.day.filter(x=>x.site===site).map(x=>({...x,film:x.film.replace(/^pancaratram-\d+/,"pancaratram")})),S=d.star.filter(x=>x.site===site),ids=[...new Set(D.map(x=>x.film))].sort((a,b)=>a.endsWith("-trailer")-b.endsWith("-trailer")||FILMS.findIndex(f=>a.startsWith(f.id))-FILMS.findIndex(f=>b.startsWith(f.id)));
 const row=(l,v,s,st)=>`<tr><td>${l}</td><td>${N(v)}</td><td>${T(s)}</td><td>${v?T(s/v):""}</td><td>${st||""}</td></tr>`,sum=(a,k)=>a.reduce((t,x)=>t+x[k],0);
 const st=id=>{const q=S.filter(x=>x.film===id),c=sum(q,"c");return c?`★ ${(q.reduce((t,x)=>t+x.n*x.c,0)/c).toFixed(1)} (${N(c)})`:""};
 const days=[...new Set(D.map(x=>x.day))].slice(0,60),head=a=>`<tr>${a.map(x=>`<th scope="col">${x}</th>`).join("")}</tr>`;
