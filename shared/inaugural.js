@@ -1,11 +1,15 @@
 // The inaugural film (lokārpaṇam, 1 January 2027): played once in a visit before the films page opens. In its last seconds an
 // arrow clicks "kridalokah.in/films", the picture turns to gold, and the page opens out of the same gold.
 // SHOW: 0 = off, 30 or 60 = which film is shown (the owner's word). Files: /films-trailer/inaugural-30/, /films-trailer/inaugural-60/.
-const SHOW = 0;
-const KEY = "inaugural-films", get = () => { try { return sessionStorage.getItem(KEY); } catch { return ""; } }, mark = () => { try { sessionStorage.setItem(KEY, "1"); } catch {} };
+const SHOW = 60;
+// From this moment on (12 noon IST). Before it the page opens in its usual way; a page left open at noon starts the film by itself.
+// /films?inaugural shows it at any time, for a test.
+const START = Date.parse("2027-01-01T12:00:00+05:30"), TEST = /[?&]inaugural\b/.test(location.search), EARLY = Date.now() < START && !TEST;
+if (SHOW && EARLY && START - Date.now() < 36e5) setTimeout(() => { if (!document.querySelector("dialog[open]")) location.reload(); }, START - Date.now() + 300);
+const KEY = "inaugural-films", get = () => { if (TEST) return ""; try { return sessionStorage.getItem(KEY); } catch { return ""; } }, mark = () => { if (TEST) return; try { sessionStorage.setItem(KEY, "1"); } catch {} };
 const lib = () => window.Hls ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = "/shared/hls.light.min.js"; s.onload = ok; s.onerror = no; document.head.append(s); });
 // Resolves to true when the film was shown, false when the page should open in its usual way.
-export const inaugural = !SHOW || get() ? Promise.resolve(false) : new Promise(done => {
+export const inaugural = !SHOW || EARLY || get() ? Promise.resolve(false) : new Promise(done => {
   const css = document.createElement("style");
   css.textContent = `.ina{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;background:radial-gradient(90% 70% at 50% 50%,#5a0a10,#1a0406);overflow:hidden;outline:0;color:#ffe9b8;cursor:default}
 .ina::backdrop{background:#1a0406}.ina video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
