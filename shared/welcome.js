@@ -11,6 +11,9 @@ const LINES = [
   [[["జా", 7.77], ["డ", 8.31], ["తో", 8.61], ["డ", 9.09]],
    [["ని", 9.26], ["చ్చ", 9.71], ["లు", 9.99], ["ను", 10.34]],
    [["స", 10.69], ["మ", 10.99], ["ర్ప", 11.39], ["యా", 11.67], ["మి", 12.14]]]];
+// Owner, 2 Jan 2027 (while the ads run): the films are seen at once, no full-screen opening; the couplet stands on the band at the
+// foot and is sung only when the band, or the couplet in its place, is touched. To bring the full opening back: true.
+const FULL_OPENING = false;
 const END = 14; // the last note has faded (the tanpura and the bell play on)
 const seen = () => { try { return sessionStorage.getItem("welcome-films"); } catch { return ""; } }, mark = () => { try { sessionStorage.setItem("welcome-films", "1"); } catch {} };
 const css = document.createElement("style");
@@ -54,7 +57,7 @@ function foot() {
   if (band) return;
   band = document.createElement("div"); band.className = "bd off"; band.innerHTML = `<p lang="te" class="cp">${words}</p>${sign}`; document.body.append(band);
   requestAnimationFrame(() => requestAnimationFrame(() => band?.classList.remove("off")));
-  band.addEventListener("click", sing); addEventListener("pointerup", first, true); addEventListener("keydown", first, true);
+  band.addEventListener("click", sing); if (FULL_OPENING) { addEventListener("pointerup", first, true); addEventListener("keydown", first, true); }
   if (soda) new IntersectionObserver(([x]) => band?.classList.toggle("off", x.isIntersecting), { threshold: .6 }).observe(soda);
 }
 
@@ -93,4 +96,4 @@ function opening() {
 }
 // On the day of the inaugural film (shared/inaugural.js) the film is the opening: the couplet then waits in its place below the films.
 import { inaugural } from "/shared/inaugural.js?v=2";
-inaugural.then(shown => { if (shown) mark(); else if (!seen()) opening(); });
+inaugural.then(shown => { if (shown) mark(); else if (!seen()) { if (FULL_OPENING) opening(); else { mark(); foot(); } } });
