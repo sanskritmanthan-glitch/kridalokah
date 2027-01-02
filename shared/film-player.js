@@ -25,13 +25,16 @@ const COLS = [["bn", "gu", "hi", "kn", "ml"], ["mr", "or", "pa", "ta", "te"], ["
 const SUB_NOTE = "Choose any one language, alone or together with Sanskrit.<br>Tap it again to remove it.";
 export async function mount(box, { film, src, t, poster, next, full: toFull, subs: subAt = l => `/api/film/${film.id}/${l}.vtt?t=${t}` }) {
   const pk = "film-at-" + film.id;
+  const isTrailer = typeof film.trailer === "string";   // a film that has a trailer carries trailer: true; the trailer itself carries its closing words
   box.classList.add("fp");
   box.innerHTML = `
   <video playsinline preload="metadata" poster="${poster}" disableremoteplayback controlslist="nodownload noremoteplayback" aria-label="${film.en}"></video>
   <div class="fp-mark" aria-hidden="true">kridalokah.in</div>
   <div class="fp-cap" aria-live="off"></div>
   <div class="fp-spin" hidden></div><div class="fp-hint l">−10</div><div class="fp-hint r">+10</div>
-  <button class="fp-big" aria-label="Play">${svg("play")}</button>
+  ${!isTrailer && film.mins
+    ? `<button class="fp-big say" aria-label="Watch free, ${film.mins} minutes">${svg("play")}<span>Watch free · ${film.mins < 60 ? film.mins + " min" : Math.floor(film.mins / 60) + " h " + film.mins % 60 + " min"}</span></button>`
+    : `<button class="fp-big" aria-label="Play">${svg("play")}</button>`}
   <div class="fp-msg" hidden></div>
   <div class="fp-ui">
     <div class="fp-title"><b>${film.sa}</b> <span>${film.en}</span></div>
@@ -95,13 +98,15 @@ export async function mount(box, { film, src, t, poster, next, full: toFull, sub
     const p = v.paused; box.classList.toggle("playing", !p); document.body.classList.toggle("lights-down", !p);
     btn("play").innerHTML = svg(p ? "play" : "pause"); btn("play").setAttribute("aria-label", p ? "Play" : "Pause"); q(".fp-big").hidden = !p; wake();
   };
+  // The words on the gold button are for the first look only; once the film has run, a pause shows the round button.
+  v.addEventListener("play", () => { const b = q(".fp-big.say"); if (b) { b.classList.remove("say"); b.querySelector("span").remove(); b.setAttribute("aria-label", "Play"); } });
   v.addEventListener("play", () => { say(""); state(); }); v.addEventListener("pause", () => { state(); put(pk, v.currentTime); });
   v.addEventListener("waiting", () => q(".fp-spin").hidden = false);
   for (const e of ["playing", "canplay", "seeked", "error"]) v.addEventListener(e, () => q(".fp-spin").hidden = true);
   v.addEventListener("loadedmetadata", () => {
     bar.setAttribute("aria-valuemax", Math.floor(v.duration)); marks(); tick();
     const at = get(pk, 0);
-    if (!film.trailer && at > 20 && at < v.duration - 30) {
+    if (!isTrailer && at > 20 && at < v.duration - 30) {
       say(`<p>You stopped at ${mmss(at)}.</p><button class="btn play" data-r="1">Continue</button> <button class="btn ghost" data-r="0">From the beginning</button>`);
       q(".fp-big").hidden = true;
       msg.onclick = e => { const b = e.target.closest("[data-r]"); if (!b) return; if (b.dataset.r === "1") v.currentTime = at; msg.onclick = null; v.play().catch(() => {}); };
@@ -119,7 +124,7 @@ export async function mount(box, { film, src, t, poster, next, full: toFull, sub
   v.addEventListener("timeupdate", tick); v.addEventListener("progress", tick); addEventListener("pagehide", () => v.currentTime > 5 && !v.ended && put(pk, v.currentTime));
   v.addEventListener("ended", () => {
     put(pk, 0); state(); q(".fp-big").hidden = true;
-    say(`<p class="fin">${film.trailer ? film.sa : `॥ इति ${film.sa} ॥`}</p>${film.trailer ? `<p>${film.trailer}</p>` : ""}${toFull ? `<div class="two"><button class="btn play" data-full>Watch the full movie</button><button class="btn ghost" data-again>Trailer again</button></div>` : `<button class="btn play" data-again>Watch again</button>`}${next ? ` <a class="btn ghost" href="${next.href || "/films/" + next.id}">${next.en}</a>` : ""}`);
+    say(`<p class="fin">${isTrailer ? film.sa : `॥ इति ${film.sa} ॥`}</p>${isTrailer ? `<p>${film.trailer}</p>` : ""}${toFull ? `<div class="two"><button class="btn play" data-full>Watch the full movie</button><button class="btn ghost" data-again>Trailer again</button></div>` : `<button class="btn play" data-again>Watch again</button>`}${next ? ` <a class="btn ghost" href="${next.href || "/films/" + next.id}">${next.en}</a>` : ""}`);
     if (toFull) msg.querySelector("[data-full]").onclick = toFull;
     msg.querySelector("[data-again]").onclick = () => { v.currentTime = 0; v.play(); };
   });
