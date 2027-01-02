@@ -32,9 +32,7 @@ export async function mount(box, { film, src, t, poster, next, full: toFull, sub
   <div class="fp-mark" aria-hidden="true">kridalokah.in</div>
   <div class="fp-cap" aria-live="off"></div>
   <div class="fp-spin" hidden></div><div class="fp-hint l">−10</div><div class="fp-hint r">+10</div>
-  ${!isTrailer && film.mins
-    ? `<button class="fp-big say" aria-label="Watch free, ${film.mins} minutes">${svg("play")}<span>Watch free · ${film.mins < 60 ? film.mins + " min" : Math.floor(film.mins / 60) + " h " + film.mins % 60 + " min"}</span></button>`
-    : `<button class="fp-big" aria-label="Play">${svg("play")}</button>`}
+  <button class="fp-big" aria-label="Play">${svg("play")}</button>
   <div class="fp-msg" hidden></div>
   <div class="fp-ui">
     <div class="fp-title"><b>${film.sa}</b> <span>${film.en}</span></div>
@@ -98,8 +96,6 @@ export async function mount(box, { film, src, t, poster, next, full: toFull, sub
     const p = v.paused; box.classList.toggle("playing", !p); document.body.classList.toggle("lights-down", !p);
     btn("play").innerHTML = svg(p ? "play" : "pause"); btn("play").setAttribute("aria-label", p ? "Play" : "Pause"); q(".fp-big").hidden = !p; wake();
   };
-  // The words on the gold button are for the first look only; once the film has run, a pause shows the round button.
-  v.addEventListener("play", () => { const b = q(".fp-big.say"); if (b) { b.classList.remove("say"); b.querySelector("span").remove(); b.setAttribute("aria-label", "Play"); } });
   v.addEventListener("play", () => { say(""); state(); }); v.addEventListener("pause", () => { state(); put(pk, v.currentTime); });
   v.addEventListener("waiting", () => q(".fp-spin").hidden = false);
   for (const e of ["playing", "canplay", "seeked", "error"]) v.addEventListener(e, () => q(".fp-spin").hidden = true);

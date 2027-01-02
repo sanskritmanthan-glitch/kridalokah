@@ -131,7 +131,7 @@ function besides(stage, v, poster) {
   const toTrailer = async () => {
     stage.querySelector("video")?.pause(); await leave(); show(tr);
     ready ||= (async () => {
-      const { mount } = await import("/shared/film-player.js?v=20270102a");
+      const { mount } = await import("/shared/film-player.js?v=20270102b");
       await mount(tr, { film: { ...v, id: v.id + "-trailer", art: v.art || v.id, chapters: [], subs: subsOf(v, true), trailer: v.mins ? `Full movie: ${len(v.mins)}` : " " }, src: `/films-trailer/${v.id}/master.m3u8`, poster, subs: l => `/films-trailer/${v.id}/${l}.vtt`, full: toFull });
       count(tr.querySelector("video"), v.id + "-trailer");
     })().catch(() => { ready = null; });
@@ -163,7 +163,7 @@ export async function page(id) {
   const trailer = async () => {
     if (!v.trailer) { stage.hidden = false; stage.innerHTML = `<img src="${pic(v)}" alt="" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px">`; return; }
     stage.hidden = false; stage.insertAdjacentHTML("beforebegin", `<p class="trh" id="trh">Trailer${tlen(v)}</p>`);
-    const { mount } = await import("/shared/film-player.js?v=20270102a");
+    const { mount } = await import("/shared/film-player.js?v=20270102b");
     await mount(stage, { film: { ...v, id: v.id + "-trailer", art: v.art || v.id, chapters: [], subs: subsOf(v, true), trailer: v.day ? `The film opens on ${DATE(v.day)}, ${SLOT}` : "Coming soon" }, src: `/films-trailer/${v.id}/master.m3u8`, poster: `/films-art/${v.art || v.id}-wide.webp`, subs: l => `/films-trailer/${v.id}/${l}.vtt` });
     count(stage.querySelector("video"), v.id + "-trailer");
   };
@@ -178,7 +178,7 @@ export async function page(id) {
     if (!r.open) { if (isOpen(v)) { stage.hidden = false; stage.innerHTML = `<p class="note">The film will open here in a few minutes. This page looks again by itself.</p>`; setTimeout(() => location.reload(), 60000 + Math.random() * 30000); } else await trailer(); return; }
     stage.hidden = false;
     const e = n && episode(f, n + 1), after = e && isOpen(e) ? { ...e, href: `/films/${id}?e=${n + 1}` } : [...FILMS.slice(FILMS.indexOf(f) + 1), ...FILMS].find(x => x.id !== id && opened(x));
-    const { mount } = await import("/shared/film-player.js?v=20270102a");
+    const { mount } = await import("/shared/film-player.js?v=20270102b");
     await mount(stage, { film: { ...v, subs: subsOf(v) }, src: r.src, t: r.t, poster: pic(v), next: after });
     count(stage.querySelector("video"), v.id, r.t);
     besides(stage, v, pic(v));
